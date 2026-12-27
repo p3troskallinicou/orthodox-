@@ -13,7 +13,12 @@ func date(_ day: Int = 26, _ hour: Int, _ minute: Int = 0) -> Date {
     calendar.date(from: DateComponents(year: 2026, month: 10, day: day, hour: hour, minute: minute))!
 }
 let schedule = PrayerInvitationSchedule(defaults: defaults)
-assert(PrayerInvitationKind.current(at: date(26, 0), calendar: calendar) == .morning)
+assert(schedule.pending(at: date(26, 0), calendar: calendar) == nil)
+assert(schedule.pending(at: date(26, 3, 59), calendar: calendar) == nil)
+assert(schedule.pending(at: date(26, 4), calendar: calendar) == .morning)
+assert(PrayerInvitationKind.morning.reminderTimes(after: date(26, 11, 58), calendar: calendar) == date(26, 11, 59)...date(26, 11, 59))
+assert(PrayerInvitationKind.morning.reminderTimes(after: date(26, 11, 59), calendar: calendar) == nil)
+assert(PrayerInvitationKind.evening.reminderTimes(after: date(26, 19), calendar: calendar)?.upperBound == date(26, 23, 59))
 assert(schedule.pending(at: date(26, 11, 59), calendar: calendar) == .morning)
 assert(schedule.pending(at: date(26, 12), calendar: calendar) == nil)
 assert(schedule.pending(at: date(26, 18, 59), calendar: calendar) == nil)
@@ -31,32 +36,44 @@ assert(schedule.pending(at: date(26, 9, 30), calendar: calendar, allowFirstPrese
 schedule.markPresented(.morning, at: date(26, 9, 30), calendar: calendar)
 assert(schedule.nextReminder(at: date(26, 10), calendar: calendar) == nil)
 assert(schedule.pending(at: date(26, 11), calendar: calendar) == nil)
-assert(schedule.snooze(.morning, minutes: 30, at: date(26, 11, 45), calendar: calendar))
+assert(!schedule.snooze(.morning, minutes: 30, at: date(26, 11, 45), calendar: calendar))
+assert(schedule.snooze(.morning, minutes: 14, at: date(26, 11, 45), calendar: calendar))
+assert(schedule.nextReminder(at: date(26, 12), calendar: calendar) == nil)
 assert(schedule.pending(at: date(26, 12, 14), calendar: calendar) == nil)
-assert(schedule.pending(at: date(26, 12, 15), calendar: calendar) == .morning)
-schedule.markPresented(.morning, at: date(26, 12, 15), calendar: calendar)
+assert(schedule.pending(at: date(26, 12, 15), calendar: calendar) == nil)
 assert(!schedule.snooze(.morning, minutes: 0, at: date(26, 9), calendar: calendar))
 assert(!schedule.snooze(.morning, minutes: 1441, at: date(26, 9), calendar: calendar))
 assert(schedule.pending(at: date(27, 9), calendar: calendar) == .morning)
 schedule.markPresented(.evening, at: date(26, 19), calendar: calendar)
 assert(schedule.pending(at: date(26, 22), calendar: calendar) == nil)
 assert(schedule.pending(at: date(27, 19), calendar: calendar) == .evening)
-assert(schedule.snooze(.morning, until: date(27, 10), at: date(26, 11), calendar: calendar))
-assert(schedule.pending(at: date(27, 9), calendar: calendar) == nil)
+assert(!schedule.snooze(.morning, until: date(27, 10), at: date(26, 11), calendar: calendar))
+assert(schedule.pending(at: date(27, 9), calendar: calendar) == .morning)
 assert(schedule.pending(at: date(27, 10), calendar: calendar) == .morning)
 schedule.markPresented(.morning, at: date(27, 10), calendar: calendar)
 assert(schedule.pending(at: date(27, 11), calendar: calendar) == nil)
-assert(schedule.snooze(.evening, minutes: 30, at: date(26, 23, 50), calendar: calendar))
-assert(schedule.pending(at: date(27, 0, 20), calendar: calendar) == .evening)
-assert(schedule.pending(at: date(28, 0, 21), calendar: calendar) == .morning)
+assert(!schedule.snooze(.evening, minutes: 30, at: date(26, 23, 50), calendar: calendar))
+assert(schedule.snooze(.evening, minutes: 9, at: date(26, 23, 50), calendar: calendar))
+assert(schedule.pending(at: date(27, 0, 20), calendar: calendar) == nil)
+assert(schedule.pending(at: date(28, 0, 21), calendar: calendar) == nil)
+assert(schedule.pending(at: date(28, 4), calendar: calendar) == .morning)
 // DST ended October 25; local-hour windows and calendar dates still apply.
 assert(PrayerInvitationKind.current(at: date(25, 11, 59), calendar: calendar) == .morning)
 assert(PrayerInvitationKind.current(at: date(25, 12), calendar: calendar) == nil)
 calendar.timeZone = TimeZone(identifier: "Europe/Athens")!
 assert(PrayerInvitationKind.current(at: date(26, 19), calendar: calendar) == .evening)
-for kind in PrayerInvitationKind.allCases {
-    assert(kind.imageName(at: date(26, 9), calendar: calendar) == kind.imageName(at: date(26, 11), calendar: calendar))
-    assert(kind.imageName(at: date(26, 9), calendar: calendar) != kind.imageName(at: date(27, 9), calendar: calendar))
+// Keep the October 26 images originally shown in Athens. A morning prayer
+// completed after hours in New York must still award the morning's photo.
+for zone in ["Europe/Athens", "Europe/Nicosia", "America/New_York", "Pacific/Kiritimati"] {
+    calendar.timeZone = TimeZone(identifier: zone)!
+    for kind in PrayerInvitationKind.allCases {
+        let shown = kind.imageName(at: date(26, 9), calendar: calendar)
+        assert(shown == (kind == .morning ? "PrayerMorning6" : "PrayerEvening4"))
+        for time in [date(26, 0), date(26, 11), date(26, 20), date(26, 23, 59)] {
+            assert(kind.imageName(at: time, calendar: calendar) == shown)
+        }
+        assert(kind.imageName(at: date(27, 0), calendar: calendar) != shown)
+    }
 }
 print("PASS: local time boundaries, first-entry only, relaunch persistence, morning/evening independence, snooze consumption/expiry, DST, timezone and daily image rotation")
 `;
@@ -115,7 +132,7 @@ process.stderr.write(layoutResult.stderr ?? '');
 assert.equal(layoutResult.status, 0);
 assert(ui.includes('Button("Άλλο…")'));
 assert(ui.includes('PrayerPracticeMemory.markPrayed'));
-assert(ui.includes('StreakStore.shared.record(.prayer'));
+assert(ui.includes('StreakStore.shared.recordPrayer('));
 assert(ui.includes('onScrollGeometryChange(for: Bool.self)'));
 assert(ui.includes('DeisisSection(document:'));
 assert(ui.includes('root.presentedViewController == nil'));

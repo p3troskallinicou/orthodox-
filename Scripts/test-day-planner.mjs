@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Exercise the actual planner persistence/scheduling code without an app build.
-// Collaborating goal records are ID/title fixtures; no real preferences are used.
+// Use production goal schedules with isolated preferences.
 import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -11,6 +11,7 @@ const start = source.indexOf('private enum DayPlanKind:');
 const end = source.indexOf('/// Gives every Today row an exact two-column geometry.');
 if (start < 0 || end <= start) throw new Error('Planner model boundary changed; review this harness.');
 const progression = readFileSync(new URL('../Klimax/ProgressionStore.swift', import.meta.url), 'utf8');
+const shared = readFileSync(new URL('../Widgets/WidgetSharedData.swift', import.meta.url), 'utf8');
 const cadenceStart = progression.indexOf('enum GoalCadenceType:');
 const cadenceEnd = progression.indexOf('enum GoalSource:', cadenceStart);
 if (cadenceStart < 0 || cadenceEnd <= cadenceStart) throw new Error('Goal cadence boundary changed; review this harness.');
@@ -19,12 +20,9 @@ import Foundation
 import SwiftUI
 import Combine
 
-enum Paper { static let gold = Color.red }
-struct StreakGoal {
-    let id: UUID
-    let title: String
-    let subtitle: String
-}
+enum Paper { static let gold = Color.red; static let ink = Color.black }
+${shared.slice(shared.indexOf('struct DailyGoalTally:'), shared.indexOf('struct PhoneWidgetCard:'))}
+${progression.slice(progression.indexOf('struct StreakCelebration:'), progression.indexOf('struct StreakCelebrationView:'))}
 final class VolatileDefaults: UserDefaults {
     private var values: [String: Any] = [:]
     var writes = 0
@@ -61,99 +59,135 @@ MainActor.assumeIsolated {
     let uncompleted = try! decoder.decode(DayPlanItem.self, from: Data(#"{"dayKey":20261009,"title":"Παλιό","kind":"quiet"}"#.utf8))
     expect(uncompleted.completedDayKeys.isEmpty, "Uncompleted legacy item remains incomplete")
 
+    // Existing installs can have standalone items alongside goal placements.
+    // Seed saved rows directly so the test never needs a task authoring API.
     let defaults = VolatileDefaults()
-    let store = TodayDayPlanStore(defaults: defaults)
-    let categoryID = UUID()
-    store.add(title: "  Σημείωση  ", detail: "  Λεπτομέρεια  ", kind: .other, customKind: "  Σπίτι  ",
-              cadence: DayPlanCadence(type: .daily), categoryID: categoryID, colorID: "sage", on: friday)
-    let original = store.items[0]
-    expect(original.title == "Σημείωση" && original.detail == "Λεπτομέρεια", "New item trims its text")
-    expect(original.customKind == "Σπίτι", "Custom category fallback name is trimmed")
-    expect(original.categoryID == categoryID && original.colorID == "sage", "Custom identity and override are stored")
-    let loaded = TodayDayPlanStore(defaults: defaults)
-    expect(loaded.items == store.items, "Planner reload preserves all encoded fields")
-    expect(loaded.items[0].categoryID == categoryID && loaded.items[0].colorID == "sage", "Reload retains category UUID and override")
-
-    @MainActor func add(_ title: String, _ cadence: DayPlanCadence) {
-        store.add(title: title, detail: "", kind: .personal, customKind: "", cadence: cadence, on: friday)
-    }
-    add("once", DayPlanCadence())
-    add("weekly", DayPlanCadence(type: .weekly))
-    add("weekdays", DayPlanCadence(type: .weekdays, weekdays: [2, 6]))
-    @MainActor func titles(_ date: Date) -> Set<String> { Set(store.items(on: date).map(\.title)) }
-    expect(titles(thursday).isEmpty, "Schedules never appear before their start date")
-    expect(titles(friday) == ["Σημείωση", "once", "weekly", "weekdays"], "All matching schedules appear on start day")
-    expect(titles(saturday) == ["Σημείωση"], "Only daily item appears on Saturday")
-    expect(titles(monday) == ["Σημείωση", "weekdays"], "Specific-weekday item appears on Monday")
-    expect(titles(nextFriday) == ["Σημείωση", "weekly", "weekdays"], "Weekly returns on start weekday; once does not")
+    let oldTasks = [
+        legacy,
+        DayPlanItem(dayKey: 20261009, title: "Καθημερινή", detail: "Λεπτομέρεια",
+                    kind: .other, customKind: "Σπίτι", categoryID: UUID(), colorID: "sage",
+                    cadence: .init(type: .daily), order: 1, completedDayKeys: [20261010]),
+        DayPlanItem(dayKey: 20261009, title: "Εβδομαδιαία", detail: "", kind: .reading,
+                    tracking: ActivityTarget(source: .scripture, target: 2), taskSymbol: "book", taskEmoji: "📚",
+                    cadence: .init(type: .weekly, weeklyDueWeekday: 6), order: 2),
+        DayPlanItem(dayKey: 20261009, title: "Δευτέρα και Παρασκευή", detail: "", kind: .quiet,
+                    cadence: .init(type: .weekdays, weekdays: [2, 6]), order: 3)
+    ]
+    defaults.set(try! JSONEncoder().encode(oldTasks), forKey: key)
     let noWrite = defaults.writes
-    store.add(title: "  \n", detail: "", kind: .personal, customKind: "", cadence: DayPlanCadence(), on: friday)
-    expect(defaults.writes == noWrite && store.items.count == 4, "Blank additions cannot create or persist an item")
+    let store = TodayDayPlanStore(defaults: defaults)
+    expect(store.items == oldTasks, "All legacy schedules, custom styles and completions decode")
+    let days = [thursday, friday, saturday, monday, nextFriday]
+    let scheduled = store.scheduledDayLookup(goals: [])
+    for day in days {
+        expect(!scheduled(day), "Standalone items cannot mark the goal calendar")
+        expect(store.items(on: day, goals: []).isEmpty, "Today hides every kind of standalone item")
+    }
+    expect(DayPlanSection.groups(for: oldTasks, goals: []).isEmpty, "Standalone rows cannot create a visible section")
+    expect(store.goalPlacements.isEmpty, "Legacy items are never promoted to goals automatically")
+    expect(defaults.writes == noWrite, "Showing a goal-only planner does not rewrite a legacy save")
 
-    store.toggle(original, on: friday)
-    var current = store.items.first { $0.id == original.id }!
-    expect(store.isComplete(current, on: friday), "Completion applies to selected date")
-    expect(!store.isComplete(current, on: saturday), "Recurring completion does not leak to next date")
-    store.toggle(current, on: saturday)
-    current = store.items.first { $0.id == original.id }!
-    expect(current.completedDayKeys == [20261009, 20261010], "Recurring item stores each completed date")
-    store.toggle(current, on: friday)
-    current = store.items.first { $0.id == original.id }!
-    expect(!store.isComplete(current, on: friday) && store.isComplete(current, on: saturday), "Undo affects only its selected date")
-    expect(!current.isComplete, "Legacy completed flag tracks start date only")
-
-    let identity = current.id
-    let order = current.order
-    let created = current.createdAt
-    let completion = current.completedDayKeys
-    let changedCategory = UUID()
-    store.update(current, title: "  Ἀλλαγή  ", detail: "  Νέο  ", kind: .other, customKind: "Σχολή",
-                 cadence: DayPlanCadence(type: .weekdays, weekdays: [2, 6]), categoryID: changedCategory, colorID: "rose")
-    current = store.items.first { $0.id == identity }!
-    expect(current.id == identity && current.order == order && current.createdAt == created, "Edit retains identity, order and creation date")
-    expect(current.completedDayKeys == completion, "Edit retains historical completion")
-    expect(current.title == "Ἀλλαγή" && current.detail == "Νέο", "Edit trims revised text")
-    expect(current.categoryID == changedCategory && current.colorID == "rose", "Edit replaces category and per-item colour")
-    expect(current.cadence.type == .weekdays && current.cadence.weekdays == [2, 6], "Edit persists recurrence")
-    expect(TodayDayPlanStore(defaults: defaults).items == store.items, "Edited identity, recurrence and completion survive reload")
-    store.update(current, title: " ", detail: "", kind: .prayer, customKind: "", cadence: DayPlanCadence())
-    expect(store.items.first { $0.id == identity } == current, "Blank edit cannot overwrite saved data")
+    let goal = StreakGoal(title: "Κοινός στόχος", subtitle: "Λεπτομέρειες", icon: "flag", tintIndex: 0, cadence: .daily, source: .manual, startsOn: friday)
+    let second = StreakGoal(title: "Δεύτερος", subtitle: "", icon: "book", tintIndex: 0, cadence: .daily, source: .manual, startsOn: friday)
+    let goals = [goal, second]
+    // A row linked in an older release still follows its goal's live schedule.
+    let linked = DayPlanItem(dayKey: 20261009, title: "Παλιός τίτλος", detail: "", kind: .other,
+        categoryID: UUID(), colorID: "rose", cadence: .init(type: .weekdays, weekdays: [6]),
+        linkedGoalID: goal.id, order: 4, completedDayKeys: [20261009])
+    defaults.set(try! JSONEncoder().encode(oldTasks + [linked]), forKey: key)
+    let mixed = TodayDayPlanStore(defaults: defaults)
+    expect(mixed.items(on: thursday, goals: goals).isEmpty, "No dates before the goals' start")
+    for day in days.dropFirst() {
+        let visible = mixed.items(on: day, goals: goals)
+        expect(visible.map(\.linkedGoalID) == [goal.id, second.id], "Only scheduled linked goals appear")
+        expect(visible.first?.id == linked.id && visible.first?.title == goal.title,
+               "An old placement retains its identity but displays the current title")
+    }
 
     var publications = 0
-    let subscription = store.$items.dropFirst().sink { _ in publications += 1 }
-    let beforeMove = store.items(on: friday)
-    let moving = beforeMove.last!
-    let destination = beforeMove.first!
+    let subscription = mixed.$items.dropFirst().sink { _ in publications += 1 }
     let writeCount = defaults.writes
-    store.move(moving.id, before: destination.id, on: friday)
+    mixed.move(second.id, before: legacy.id, on: friday, goals: goals)
+    expect(publications == 0 && defaults.writes == writeCount, "A stale drag target cannot alter the saved order")
+    mixed.move(second.id, before: linked.id, on: friday, goals: goals)
     expect(publications == 1, "Reorder publishes exactly one new items array")
     expect(defaults.writes == writeCount + 1, "Reorder persists exactly once")
-    expect(store.items(on: friday).first?.id == moving.id, "Reorder moves item to selected position")
-    expect(Set(store.items.map(\.id)) == Set(beforeMove.map(\.id)), "Reorder neither loses nor duplicates items")
-    expect(store.items.first { $0.id == identity }?.completedDayKeys == completion, "Reorder retains completion history")
-    store.move(moving.id, before: moving.id, on: friday)
+    let reorderedList = TodayDayPlanStore(defaults: defaults)
+    expect(reorderedList.items(on: friday, goals: goals).map(\.id) == [second.id, linked.id],
+           "Reordering goals persists across relaunch")
+    expect(reorderedList.items.filter { $0.linkedGoalID == nil } == oldTasks,
+           "Moving a goal leaves all stored legacy task data intact")
+    expect(reorderedList.items.count == oldTasks.count + 2, "Reorder neither loses nor duplicates rows")
+    let restored = reorderedList.goalPlacements[goal.id]!
+    expect(restored.id == linked.id && restored.categoryID == linked.categoryID && restored.colorID == linked.colorID &&
+           restored.completedDayKeys == linked.completedDayKeys, "Reorder preserves linked history and styling")
+    mixed.move(second.id, before: second.id, on: friday, goals: goals)
     expect(publications == 1, "No-op reorder does not publish")
     subscription.cancel()
-
-    let goal = StreakGoal(id: UUID(), title: "Κοινός στόχος", subtitle: "Λεπτομέρειες")
-    let beforeLink = store.items.first { $0.id == identity }!
-    store.link(beforeLink, to: goal)
-    let linked = store.items.first { $0.id == identity }!
-    expect(linked.linkedGoalID == goal.id, "Promotion links to the existing goal identity")
-    expect(linked.id == beforeLink.id && linked.order == beforeLink.order, "Promotion retains planner identity and position")
-    expect(linked.completedDayKeys == completion && linked.cadence == beforeLink.cadence, "Promotion retains completion and schedule")
-    expect(linked.categoryID == changedCategory && linked.colorID == "rose", "Promotion retains custom styling")
 
     let separate = TodayDayPlanStore(defaults: VolatileDefaults())
     separate.addLinkedGoal(goal, on: friday)
     separate.addLinkedGoal(goal, on: friday)
     expect(separate.items.count == 1, "Same goal cannot be linked twice on one date")
     separate.addLinkedGoal(goal, on: saturday)
-    expect(separate.items.count == 2, "Same goal can be deliberately linked on another date")
-    expect(separate.items.allSatisfy { $0.linkedGoalID == goal.id && $0.cadence.type == .once }, "Existing goals share their ID through date-specific planner entries")
-    expect(separate.items(on: friday).count == 1 && separate.items(on: saturday).count == 1, "Goal link dates remain independent")
-    separate.delete(separate.items[0])
-    expect(separate.items.count == 1 && separate.items[0].linkedGoalID == goal.id, "Removing one link retains the other dated link")
+    expect(separate.items.count == 1, "Adding a recurring goal on another day does not duplicate it")
+    expect(separate.items(on: friday, goals: [goal]).count == 1 && separate.items(on: saturday, goals: [goal]).count == 1, "One goal appears on every scheduled day")
+    separate.remove(separate.items[0], on: friday)
+    let shown = separate.scheduledDayLookup(goals: [goal])
+    expect(!shown(friday) && shown(saturday), "Hidden day has no dot, later dates retain theirs")
+    expect(!separate.scheduledDayLookup(goals: [])(saturday), "A deleted goal leaves no marks")
+    expect(separate.items(on: friday, goals: [goal]).isEmpty && separate.items(on: saturday, goals: [goal]).count == 1, "Removing one day preserves the recurrence")
+    separate.addLinkedGoal(goal, on: friday)
+    expect(separate.items(on: friday, goals: [goal]).count == 1, "A removed day can be restored")
+    var old = goal
+    old.startsOn = nil
+    let legacyProfile = VolatileDefaults()
+    let baseline = TodayDayPlanStore(defaults: legacyProfile)
+    baseline.anchorLegacyGoals([old], today: friday)
+    let later = TodayDayPlanStore(defaults: legacyProfile)
+    later.anchorLegacyGoals([old], today: monday)
+    expect(later.items(on: friday, goals: [old]).count == 1, "Legacy Profile start remains stable after relaunch")
+    let legacyStore = VolatileDefaults()
+    let links = [20261010, 20261009].map { DayPlanItem(dayKey: $0, title: "Old", detail: "", kind: .personal, linkedGoalID: old.id) }
+    legacyStore.set(try! JSONEncoder().encode(links), forKey: key)
+    let upgraded = TodayDayPlanStore(defaults: legacyStore)
+    expect(upgraded.items(on: thursday, goals: [old]).isEmpty && upgraded.items(on: friday, goals: [old]).count == 1, "Legacy links retain the first scheduled day")
+    expect(upgraded.items(on: monday, goals: [old]).map(\.title) == [goal.title], "Multiple one-day links become one recurring row")
+    expect(upgraded.items(on: monday, goals: []).isEmpty, "Deleted goals do not become tasks")
+
+    let weeklyGoal = StreakGoal(title: "Weekly", subtitle: "", icon: "book", tintIndex: 0,
+                                cadence: .weekly, source: .manual, startsOn: friday)
+    let fridayGoal = StreakGoal(title: "Fridays", subtitle: "", icon: "flag", tintIndex: 0,
+                                cadence: GoalCadence(type: .weekdays, weekdays: [6]), source: .manual, startsOn: friday)
+    let roster = [weeklyGoal, goal, fridayGoal]
+    let calendarOnly = TodayDayPlanStore(defaults: VolatileDefaults())
+    let weeklyDots = calendarOnly.scheduledDayLookup(goals: [weeklyGoal])
+    expect(!weeklyDots(thursday) && weeklyDots(friday) && weeklyDots(saturday), "Flexible weekly goals mark every scheduled day")
+    let weekdayDots = calendarOnly.scheduledDayLookup(goals: [fridayGoal])
+    expect(weekdayDots(friday) && !weekdayDots(saturday) && weekdayDots(nextFriday), "Profile goals respect selected weekdays")
+    let list = TodayDayPlanStore(defaults: VolatileDefaults())
+    let groups = DayPlanSection.groups(for: list.items(on: friday, goals: roster), goals: roster)
+    expect(groups.map(\.section) == [.daily, .weekly], "The planner groups by period only")
+    expect(groups[0].rows.map(\.id) == [goal.id, fridayGoal.id], "Daily and weekday goals share a section")
+    expect(groups[1].rows.map(\.id) == [weeklyGoal.id], "The weekly section contains only weekly goals")
+    list.move(fridayGoal.id, before: goal.id, on: friday, goals: roster)
+    let reordered = DayPlanSection.groups(for: list.items(on: friday, goals: roster), goals: roster)
+    expect(reordered[0].rows.map(\.id) == [fridayGoal.id, goal.id], "Goals can move within a period")
+    var laterGoal = fridayGoal
+    laterGoal.startsOn = saturday
+    let followingFriday = date(2026, 10, 16)
+    expect(laterGoal.firstScheduledDay == followingFriday, "A Saturday start on a Friday schedule opens the following Friday")
+    let laterList = TodayDayPlanStore(defaults: VolatileDefaults())
+    laterList.addLinkedGoal(laterGoal, on: friday)
+    expect(laterList.items(on: friday, goals: [laterGoal]).isEmpty, "Linking a future goal does not show it early")
+    expect(laterList.items(on: followingFriday, goals: [laterGoal]).map(\.linkedGoalID) == [laterGoal.id], "The goal appears on its first scheduled date")
+    let saturdayGroups = DayPlanSection.groups(for: list.items(on: saturday, goals: roster), goals: roster)
+    expect(saturdayGroups.map(\.section) == [.daily, .weekly] && saturdayGroups[0].rows.count == 1, "Empty sections and unscheduled rows disappear")
+    var changed = weeklyGoal
+    changed.cadence = .daily
+    let revised = [changed, goal, fridayGoal]
+    expect(DayPlanSection.groups(for: list.items(on: saturday, goals: revised), goals: revised).map(\.section) == [.daily], "Schedule edits regroup existing rows")
+    expect(DayPlanSection.groups(for: [], goals: roster).isEmpty, "An empty plan has no headings")
 
     let corrupt = VolatileDefaults()
     corrupt.set(Data("not-json".utf8), forKey: key)
@@ -165,7 +199,7 @@ MainActor.assumeIsolated {
 const cache = mkdtempSync(join(tmpdir(), 'klimax-day-planner-tests-'));
 try {
     const result = spawnSync('xcrun', ['swift', '-module-cache-path', cache, '-'], {
-        input: `${scaffolding}\n${progression.slice(cadenceStart, cadenceEnd)}\n${source.slice(start, end)}\n${tests}`,
+        input: `${scaffolding}\n${progression.slice(progression.indexOf("enum StreakKind:"), progression.indexOf("struct ActivityReadButton:"))}\n${source.slice(start, end)}\n${tests}`,
         encoding: 'utf8',
         timeout: 120_000,
         maxBuffer: 2 * 1024 * 1024,

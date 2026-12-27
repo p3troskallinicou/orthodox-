@@ -1,0 +1,84 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/saint-potheinos-lougdounou.imageset/saint-potheinos-lougdounou.png",
+  "visualReview": "Reviewed against named sources at card size and inspected enlarged faces. The Lentini group shows three brothers. Theodore, Lucy, Peter, Kalliniki and Paregorius each represent a shared commemoration.",
+  "entries": [
+    {
+      "id": "alfeioskyprinos",
+      "art": "saint-alfeioskyprinos",
+      "referenceNote": "Three Sicilian brothers in the postures of the three young men in the reference, one taller at the center with hand at chest, flanked below by his brothers looking toward him. Dark youthful wavy hair, youthful clean faces, simple period tunics in ochre, olive and red mantles. Exactly three complete standing or kneeling figures with visible feet, varied heights and stances as in the painting. Omit surrounding narrative figures.",
+      "source": "https://parcoecclesialetna.it/it/itinerari/le-tre-basiliche/basilica-santi-pietro-e-paolo/santi-cirino-alfio-e-filadelfo/",
+      "prompt": "Paint a single vertical 3:4 Orthodox icon panel of Three brothers of Lentini. Three Sicilian brothers in the postures of the three young men in the reference, one taller at the center with hand at chest, flanked below by his brothers looking toward him. Dark youthful wavy hair, youthful clean faces, simple period tunics in ochre, olive and red mantles. Exactly three complete standing or kneeling figures with visible feet, varied heights and stances as in the painting. Omit surrounding narrative figures. The first image gives the depicted subject and pose; the second supplies only the Orthodox+ collection's gold ground and restrained egg-tempera brushwork. Model the forehead as one gently shaded human plane, delicately blended olive and warm ochre, with a smooth contour from hairline to eyebrows. Lifelike gentle gaze and just one soft brow on either side. Avoid circles, parallel arches, harsh lines or patches of different colors on the skin. Fine single circular halo behind each head. Full-length group, keep all three pairs of feet fully visible. No lettering, decorative borders, or captions.",
+      "imagePath": "Klimax/Assets.xcassets/saint-alfeioskyprinos.imageset/saint-alfeioskyprinos.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part5-alfeioskyprinos.jpg",
+      "referenceSHA256": "7a5d3cbed8d866b858280467b0020db695693377f202d719c1ffd7889c7c0ed9",
+      "identityImageURL": "https://parcoecclesialetna.it/media/opera/san_pietro_s_alfio.jpg"
+    },
+    {
+      "id": "damaskinosneos",
+      "art": "saint-damaskinosneos",
+      "referenceNote": "Grey-haired monk of the Great Lavra with close receding hair, long tapering grey beard and dark monastic mantle as pictured. Keep his slightly turned head, hand around a tightly rolled scroll and other hand holding the small cross low.",
+      "source": "https://www.eortologio.gr/data/bios.php/?id=322",
+      "prompt": "Paint a single vertical 3:4 Orthodox icon panel of Damaskinos of Constantinople. Grey-haired monk of the Great Lavra with close receding hair, long tapering grey beard and dark monastic mantle as pictured. Keep his slightly turned head, hand around a tightly rolled scroll and other hand holding the small cross low. The first image gives the depicted subject and pose; the second supplies only the Orthodox+ collection's gold ground and restrained egg-tempera brushwork. Model the forehead as one gently shaded human plane, delicately blended olive and warm ochre, with a smooth contour from hairline to eyebrows. Lifelike gentle gaze and just one soft brow on either side. Avoid circles, parallel arches, harsh lines or patches of different colors on the skin. Fine single circular halo behind each head. Paint a close waist-up figure, with their garments extending out through the very bottom edge. No lettering, decorative borders, or captions.",
+      "imagePath": "Klimax/Assets.xcassets/saint-damaskinosneos.imageset/saint-damaskinosneos.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part5-damaskinosneos.jpg",
+      "referenceSHA256": "693d36d9669ee3caff2d083c06d8ebb5c26e87a364ab165f8a3603ea771c61a4",
+      "identityImageURL": "https://www.eortologio.gr/eikones/13-nov-damaskinos.jpg"
+    },
+    {
+      "id": "loykiaparthenomartys",
+      "art": "saint-loykiaparthenomartys",
+      "referenceNote": "The young woman depicted in the named mural, frontal, calm, wearing her deep blue close-fitting veil inside a muted violet mantle with sleeve trim. Right hand holds slim red martyr cross upright, other palm open at chest.",
+      "source": "https://www.pravmir.ru/pravoslavnyj-kalendar/svyat1/jul06-lukiya-rix-antonij.html",
+      "prompt": "Paint a single vertical 3:4 Orthodox icon panel of Lucy of Campania. The young woman depicted in the named mural, frontal, calm, wearing her deep blue close-fitting veil inside a muted violet mantle with sleeve trim. Right hand holds slim red martyr cross upright, other palm open at chest. The first image gives the depicted subject and pose; the second supplies only the Orthodox+ collection's gold ground and restrained egg-tempera brushwork. Model the forehead as one gently shaded human plane, delicately blended olive and warm ochre, with a smooth contour from hairline to eyebrows. Lifelike gentle gaze and just one soft brow on either side. Avoid circles, parallel arches, harsh lines or patches of different colors on the skin. Fine single circular halo behind each head. Paint a close waist-up figure, with their garments extending out through the very bottom edge. No lettering, decorative borders, or captions.",
+      "imagePath": "Klimax/Assets.xcassets/saint-loykiaparthenomartys.imageset/saint-loykiaparthenomartys.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part5-loykiaparthenomartys.jpg",
+      "referenceSHA256": "d98ed08165e978517f4b826366ffa8f652867f065b0a198fe03d629b0199a2d0",
+      "identityImageURL": "https://www.pravmir.ru/pravoslavnyj-kalendar/icons-MDA/%7BEQL79M0-FEHA2KPQL9C64-TU5NOP0%7D/IMG_01.jpg"
+    },
+    {
+      "id": "kalliniki-vasilissa",
+      "art": "saint-kalliniki-vasilissa",
+      "referenceNote": "Portrait of Kalliniki, the woman in this painted source. White head covering shaded pale rose, sage-green mantle over long coral dress, one hand holding a slim golden martyr cross close to chest and the other supporting it at waist.",
+      "source": "https://www.saint.gr/169/saint.aspx",
+      "prompt": "Paint a single vertical 3:4 Orthodox icon panel of Kalliniki of Galatia. Portrait of Kalliniki, the woman in this painted source. White head covering shaded pale rose, sage-green mantle over long coral dress, one hand holding a slim golden martyr cross close to chest and the other supporting it at waist. The first image gives the depicted subject and pose; the second supplies only the Orthodox+ collection's gold ground and restrained egg-tempera brushwork. Model the forehead as one gently shaded human plane, delicately blended olive and warm ochre, with a smooth contour from hairline to eyebrows. Lifelike gentle gaze and just one soft brow on either side. Avoid circles, parallel arches, harsh lines or patches of different colors on the skin. Fine single circular halo behind each head. Paint a close waist-up figure, with their garments extending out through the very bottom edge. No lettering, decorative borders, or captions.",
+      "imagePath": "Klimax/Assets.xcassets/saint-kalliniki-vasilissa.imageset/saint-kalliniki-vasilissa.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part5-kalliniki-vasilissa.jpg",
+      "referenceSHA256": "912ed74f2ae2babdcc712f2f122e36e246c532e8292d61e4ac90f162e253e28a",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0322/agiakalliniki01.jpg"
+    },
+    {
+      "id": "leonparigorios",
+      "art": "saint-leonparigorios",
+      "referenceNote": "Depict only the central young man in the source, with a close short brown beard, light sage hood and scarf, russet mantle over pale lavender tunic. His right hand raises a fine cross and the left holds a closed white scroll. Omit the cropped neighboring figure and bishop vestments.",
+      "source": "https://www.saint.gr/3735/saint.aspx",
+      "prompt": "Paint a single vertical 3:4 Orthodox icon panel of Paregorius of Patara. Depict only the central young man in the source, with a close short brown beard, light sage hood and scarf, russet mantle over pale lavender tunic. His right hand raises a fine cross and the left holds a closed white scroll. Omit the cropped neighboring figure and bishop vestments. The first image gives the depicted subject and pose; the second supplies only the Orthodox+ collection's gold ground and restrained egg-tempera brushwork. Model the forehead as one gently shaded human plane, delicately blended olive and warm ochre, with a smooth contour from hairline to eyebrows. Lifelike gentle gaze and just one soft brow on either side. Avoid circles, parallel arches, harsh lines or patches of different colors on the skin. Fine single circular halo behind each head. Paint a close waist-up figure, with their garments extending out through the very bottom edge. No lettering, decorative borders, or captions.",
+      "imagePath": "Klimax/Assets.xcassets/saint-leonparigorios.imageset/saint-leonparigorios.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part5-leonparigorios.jpg",
+      "referenceSHA256": "b4b89f4fff18680c05e699250f2203c966fd4c6d5622795b9909948c807b22ae",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0218/AgiosParigorios01.jpg"
+    },
+    {
+      "id": "petrosdionysios",
+      "art": "saint-petrosdionysios",
+      "referenceNote": "Depict the named man in the center of this reference, with short dark hair and trimmed dark beard, in light cream tunic with rust trim and a deep blue mantle, slim dark martyr cross held over his chest. The opposite hand is concealed by the blue cloth. Frame him alone.",
+      "source": "https://www.saint.gr/515/saint.aspx",
+      "prompt": "Paint a single vertical 3:4 Orthodox icon panel of Peter of Lampsacus. Depict the named man in the center of this reference, with short dark hair and trimmed dark beard, in light cream tunic with rust trim and a deep blue mantle, slim dark martyr cross held over his chest. The opposite hand is concealed by the blue cloth. Frame him alone. The first image gives the depicted subject and pose; the second supplies only the Orthodox+ collection's gold ground and restrained egg-tempera brushwork. Model the forehead as one gently shaded human plane, delicately blended olive and warm ochre, with a smooth contour from hairline to eyebrows. Lifelike gentle gaze and just one soft brow on either side. Avoid circles, parallel arches, harsh lines or patches of different colors on the skin. Fine single circular halo behind each head. Paint a close waist-up figure, with their garments extending out through the very bottom edge. No lettering, decorative borders, or captions.",
+      "imagePath": "Klimax/Assets.xcassets/saint-petrosdionysios.imageset/saint-petrosdionysios.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part5-petrosdionysios.jpg",
+      "referenceSHA256": "989e186e1aa71c3f513d994d3ddb78d8786b01654e1d89a12c023ad49a1f7753",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0518/AgiosPetros01.jpg"
+    },
+    {
+      "id": "theodorosmartyras",
+      "art": "saint-theodorosmartyras",
+      "referenceNote": "Young dark-haired man, gently turned face, short or barely visible beard, wearing the reference's simple dark russet long tunic with narrow belt. Depict both arms extended to the sides in a dignified orant pose. Portrait of his person, calm, whole and unharmed.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/04-April/19AprEng.pdf#page=1",
+      "prompt": "Paint a single vertical 3:4 Orthodox icon panel of Theodore of Perge. Young dark-haired man, gently turned face, short or barely visible beard, wearing the reference's simple dark russet long tunic with narrow belt. Depict both arms extended to the sides in a dignified orant pose. Portrait of his person, calm, whole and unharmed. The first image gives the depicted subject and pose; the second supplies only the Orthodox+ collection's gold ground and restrained egg-tempera brushwork. Model the forehead as one gently shaded human plane, delicately blended olive and warm ochre, with a smooth contour from hairline to eyebrows. Lifelike gentle gaze and just one soft brow on either side. Avoid circles, parallel arches, harsh lines or patches of different colors on the skin. Fine single circular halo behind each head. Paint a close waist-up figure, with their garments extending out through the very bottom edge. No lettering, decorative borders, or captions.",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodorosmartyras.imageset/saint-theodorosmartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part5-theodorosmartyras.jpg",
+      "referenceSHA256": "a4fc023e7bac8872e02558f84ba4b70baebf1ca1d90163b2fa93a2b96f2da5eb",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/04-April/19AprEng.pdf"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "entries": [
+    {
+      "id": "eylampioseylampia",
+      "art": "saint-eylampioseylampia",
+      "imagePath": "Klimax/Assets.xcassets/saint-eylampioseylampia.imageset/saint-eylampioseylampia.png",
+      "source": "https://www.saint.gr/2705/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-14-part1-eylampioseylampia.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/10OctEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/10OctEng.pdf",
+      "referenceSHA256": "c5d498c356ee6ec7a2e3f99724793bddd22f37cc33b1b7c377f7c22a6a233b2c",
+      "referenceNote": "Eulampios and Eulampia of Nicomedia, October 10. Paired using the two labelled models on the first page. Brother in blue and red, hand across chest. Sister in blue veil, martyr cross and raised palm. Lower garments extended to standing length.",
+      "publishedChecksum": "e00437bd0af5f8629ccb42f30151409fedb66e0be9e0c16a0985df14243781cb",
+      "additionalIdentityReferences": [
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-14-part1-eylampioseylampia-ref2.jpg",
+          "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/10OctEng.pdf#page=1",
+          "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/10OctEng.pdf",
+          "referenceSHA256": "480c843abc0917ee211e0a30a2b686e9069140038cafac94f9da113f38ffd0c5"
+        }
+      ]
+    },
+    {
+      "id": "ionaspergamo",
+      "art": "saint-ionaspergamo",
+      "imagePath": "Klimax/Assets.xcassets/saint-ionaspergamo.imageset/saint-ionaspergamo.png",
+      "source": "https://www.saint.gr/2088/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-14-part1-ionaspergamo.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/11OctEng.pdf#page=2",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/11OctEng.pdf",
+      "referenceSHA256": "55ff2132f102bfc803edac5e23b92ab4e71c5c78dbdf381e47f80e6b3152d90d",
+      "referenceNote": "Jonah of Pergamos in Cyprus, October 11, page 2 upper left. Purple mantle, dark hood, forked white beard. His scroll is shown rolled because the small lettering in this model cannot be reliably transcribed.",
+      "publishedChecksum": "c20aea47f709a1b6811ab5857ef63eb407b2b1eab9288d0d4e59aab1d95689aa"
+    },
+    {
+      "id": "provostarachos",
+      "art": "saint-provostarachos",
+      "imagePath": "Klimax/Assets.xcassets/saint-provostarachos.imageset/saint-provostarachos.png",
+      "source": "https://www.saint.gr/2713/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-14-part1-provostarachos.jpg",
+      "identityImageURL": "https://www.pigizois.gr/sinaxaristis/10/12_provos_taraxos_andronikos.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2713/saint.aspx",
+      "referenceSHA256": "637de73f89a68872690da2722ccb6d4e7dc81131c809a3ba6ede7e6aab196d8e",
+      "referenceNote": "Probus, Tarachus and Andronicus of Tarsus. The Greek entry’s first joint icon, showing the white-haired elder between the two younger men in military dress.",
+      "publishedChecksum": "b4f0ae2a86b5860f29ad468adf63016599b8f530010329bd4bb1cba9677313f9"
+    },
+    {
+      "id": "epiktitosthaymatoyrgos",
+      "art": "saint-epiktitosthaymatoyrgos",
+      "imagePath": "Klimax/Assets.xcassets/saint-epiktitosthaymatoyrgos.imageset/saint-epiktitosthaymatoyrgos.png",
+      "source": "https://www.saint.gr/2727/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-14-part1-epiktitosthaymatoyrgos.jpg",
+      "identityImageURL": "https://www.saint.gr/12727/downloadpdf.aspx#page=5",
+      "identitySourcePageUrl": "https://www.saint.gr/12727/downloadpdf.aspx",
+      "referenceSHA256": "a53596932d932076c2dfda4ab6bc9560bcdc8ee72735ca94bead2040295a32d8",
+      "referenceNote": "Epiktetos the Wonderworker of Cyprus, October 12. Greek Synaxarion portrait on page 5 with a closed roll and dark red mantle.",
+      "publishedChecksum": "cab6e9d8fb5a27b6da6de93456bff8e488f9465c866a354bfc8349a52bc11c46"
+    },
+    {
+      "id": "karpospapylos",
+      "art": "saint-karpospapylos",
+      "imagePath": "Klimax/Assets.xcassets/saint-karpospapylos.imageset/saint-karpospapylos.png",
+      "source": "https://www.saint.gr/2734/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-14-part1-karpospapylos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1013/AgioiKarposPapylosAgathodorosAgathoniki01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2734/saint.aspx",
+      "referenceSHA256": "1cf42b7d5df4b73faf09f18341bc8fecf7c2ce0fbc23a13130909b99a69ec8d3",
+      "referenceNote": "Carpos, Papylos, Agathodoros and Agathonike, October 13. Four saints only from the Greek group. Papylos with a censer and small church, Carpos in checked episcopal robes. The two smaller portraits on the second calendar page identify Agathonike and Agathodoros.",
+      "publishedChecksum": "25a6b125c26dee0ce5d1265d4ddf776e096634f2d2c713df65ff685b6c07755a",
+      "additionalIdentityReferences": [
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-14-part1-karpospapylos-ref2.jpg",
+          "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/13OctEng.pdf#page=2",
+          "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/13OctEng.pdf",
+          "referenceSHA256": "41dffc9e9b000e6144f4b5e56c5903da4adff0df4158f91c75d0643abb60de50"
+        },
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-14-part1-karpospapylos-ref3.jpg",
+          "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/13OctEng.pdf#page=2",
+          "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/13OctEng.pdf",
+          "referenceSHA256": "9b2942fd1bd275fd808ad256eb37afc7fa0cf6e45c988bfc527b98ed1d36c1ab"
+        }
+      ]
+    },
+    {
+      "id": "nazariosprotasios",
+      "art": "saint-nazariosprotasios",
+      "imagePath": "Klimax/Assets.xcassets/saint-nazariosprotasios.imageset/saint-nazariosprotasios.png",
+      "source": "https://www.saint.gr/2744/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-14-part1-nazariosprotasios.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/06/2744/photos/AgioiNazariosProtasiosGerbasiosKelsios01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2744/saint.aspx",
+      "referenceSHA256": "b1ab725ff4593548741dd02273ff73da2feda69a9263321fdcc2fdfe24054088",
+      "referenceNote": "Nazarius, Protasius, Gervasius and Celsus of Milan. The first joint image, omitting the cropped adjacent figure. The scroll matches Hebrews 2:13. ΙΔΟΥ ΕΓΩ / ΚΑΙ ΤΑ ΠΑΙΔΙΑ / Α ΜΟΙ / ΕΔΩΚΕΝ / Ο ΘΕΟΣ. Checked against https://www.keimena.gr/agia-grafi/evraious/2",
+      "publishedChecksum": "faa3de2d51450149b01e47a0850de1d3eefef64390d295a4f3f585a4ef7af110"
+    },
+    {
+      "id": "eythymiosneos_2",
+      "art": "saint-eythymiosneos_2",
+      "imagePath": "Klimax/Assets.xcassets/saint-eythymiosneos_2.imageset/saint-eythymiosneos_2.png",
+      "source": "https://www.saint.gr/2599/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-14-part1-eythymiosneos_2.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/15OctEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/15OctEng.pdf",
+      "referenceSHA256": "2c240a8f37aca23ea89bd4093b7881cc6d53bc2a60db0c2330d5f7b0eec268ec",
+      "referenceNote": "Euthymios the New of Peristerai, October 15. Grey monastic mantle and a small church held in both hands.",
+      "publishedChecksum": "9be946979980f59b0665f17a851334585f744ad00292237075defba2cd67691a"
+    },
+    {
+      "id": "logginosekatontarchos",
+      "art": "saint-logginosekatontarchos",
+      "imagePath": "Klimax/Assets.xcassets/saint-logginosekatontarchos.imageset/saint-logginosekatontarchos.png",
+      "source": "https://www.saint.gr/2754/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-14-part1-logginosekatontarchos.jpg",
+      "identityImageURL": "https://www.pigizois.gr/sinaxaristis/10/16.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2754/saint.aspx",
+      "referenceSHA256": "5c26a0b6eac303b7f41c0f393c8577f53c59ec76757a9ab360593bebc414e636",
+      "referenceNote": "Longinus the Centurion, October 16. First portrait in the Greek entry, with dark hair, a short beard, raised cross, open palm and red mantle over a green tunic.",
+      "publishedChecksum": "958264d64ada5311d1353dd97fe59b20dcb8e1d4399c51ed870ab2a93d30a5e6"
+    },
+    {
+      "id": "marinosgeron",
+      "art": "saint-marinosgeron",
+      "imagePath": "Klimax/Assets.xcassets/saint-marinosgeron.imageset/saint-marinosgeron.png",
+      "source": "https://www.saint.gr/2760/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-14-part1-marinosgeron.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/06/2760/photos/AgiosMarinosGeron01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2760/saint.aspx",
+      "referenceSHA256": "bae622e372a563fa3e33b167f226cc72289f8b1a14a6b64bae9a8e78c4b50278",
+      "referenceNote": "Marinos the Elder of Tarsus, October 18. First portrait in the Greek entry, with grey hair and beard, holding a cross to his chest and resting his other hand on his sash.",
+      "publishedChecksum": "aa92bf9b64581c89ecf7c5303cfce2e7f4579190f4f7a534c80de117b6b81666"
+    },
+    {
+      "id": "theodotiagios",
+      "art": "saint-theodotiagios",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodotiagios.imageset/saint-theodotiagios.png",
+      "source": "https://www.saint.gr/2558/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-14-part1-theodotiagios.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/21OctEng.pdf#page=2",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/21OctEng.pdf",
+      "referenceSHA256": "a6b8569bf2f8a7754c4c1f39421c710a305498a89bf257b2bbeec1b23bf56af7",
+      "referenceNote": "Theodota and Socrates the presbyter of Ancyra, October 21. Theodota in red with rolled parchment on page 2 and Socrates in green with a blessing hand, Gospel and cross on page 1. The individual portraits were combined and extended to standing length.",
+      "publishedChecksum": "b6e10935d7751e59a8e17a0d2356bc04fb594a27eed30195ed0025181fd25e38",
+      "additionalIdentityReferences": [
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-14-part1-theodotiagios-ref2.jpg",
+          "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/21OctEng.pdf#page=1",
+          "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/21OctEng.pdf",
+          "referenceSHA256": "77e93517ea3d32910f8de74f4b5146107d80ad1b2b3df1c0a662bddcbc0b31a4"
+        }
+      ]
+    },
+    {
+      "id": "sevastiani",
+      "art": "saint-sevastiani",
+      "imagePath": "Klimax/Assets.xcassets/saint-sevastiani.imageset/saint-sevastiani.png",
+      "source": "https://www.saint.gr/2531/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-14-part1-sevastiani.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/24OctEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/24OctEng.pdf",
+      "referenceSHA256": "9253d25d6fb5f47c75128efa8d85459d7586993d027129a6bebad8bfbfbb548c",
+      "referenceNote": "Sebastiana of Phrygia, October 24. Maiden with two braids and a patterned pale pink head covering, holding a gold cross diagonally and presenting an open palm.",
+      "publishedChecksum": "c81c8861af05694b0796a883ffbd7cf30dc270f289cc2f502fcb1cfb58ad5b62"
+    },
+    {
+      "id": "tavitha",
+      "art": "saint-tavitha",
+      "imagePath": "Klimax/Assets.xcassets/saint-tavitha.imageset/saint-tavitha.png",
+      "source": "https://www.saint.gr/2805/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-14-part1-tavitha.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/25OctEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/25OctEng.pdf",
+      "referenceSHA256": "bbaf2831b6b577d07e2bad209e4fd90b84fe645855adec1287d7a573a462a437",
+      "referenceNote": "Tabitha of Joppa, October 25. Basket and charity motif from the illustrated Synaxarion combined with the headscarf and leftward gaze from the seventh image of the Greek entry. Single figure in a half-length composition.",
+      "publishedChecksum": "08c10b13716ba45b0e92b8356fd0b817f45cc0b0f629f22e19e02bf13ac67e1f",
+      "additionalIdentityReferences": [
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-14-part1-tavitha-ref2.jpg",
+          "identityImageURL": "https://files.saint.gr/filesnew/06/2805/photos/AgiaTabitha07.jpg",
+          "identitySourcePageUrl": "https://www.saint.gr/2805/saint.aspx",
+          "referenceSHA256": "eb66edc70d702d720ac92a6b90ae51dc45779a10c0080d85231822655c34794e"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/ioannis-theologos.imageset/ioannis-theologos.png",
+  "visualReview": "Compared each individual portrait with its named reference, including the pose, clothing, objects and waist-up framing. Each face was inspected in a separate facial close-up for forehead rings, raised brow arcs and discontinuous skin tones.",
+  "entries": [
+    {
+      "id": "romanosneos",
+      "art": "saint-romanosneos",
+      "referenceNote": "The 5 January illustrated Synaxarion names Romanos of Karpenisi under his individual icon. Red garment, ochre olive shoulder mantle with clasp, short reddish beard and white cross before chest; dignified gaze to the side.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/01-January/05janEng.pdf#page=1",
+      "prompt": "Create a single complete 3:4 waist-up Orthodox saint icon. First reference determines the particular saint, pose, clothing, gestures and objects. Use the second reference for warm tempera, subtle textured gold ground and thin halo ONLY. Give this individual a softly painted human face with gentle expression and a smooth uninterrupted forehead in the same skin tone as the cheeks. Single ordinary eyebrows, no strong circular wrinkles or pale forehead patches. Keep the whole halo within the picture, clothing continues off the bottom with zero gold gap. Deliver an entirely unlettered icon, remove all letters and titles in the margins from the first reference. Entire gold field must be clean on both sides of head. No inscriptions, borders, cropped neighbours or extra items. The 5 January illustrated Synaxarion names Romanos of Karpenisi under his individual icon. Red garment, ochre olive shoulder mantle with clasp, short reddish beard and white cross before chest; dignified gaze to the side.",
+      "imagePath": "Klimax/Assets.xcassets/saint-romanosneos.imageset/saint-romanosneos.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part3-romanosneos.jpg",
+      "referenceSHA256": "69841a30a7f7d45372ebf1cc6f93d01ae2770118cae95dce65974721f9768ec8",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/01-January/05janEng.pdf"
+    },
+    {
+      "id": "eydokiasamareiton",
+      "art": "saint-eydokiasamareiton",
+      "referenceNote": "Inscribed Eudokia, from the 1 March illustrated Synaxarion. Soft turquoise hood and veil, cream undercap, russet-orange robe. Holds a dark cross studded with tiny round ornaments in her right hand; left palm faces outward.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/03-March/01MarEng.pdf#page=1",
+      "prompt": "Create a single complete 3:4 waist-up Orthodox saint icon. First reference determines the particular saint, pose, clothing, gestures and objects. Use the second reference for warm tempera, subtle textured gold ground and thin halo ONLY. Give this individual a softly painted human face with gentle expression and a smooth uninterrupted forehead in the same skin tone as the cheeks. Single ordinary eyebrows, no strong circular wrinkles or pale forehead patches. Keep the whole halo within the picture, clothing continues off the bottom with zero gold gap. Deliver an entirely unlettered icon, remove all letters and titles in the margins from the first reference. Entire gold field must be clean on both sides of head. No inscriptions, borders, cropped neighbours or extra items. Inscribed Eudokia, from the 1 March illustrated Synaxarion. Soft turquoise hood and veil, cream undercap, russet-orange robe. Holds a dark cross studded with tiny round ornaments in her right hand; left palm faces outward.",
+      "imagePath": "Klimax/Assets.xcassets/saint-eydokiasamareiton.imageset/saint-eydokiasamareiton.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part3-eydokiasamareiton.jpg",
+      "referenceSHA256": "77d82cb8107105df7f547592af03ffca060de3e1353961ce98af7d2ae6d6abde",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/03-March/01MarEng.pdf"
+    },
+    {
+      "id": "theodoritosieromartyras",
+      "art": "saint-theodoritosieromartyras",
+      "referenceNote": "Theodoret the presbyter of Antioch, named 3 March gallery detail. Front-facing elder with silver hair and pointed grey beard, dark red phelonion, gold patterned collar and pale greenish garment; right hand blesses, left arm supports a closed red Gospel.",
+      "source": "https://www.saint.gr/1729/saint.aspx",
+      "prompt": "Create a single complete 3:4 waist-up Orthodox saint icon. First reference determines the particular saint, pose, clothing, gestures and objects. Use the second reference for warm tempera, subtle textured gold ground and thin halo ONLY. Give this individual a softly painted human face with gentle expression and a smooth uninterrupted forehead in the same skin tone as the cheeks. Single ordinary eyebrows, no strong circular wrinkles or pale forehead patches. Keep the whole halo within the picture, clothing continues off the bottom with zero gold gap. Deliver an entirely unlettered icon, remove all letters and titles in the margins from the first reference. Entire gold field must be clean on both sides of head. No inscriptions, borders, cropped neighbours or extra items. Theodoret the presbyter of Antioch, named 3 March gallery detail. Front-facing elder with silver hair and pointed grey beard, dark red phelonion, gold patterned collar and pale greenish garment; right hand blesses, left arm supports a closed red Gospel.",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodoritosieromartyras.imageset/saint-theodoritosieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part3-theodoritosieromartyras.jpg",
+      "referenceSHA256": "cf4ac00be126e1a5090d2ef48387e43ca66b12ede27358567c8b957ce37f724d",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0303/AgiosTheodoritos01.jpg"
+    },
+    {
+      "id": "vasileios-agkyras",
+      "art": "saint-vasileios-agkyras",
+      "referenceNote": "Basil the presbyter of Ancyra from the named calendar icon. Short grey hair and close grey beard, blue-green phelonion, broad embroidered gold collar, right hand blessing close to chest, closed jewelled Gospel to his left.",
+      "source": "https://www.saint.gr/67/saint.aspx",
+      "prompt": "Create a single complete 3:4 waist-up Orthodox saint icon. First reference determines the particular saint, pose, clothing, gestures and objects. Use the second reference for warm tempera, subtle textured gold ground and thin halo ONLY. Give this individual a softly painted human face with gentle expression and a smooth uninterrupted forehead in the same skin tone as the cheeks. Single ordinary eyebrows, no strong circular wrinkles or pale forehead patches. Keep the whole halo within the picture, clothing continues off the bottom with zero gold gap. Deliver an entirely unlettered icon, remove all letters and titles in the margins from the first reference. Entire gold field must be clean on both sides of head. No inscriptions, borders, cropped neighbours or extra items. Basil the presbyter of Ancyra from the named calendar icon. Short grey hair and close grey beard, blue-green phelonion, broad embroidered gold collar, right hand blessing close to chest, closed jewelled Gospel to his left.",
+      "imagePath": "Klimax/Assets.xcassets/saint-vasileios-agkyras.imageset/saint-vasileios-agkyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part3-vasileios-agkyras.jpg",
+      "referenceSHA256": "fb7a98ce3d5b56e004ace2590ea28611a4621cd2b1bf634ad3c5ce928fff18a6",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0322/agiosvasilios01.jpg"
+    },
+    {
+      "id": "eypsychiospoy",
+      "art": "saint-eypsychiospoy",
+      "referenceNote": "The icon identifies Eupsychios of Caesarea by name. Young beardless man with swept brown hair, red tunic and dark blue mantle, thin dark cross upright in the right hand, left palm raised.",
+      "source": "https://www.saint.gr/217/saint.aspx",
+      "prompt": "Create a single complete 3:4 waist-up Orthodox saint icon. First reference determines the particular saint, pose, clothing, gestures and objects. Use the second reference for warm tempera, subtle textured gold ground and thin halo ONLY. Give this individual a softly painted human face with gentle expression and a smooth uninterrupted forehead in the same skin tone as the cheeks. Single ordinary eyebrows, no strong circular wrinkles or pale forehead patches. Keep the whole halo within the picture, clothing continues off the bottom with zero gold gap. Deliver an entirely unlettered icon, remove all letters and titles in the margins from the first reference. Entire gold field must be clean on both sides of head. No inscriptions, borders, cropped neighbours or extra items. The icon identifies Eupsychios of Caesarea by name. Young beardless man with swept brown hair, red tunic and dark blue mantle, thin dark cross upright in the right hand, left palm raised.",
+      "imagePath": "Klimax/Assets.xcassets/saint-eypsychiospoy.imageset/saint-eypsychiospoy.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part3-eypsychiospoy.jpg",
+      "referenceSHA256": "89c2dd49ae9e8570b88e5cd9bfcb35130673f8b56e111202d1b492c0289f5237",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0409/AgiosEupsixios01.jpg"
+    },
+    {
+      "id": "kriskismartyras",
+      "art": "saint-kriskismartyras",
+      "referenceNote": "Crescens of Myra, cropped calendar figure on his 15 April entry. A young beardless man in three-quarter turn to viewer's right with short brown hair, a blue mantle knotted closed over a light tunic. Preserve the hands concealed beneath the folds.",
+      "source": "https://www.saint.gr/1319/saint.aspx",
+      "prompt": "Create a single complete 3:4 waist-up Orthodox saint icon. First reference determines the particular saint, pose, clothing, gestures and objects. Use the second reference for warm tempera, subtle textured gold ground and thin halo ONLY. Give this individual a softly painted human face with gentle expression and a smooth uninterrupted forehead in the same skin tone as the cheeks. Single ordinary eyebrows, no strong circular wrinkles or pale forehead patches. Keep the whole halo within the picture, clothing continues off the bottom with zero gold gap. Deliver an entirely unlettered icon, remove all letters and titles in the margins from the first reference. Entire gold field must be clean on both sides of head. No inscriptions, borders, cropped neighbours or extra items. Crescens of Myra, cropped calendar figure on his 15 April entry. A young beardless man in three-quarter turn to viewer's right with short brown hair, a blue mantle knotted closed over a light tunic. Preserve the hands concealed beneath the folds.",
+      "imagePath": "Klimax/Assets.xcassets/saint-kriskismartyras.imageset/saint-kriskismartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part3-kriskismartyras.jpg",
+      "referenceSHA256": "153d2f53215e178df0139d804d0f0e5f7df0f2eb198003bf731f84089a98949e",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0415/AgiosKriskis01.jpg"
+    },
+    {
+      "id": "vasileasieromartyras",
+      "art": "saint-vasileasieromartyras",
+      "referenceNote": "Basileus, bishop of Amasea. Grey hair and long parted white beard, white omophorion with large dark crosses over a cross-patterned phelonion. His right hand blesses and left arm holds a closed red Gospel.",
+      "source": "https://www.saint.gr/340/saint.aspx",
+      "prompt": "Create a single complete 3:4 waist-up Orthodox saint icon. First reference determines the particular saint, pose, clothing, gestures and objects. Use the second reference for warm tempera, subtle textured gold ground and thin halo ONLY. Give this individual a softly painted human face with gentle expression and a smooth uninterrupted forehead in the same skin tone as the cheeks. Single ordinary eyebrows, no strong circular wrinkles or pale forehead patches. Keep the whole halo within the picture, clothing continues off the bottom with zero gold gap. Deliver an entirely unlettered icon, remove all letters and titles in the margins from the first reference. Entire gold field must be clean on both sides of head. No inscriptions, borders, cropped neighbours or extra items. Basileus, bishop of Amasea. Grey hair and long parted white beard, white omophorion with large dark crosses over a cross-patterned phelonion. His right hand blesses and left arm holds a closed red Gospel.",
+      "imagePath": "Klimax/Assets.xcassets/saint-vasileasieromartyras.imageset/saint-vasileasieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part3-vasileasieromartyras.jpg",
+      "referenceSHA256": "a0183e3e4cb66e1a842e385457b4055bc5abe1f47226c56ca5ee7b903b459626",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0426/AgiosBasileas01.jpg"
+    },
+    {
+      "id": "kerkyramartyras",
+      "art": "saint-kerkyramartyras",
+      "referenceNote": "Kerkyra of Corfu, the individually named crowned figure. An open gold crown above a white veil, dark red cloak over green and gold, both hands close to her chest. Follow the source hand positions.",
+      "source": "https://www.saint.gr/369/saint.aspx",
+      "prompt": "Create a single complete 3:4 waist-up Orthodox saint icon. First reference determines the particular saint, pose, clothing, gestures and objects. Use the second reference for warm tempera, subtle textured gold ground and thin halo ONLY. Give this individual a softly painted human face with gentle expression and a smooth uninterrupted forehead in the same skin tone as the cheeks. Single ordinary eyebrows, no strong circular wrinkles or pale forehead patches. Keep the whole halo within the picture, clothing continues off the bottom with zero gold gap. Deliver an entirely unlettered icon, remove all letters and titles in the margins from the first reference. Entire gold field must be clean on both sides of head. No inscriptions, borders, cropped neighbours or extra items. Kerkyra of Corfu, the individually named crowned figure. An open gold crown above a white veil, dark red cloak over green and gold, both hands close to her chest. Follow the source hand positions.",
+      "imagePath": "Klimax/Assets.xcassets/saint-kerkyramartyras.imageset/saint-kerkyramartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part3-kerkyramartyras.jpg",
+      "referenceSHA256": "25490857389e88a22031f84276bf175ca0552e07c7475be56fd5184b9ab6550e",
+      "identityImageURL": "https://files.saint.gr/filesnew/01/0369/photos/AgiaKerkyra01.jpg"
+    },
+    {
+      "id": "eirinimegalomartys",
+      "art": "saint-eirinimegalomartys",
+      "referenceNote": "Irene the Great Martyr, named in the Greek icon and feast gallery. Brown hair, jewelled crown and collar, red court robes with pearl trim. Right hand holds a fine cross; left palm held open.",
+      "source": "https://www.saint.gr/393/saint.aspx",
+      "prompt": "Create a single complete 3:4 waist-up Orthodox saint icon. First reference determines the particular saint, pose, clothing, gestures and objects. Use the second reference for warm tempera, subtle textured gold ground and thin halo ONLY. Give this individual a softly painted human face with gentle expression and a smooth uninterrupted forehead in the same skin tone as the cheeks. Single ordinary eyebrows, no strong circular wrinkles or pale forehead patches. Keep the whole halo within the picture, clothing continues off the bottom with zero gold gap. Deliver an entirely unlettered icon, remove all letters and titles in the margins from the first reference. Entire gold field must be clean on both sides of head. No inscriptions, borders, cropped neighbours or extra items. Irene the Great Martyr, named in the Greek icon and feast gallery. Brown hair, jewelled crown and collar, red court robes with pearl trim. Right hand holds a fine cross; left palm held open.",
+      "imagePath": "Klimax/Assets.xcassets/saint-eirinimegalomartys.imageset/saint-eirinimegalomartys.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part3-eirinimegalomartys.jpg",
+      "referenceSHA256": "92098364fd808a0485e3ea82b9335dca512bda5e148e81c01ca162111a84c849",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0505/AgiaEirini01.jpg"
+    }
+  ]
+}

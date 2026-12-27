@@ -1,0 +1,136 @@
+{
+  "entries": [
+    {
+      "id": "gerasimosiordanitis",
+      "art": "saint-gerasimosiordanitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-gerasimosiordanitis.imageset/saint-gerasimosiordanitis.png",
+      "source": "https://www.saint.gr/3791/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part2-gerasimosiordanitis.jpg",
+      "referenceSHA256": "af8485c22ff10697ff51101485eaee08f4309766408535573b655320814c33e3",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0304/OsiosGerasimos02s.jpg",
+      "referenceNote": "Gerasimos bends over the lion’s raised paw, adapting the seated scene to the individual portrait format.",
+      "publishedChecksum": "0af887d369b3bf05b2032ea99297e799783cfe9c015d89f08efe2781329454d6"
+    },
+    {
+      "id": "markosaskitis",
+      "art": "saint-markosaskitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-markosaskitis.imageset/saint-markosaskitis.png",
+      "source": "https://www.saint.gr/3835/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part2-markosaskitis.jpg",
+      "referenceSHA256": "3cc117429587a23d0120269ba253b584ce686c453e08fdd44a3cea5411432dfe",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0305/OsiosMarkosAskitis01.jpg",
+      "referenceNote": "Receding silver hair, forked beard, small cross and open left hand from the named icon.",
+      "publishedChecksum": "145c6a0e8ac893c33d5324b694de4d3a8576511cfff7384801d6754cb424ab96"
+    },
+    {
+      "id": "layrentiosktitoras",
+      "art": "saint-layrentiosktitoras",
+      "imagePath": "Klimax/Assets.xcassets/saint-layrentiosktitoras.imageset/saint-layrentiosktitoras.png",
+      "source": "https://www.saint.gr/3875/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part2-layrentiosktitoras.jpg",
+      "referenceSHA256": "14f00122e1e33121393b26531d927e01005d00df04811cbda96a16f206fd9d15",
+      "identityImageURL": "https://files.saint.gr/filesnew/08/3875/photos/OsiosLavrentios01.jpg",
+      "referenceNote": "Laurentios of Salamina turns toward the icon of the Mother of God and Child that he holds.",
+      "publishedChecksum": "18e96fe947cac1567be8a9a9354ebbc3e589ffd3fa116650f460f6f2b941b083"
+    },
+    {
+      "id": "theodoravasilissa_2",
+      "art": "saint-theodoravasilissa_2",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodoravasilissa_2.imageset/saint-theodoravasilissa_2.png",
+      "source": "https://www.saint.gr/3816/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part2-theodoravasilissa_2.jpg",
+      "referenceSHA256": "3a8dd69c500a156a1925528bfaf645c454daeb3641be07b13b9e76a5951d8e6d",
+      "identityImageURL": "https://files.saint.gr/filesnew/06/2885/photos/AgiaTheodoraAgiosIoannisVatatzis01s.jpg",
+      "referenceNote": "Theodora of Arta is the crowned woman on the viewer’s left in the joint icon. Shown individually with the church model.",
+      "publishedChecksum": "d908b8d86d18d4c5fae27b74c6689eff45785cb922ac70835d703c929dee7fc5"
+    },
+    {
+      "id": "theofanisomologitis",
+      "art": "saint-theofanisomologitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-theofanisomologitis.imageset/saint-theofanisomologitis.png",
+      "source": "https://www.saint.gr/3825/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part2-theofanisomologitis.jpg",
+      "referenceSHA256": "b2cc1f62c62ea4e902166ae4a58059d37b4907ea8110217462dcb5485da9953a",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0312/OsiosTheophanis04.jpg",
+      "referenceNote": "Theophanes of Sigriane, with his long silver beard, plum mantle and rolled scroll.",
+      "publishedChecksum": "47c973f8522ad84ab9a419eac11c42c8b6b87f3bbaca057057f3f405845e8b50"
+    },
+    {
+      "id": "venediktosek",
+      "art": "saint-venediktosek",
+      "imagePath": "Klimax/Assets.xcassets/saint-venediktosek.imageset/saint-venediktosek.png",
+      "source": "https://www.saint.gr/48/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part2-venediktosek.jpg",
+      "referenceSHA256": "c539ee48f4d17b37becf10e0c7964b1e5cbb68284f037f6810b900a3c46f3ab6",
+      "identityImageURL": "https://3.bp.blogspot.com/-Ysto3HY1GIk/WMeE94wlayI/AAAAAAAAAUs/KCAQs-Mwo-cPjxJ65OCTK0bU5721nhQngCLcB/s1600/osiosvenediktos01.jpg",
+      "referenceNote": "Dark cowl, divided beard and open scroll. The Greek inscription follows the source icon.",
+      "publishedChecksum": "0953b0a9955f667002012f717cf1e162b32e3792a694d059f8aa3b7173f54012"
+    },
+    {
+      "id": "christodoylosthaymatoyrgos",
+      "art": "saint-christodoylosthaymatoyrgos",
+      "imagePath": "Klimax/Assets.xcassets/saint-christodoylosthaymatoyrgos.imageset/saint-christodoylosthaymatoyrgos.png",
+      "source": "https://www.saint.gr/3423/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part2-christodoylosthaymatoyrgos.jpg",
+      "referenceSHA256": "9d1f88b0b4806de12c0cf00f7bde6edb820782d4f8ba880c3e789d98f3181617",
+      "identityImageURL": "https://www.pigizois.gr/sinaxaristis/03/16.jpg",
+      "referenceNote": "Inclined head, model church and scroll from the Patmos icon. The closing excerpt ΟΝΠΕΡ ΕΔΕΙΜΑΜΗΝ ΣΟΙ ΣΗΚΟΝ is also transcribed at https://ejournals.epublishing.ekt.gr/index.php/deltion/article/download/26261/21332.",
+      "publishedChecksum": "cf65718cc6a68e8ab67d0a25e7b505da71b240c36e1681fa33d3afafdb4e5d5a"
+    },
+    {
+      "id": "alexiosanthropos",
+      "art": "saint-alexiosanthropos",
+      "imagePath": "Klimax/Assets.xcassets/saint-alexiosanthropos.imageset/saint-alexiosanthropos.png",
+      "source": "https://www.saint.gr/3907/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part2-alexiosanthropos.jpg",
+      "referenceSHA256": "22bb3ddee95c6295a0f5b29e7585dc22b59b339849fc7a87109046c600448b4c",
+      "identityImageURL": "https://files.saint.gr/filesnew/08/3907/photos/OsiosAlexiosAnthroposTheou03s.jpg",
+      "referenceNote": "Crossed arms, ochre tunic and unkempt dark hair from the named icon of Alexios the Man of God.",
+      "publishedChecksum": "3cbe61d0beb1378c8b4165ab1d9e57a38f0109730ee53d6d82fd9496c8813d96"
+    },
+    {
+      "id": "serapionsidonios",
+      "art": "saint-serapionsidonios",
+      "imagePath": "Klimax/Assets.xcassets/saint-serapionsidonios.imageset/saint-serapionsidonios.png",
+      "source": "https://www.saint.gr/3336/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part2-serapionsidonios.jpg",
+      "referenceSHA256": "097188235097fd045a4f798047dd7c33984df773ab9ce1491234f2dea23ce501",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0321/OsiosSerapion02s.jpg",
+      "referenceNote": "Side-facing portrait with curling white hair and raised hand, following the named Serapion the Sindonite icon.",
+      "publishedChecksum": "4f0a3cea7d0498af1c0c2567cee9782f1f15a32ca75b31e30667e15b8bfe0a61"
+    },
+    {
+      "id": "ilarionneos",
+      "art": "saint-ilarionneos",
+      "imagePath": "Klimax/Assets.xcassets/saint-ilarionneos.imageset/saint-ilarionneos.png",
+      "source": "https://www.saint.gr/2633/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part2-ilarionneos.jpg",
+      "referenceSHA256": "3a779b302bf6b97960186c192ddb3baeefb6a1583787fa312defacc6fd062b20",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0328/OsiosIlarion01.jpg",
+      "referenceNote": "Short grey beard, hand cross and raised open palm from the March 28 Hilarion icon.",
+      "publishedChecksum": "fe0f73d201cfe7a87bb6ee666c8ff31d65193e22be925281f419446cf2a0cdaa"
+    },
+    {
+      "id": "gavriilia",
+      "art": "saint-gavriilia",
+      "imagePath": "Klimax/Assets.xcassets/saint-gavriilia.imageset/saint-gavriilia.png",
+      "source": "https://www.saint.gr/4378/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part2-gavriilia.jpg",
+      "referenceSHA256": "c043778b699d81622b47d5f6b5844f1613d785141ff55568e2fb10cff9eda0c5",
+      "identityImageURL": "https://files.saint.gr/filesnew/09/4378/photos/OsiaGavriliaPapagianni01.jpg",
+      "referenceNote": "Elderly Gabriilia with rose veil, blue habit and prayer rope after the named Leros reference.",
+      "publishedChecksum": "e3dbacf4e8e392b995f8498dbe7dae5813ac6cfddf81999eabfc289d646655e0"
+    }
+  ]
+}

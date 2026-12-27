@@ -1,0 +1,172 @@
+{
+  "entries": [
+    {
+      "id": "elpidiforos",
+      "art": "saint-elpidiforos",
+      "imagePath": "Klimax/Assets.xcassets/saint-elpidiforos.imageset/saint-elpidiforos.png",
+      "source": "https://www.saint.gr/3803/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part6-elpidiforos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0403/AgiosElpidiforos01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3803/saint.aspx",
+      "referenceSHA256": "86b906a2247a1b298a934758b4fbb8acaaad02e88e7e0fa548119a5080e11493",
+      "referenceNote": "April 3 martyr Elpidephoros after his named icon, with raised cross and short dark hair.",
+      "publishedChecksum": "95f615350f570f5ac035f7442dbd3c46abda7b8ff24d826452f915b165f18504"
+    },
+    {
+      "id": "klaydiosdiodoros",
+      "art": "saint-klaydiosdiodoros",
+      "imagePath": "Klimax/Assets.xcassets/saint-klaydiosdiodoros.imageset/saint-klaydiosdiodoros.png",
+      "source": "https://www.saint.gr/3974/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "5 ΑΠΡΙΛΙΟΥ",
+      "displayTitle": "Οι Επτά Μάρτυρες",
+      "displayText": "Κλαύδιος, Διόδωρος, Ουΐκτωρ,\nΟυϊκτωρίνος, Παππίος, Σεραπίων\nκαι Νικηφόρος.",
+      "referenceNote": "The April 5 source illustrates Claudius separately. Its January 31 cross-reference also shows Diodorus. No identified image of the whole group was established.",
+      "publishedChecksum": "ec928c39dd4f33dcdb9f7f2929eb836423f12037d3de5306a3382e1468e899ff",
+      "sourcesChecked": [
+        "https://www.saint.gr/3974/saint.aspx",
+        "https://www.saint.gr/3575/saint.aspx"
+      ]
+    },
+    {
+      "id": "theodoradidymos",
+      "art": "saint-theodoradidymos",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodoradidymos.imageset/saint-theodoradidymos.png",
+      "source": "https://www.saint.gr/3975/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "5 ΑΠΡΙΛΙΟΥ",
+      "displayTitle": "Αγία Θεοδώρα\nκαι Άγιος Δίδυμος",
+      "displayText": "Μαρτύρησαν μαζί στην Αλεξάνδρεια.",
+      "referenceNote": "The paired commemoration is documented. The named Antiochian illustration shows Theodora alone; a verified joint icon was not located.",
+      "publishedChecksum": "734d9e4d082efe01493abf1a6a82d3167bbb671ff8c924b49b447ec01877b8c7",
+      "sourcesChecked": [
+        "https://www.saint.gr/3975/saint.aspx",
+        "https://www.oca.org/saints/lives/2017/05/27/101551-virgin-martyr-theodora-and-martyr-didymus-the-soldier-of-alexand"
+      ]
+    },
+    {
+      "id": "georgiosefeso",
+      "art": "saint-georgiosefeso",
+      "imagePath": "Klimax/Assets.xcassets/saint-georgiosefeso.imageset/saint-georgiosefeso.png",
+      "source": "https://www.saint.gr/3983/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part6-georgiosefeso.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0405/AgiosGeorgiosEfeso02.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3983/saint.aspx",
+      "referenceSHA256": "ee8a71a3c748287c1577ec59c6f47de5904c283de749a4c0c44e101f1cda40f7",
+      "referenceNote": "Central figure of George of Ephesus from his individually named April 5 icon.",
+      "publishedChecksum": "09fe5dc6b1fff887fbde35b695fe9b715b3f35c39b0f2dacfec6dd3f1f6cf35d"
+    },
+    {
+      "id": "kalliopios",
+      "art": "saint-kalliopios",
+      "imagePath": "Klimax/Assets.xcassets/saint-kalliopios.imageset/saint-kalliopios.png",
+      "source": "https://www.saint.gr/199/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part6-kalliopios.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0407/AgiosKalliopios01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/199/saint.aspx",
+      "referenceSHA256": "ae37f2b1def64efc4b4a0a09a11bf31b79f1609c154d7e9fd1c1e59608ef6f2b",
+      "referenceNote": "Calliopius with cross and green mantle after his named April 7 icon.",
+      "publishedChecksum": "c1b1e8463526d244f287032744511870fd390a995ce1967e0fdd21decff39343"
+    },
+    {
+      "id": "royfinosdiakonos",
+      "art": "saint-royfinosdiakonos",
+      "imagePath": "Klimax/Assets.xcassets/saint-royfinosdiakonos.imageset/saint-royfinosdiakonos.png",
+      "source": "https://www.saint.gr/201/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part6-royfinosdiakonos.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/01/0201/photos/AgiosRoufinos01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/201/saint.aspx",
+      "referenceSHA256": "2779f31a37adafac3574a022572876c556f50addb47b44c2c2647accb9e5a4c6",
+      "referenceNote": "Rufinus the deacon of Sinope after his individually named April 7 icon, in a sticharion with censer.",
+      "publishedChecksum": "4f3ede45270351ae465f33e551708fe6de11532bd10fc2102bd5b42004e5a1b0"
+    },
+    {
+      "id": "akylina",
+      "art": "saint-akylina",
+      "imagePath": "Klimax/Assets.xcassets/saint-akylina.imageset/saint-akylina.png",
+      "source": "https://www.saint.gr/202/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "7 ΑΠΡΙΛΙΟΥ",
+      "displayTitle": "Αγία Ακυλίνα",
+      "displayText": "Μάρτυς της Σινώπης.",
+      "referenceNote": "Aquilina of Sinope is identified in the April 7 commemoration. The dated illustrated references depict Rufinus and Calliopius; no securely named depiction of this Aquilina was located.",
+      "publishedChecksum": "bd0fddb11400c086d13b09124265389d6c597a73b8cef673a0b8a1ab39335b19",
+      "sourcesChecked": [
+        "https://www.saint.gr/202/saint.aspx",
+        "https://apostoliki-diakonia.gr/eortologio/april/7-apriliou/"
+      ]
+    },
+    {
+      "id": "zoilosromaios",
+      "art": "saint-zoilosromaios",
+      "imagePath": "Klimax/Assets.xcassets/saint-zoilosromaios.imageset/saint-zoilosromaios.png",
+      "source": "https://www.saint.gr/257/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "13 ΑΠΡΙΛΙΟΥ",
+      "displayTitle": "Άγιος Ζωΐλος\nο Ρωμαίος",
+      "displayText": "Η μνήμη του τιμάται μαζί με εκείνη\nτου Αγίου Ελευθερίου του Πέρσου.",
+      "referenceNote": "The commemoration with Eleutherius the Persian is documented, but no securely named April 13 icon of Zoilus was found.",
+      "publishedChecksum": "6e624283684d5c820702e9e7df30ed9f803ece265bd9e1082b21b23e439378f7",
+      "sourcesChecked": [
+        "https://www.saint.gr/257/saint.aspx",
+        "https://apostoliki-diakonia.gr/eortologio/april/13-apriliou/"
+      ]
+    },
+    {
+      "id": "rafailnikolaos",
+      "art": "saint-rafailnikolaos",
+      "imagePath": "Klimax/Assets.xcassets/saint-rafailnikolaos.imageset/saint-rafailnikolaos.png",
+      "source": "https://www.saint.gr/214/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part6-rafailnikolaos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/Easter/RafailNikolaosEirini01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/214/saint.aspx",
+      "referenceSHA256": "62beb15c2c067d5cdda310fc72a777694e52c94d4042008b5577a3ee274ee70f",
+      "referenceNote": "Raphael, Nicholas and young Irene of Thermi after their group icon. The uppercase inscription on Nicholas’s scroll is transcribed from the source (Wisdom 3:1 as abbreviated on the icon): ΔΙΚΑΙΩΝ ΨΥΧΑΙ ΕΝ ΧΕΙΡΙ ΘΕΟΥ ΚΑΙ ΟΥ ΜΗ ΑΨΗΤΑΙ ΑΥΤΩΝ ΒΑΣΑΝΟΣ.",
+      "publishedChecksum": "286fde92b2fad0cd2eafe76ba1f994ffa8f1df7538cdb9401dda621c774df0a8"
+    },
+    {
+      "id": "thomais",
+      "art": "saint-thomais",
+      "imagePath": "Klimax/Assets.xcassets/saint-thomais.imageset/saint-thomais.png",
+      "source": "https://www.saint.gr/264/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part6-thomais.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0414/AgiaThomais01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/264/saint.aspx",
+      "referenceSHA256": "0d5394ba27d56fbd4872351ca22aaf613140f1c2f50c8ec82047f40fd05f92af",
+      "referenceNote": "Thomaïs of Alexandria after the red-veiled martyr in the April 14 calendar image (second source illustration).",
+      "publishedChecksum": "a72e814af4f0009ed109616cbc1d299895ee5651f994e0c5c9d7bac8a870719f"
+    },
+    {
+      "id": "agapieirini",
+      "art": "saint-agapieirini",
+      "imagePath": "Klimax/Assets.xcassets/saint-agapieirini.imageset/saint-agapieirini.png",
+      "source": "https://www.saint.gr/276/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part6-agapieirini.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0416/AgapiEiriniXionia01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/276/saint.aspx",
+      "referenceSHA256": "d1878485740688d57c08ee1c80d5a5e67c9255dcecdfe6661bb44c4ff5d595c9",
+      "referenceNote": "Three sisters, Agape, Irene and Chionia, following the April 16 joint icon.",
+      "publishedChecksum": "cd08ddffdd3a353e48b95db617a26817b898cb5d69ee93b951babf15cc4b97a4"
+    },
+    {
+      "id": "michailvoyrliotis",
+      "art": "saint-michailvoyrliotis",
+      "imagePath": "Klimax/Assets.xcassets/saint-michailvoyrliotis.imageset/saint-michailvoyrliotis.png",
+      "source": "https://www.saint.gr/280/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part6-michailvoyrliotis.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/2021/04/27/20210427aAgiosNMMixael.pdf",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/2021/04/27/20210427aAgiosNMMixael.pdf",
+      "referenceSHA256": "2042afa5ccee4a226436894cab22efa7c0f9b2c943277ac876a337654d144379",
+      "referenceNote": "New martyr Michael of Vourla from the identified icon on p. 1 of the April 16 illustrated life, with short dark hair, moustache, red mantle and hand cross.",
+      "publishedChecksum": "5e7e78c2799cefe59479925a733da7900b822cd75aef0c34250b49e291da00db"
+    }
+  ]
+}

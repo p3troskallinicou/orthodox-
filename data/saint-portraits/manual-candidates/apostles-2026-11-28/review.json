@@ -1,0 +1,258 @@
+{
+  "generator": "built-in image_gen",
+  "review": "Assistant visual review against named reference images and existing Peter/Paul app artwork. Represents traditional iconography, not verified historical photographic likeness. No human-review approval flag has been asserted.",
+  "records": [
+    {
+      "id": "akylaspriskilla",
+      "refs": [
+        "akylaspriskilla-0",
+        "akylaspriskilla-1"
+      ],
+      "source": "https://www.saint.gr/709/saint.aspx",
+      "images": [
+        "https://files.saint.gr/photos/standard/0213/AgiosAkilas01.jpg",
+        "https://files.saint.gr/photos/standard/0213/AgiaPriskilla01.jpg"
+      ],
+      "details": "Both named saints, verified pair. Aquila elderly white long beard, Priscilla red veil.",
+      "output": "Klimax/Assets.xcassets/saint-akylaspriskilla.imageset/saint-akylaspriskilla.png",
+      "sha256": "17298b8520903e186289672e549e9c5943fca984ef3337c4ad1578fa47266de7",
+      "references": [
+        "data/saint-portraits/identity-sources/apostles-2026-11-28-akylaspriskilla-0.jpg",
+        "data/saint-portraits/identity-sources/apostles-2026-11-28-akylaspriskilla-1.jpg"
+      ],
+      "rightsNotes": "Source icon used as identity reference only; no redistribution rights claimed. Only the newly generated illustration is bundled in the application.",
+      "promptPath": "data/saint-portraits/manual-candidates/apostles-2026-11-28/akylaspriskilla.prompt.txt"
+    },
+    {
+      "id": "archipposapostolos",
+      "ref": "filimonapostolos-1",
+      "details": "Saint Archippus, Apostle of the Seventy. Youthful clean-shaven man, short parted smooth dark brown hair, elongated composed face. Muted red inner tunic, slate-blue draped mantle, pale small rolled scroll held in left hand. One figure only. No beard, no mitre. Source figure at right of a group is explicitly labelled Archippus.",
+      "source": "https://www.saint.gr/3058/saint.aspx",
+      "output": "Klimax/Assets.xcassets/saint-archipposapostolos.imageset/saint-archipposapostolos.png",
+      "sha256": "00da39b85a43c3e7fe9f48535a82e94badca66ead1327993d13a8729dfdfe0c7",
+      "references": [
+        "data/saint-portraits/identity-sources/apostles-2026-11-28-filimonapostolos-1.jpg"
+      ],
+      "rightsNotes": "Source icon used as identity reference only; no redistribution rights claimed. Only the newly generated illustration is bundled in the application.",
+      "images": [
+        "https://files.saint.gr/photos/standard/1122/AgiosArxippos01.jpg"
+      ],
+      "promptPath": "data/saint-portraits/manual-candidates/apostles-2026-11-28/archipposapostolos.prompt.txt"
+    },
+    {
+      "id": "irodionapostolos",
+      "ref": "irodionapostolos-0",
+      "details": "Saint Herodion, Apostle of the Seventy. Elderly balding man, high rounded forehead, short gray-brown hair at sides, gray curling medium pointed beard. Deep dark blue tunic, copper/ochre mantle. Right hand blessing; left hand holds the thin small gold martyr cross visible in identity reference. One figure only.",
+      "source": "https://www.saint.gr/2634/saint.aspx",
+      "output": "Klimax/Assets.xcassets/saint-irodionapostolos.imageset/saint-irodionapostolos.png",
+      "sha256": "fad1b6cd71aa51f037964a63abbcb4bd1ae226b5515532f529c167c4118cdb3e",
+      "references": [
+        "data/saint-portraits/identity-sources/apostles-2026-11-28-irodionapostolos-0.jpg"
+      ],
+      "rightsNotes": "Source icon used as identity reference only; no redistribution rights claimed. Only the newly generated illustration is bundled in the application.",
+      "images": [
+        "https://files.saint.gr/photos/standard/0328/AgiosIrodion02.jpg"
+      ],
+      "promptPath": "data/saint-portraits/manual-candidates/apostles-2026-11-28/irodionapostolos.prompt.txt"
+    },
+    {
+      "id": "zakchaiosapostolos",
+      "ref": "zakchaiosapostolos-0",
+      "details": "Saint Zacchaeus the Apostle. Elderly short silver-haired man with rounded receding hairline and medium full silver beard. Ivory inner tunic and deep burgundy-brown mantle. Gently raised open left hand and small pale rolled scroll in right, as identity reference. Slight three-quarter head orientation. One figure only.",
+      "source": "https://www.saint.gr/313/saint.aspx",
+      "output": "Klimax/Assets.xcassets/saint-zakchaiosapostolos.imageset/saint-zakchaiosapostolos.png",
+      "sha256": "9f1d57d8e7fc96d9fb3648b8f2707b0c4b3ca27e4d15abd4fc92215b462570dd",
+      "references": [
+        "data/saint-portraits/identity-sources/apostles-2026-11-28-zakchaiosapostolos-0.jpg"
+      ],
+      "rightsNotes": "Source icon used as identity reference only; no redistribution rights claimed. Only the newly generated illustration is bundled in the application.",
+      "images": [
+        "https://files.saint.gr/photos/standard/0420/AgiosZakxeos01.jpg"
+      ],
+      "promptPath": "data/saint-portraits/manual-candidates/apostles-2026-11-28/zakchaiosapostolos.prompt.txt"
+    },
+    {
+      "id": "andronikosioynia",
+      "refs": [
+        "andronikosioynia-0",
+        "andronikosioynia-2"
+      ],
+      "details": "BOTH Saints Andronicus and Junia, Apostles, as a paired portrait of two equal half-length figures, complete separate halos. Andronicus left: adult male, swept wavy brown hair, short pointed dark brown beard, ivory tunic and deep burgundy mantle, holds small rolled pale scroll. Junia right: adult female with ivory veil and matching pale head covering framing her face, muted slate-blue outer robe over terracotta red garment; holds small plain wooden martyr cross in left hand and raises right palm. Match distinct named identity references 3 and 4; do not substitute other apostle faces. No text.",
+      "source": "https://www.saint.gr/1616/saint.aspx",
+      "images": [
+        "https://files.saint.gr/photos/standard/0517/AgiosAndronikos01.jpg",
+        "https://files.saint.gr/photos/standard/0517/AgiaIounia01.jpg"
+      ],
+      "output": "Klimax/Assets.xcassets/saint-andronikosioynia.imageset/saint-andronikosioynia.png",
+      "sha256": "4c0da22f7febb1c0141e06e4b925ae19a764621ad9d5e3f5f95aec9d24f89437",
+      "references": [
+        "data/saint-portraits/identity-sources/apostles-2026-11-28-andronikosioynia-0.jpg",
+        "data/saint-portraits/identity-sources/apostles-2026-11-28-andronikosioynia-2.jpg"
+      ],
+      "rightsNotes": "Source icon used as identity reference only; no redistribution rights claimed. Only the newly generated illustration is bundled in the application.",
+      "promptPath": "data/saint-portraits/manual-candidates/apostles-2026-11-28/andronikosioynia.prompt.txt"
+    },
+    {
+      "id": "karposapostolos",
+      "refs": [
+        "karposapostolos-0"
+      ],
+      "details": "Saint Carpus, Apostle of the Seventy. One adult male, short dark hair with slight silver highlights, SHORT closely trimmed beard, calm face. Deep slate-blue tunic and muted dusty mauve mantle, pale small rolled scroll in left hand, right hand gently at chest. Preserve the proportions and distinct features of named identity image3. No long beard or episcopal mitre.",
+      "source": "https://www.saint.gr/3936/saint.aspx",
+      "images": [
+        "https://files.saint.gr/photos/standard/0526/AgiosKarpos01.jpg"
+      ],
+      "output": "Klimax/Assets.xcassets/saint-karposapostolos.imageset/saint-karposapostolos.png",
+      "sha256": "972382df55dae6fb3367300375385911bccc5ac592322cb094d56dde0ffddff0",
+      "references": [
+        "data/saint-portraits/identity-sources/apostles-2026-11-28-karposapostolos-0.jpg"
+      ],
+      "rightsNotes": "Source icon used as identity reference only; no redistribution rights claimed. Only the newly generated illustration is bundled in the application.",
+      "promptPath": "data/saint-portraits/manual-candidates/apostles-2026-11-28/karposapostolos.prompt.txt"
+    },
+    {
+      "id": "alfaiosapostolos",
+      "refs": [
+        "alfaiosapostolos-0"
+      ],
+      "details": "Saint Alphaeus the Apostle. One youthful clean-shaven male, short softly waved brown hair, no beard, calm long oval face. Muted dark sage-green inner tunic and peach-copper mantle draped with restrained folds. Holds small pale rolled scroll in left hand, right hand raised gently at chest. Preserve the named identity image3. Do NOT substitute James son of Alphaeus, no episcopal garments.",
+      "source": "https://www.saint.gr/3937/saint.aspx",
+      "images": [
+        "https://files.saint.gr/photos/standard/0526/AgiosAlfaios01.jpg"
+      ],
+      "output": "Klimax/Assets.xcassets/saint-alfaiosapostolos.imageset/saint-alfaiosapostolos.png",
+      "sha256": "8183660cf9f0bd99e3422f35ffb0de60cf031e8c533ada72b32dfe8c3d607986",
+      "references": [
+        "data/saint-portraits/identity-sources/apostles-2026-11-28-alfaiosapostolos-0.jpg"
+      ],
+      "rightsNotes": "Source icon used as identity reference only; no redistribution rights claimed. Only the newly generated illustration is bundled in the application.",
+      "promptPath": "data/saint-portraits/manual-candidates/apostles-2026-11-28/alfaiosapostolos.prompt.txt"
+    },
+    {
+      "id": "titosapostolos",
+      "refs": [
+        "titos-oca"
+      ],
+      "details": "Saint Titus, Apostle and Bishop of Crete. Mature elderly man with short gray hair, long divided gray-white pointed beard. Hierarch vestments exactly as named reference: dusty purple/pink phelonion, white omophorion with large dark crosses, holds red-gold Gospel in left hand, right hand blessing. Bare head, no mitre. One figure only.",
+      "source": "https://www.oca.org/saints/lives/2026/08/25",
+      "images": [
+        "https://images.oca.org/icons/xsm/august/0825titos-crete.jpg"
+      ],
+      "output": "Klimax/Assets.xcassets/saint-titosapostolos.imageset/saint-titosapostolos.png",
+      "sha256": "4bff69a38ca3b9d3ec721243cadfa1bef29b1e97ea525c39226444268bb1c498",
+      "references": [
+        "data/saint-portraits/identity-sources/apostles-2026-11-28-titos-oca.jpg"
+      ],
+      "rightsNotes": "Source icon used as identity reference only; no redistribution rights claimed. Only the newly generated illustration is bundled in the application.",
+      "promptPath": "data/saint-portraits/manual-candidates/apostles-2026-11-28/titosapostolos.prompt.txt"
+    },
+    {
+      "id": "ermionikori",
+      "refs": [
+        "ermionikori-0"
+      ],
+      "details": "Saint Hermione, daughter of Philip, the physician martyr. Adult woman with pale rose head veil over dark close head covering, crimson outer cloak and deep slate-blue tunic. Named identity reference shows a slim medical spoon in her right hand, a small narrow wooden medicine case in left hand: preserve these healer attributes, do not replace with book or scroll. Calm composed three-quarter face. One figure only.",
+      "source": "https://www.saint.gr/2342/saint.aspx",
+      "images": [
+        "https://files.saint.gr/photos/standard/0904/AgiaErmioni02.jpg"
+      ],
+      "output": "Klimax/Assets.xcassets/saint-ermionikori.imageset/saint-ermionikori.png",
+      "sha256": "6182cd6ddde5671bc26d9ed3925e224ca2dcd696c60af43d1cee0d564efab3ce",
+      "references": [
+        "data/saint-portraits/identity-sources/apostles-2026-11-28-ermionikori-0.jpg"
+      ],
+      "rightsNotes": "Source icon used as identity reference only; no redistribution rights claimed. Only the newly generated illustration is bundled in the application.",
+      "promptPath": "data/saint-portraits/manual-candidates/apostles-2026-11-28/ermionikori.prompt.txt"
+    },
+    {
+      "id": "kodratosapostolos",
+      "refs": [
+        "kodratosapostolos-0"
+      ],
+      "details": "Saint Quadratus of Magnesia, Apostle. Elderly bishop with high forehead, short receding silver hair and long tapered silver beard, pale blue/lavender inner vestments, white bishop mantle with large black crosses and white omophorion with dark crosses. Right hand blessing, left hand holds closed red-gold Gospel. No mitre. Keep iconographic identity as named reference. One figure only.",
+      "source": "https://www.saint.gr/1012/saint.aspx",
+      "images": [
+        "https://files.saint.gr/photos/standard/0921/AgiosKodratos01.jpg"
+      ],
+      "output": "Klimax/Assets.xcassets/saint-kodratosapostolos.imageset/saint-kodratosapostolos.png",
+      "sha256": "4f4914fc3005fbb07f45620e5bbb3a7d4db5e8e1e1b12c22bb508a7a4630d204",
+      "references": [
+        "data/saint-portraits/identity-sources/apostles-2026-11-28-kodratosapostolos-0.jpg"
+      ],
+      "rightsNotes": "Source icon used as identity reference only; no redistribution rights claimed. Only the newly generated illustration is bundled in the application.",
+      "promptPath": "data/saint-portraits/manual-candidates/apostles-2026-11-28/kodratosapostolos.prompt.txt"
+    },
+    {
+      "id": "ananiasapostolos",
+      "refs": [
+        "ananiasapostolos-0"
+      ],
+      "details": "Saint Ananias the Apostle of Damascus, NOT the Ananias of the Three Youths. Mature man, thick wavy gray-brown hair swept away from forehead, medium softly pointed gray-brown beard; near-black deep blue tunic, warm ochre-copper mantle. Right hand blessing, left hand holds small pale rolled scroll. Named identity reference has no episcopal clothing, retain simple apostolic garments. One figure only.",
+      "source": "https://www.saint.gr/2572/saint.aspx",
+      "images": [
+        "https://files.saint.gr/photos/standard/1001/AgiosAnaniasApostolos01.jpg"
+      ],
+      "output": "Klimax/Assets.xcassets/saint-ananiasapostolos.imageset/saint-ananiasapostolos.png",
+      "sha256": "30c73d874f8cfd3fa74d3a8758e66b5dced79fde585669102ae5eaa5d8709ea5",
+      "references": [
+        "data/saint-portraits/identity-sources/apostles-2026-11-28-ananiasapostolos-0.jpg"
+      ],
+      "rightsNotes": "Source icon used as identity reference only; no redistribution rights claimed. Only the newly generated illustration is bundled in the application.",
+      "promptPath": "data/saint-portraits/manual-candidates/apostles-2026-11-28/ananiasapostolos.prompt.txt"
+    },
+    {
+      "id": "iakovosapostolos_2",
+      "refs": [
+        "james-oca"
+      ],
+      "details": "Saint James the Brother of the Lord, first Bishop of Jerusalem, NOT either James son of Zebedee or Alphaeus. Mature/elderly man with short wavy gray hair, very long narrow divided gray-brown beard. White hierarch vestments with bold dark crosses, broad white omophorion with dark red crosses. Right hand blessing at chest, left supports closed red Gospel with gold decoration. Bare head, no mitre. Preserve the distinctive beard and identity of image3. One figure only.",
+      "source": "https://www.oca.org/saints/lives/2026/10/23/103039-apostle-james-the-brother-of-the-lord",
+      "images": [
+        "https://images.oca.org/icons/sm/october/1023jameslordsbrother.jpg"
+      ],
+      "output": "Klimax/Assets.xcassets/saint-iakovosapostolos_2.imageset/saint-iakovosapostolos_2.png",
+      "sha256": "067165bde8ea18e97fa126ddaa902fffb91d719bfbbc3ffdb6898c6f0ac7efae",
+      "references": [
+        "data/saint-portraits/identity-sources/apostles-2026-11-28-james-oca.jpg"
+      ],
+      "rightsNotes": "Source icon used as identity reference only; no redistribution rights claimed. Only the newly generated illustration is bundled in the application.",
+      "promptPath": "data/saint-portraits/manual-candidates/apostles-2026-11-28/iakovosapostolos_2.prompt.txt"
+    },
+    {
+      "id": "filipposapostolos",
+      "refs": [
+        "philip-canada"
+      ],
+      "details": "Saint Philip the Evangelist, Apostle of the Seventy and one of the Seven Deacons, NOT the Philip of the Twelve. Young adult beardless man, short swept dark brown hair, contemplative three-quarter face looking to viewer's left. Olive green inner tunic, dark muted plum-brown mantle, narrow red-gold shoulder stripe as identity reference. Right hand gently blessing, left holds small white rolled scroll. Keep simple apostolic clothes as reference, no censer or invented episcopal vestments. One figure only.",
+      "source": "https://goarchdiocese.ca/holy-apostle-philip-of-the-seventy-one-of-the-seven-deacons/",
+      "images": [
+        "https://goarchdiocese.ca/wp-content/uploads/2013/10/Holy-Apostle-Philip-of-the-Seventy.jpg"
+      ],
+      "output": "Klimax/Assets.xcassets/saint-filipposapostolos.imageset/saint-filipposapostolos.png",
+      "sha256": "a5a0f53e8c5abf383490124a0163846a97b9593af6a4c117f5a496d78ef85403",
+      "references": [
+        "data/saint-portraits/identity-sources/apostles-2026-11-28-philip-canada.jpg"
+      ],
+      "rightsNotes": "Source icon used as identity reference only; no redistribution rights claimed. Only the newly generated illustration is bundled in the application.",
+      "promptPath": "data/saint-portraits/manual-candidates/apostles-2026-11-28/filipposapostolos.prompt.txt"
+    },
+    {
+      "id": "iasonassosipatros",
+      "refs": [
+        "jason-oca"
+      ],
+      "details": "BOTH Saint Jason and Saint Sosipater, apostles, two equal half-length figures together with complete separate outlined halos. Preserve identity image3 positional mapping: Jason on left, shorter dark wavy hair and compact rounded dark beard, slate-blue mantle over deep muted plum tunic, holding small rolled pale scroll. Sosipater on right, dark hair and longer pointed dark beard, muted light ivory/copper inner tunic and deep blue mantle, rolled pale scroll. Slight three-quarter inward orientation. Only these two saints, no third figure, no scene, no lettering.",
+      "source": "https://www.oca.org/saints/lives/2025/04/28",
+      "images": [
+        "https://images.oca.org/icons/xsm/april/0428jason-sosipater.jpg"
+      ],
+      "output": "Klimax/Assets.xcassets/saint-iasonassosipatros.imageset/saint-iasonassosipatros.png",
+      "sha256": "fd33b5cb9676b970c9b627ec9acb667fb381bd590d05509b16e03c46e675086c",
+      "references": [
+        "data/saint-portraits/identity-sources/apostles-2026-11-28-jason-oca.jpg"
+      ],
+      "rightsNotes": "Source icon used as identity reference only; no redistribution rights claimed. Only the newly generated illustration is bundled in the application.",
+      "promptPath": "data/saint-portraits/manual-candidates/apostles-2026-11-28/iasonassosipatros.prompt.txt"
+    }
+  ]
+}

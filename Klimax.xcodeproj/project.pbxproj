@@ -7,6 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C05EFA570000000000000004 /* fasting.json in Resources */ = {isa = PBXBuildFile; fileRef = 665A5EE22FFA6FC4002F07EC /* fasting.json */; };
+		C05EFA570000000000000003 /* FastingLevel+UI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665A5EE92FFA79CA002F07EC /* FastingLevel+UI.swift */; };
+		C05EFA570000000000000002 /* FastingCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665A5EE32FFA6FC4002F07EC /* FastingCalendar.swift */; };
+		C05EFA570000000000000001 /* Paschalion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665A5EE02FF95EC7002F07EC /* Paschalion.swift */; };
+		C05ED00D0000000000000031 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C05ED00D0000000000000002 /* AppLanguage.swift */; };
+		C05ED00D0000000000000032 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = C05ED00D0000000000000012 /* Localizable.strings */; };
+		C05ED00D0000000000000001 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C05ED00D0000000000000002 /* AppLanguage.swift */; };
+		C05ED00D0000000000000011 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = C05ED00D0000000000000012 /* Localizable.strings */; };
+		C05ED00D0000000000000021 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = C05ED00D0000000000000022 /* InfoPlist.strings */; };
 		C0DEFA130000000000000201 /* PrayerRope.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DEFA130000000000000101 /* PrayerRope.swift */; };
 		C0DEFA130000000000000202 /* PrayerRopeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DEFA130000000000000102 /* PrayerRopeView.swift */; };
 		C0DEFA110000000000000201 /* PrayerInvitationSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DEFA110000000000000101 /* PrayerInvitationSchedule.swift */; };
@@ -14,12 +23,10 @@
 		C0DEFA120000000000000201 /* SaintSayings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DEFA120000000000000101 /* SaintSayings.swift */; };
 		C0DEFA120000000000000202 /* SaintSayingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DEFA120000000000000102 /* SaintSayingsView.swift */; };
 		C0DEFA120000000000000203 /* saint-sayings.json in Resources */ = {isa = PBXBuildFile; fileRef = C0DEFA120000000000000103 /* saint-sayings.json */; };
-		665A5EB42FF16D86002F07EC /* prayers.json in Resources */ = {isa = PBXBuildFile; fileRef = 665A5EB32FF16D86002F07EC /* prayers.json */; };
 		665A5EB62FF28F38002F07EC /* PrayerSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665A5EB52FF28F38002F07EC /* PrayerSection.swift */; };
 		665A5EBA2FF3EEE0002F07EC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 665A5EB92FF3EEE0002F07EC /* Assets.xcassets */; };
 		665A5EBC2FF3FBB7002F07EC /* LadderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665A5EBB2FF3FBB7002F07EC /* LadderView.swift */; };
 		665A5EBE2FF3FEDF002F07EC /* SaintsCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665A5EBD2FF3FED1002F07EC /* SaintsCatalog.swift */; };
-		665A5EC02FF3FF40002F07EC /* saints.json in Resources */ = {isa = PBXBuildFile; fileRef = 665A5EBF2FF3FF40002F07EC /* saints.json */; };
 		665A5EC32FF65234002F07EC /* LessonModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665A5EC12FF65234002F07EC /* LessonModels.swift */; };
 		665A5EC42FF65234002F07EC /* LessonPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665A5EC22FF65234002F07EC /* LessonPlayerView.swift */; };
 		665A5EC62FF66178002F07EC /* VirtueLessonsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665A5EC52FF66177002F07EC /* VirtueLessonsView.swift */; };
@@ -46,8 +53,9 @@
 		665A5EF12FFA6001002F07EC /* LiturgicalServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665A5EF02FFA6001002F07EC /* LiturgicalServices.swift */; };
 		665A5EF12FFAB7FB002F07EC /* prokeimena.json in Resources */ = {isa = PBXBuildFile; fileRef = 665A5EF02FFAB7FB002F07EC /* prokeimena.json */; };
 		665A5EF32FFA6002002F07EC /* LiturgicalServiceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665A5EF22FFA6002002F07EC /* LiturgicalServiceView.swift */; };
+		C05ED00D0000000000000070 /* EnglishServiceBook.swift in Sources */ = {isa = PBXBuildFile; fileRef = C05ED00D0000000000000071 /* EnglishServiceBook.swift */; };
+		BF4F737209B44465AB645111 /* LiturgicalNotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF4F737209B44465AB645110 /* LiturgicalNotation.swift */; };
 		665A5EF32FFABC37002F07EC /* apolytikia.json in Resources */ = {isa = PBXBuildFile; fileRef = 665A5EF22FFABC37002F07EC /* apolytikia.json */; };
-		665A5EF52FFA6003002F07EC /* sunday-gospels.json in Resources */ = {isa = PBXBuildFile; fileRef = 665A5EF42FFA6003002F07EC /* sunday-gospels.json */; };
 		665A5EF52FFD31FC002F07EC /* LogosDidaches.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665A5EF42FFD31FC002F07EC /* LogosDidaches.swift */; };
 		665A5EF72FFA6004002F07EC /* eothina-gospels.json in Resources */ = {isa = PBXBuildFile; fileRef = 665A5EF62FFA6004002F07EC /* eothina-gospels.json */; };
 		665A5EF72FFD97FC002F07EC /* KlimaxShortStories.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665A5EF62FFD97FC002F07EC /* KlimaxShortStories.swift */; };
@@ -59,25 +67,40 @@
 		665A5EFF2FFA6008002F07EC /* presanctified.el.json in Resources */ = {isa = PBXBuildFile; fileRef = 665A5EFE2FFA6008002F07EC /* presanctified.el.json */; };
 		665A5F012FFB1001002F07EC /* apostle-date-overrides.json in Resources */ = {isa = PBXBuildFile; fileRef = 665A5F002FFB1001002F07EC /* apostle-date-overrides.json */; };
 		665A5F032FFB2001002F07EC /* kanonion-2026.json in Resources */ = {isa = PBXBuildFile; fileRef = 665A5F022FFB2001002F07EC /* kanonion-2026.json */; };
+		BAC926D0D9C549409A133B1B /* kanonion-2027.json in Resources */ = {isa = PBXBuildFile; fileRef = BAC926D0D9C549409A133B1A /* kanonion-2027.json */; };
 		665A5F04300544F0002F07EC /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 665A5F03300544F0002F07EC /* WidgetKit.framework */; };
 		665A5F06300544F0002F07EC /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 665A5F05300544F0002F07EC /* SwiftUI.framework */; };
 		665A5F17300544F2002F07EC /* WidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 665A5F01300544F0002F07EC /* WidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		665A5F2630054D12002F07EC /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665A5F2530054D12002F07EC /* NotificationManager.swift */; };
+		ECA001231C135100C5603011 /* NotificationSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECA001231C135100C5603010 /* NotificationSettingsView.swift */; };
+		ECA001231C135100C5603013 /* WidgetReorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECA001231C135100C5603012 /* WidgetReorder.swift */; };
 		665A5F2730055318002F07EC /* GentiumBookPlus-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 665A5EC82FF664E8002F07EC /* GentiumBookPlus-Italic.ttf */; };
 		665A5F2830055318002F07EC /* GentiumBookPlus-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 665A5EC72FF664E8002F07EC /* GentiumBookPlus-Bold.ttf */; };
 		665A5F293005531C002F07EC /* GentiumBookPlus-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 665A5EC92FF664E8002F07EC /* GentiumBookPlus-Regular.ttf */; };
 		665A5F2B300553DF002F07EC /* WeeklyRecapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665A5F2A300553DF002F07EC /* WeeklyRecapView.swift */; };
 		665A5F2D3008C001002F07EC /* ProgressionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665A5F2C3008C001002F07EC /* ProgressionStore.swift */; };
+		BAC926D0D9C549409A133B2B /* GoalDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAC926D0D9C549409A133B2A /* GoalDetailsView.swift */; };
 		665A5F443007ED97002F07EC /* HomilyMiniPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665A5F433007ED97002F07EC /* HomilyMiniPlayer.swift */; };
 		66D0A2A7301B71D900FE8D24 /* MediaProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D0A2A6301B71D800FE8D24 /* MediaProgress.swift */; };
 		66D0A2B230265E1400FE8D24 /* AthosDesignKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D0A2B130265E1400FE8D24 /* AthosDesignKit.swift */; };
 		BB0000000000000000000010 /* BookChaptersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000010 /* BookChaptersView.swift */; };
 		BB0000000000000000000011 /* ChapterReadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000011 /* ChapterReadingView.swift */; };
+		BC0DE0000000000000000011 /* ScriptureStudyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0DE0000000000000000011 /* ScriptureStudyView.swift */; };
 		BB0000000000000000000012 /* ContentModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000012 /* ContentModels.swift */; };
 		BB0000000000000000000013 /* GildTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000013 /* GildTheme.swift */; };
 		BB0000000000000000000014 /* KlimaxApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000014 /* KlimaxApp.swift */; };
 		BB0000000000000000000015 /* LessonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000015 /* LessonView.swift */; };
 		BB0000000000000000000016 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000016 /* RootView.swift */; };
+		BC0DE0000000000000000017 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0DE0000000000000000017 /* WelcomeView.swift */; };
+		BF1700000000000000000008 /* GuideIconostasis.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1700000000000000000008 /* GuideIconostasis.swift */; };
+		BF1700000000000000000007 /* GuideProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1700000000000000000007 /* GuideProfile.swift */; };
+		BF1700000000000000000006 /* GuidePrayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1700000000000000000006 /* GuidePrayer.swift */; };
+		BF1700000000000000000005 /* GuideReadings.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1700000000000000000005 /* GuideReadings.swift */; };
+		BF1700000000000000000004 /* GuideSaint.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1700000000000000000004 /* GuideSaint.swift */; };
+		BF1700000000000000000003 /* GuideScripture.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1700000000000000000003 /* GuideScripture.swift */; };
+		BF1700000000000000000002 /* GuideAthos.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1700000000000000000002 /* GuideAthos.swift */; };
+		BF1700000000000000000001 /* GuideGoal.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1700000000000000000001 /* GuideGoal.swift */; };
+		BF1700000000000000000000 /* ApplicationGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1700000000000000000000 /* ApplicationGuide.swift */; };
 		BB0000000000000000000017 /* SaintTeachingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000017 /* SaintTeachingsView.swift */; };
 		BB0000000000000000000018 /* SaintsMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000018 /* SaintsMenuView.swift */; };
 		BB0000000000000000000019 /* ScriptureLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000019 /* ScriptureLibraryView.swift */; };
@@ -86,18 +109,24 @@
 		BB0000000000000000000022 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000022 /* Theme.swift */; };
 		BB0000000000000000000023 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000023 /* TodayView.swift */; };
 		BB0000000000000000000024 /* VirtueLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000024 /* VirtueLibraryView.swift */; };
-		BB0000000000000000000025 /* scripture.json in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000025 /* scripture.json */; };
+		BC0DE0000000000000000025 /* scripture-study.json in Resources */ = {isa = PBXBuildFile; fileRef = AC0DE0000000000000000025 /* scripture-study.json */; };
 		C0DE00000000000000000101 /* CharacterModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000100 /* CharacterModels.swift */; };
 		C0DE00000000000000000103 /* CharacterCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000102 /* CharacterCatalog.swift */; };
 		C0DE00000000000000000105 /* CharacterProgressStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000104 /* CharacterProgressStore.swift */; };
 		C0DE00000000000000000107 /* CharacterAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000106 /* CharacterAnimation.swift */; };
 		C0DE00000000000000000109 /* CharactersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000108 /* CharactersView.swift */; };
 		C0DE0000000000000000010B /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE0000000000000000010A /* ProfileView.swift */; };
+		C011EC710000000000000004 /* PersonalCollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C011EC710000000000000003 /* PersonalCollectionView.swift */; };
+		C011EC710000000000000002 /* PersonalCollectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C011EC710000000000000001 /* PersonalCollectionStore.swift */; };
 		C0DE0000000000000000010D /* NotebookLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE0000000000000000010C /* NotebookLibrary.swift */; };
 		C0DE0000000000000000010F /* VirtualIconostasis.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE0000000000000000010E /* VirtualIconostasis.swift */; };
 		C0DE0E010000000000000002 /* pateric-stories.json in Resources */ = {isa = PBXBuildFile; fileRef = C0DE0E010000000000000001 /* pateric-stories.json */; };
 		C0DE0E020000000000000002 /* saint-quizzes.json in Resources */ = {isa = PBXBuildFile; fileRef = C0DE0E020000000000000001 /* saint-quizzes.json */; };
+		CC0DE0F90000000000000002 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = CC0DE0F90000000000000001 /* PrivacyInfo.xcprivacy */; };
+		CC0DE0F90000000000000004 /* PrivacyPolicy.md in Resources */ = {isa = PBXBuildFile; fileRef = CC0DE0F90000000000000003 /* PrivacyPolicy.md */; };
+		CC0DE0F90000000000000006 /* Support.md in Resources */ = {isa = PBXBuildFile; fileRef = CC0DE0F90000000000000005 /* Support.md */; };
 		C0DE0FF10000000000000002 /* sunday-offices-2026.json in Resources */ = {isa = PBXBuildFile; fileRef = C0DE0FF10000000000000001 /* sunday-offices-2026.json */; };
+		C0DE0FF30000000000000002 /* feast-offices.json in Resources */ = {isa = PBXBuildFile; fileRef = C0DE0FF30000000000000001 /* feast-offices.json */; };
 		C0DE0FF20000000000000002 /* typikon-services-2026.json in Resources */ = {isa = PBXBuildFile; fileRef = C0DE0FF20000000000000001 /* typikon-services-2026.json */; };
 		C0DEA7000000000000000001 /* AthosTVView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DEA7000000000000000101 /* AthosTVView.swift */; };
 		C0DEAC000000000000000001 /* AthosTVCollections.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DEAC000000000000000101 /* AthosTVCollections.swift */; };
@@ -107,11 +136,14 @@
 		C0DEA8000000000000000001 /* AthosAudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DEA8000000000000000101 /* AthosAudioView.swift */; };
 		C0DEA8000000000000000002 /* AthosAudioSpeakers.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DEA8000000000000000102 /* AthosAudioSpeakers.swift */; };
 		C0DEAA110000000000000002 /* homily-archive.json in Resources */ = {isa = PBXBuildFile; fileRef = C0DEAA110000000000000001 /* homily-archive.json */; };
+		C0DEAA120000000000000002 /* athos-audio.json in Resources */ = {isa = PBXBuildFile; fileRef = C0DEAA120000000000000001 /* athos-audio.json */; };
 		C0DEB1010000000000000002 /* genesis-1.json in Resources */ = {isa = PBXBuildFile; fileRef = C0DEB1010000000000000001 /* genesis-1.json */; };
 		C0DEC0110000000000000001 /* SaintCollection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DEC0110000000000000101 /* SaintCollection.swift */; };
 		C0DECA510000000000000001 /* ScriptureLearningActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DECA510000000000000101 /* ScriptureLearningActivityManager.swift */; };
 		C0DECA510000000000000002 /* ScriptureLearningActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DECA510000000000000102 /* ScriptureLearningActivity.swift */; };
 		C0DECA7E0000000000000001 /* PlannerCategories.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DECA7E0000000000000101 /* PlannerCategories.swift */; };
+		C0DECA7E0000000000000002 /* PlannerPrayerShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DECA7E0000000000000102 /* PlannerPrayerShortcuts.swift */; };
+		C0DECA7E0000000000000003 /* PlannerReadingShortcut.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DECA7E0000000000000103 /* PlannerReadingShortcut.swift */; };
 		C0DEDE150000000000000201 /* Diptycha.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DEDE150000000000000101 /* Diptycha.swift */; };
 		C0DEDE150000000000000202 /* DiptychaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DEDE150000000000000102 /* DiptychaView.swift */; };
 		C0DEDE150000000000000203 /* DeisisSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DEDE150000000000000103 /* DeisisSection.swift */; };
@@ -143,6 +175,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		C05ED00D0000000000000002 /* AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguage.swift; sourceTree = "<group>"; };
+		C05ED00D0000000000000014 /* el */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = el; path = el.lproj/Localizable.strings; sourceTree = "<group>"; };
+		C05ED00D0000000000000024 /* el */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = el; path = el.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		C0DEFA130000000000000101 /* PrayerRope.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerRope.swift; sourceTree = "<group>"; };
 		C0DEFA130000000000000102 /* PrayerRopeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerRopeView.swift; sourceTree = "<group>"; };
 		C0DEFA110000000000000101 /* PrayerInvitationSchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerInvitationSchedule.swift; sourceTree = "<group>"; };
@@ -151,6 +186,7 @@
 		C0DEFA120000000000000102 /* SaintSayingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaintSayingsView.swift; sourceTree = "<group>"; };
 		C0DEFA120000000000000103 /* saint-sayings.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "saint-sayings.json"; sourceTree = "<group>"; };
 		665A5EB32FF16D86002F07EC /* prayers.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = prayers.json; sourceTree = "<group>"; };
+		C05ED00D0000000000000081 /* services.en.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = services.en.json; sourceTree = "<group>"; };
 		665A5EB52FF28F38002F07EC /* PrayerSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerSection.swift; sourceTree = "<group>"; };
 		665A5EB92FF3EEE0002F07EC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		665A5EBB2FF3FBB7002F07EC /* LadderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LadderView.swift; sourceTree = "<group>"; };
@@ -183,6 +219,8 @@
 		665A5EF02FFA6001002F07EC /* LiturgicalServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiturgicalServices.swift; sourceTree = "<group>"; };
 		665A5EF02FFAB7FB002F07EC /* prokeimena.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = prokeimena.json; sourceTree = "<group>"; };
 		665A5EF22FFA6002002F07EC /* LiturgicalServiceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiturgicalServiceView.swift; sourceTree = "<group>"; };
+		C05ED00D0000000000000071 /* EnglishServiceBook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnglishServiceBook.swift; sourceTree = "<group>"; };
+		BF4F737209B44465AB645110 /* LiturgicalNotation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiturgicalNotation.swift; sourceTree = "<group>"; };
 		665A5EF22FFABC37002F07EC /* apolytikia.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = apolytikia.json; sourceTree = "<group>"; };
 		665A5EF42FFA6003002F07EC /* sunday-gospels.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "sunday-gospels.json"; path = "LiturgicalData/sunday-gospels.json"; sourceTree = "<group>"; };
 		665A5EF42FFD31FC002F07EC /* LogosDidaches.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogosDidaches.swift; sourceTree = "<group>"; };
@@ -198,23 +236,38 @@
 		665A5F002FFB1001002F07EC /* apostle-date-overrides.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "apostle-date-overrides.json"; path = "LiturgicalData/apostle-date-overrides.json"; sourceTree = "<group>"; };
 		665A5F01300544F0002F07EC /* WidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		665A5F022FFB2001002F07EC /* kanonion-2026.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "kanonion-2026.json"; path = "LiturgicalData/kanonion-2026.json"; sourceTree = "<group>"; };
+		BAC926D0D9C549409A133B1A /* kanonion-2027.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "kanonion-2027.json"; path = "LiturgicalData/kanonion-2027.json"; sourceTree = "<group>"; };
 		665A5F03300544F0002F07EC /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		665A5F05300544F0002F07EC /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		665A5F1D30054632002F07EC /* WidgetsExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = WidgetsExtension.entitlements; sourceTree = "<group>"; };
 		665A5F2530054D12002F07EC /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		ECA001231C135100C5603010 /* NotificationSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettingsView.swift; sourceTree = "<group>"; };
+		ECA001231C135100C5603012 /* WidgetReorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetReorder.swift; sourceTree = "<group>"; };
 		665A5F2A300553DF002F07EC /* WeeklyRecapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyRecapView.swift; sourceTree = "<group>"; };
 		665A5F2C3008C001002F07EC /* ProgressionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressionStore.swift; sourceTree = "<group>"; };
+		BAC926D0D9C549409A133B2A /* GoalDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalDetailsView.swift; sourceTree = "<group>"; };
 		665A5F433007ED97002F07EC /* HomilyMiniPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomilyMiniPlayer.swift; sourceTree = "<group>"; };
 		66D0A2A6301B71D800FE8D24 /* MediaProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaProgress.swift; sourceTree = "<group>"; };
 		66D0A2B130265E1400FE8D24 /* AthosDesignKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AthosDesignKit.swift; sourceTree = "<group>"; };
 		AA0000000000000000000001 /* Klimax.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Klimax.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA0000000000000000000010 /* BookChaptersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookChaptersView.swift; sourceTree = "<group>"; };
 		AA0000000000000000000011 /* ChapterReadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChapterReadingView.swift; sourceTree = "<group>"; };
+		AC0DE0000000000000000011 /* ScriptureStudyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptureStudyView.swift; sourceTree = "<group>"; };
 		AA0000000000000000000012 /* ContentModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentModels.swift; sourceTree = "<group>"; };
 		AA0000000000000000000013 /* GildTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GildTheme.swift; sourceTree = "<group>"; };
 		AA0000000000000000000014 /* KlimaxApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KlimaxApp.swift; sourceTree = "<group>"; };
 		AA0000000000000000000015 /* LessonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonView.swift; sourceTree = "<group>"; };
 		AA0000000000000000000016 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		AC0DE0000000000000000017 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		AF1700000000000000000008 /* GuideIconostasis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideIconostasis.swift; sourceTree = "<group>"; };
+		AF1700000000000000000007 /* GuideProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideProfile.swift; sourceTree = "<group>"; };
+		AF1700000000000000000006 /* GuidePrayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuidePrayer.swift; sourceTree = "<group>"; };
+		AF1700000000000000000005 /* GuideReadings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideReadings.swift; sourceTree = "<group>"; };
+		AF1700000000000000000004 /* GuideSaint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideSaint.swift; sourceTree = "<group>"; };
+		AF1700000000000000000003 /* GuideScripture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideScripture.swift; sourceTree = "<group>"; };
+		AF1700000000000000000002 /* GuideAthos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideAthos.swift; sourceTree = "<group>"; };
+		AF1700000000000000000001 /* GuideGoal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideGoal.swift; sourceTree = "<group>"; };
+		AF1700000000000000000000 /* ApplicationGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationGuide.swift; sourceTree = "<group>"; };
 		AA0000000000000000000017 /* SaintTeachingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaintTeachingsView.swift; sourceTree = "<group>"; };
 		AA0000000000000000000018 /* SaintsMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaintsMenuView.swift; sourceTree = "<group>"; };
 		AA0000000000000000000019 /* ScriptureLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptureLibraryView.swift; sourceTree = "<group>"; };
@@ -224,17 +277,26 @@
 		AA0000000000000000000023 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
 		AA0000000000000000000024 /* VirtueLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VirtueLibraryView.swift; sourceTree = "<group>"; };
 		AA0000000000000000000025 /* scripture.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = scripture.json; sourceTree = "<group>"; };
+		AC0DE0000000000000000025 /* scripture-study.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "scripture-study.json"; sourceTree = "<group>"; };
 		C0DE00000000000000000100 /* CharacterModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterModels.swift; sourceTree = "<group>"; };
 		C0DE00000000000000000102 /* CharacterCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterCatalog.swift; sourceTree = "<group>"; };
 		C0DE00000000000000000104 /* CharacterProgressStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterProgressStore.swift; sourceTree = "<group>"; };
 		C0DE00000000000000000106 /* CharacterAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterAnimation.swift; sourceTree = "<group>"; };
 		C0DE00000000000000000108 /* CharactersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharactersView.swift; sourceTree = "<group>"; };
 		C0DE0000000000000000010A /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		C011EC710000000000000003 /* PersonalCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalCollectionView.swift; sourceTree = "<group>"; };
+		C011EC710000000000000001 /* PersonalCollectionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalCollectionStore.swift; sourceTree = "<group>"; };
 		C0DE0000000000000000010C /* NotebookLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookLibrary.swift; sourceTree = "<group>"; };
 		C0DE0000000000000000010E /* VirtualIconostasis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VirtualIconostasis.swift; sourceTree = "<group>"; };
 		C0DE0E010000000000000001 /* pateric-stories.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "pateric-stories.json"; sourceTree = "<group>"; };
 		C0DE0E020000000000000001 /* saint-quizzes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "saint-quizzes.json"; sourceTree = "<group>"; };
+		CC0DE0F90000000000000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		CC0DE0F90000000000000003 /* PrivacyPolicy.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = PrivacyPolicy.md; sourceTree = "<group>"; };
+		CC0DE0F90000000000000013 /* PrivacyPolicy-en.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = PrivacyPolicy-en.md; sourceTree = "<group>"; };
+		CC0DE0F90000000000000005 /* Support.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Support.md; sourceTree = "<group>"; };
+		CC0DE0F90000000000000015 /* Support-en.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Support-en.md; sourceTree = "<group>"; };
 		C0DE0FF10000000000000001 /* sunday-offices-2026.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "sunday-offices-2026.json"; path = "LiturgicalData/sunday-offices-2026.json"; sourceTree = "<group>"; };
+		C0DE0FF30000000000000001 /* feast-offices.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "feast-offices.json"; path = "LiturgicalData/feast-offices.json"; sourceTree = "<group>"; };
 		C0DE0FF20000000000000001 /* typikon-services-2026.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "typikon-services-2026.json"; path = "LiturgicalData/typikon-services-2026.json"; sourceTree = "<group>"; };
 		C0DEA7000000000000000101 /* AthosTVView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AthosTVView.swift; sourceTree = "<group>"; };
 		C0DEAC000000000000000101 /* AthosTVCollections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AthosTVCollections.swift; sourceTree = "<group>"; };
@@ -243,11 +305,15 @@
 		C0DEA8000000000000000101 /* AthosAudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AthosAudioView.swift; sourceTree = "<group>"; };
 		C0DEA8000000000000000102 /* AthosAudioSpeakers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AthosAudioSpeakers.swift; sourceTree = "<group>"; };
 		C0DEAA110000000000000001 /* homily-archive.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "homily-archive.json"; sourceTree = "<group>"; };
+		C0DEAA130000000000000001 /* Athos6191.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "Athos6191.mp3"; sourceTree = "<group>"; };
+		C0DEAA120000000000000001 /* athos-audio.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "athos-audio.json"; sourceTree = "<group>"; };
 		C0DEB1010000000000000001 /* genesis-1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "genesis-1.json"; sourceTree = "<group>"; };
 		C0DEC0110000000000000101 /* SaintCollection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaintCollection.swift; sourceTree = "<group>"; };
 		C0DECA510000000000000101 /* ScriptureLearningActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptureLearningActivityManager.swift; sourceTree = "<group>"; };
 		C0DECA510000000000000102 /* ScriptureLearningActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ScriptureLearningActivity.swift; path = Widgets/ScriptureLearningActivity.swift; sourceTree = SOURCE_ROOT; };
 		C0DECA7E0000000000000101 /* PlannerCategories.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlannerCategories.swift; sourceTree = "<group>"; };
+		C0DECA7E0000000000000102 /* PlannerPrayerShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlannerPrayerShortcuts.swift; sourceTree = "<group>"; };
+		C0DECA7E0000000000000103 /* PlannerReadingShortcut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlannerReadingShortcut.swift; sourceTree = "<group>"; };
 		C0DEDE150000000000000101 /* Diptycha.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Diptycha.swift; sourceTree = "<group>"; };
 		C0DEDE150000000000000102 /* DiptychaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiptychaView.swift; sourceTree = "<group>"; };
 		C0DEDE150000000000000103 /* DeisisSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeisisSection.swift; sourceTree = "<group>"; };
@@ -266,6 +332,8 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				WidgetSharedData.swift,
+				TodayMaterials.xcassets,
+				DashboardArtwork.swift,
 			);
 			target = EE0000000000000000000001 /* Klimax */;
 		};
@@ -320,11 +388,19 @@
 		CC0000000000000000000002 /* Klimax */ = {
 			isa = PBXGroup;
 			children = (
+				C05ED00D0000000000000002 /* AppLanguage.swift */,
+				C05ED00D0000000000000012 /* Localizable.strings */,
+				C05ED00D0000000000000022 /* InfoPlist.strings */,
 				C0DEFA130000000000000101 /* PrayerRope.swift */,
 				C0DEFA130000000000000102 /* PrayerRopeView.swift */,
 				C0DECA510000000000000101 /* ScriptureLearningActivityManager.swift */,
 				665A5EFC30054407002F07EC /* Klimax.entitlements */,
 				665A5ECF2FF7B543002F07EC /* Info.plist */,
+				CC0DE0F90000000000000001 /* PrivacyInfo.xcprivacy */,
+				CC0DE0F90000000000000003 /* PrivacyPolicy.md */,
+				CC0DE0F90000000000000013 /* PrivacyPolicy-en.md */,
+				CC0DE0F90000000000000005 /* Support.md */,
+				CC0DE0F90000000000000015 /* Support-en.md */,
 				66D0A2B130265E1400FE8D24 /* AthosDesignKit.swift */,
 				C0DEA7000000000000000101 /* AthosTVView.swift */,
 				C0DEAC000000000000000101 /* AthosTVCollections.swift */,
@@ -333,10 +409,13 @@
 				C0DEA7000000000000000102 /* athos_tv_page.json */,
 				C0DEA7000000000000000103 /* GFSDidot.otf */,
 				665A5F2530054D12002F07EC /* NotificationManager.swift */,
+				ECA001231C135100C5603010 /* NotificationSettingsView.swift */,
+				ECA001231C135100C5603012 /* WidgetReorder.swift */,
 				665A5EBD2FF3FED1002F07EC /* SaintsCatalog.swift */,
 				C0DEC0110000000000000101 /* SaintCollection.swift */,
 				AA0000000000000000000010 /* BookChaptersView.swift */,
 				AA0000000000000000000011 /* ChapterReadingView.swift */,
+				AC0DE0000000000000000011 /* ScriptureStudyView.swift */,
 				AA0000000000000000000012 /* ContentModels.swift */,
 				C0DE00000000000000000100 /* CharacterModels.swift */,
 				C0DE00000000000000000102 /* CharacterCatalog.swift */,
@@ -347,13 +426,27 @@
 				AA0000000000000000000014 /* KlimaxApp.swift */,
 				AA0000000000000000000015 /* LessonView.swift */,
 				C0DE0000000000000000010A /* ProfileView.swift */,
+				C011EC710000000000000003 /* PersonalCollectionView.swift */,
+				C011EC710000000000000001 /* PersonalCollectionStore.swift */,
 				C0DE0000000000000000010C /* NotebookLibrary.swift */,
 				C0DE0000000000000000010E /* VirtualIconostasis.swift */,
 				665A5F2C3008C001002F07EC /* ProgressionStore.swift */,
+				BAC926D0D9C549409A133B2A /* GoalDetailsView.swift */,
 				665A5F2A300553DF002F07EC /* WeeklyRecapView.swift */,
 				AA0000000000000000000016 /* RootView.swift */,
+				AC0DE0000000000000000017 /* WelcomeView.swift */,
+				AF1700000000000000000008 /* GuideIconostasis.swift */,
+				AF1700000000000000000007 /* GuideProfile.swift */,
+				AF1700000000000000000006 /* GuidePrayer.swift */,
+				AF1700000000000000000005 /* GuideReadings.swift */,
+				AF1700000000000000000004 /* GuideSaint.swift */,
+				AF1700000000000000000003 /* GuideScripture.swift */,
+				AF1700000000000000000002 /* GuideAthos.swift */,
+				AF1700000000000000000001 /* GuideGoal.swift */,
+				AF1700000000000000000000 /* ApplicationGuide.swift */,
 				AA0000000000000000000017 /* SaintTeachingsView.swift */,
 				665A5EB32FF16D86002F07EC /* prayers.json */,
+				C05ED00D0000000000000081 /* services.en.json */,
 				AA0000000000000000000018 /* SaintsMenuView.swift */,
 				AA0000000000000000000019 /* ScriptureLibraryView.swift */,
 				AA0000000000000000000020 /* ScriptureModels.swift */,
@@ -361,8 +454,11 @@
 				AA0000000000000000000022 /* Theme.swift */,
 				AA0000000000000000000023 /* TodayView.swift */,
 				C0DECA7E0000000000000101 /* PlannerCategories.swift */,
+				C0DECA7E0000000000000102 /* PlannerPrayerShortcuts.swift */,
+				C0DECA7E0000000000000103 /* PlannerReadingShortcut.swift */,
 				AA0000000000000000000024 /* VirtueLibraryView.swift */,
 				AA0000000000000000000025 /* scripture.json */,
+				AC0DE0000000000000000025 /* scripture-study.json */,
 				C0DEB1010000000000000001 /* genesis-1.json */,
 				665A5EB52FF28F38002F07EC /* PrayerSection.swift */,
 				C0DEFA110000000000000101 /* PrayerInvitationSchedule.swift */,
@@ -375,6 +471,8 @@
 				C0DEDE150000000000000103 /* DeisisSection.swift */,
 				C0DEDE150000000000000104 /* deiseis_kosmou.json */,
 				C0DEAA110000000000000001 /* homily-archive.json */,
+				C0DEAA130000000000000001 /* Athos6191.mp3 */,
+				C0DEAA120000000000000001 /* athos-audio.json */,
 				665A5EB92FF3EEE0002F07EC /* Assets.xcassets */,
 				665A5EBB2FF3FBB7002F07EC /* LadderView.swift */,
 				665A5EBF2FF3FF40002F07EC /* saints.json */,
@@ -397,6 +495,8 @@
 				665A5EE82FF96004002F07EC /* calendar.json */,
 				665A5EF02FFA6001002F07EC /* LiturgicalServices.swift */,
 				665A5EF22FFA6002002F07EC /* LiturgicalServiceView.swift */,
+				C05ED00D0000000000000071 /* EnglishServiceBook.swift */,
+				BF4F737209B44465AB645110 /* LiturgicalNotation.swift */,
 				665A5EF42FFA6003002F07EC /* sunday-gospels.json */,
 				665A5EF62FFA6004002F07EC /* eothina-gospels.json */,
 				665A5EF82FFA6005002F07EC /* fixed-feast-overrides.json */,
@@ -412,7 +512,9 @@
 				665A5EEE2FFAAC5F002F07EC /* kontakia.json */,
 				665A5F002FFB1001002F07EC /* apostle-date-overrides.json */,
 				665A5F022FFB2001002F07EC /* kanonion-2026.json */,
+				BAC926D0D9C549409A133B1A /* kanonion-2027.json */,
 				C0DE0FF10000000000000001 /* sunday-offices-2026.json */,
+				C0DE0FF30000000000000001 /* feast-offices.json */,
 				C0DE0FF20000000000000001 /* typikon-services-2026.json */,
 				665A5EF02FFAB7FB002F07EC /* prokeimena.json */,
 				665A5EF22FFABC37002F07EC /* apolytikia.json */,
@@ -467,6 +569,7 @@
 			buildPhases = (
 				DD0000000000000000000001 /* Sources */,
 				DD0000000000000000000002 /* Frameworks */,
+				C05ED00D0000000000000090 /* Package Greek catalogues */,
 				DD0000000000000000000003 /* Resources */,
 				665A5F1C300544F2002F07EC /* Embed Foundation Extensions */,
 			);
@@ -484,6 +587,25 @@
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
+
+/* Begin PBXVariantGroup section */
+		C05ED00D0000000000000012 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				C05ED00D0000000000000014 /* el */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		C05ED00D0000000000000022 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				C05ED00D0000000000000024 /* el */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin PBXProject section */
 		EE0000000000000000000002 /* Project object */ = {
@@ -504,10 +626,10 @@
 			};
 			buildConfigurationList = FF0000000000000000000005 /* Build configuration list for PBXProject "Klimax" */;
 			compatibilityVersion = "Xcode 14.0";
-			developmentRegion = en;
+			developmentRegion = el;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
+				el,
 				Base,
 			);
 			mainGroup = CC0000000000000000000001;
@@ -529,6 +651,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C05ED00D0000000000000032 /* Localizable.strings in Resources */,
+				C05EFA570000000000000004 /* fasting.json in Resources */,
 				665A5F2730055318002F07EC /* GentiumBookPlus-Italic.ttf in Resources */,
 				665A5F293005531C002F07EC /* GentiumBookPlus-Regular.ttf in Resources */,
 				665A5F2830055318002F07EC /* GentiumBookPlus-Bold.ttf in Resources */,
@@ -540,25 +664,24 @@
 			buildActionMask = 2147483647;
 			files = (
 				665A5EE42FFA6FC4002F07EC /* fasting.json in Resources */,
-				BB0000000000000000000025 /* scripture.json in Resources */,
+				BC0DE0000000000000000025 /* scripture-study.json in Resources */,
 				C0DEB1010000000000000002 /* genesis-1.json in Resources */,
 				665A5EF32FFABC37002F07EC /* apolytikia.json in Resources */,
-				665A5EC02FF3FF40002F07EC /* saints.json in Resources */,
 				665A5EF12FFAB7FB002F07EC /* prokeimena.json in Resources */,
 				665A5EDF2FF90258002F07EC /* orthodox_places.json in Resources */,
 				665A5ECA2FF664E8002F07EC /* GentiumBookPlus-Regular.ttf in Resources */,
 				665A5ECB2FF664E8002F07EC /* GentiumBookPlus-Italic.ttf in Resources */,
 				665A5ECC2FF664E8002F07EC /* GentiumBookPlus-Bold.ttf in Resources */,
 				665A5EBA2FF3EEE0002F07EC /* Assets.xcassets in Resources */,
-				665A5EB42FF16D86002F07EC /* prayers.json in Resources */,
 				665A5EEF2FFAAC5F002F07EC /* kontakia.json in Resources */,
 				665A5F012FFB1001002F07EC /* apostle-date-overrides.json in Resources */,
 				665A5F032FFB2001002F07EC /* kanonion-2026.json in Resources */,
+				BAC926D0D9C549409A133B1B /* kanonion-2027.json in Resources */,
 				C0DE0FF10000000000000002 /* sunday-offices-2026.json in Resources */,
+				C0DE0FF30000000000000002 /* feast-offices.json in Resources */,
 				C0DE0FF20000000000000002 /* typikon-services-2026.json in Resources */,
 				665A5EED2FFAA7D2002F07EC /* koinonika.json in Resources */,
 				665A5EE92FF96004002F07EC /* calendar.json in Resources */,
-				665A5EF52FFA6003002F07EC /* sunday-gospels.json in Resources */,
 				665A5EF72FFA6004002F07EC /* eothina-gospels.json in Resources */,
 				665A5EF92FFA6005002F07EC /* fixed-feast-overrides.json in Resources */,
 				665A5EFB2FFA6006002F07EC /* chrysostom.el.json in Resources */,
@@ -569,18 +692,54 @@
 				C0DE0E010000000000000002 /* pateric-stories.json in Resources */,
 				C0DEFA120000000000000203 /* saint-sayings.json in Resources */,
 				C0DE0E020000000000000002 /* saint-quizzes.json in Resources */,
+				CC0DE0F90000000000000002 /* PrivacyInfo.xcprivacy in Resources */,
+				C05ED00D0000000000000011 /* Localizable.strings in Resources */,
+				C05ED00D0000000000000021 /* InfoPlist.strings in Resources */,
+				CC0DE0F90000000000000004 /* PrivacyPolicy.md in Resources */,
+				CC0DE0F90000000000000006 /* Support.md in Resources */,
 				C0DEDE150000000000000204 /* deiseis_kosmou.json in Resources */,
 				C0DEAA110000000000000002 /* homily-archive.json in Resources */,
+				C0DEAA120000000000000002 /* athos-audio.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		C05ED00D0000000000000090 /* Package Greek catalogues */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/Scripts/package-greek-catalogues.py",
+				"$(SRCROOT)/Klimax/prayers.json",
+				"$(SRCROOT)/Klimax/saints.json",
+				"$(SRCROOT)/Klimax/scripture.json",
+				"$(SRCROOT)/Klimax/LiturgicalData/sunday-gospels.json",
+			);
+			name = "Package Greek catalogues";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/prayers.json",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/saints.json",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/scripture.json",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/sunday-gospels.json",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/usr/bin/python3 -I -B \"$SCRIPT_INPUT_FILE_0\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		665A5EFD300544F0002F07EC /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C05ED00D0000000000000031 /* AppLanguage.swift in Sources */,
+				C05EFA570000000000000003 /* FastingLevel+UI.swift in Sources */,
+				C05EFA570000000000000002 /* FastingCalendar.swift in Sources */,
+				C05EFA570000000000000001 /* Paschalion.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -599,10 +758,13 @@
 				C0DEA8000000000000000002 /* AthosAudioSpeakers.swift in Sources */,
 				665A5EBC2FF3FBB7002F07EC /* LadderView.swift in Sources */,
 				BB0000000000000000000011 /* ChapterReadingView.swift in Sources */,
+				BC0DE0000000000000000011 /* ScriptureStudyView.swift in Sources */,
 				BB0000000000000000000012 /* ContentModels.swift in Sources */,
 				C0DE00000000000000000101 /* CharacterModels.swift in Sources */,
 				C0DE00000000000000000103 /* CharacterCatalog.swift in Sources */,
 				665A5F2630054D12002F07EC /* NotificationManager.swift in Sources */,
+				ECA001231C135100C5603011 /* NotificationSettingsView.swift in Sources */,
+				ECA001231C135100C5603013 /* WidgetReorder.swift in Sources */,
 				66D0A2B230265E1400FE8D24 /* AthosDesignKit.swift in Sources */,
 				C0DE00000000000000000105 /* CharacterProgressStore.swift in Sources */,
 				C0DE00000000000000000107 /* CharacterAnimation.swift in Sources */,
@@ -622,14 +784,28 @@
 				665A5ED72FF7C5E7002F07EC /* ChurchSearchService.swift in Sources */,
 				665A5F2B300553DF002F07EC /* WeeklyRecapView.swift in Sources */,
 				665A5F2D3008C001002F07EC /* ProgressionStore.swift in Sources */,
+				BAC926D0D9C549409A133B2B /* GoalDetailsView.swift in Sources */,
 				665A5EF52FFD31FC002F07EC /* LogosDidaches.swift in Sources */,
 				66D0A2A7301B71D900FE8D24 /* MediaProgress.swift in Sources */,
 				665A5F443007ED97002F07EC /* HomilyMiniPlayer.swift in Sources */,
 				BB0000000000000000000015 /* LessonView.swift in Sources */,
 				C0DE0000000000000000010B /* ProfileView.swift in Sources */,
+				C011EC710000000000000004 /* PersonalCollectionView.swift in Sources */,
+				C011EC710000000000000002 /* PersonalCollectionStore.swift in Sources */,
 				C0DE0000000000000000010D /* NotebookLibrary.swift in Sources */,
 				C0DE0000000000000000010F /* VirtualIconostasis.swift in Sources */,
 				BB0000000000000000000016 /* RootView.swift in Sources */,
+				C05ED00D0000000000000001 /* AppLanguage.swift in Sources */,
+				BC0DE0000000000000000017 /* WelcomeView.swift in Sources */,
+				BF1700000000000000000008 /* GuideIconostasis.swift in Sources */,
+				BF1700000000000000000007 /* GuideProfile.swift in Sources */,
+				BF1700000000000000000006 /* GuidePrayer.swift in Sources */,
+				BF1700000000000000000005 /* GuideReadings.swift in Sources */,
+				BF1700000000000000000004 /* GuideSaint.swift in Sources */,
+				BF1700000000000000000003 /* GuideScripture.swift in Sources */,
+				BF1700000000000000000002 /* GuideAthos.swift in Sources */,
+				BF1700000000000000000001 /* GuideGoal.swift in Sources */,
+				BF1700000000000000000000 /* ApplicationGuide.swift in Sources */,
 				BB0000000000000000000017 /* SaintTeachingsView.swift in Sources */,
 				BB0000000000000000000018 /* SaintsMenuView.swift in Sources */,
 				665A5EF72FFD97FC002F07EC /* KlimaxShortStories.swift in Sources */,
@@ -650,6 +826,8 @@
 				665A5EE72FF96003002F07EC /* OrthodoxFeastCalendarView.swift in Sources */,
 				665A5EF12FFA6001002F07EC /* LiturgicalServices.swift in Sources */,
 				665A5EF32FFA6002002F07EC /* LiturgicalServiceView.swift in Sources */,
+				C05ED00D0000000000000070 /* EnglishServiceBook.swift in Sources */,
+				BF4F737209B44465AB645111 /* LiturgicalNotation.swift in Sources */,
 				665A5EE72FFA7136002F07EC /* TodayFastingCard.swift in Sources */,
 				BB0000000000000000000020 /* ScriptureModels.swift in Sources */,
 				BB0000000000000000000021 /* ScriptureStore.swift in Sources */,
@@ -657,6 +835,8 @@
 				BB0000000000000000000022 /* Theme.swift in Sources */,
 				BB0000000000000000000023 /* TodayView.swift in Sources */,
 				C0DECA7E0000000000000001 /* PlannerCategories.swift in Sources */,
+				C0DECA7E0000000000000002 /* PlannerPrayerShortcuts.swift in Sources */,
+				C0DECA7E0000000000000003 /* PlannerReadingShortcut.swift in Sources */,
 				BB0000000000000000000024 /* VirtueLibraryView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -705,7 +885,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_ENTITLEMENTS = WidgetsExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 13;
 				DEVELOPMENT_TEAM = HM45Z78F82;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -716,16 +896,16 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Widgets/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Widgets;
+				INFOPLIST_KEY_CFBundleDisplayName = "Orthodox+";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.petroskallinicou.Klimax.Widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -736,7 +916,7 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -773,7 +953,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_ENTITLEMENTS = WidgetsExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 13;
 				DEVELOPMENT_TEAM = HM45Z78F82;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -784,16 +964,16 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Widgets/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Widgets;
+				INFOPLIST_KEY_CFBundleDisplayName = "Orthodox+";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.petroskallinicou.Klimax.Widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -803,7 +983,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -832,7 +1012,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG GREEK_ONLY";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
@@ -855,6 +1035,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = GREEK_ONLY;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				VALIDATE_PRODUCT = YES;
@@ -868,12 +1049,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Klimax/Klimax.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 13;
 				DEVELOPMENT_TEAM = HM45Z78F82;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Klimax/Info.plist;
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Χρειαζόμαστε την τοποθεσία σου για να σου δείξουμε τους κοντινούς Ορθόδοξους ναούς και μοναστήρια!";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -883,12 +1063,12 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.petroskallinicou.Klimax;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -899,12 +1079,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Klimax/Klimax.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 13;
 				DEVELOPMENT_TEAM = HM45Z78F82;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Klimax/Info.plist;
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Χρειαζόμαστε την τοποθεσία σου για να σου δείξουμε τους κοντινούς Ορθόδοξους ναούς και μοναστήρια!";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -914,12 +1093,12 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.petroskallinicou.Klimax;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};

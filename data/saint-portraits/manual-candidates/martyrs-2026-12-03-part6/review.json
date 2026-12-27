@@ -1,0 +1,161 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/ioannis-theologos.imageset/ioannis-theologos.png",
+  "visualReview": "Compared each individual portrait with its named reference, including the pose, clothing, objects and framing. Single-saint entries use a waist-up composition. Each face was inspected in a separate facial close-up for forehead rings, raised brow arcs and discontinuous skin tones.",
+  "entries": [
+    {
+      "id": "eytychisieromartyras",
+      "art": "saint-eytychisieromartyras",
+      "referenceNote": "Three-quarter gaze toward viewer right, brown and gray beard, red and gold episcopal vestment, white cross-marked omophorion and closed Gospel.",
+      "source": "https://www.oca.org/saints/lives/2026/08/24/102383-hieromartyr-eutyches-disciple-of-saint-john-the-theologian",
+      "prompt": "Paint a new 3:4 (portrait) individual waist-up Orthodox icon of Eutyches of Sebaste. Use the FIRST reference for this saint's exact traditional appearance, age, hairstyle, gaze, posture, gesture, clothing and objects. Three-quarter gaze toward viewer right, brown and gray beard, red and gold episcopal vestment, white cross-marked omophorion and closed Gospel. The SECOND reference is only the collection style, warm tempera on softly textured antique gold, gently modeled natural faces. Make the forehead smooth continuous skin with subtle natural light, no circular marks, parallel bright ridges, extra brows or spots of mismatched color. Restrained fine natural eyebrows. Do not reproduce cracks, damage, inscriptions, banners, frames or lettering. Thin complete circular halo behind head; fully visible top of halo. Robes continue through the lower edge. Do not add objects from the style reference. Keep the saint recognizable and the hands anatomically coherent.",
+      "imagePath": "Klimax/Assets.xcassets/saint-eytychisieromartyras.imageset/saint-eytychisieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part6-eytychisieromartyras.jpg",
+      "referenceSHA256": "9f69298a5b14b024abe2b13ac9f8a4b62dfdec507a89ed57d6173e0cfeb1421b",
+      "identityImageURL": "https://images.oca.org/icons/lg/august/0824.eutychius.jpg"
+    },
+    {
+      "id": "anthimosieromartyras",
+      "art": "saint-anthimosieromartyras",
+      "referenceNote": "Short neatly arranged gray hair, divided tapering silver beard, orange-red vestments, white omophorion with broad black crosses, hands supporting the closed Gospel.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/03SeptEng.pdf#page=1",
+      "prompt": "Paint a new 3:4 (portrait) individual waist-up Orthodox icon of Anthimos of Nicomedia. Use the FIRST reference for this saint's exact traditional appearance, age, hairstyle, gaze, posture, gesture, clothing and objects. Short neatly arranged gray hair, divided tapering silver beard, orange-red vestments, white omophorion with broad black crosses, hands supporting the closed Gospel. The SECOND reference is only the collection style, warm tempera on softly textured antique gold, gently modeled natural faces. Make the forehead smooth continuous skin with subtle natural light, no circular marks, parallel bright ridges, extra brows or spots of mismatched color. Restrained fine natural eyebrows. Do not reproduce cracks, damage, inscriptions, banners, frames or lettering. Thin complete circular halo behind head; fully visible top of halo. Robes continue through the lower edge. Do not add objects from the style reference. Keep the saint recognizable and the hands anatomically coherent.",
+      "imagePath": "Klimax/Assets.xcassets/saint-anthimosieromartyras.imageset/saint-anthimosieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part6-anthimosieromartyras.jpg",
+      "referenceSHA256": "68a433536c0e9425829cf8f3f2e3e21c5c5d26223ba0a6f397d17bc1939daf8a",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/03SeptEng.pdf"
+    },
+    {
+      "id": "koyrnoytosieromartyras",
+      "art": "saint-koyrnoytosieromartyras",
+      "referenceNote": "Short dark grizzled hair and beard, steady direct gaze, pale salmon episcopal vestments and large black crosses, right hand blessing, dark closed Gospel with gold cross.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/12SeptEng.pdf#page=1",
+      "prompt": "Paint a new 3:4 (portrait) individual waist-up Orthodox icon of Cornutus of Iconium. Use the FIRST reference for this saint's exact traditional appearance, age, hairstyle, gaze, posture, gesture, clothing and objects. Short dark grizzled hair and beard, steady direct gaze, pale salmon episcopal vestments and large black crosses, right hand blessing, dark closed Gospel with gold cross. The SECOND reference is only the collection style, warm tempera on softly textured antique gold, gently modeled natural faces. Make the forehead smooth continuous skin with subtle natural light, no circular marks, parallel bright ridges, extra brows or spots of mismatched color. Restrained fine natural eyebrows. Do not reproduce cracks, damage, inscriptions, banners, frames or lettering. Thin complete circular halo behind head; fully visible top of halo. Robes continue through the lower edge. Do not add objects from the style reference. Keep the saint recognizable and the hands anatomically coherent.",
+      "imagePath": "Klimax/Assets.xcassets/saint-koyrnoytosieromartyras.imageset/saint-koyrnoytosieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part6-koyrnoytosieromartyras.jpg",
+      "referenceSHA256": "335ecf669420d9845b52e1a97baf1fa392d101a159f690d1d6b838975ef88937",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/12SeptEng.pdf"
+    },
+    {
+      "id": "nikitasgotthos",
+      "art": "saint-nikitasgotthos",
+      "referenceNote": "Dark center-parted shoulder-length hair, short beard, cool blue tunic, red clasped mantle, individual pose with the decorated sword and its sheath across his body as pictured.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/15SeptEng.pdf#page=1",
+      "prompt": "Paint a new 3:4 (portrait) individual waist-up Orthodox icon of Nicetas the Goth. Use the FIRST reference for this saint's exact traditional appearance, age, hairstyle, gaze, posture, gesture, clothing and objects. Dark center-parted shoulder-length hair, short beard, cool blue tunic, red clasped mantle, individual pose with the decorated sword and its sheath across his body as pictured. The SECOND reference is only the collection style, warm tempera on softly textured antique gold, gently modeled natural faces. Make the forehead smooth continuous skin with subtle natural light, no circular marks, parallel bright ridges, extra brows or spots of mismatched color. Restrained fine natural eyebrows. Do not reproduce cracks, damage, inscriptions, banners, frames or lettering. Thin complete circular halo behind head; fully visible top of halo. Robes continue through the lower edge. Do not add objects from the style reference. Keep the saint recognizable and the hands anatomically coherent.",
+      "imagePath": "Klimax/Assets.xcassets/saint-nikitasgotthos.imageset/saint-nikitasgotthos.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part6-nikitasgotthos.jpg",
+      "referenceSHA256": "2d790517337b7dc4b3341ee1f6dd73f83a00b77be9f9aa86c17712042efa76a3",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/15SeptEng.pdf"
+    },
+    {
+      "id": "ilarionneos_3",
+      "art": "saint-ilarionneos_3",
+      "referenceNote": "Youthful Cretan new martyr, short reddish-brown hair and beard under a dark blue headband, red over dark blue cloak, ornamented vest and broad woven sash; slim dark cross raised, opposite palm out.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/20SeptEng.pdf#page=2",
+      "prompt": "Paint a new 3:4 (portrait) individual waist-up Orthodox icon of Hilarion of Crete. Use the FIRST reference for this saint's exact traditional appearance, age, hairstyle, gaze, posture, gesture, clothing and objects. Youthful Cretan new martyr, short reddish-brown hair and beard under a dark blue headband, red over dark blue cloak, ornamented vest and broad woven sash; slim dark cross raised, opposite palm out. The SECOND reference is only the collection style, warm tempera on softly textured antique gold, gently modeled natural faces. Make the forehead smooth continuous skin with subtle natural light, no circular marks, parallel bright ridges, extra brows or spots of mismatched color. Restrained fine natural eyebrows. Do not reproduce cracks, damage, inscriptions, banners, frames or lettering. Thin complete circular halo behind head; fully visible top of halo. Robes continue through the lower edge. Do not add objects from the style reference. Keep the saint recognizable and the hands anatomically coherent.",
+      "imagePath": "Klimax/Assets.xcassets/saint-ilarionneos_3.imageset/saint-ilarionneos_3.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part6-ilarionneos_3.jpg",
+      "referenceSHA256": "f5a13fde5a2152c99d3896cb8a53a1447c3f8a6e622d69fe9ed1632eac573765",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/20SeptEng.pdf"
+    },
+    {
+      "id": "fokasieromartyras",
+      "art": "saint-fokasieromartyras",
+      "referenceNote": "Bishop under a patterned russet and gold mitre, long gray split beard, sage green vestments and white stole with black crosses, right hand raised blessing and left arm holding closed Gospel.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/22SeptEng.pdf#page=1",
+      "prompt": "Paint a new 3:4 (portrait) individual waist-up Orthodox icon of Phocas of Sinope. Use the FIRST reference for this saint's exact traditional appearance, age, hairstyle, gaze, posture, gesture, clothing and objects. Bishop under a patterned russet and gold mitre, long gray split beard, sage green vestments and white stole with black crosses, right hand raised blessing and left arm holding closed Gospel. The SECOND reference is only the collection style, warm tempera on softly textured antique gold, gently modeled natural faces. Make the forehead smooth continuous skin with subtle natural light, no circular marks, parallel bright ridges, extra brows or spots of mismatched color. Restrained fine natural eyebrows. Do not reproduce cracks, damage, inscriptions, banners, frames or lettering. Thin complete circular halo behind head; fully visible top of halo. Robes continue through the lower edge. Do not add objects from the style reference. Keep the saint recognizable and the hands anatomically coherent.",
+      "imagePath": "Klimax/Assets.xcassets/saint-fokasieromartyras.imageset/saint-fokasieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part6-fokasieromartyras.jpg",
+      "referenceSHA256": "c11d7324b1994442d91d9cf67506f3cccf2e832da1bab525a65d67a23d4db64d",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/22SeptEng.pdf"
+    },
+    {
+      "id": "grigoriosieromartyras",
+      "art": "saint-grigoriosieromartyras",
+      "referenceNote": "White hair parted in center with its rounded form, the long wavy divided white beard, light green liturgical vestment with black crosses as in the named bust. Extend folds naturally below the reference; hands can stay within the vestment.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/30SeptEng.pdf#page=1",
+      "prompt": "Paint a new 3:4 (portrait) individual waist-up Orthodox icon of Gregory of Armenia. Use the FIRST reference for this saint's exact traditional appearance, age, hairstyle, gaze, posture, gesture, clothing and objects. White hair parted in center with its rounded form, the long wavy divided white beard, light green liturgical vestment with black crosses as in the named bust. Extend folds naturally below the reference; hands can stay within the vestment. The SECOND reference is only the collection style, warm tempera on softly textured antique gold, gently modeled natural faces. Make the forehead smooth continuous skin with subtle natural light, no circular marks, parallel bright ridges, extra brows or spots of mismatched color. Restrained fine natural eyebrows. Do not reproduce cracks, damage, inscriptions, banners, frames or lettering. Thin complete circular halo behind head; fully visible top of halo. Robes continue through the lower edge. Do not add objects from the style reference. Keep the saint recognizable and the hands anatomically coherent.",
+      "imagePath": "Klimax/Assets.xcassets/saint-grigoriosieromartyras.imageset/saint-grigoriosieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part6-grigoriosieromartyras.jpg2000",
+      "referenceSHA256": "088ba7009abde9ee0c196018cd3680a736f7769c980c5d2f2cd8189366f0d95e",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/30SeptEng.pdf"
+    },
+    {
+      "id": "ermogenisieromartyras",
+      "art": "saint-ermogenisieromartyras",
+      "referenceNote": "Dark combed short hair and long forked brown beard, deep green mantle, white omophorion with black crosses. Closed red Gospel rests diagonally across both hands as in the individual portrait.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/05OctEng.pdf#page=1",
+      "prompt": "Paint a new 3:4 (portrait) individual waist-up Orthodox icon of Hermogenes of Samos. Use the FIRST reference for this saint's exact traditional appearance, age, hairstyle, gaze, posture, gesture, clothing and objects. Dark combed short hair and long forked brown beard, deep green mantle, white omophorion with black crosses. Closed red Gospel rests diagonally across both hands as in the individual portrait. The SECOND reference is only the collection style, warm tempera on softly textured antique gold, gently modeled natural faces. Make the forehead smooth continuous skin with subtle natural light, no circular marks, parallel bright ridges, extra brows or spots of mismatched color. Restrained fine natural eyebrows. Do not reproduce cracks, damage, inscriptions, banners, frames or lettering. Thin complete circular halo behind head; fully visible top of halo. Robes continue through the lower edge. Do not add objects from the style reference. Keep the saint recognizable and the hands anatomically coherent.",
+      "imagePath": "Klimax/Assets.xcassets/saint-ermogenisieromartyras.imageset/saint-ermogenisieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part6-ermogenisieromartyras.jpg",
+      "referenceSHA256": "fc93931fe44e26215a8c2c71e86c128146b5b591bbdeede352914111c333581d",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/05OctEng.pdf"
+    },
+    {
+      "id": "veniamindiakonos",
+      "art": "saint-veniamindiakonos",
+      "referenceNote": "Young clean-shaven deacon with short light brown curls, pale sticharion, ornate dark-green and gold upper garment and central hand holding slender cross. Preserve his distinctive stance, restore the worn painted features gently.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/13OctEng.pdf#page=2",
+      "prompt": "Paint a new 3:4 (portrait) individual waist-up Orthodox icon of Benjamin of Persia. Use the FIRST reference for this saint's exact traditional appearance, age, hairstyle, gaze, posture, gesture, clothing and objects. Young clean-shaven deacon with short light brown curls, pale sticharion, ornate dark-green and gold upper garment and central hand holding slender cross. Preserve his distinctive stance, restore the worn painted features gently. The SECOND reference is only the collection style, warm tempera on softly textured antique gold, gently modeled natural faces. Make the forehead smooth continuous skin with subtle natural light, no circular marks, parallel bright ridges, extra brows or spots of mismatched color. Restrained fine natural eyebrows. Do not reproduce cracks, damage, inscriptions, banners, frames or lettering. Thin complete circular halo behind head; fully visible top of halo. Robes continue through the lower edge. Do not add objects from the style reference. Keep the saint recognizable and the hands anatomically coherent.",
+      "imagePath": "Klimax/Assets.xcassets/saint-veniamindiakonos.imageset/saint-veniamindiakonos.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part6-veniamindiakonos.jpg",
+      "referenceSHA256": "d838675e725a42688fd873e0c6a0189115dea0f9345f8ff5201ccfec0ad5f9d5",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/13OctEng.pdf"
+    },
+    {
+      "id": "loykianosieromartyras",
+      "art": "saint-loykianosieromartyras",
+      "referenceNote": "The named historical icon shows the priest bending his head slightly toward viewer right. One arm reaches diagonally upward, palm open, the opposite hand gathers the lifted patterned red vestment. Preserve this distinctive prayer pose and gray beard.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/15OctEng.pdf#page=1",
+      "prompt": "Paint a new 3:4 (portrait) individual waist-up Orthodox icon of Lucian of Antioch. Use the FIRST reference for this saint's exact traditional appearance, age, hairstyle, gaze, posture, gesture, clothing and objects. The named historical icon shows the priest bending his head slightly toward viewer right. One arm reaches diagonally upward, palm open, the opposite hand gathers the lifted patterned red vestment. Preserve this distinctive prayer pose and gray beard. The SECOND reference is only the collection style, warm tempera on softly textured antique gold, gently modeled natural faces. Make the forehead smooth continuous skin with subtle natural light, no circular marks, parallel bright ridges, extra brows or spots of mismatched color. Restrained fine natural eyebrows. Do not reproduce cracks, damage, inscriptions, banners, frames or lettering. Thin complete circular halo behind head; fully visible top of halo. Robes continue through the lower edge. Do not add objects from the style reference. Keep the saint recognizable and the hands anatomically coherent.",
+      "imagePath": "Klimax/Assets.xcassets/saint-loykianosieromartyras.imageset/saint-loykianosieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part6-loykianosieromartyras.jpg2000",
+      "referenceSHA256": "d9338474c7b43f691e0f13c2dd9bb0d16dfb3f1a98e0b84a9e9218b2c02d28d5",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/15OctEng.pdf"
+    },
+    {
+      "id": "andreasosiomartyras",
+      "art": "saint-andreasosiomartyras",
+      "referenceNote": "Venerable monk with swept-back white hair, long straight white beard, brown mantle over pale tunic, large fine cross upright at chest and closed rolled scroll in opposite hand.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/17OctEng.pdf#page=2",
+      "prompt": "Paint a new 3:4 (portrait) individual waist-up Orthodox icon of Andrew of Crete in Krisei. Use the FIRST reference for this saint's exact traditional appearance, age, hairstyle, gaze, posture, gesture, clothing and objects. Venerable monk with swept-back white hair, long straight white beard, brown mantle over pale tunic, large fine cross upright at chest and closed rolled scroll in opposite hand. The SECOND reference is only the collection style, warm tempera on softly textured antique gold, gently modeled natural faces. Make the forehead smooth continuous skin with subtle natural light, no circular marks, parallel bright ridges, extra brows or spots of mismatched color. Restrained fine natural eyebrows. Do not reproduce cracks, damage, inscriptions, banners, frames or lettering. Thin complete circular halo behind head; fully visible top of halo. Robes continue through the lower edge. Do not add objects from the style reference. Keep the saint recognizable and the hands anatomically coherent.",
+      "imagePath": "Klimax/Assets.xcassets/saint-andreasosiomartyras.imageset/saint-andreasosiomartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part6-andreasosiomartyras.jpg",
+      "referenceSHA256": "5c7847e4eeebd2cc69490c4202738f4fd0b2c43d58c596edb1ed9bee9f74669b",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/17OctEng.pdf"
+    },
+    {
+      "id": "artemiosmegalomartyras",
+      "art": "saint-artemiosmegalomartyras",
+      "referenceNote": "Military saint, medium brown parted hair, short neat beard; red garment beneath crossed diagonal blue straps, scale shoulder defenses, upright spear to viewer left and small shield to viewer right.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/20OctEng.pdf#page=1",
+      "prompt": "Paint a new 3:4 (portrait) individual waist-up Orthodox icon of Artemios the Great Martyr. Use the FIRST reference for this saint's exact traditional appearance, age, hairstyle, gaze, posture, gesture, clothing and objects. Military saint, medium brown parted hair, short neat beard; red garment beneath crossed diagonal blue straps, scale shoulder defenses, upright spear to viewer left and small shield to viewer right. The SECOND reference is only the collection style, warm tempera on softly textured antique gold, gently modeled natural faces. Make the forehead smooth continuous skin with subtle natural light, no circular marks, parallel bright ridges, extra brows or spots of mismatched color. Restrained fine natural eyebrows. Do not reproduce cracks, damage, inscriptions, banners, frames or lettering. Thin complete circular halo behind head; fully visible top of halo. Robes continue through the lower edge. Do not add objects from the style reference. Keep the saint recognizable and the hands anatomically coherent.",
+      "imagePath": "Klimax/Assets.xcassets/saint-artemiosmegalomartyras.imageset/saint-artemiosmegalomartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part6-artemiosmegalomartyras.jpg2000",
+      "referenceSHA256": "59689c36e512c3e8cc122fb8c53ac4bbbb48112770ee1e60e3ae295d35ad700c",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/20OctEng.pdf"
+    },
+    {
+      "id": "markianosmartyrios",
+      "art": "saint-markianosmartyrios",
+      "referenceNote": "Two distinct notaries: Marcian, bearded in green, on viewer left; Martyrios, youthful and clean-shaven in red over teal, on viewer right. Hand crosses and period garments as in the paired reference.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/25OctEng.pdf#page=1",
+      "prompt": "Paint ONE cohesive classical Orthodox icon showing both saints Marcian and Martyrios the notaries, in a shared gold field. The paired first reference determines their identities: Two distinct notaries: Marcian, bearded in green, on viewer left; Martyrios, youthful and clean-shaven in red over teal, on viewer right. Hand crosses and period garments as in the paired reference. Show the pair standing full length together, heads and halos individually visible, entire feet visible below robes with a small gold ground, shoulder to shoulder naturally. No internal frames or divisions between them. Individual calm natural features and smooth forehead coloring with no doubled eyebrows, bright circular patches or etched lines. No lettering or written labels. Second reference only determines the warm early Apostles tempera style. Vertical 3:4 card.",
+      "imagePath": "Klimax/Assets.xcassets/saint-markianosmartyrios.imageset/saint-markianosmartyrios.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part6-markianosmartyrios.jpg",
+      "referenceSHA256": "091a5878edd94efac9866d35309643c40c7d48c4b94439868b8540ca0a81a449",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/25OctEng.pdf"
+    },
+    {
+      "id": "eleniparthenomartys",
+      "art": "saint-eleniparthenomartys",
+      "referenceNote": "White veil framing the dark braids, straight frontal face, bright red jacket, pale green sash, large cross in her right hand, left palm upright.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/01NovEng.pdf#page=2",
+      "prompt": "Paint a new 3:4 (portrait) individual waist-up Orthodox icon of Helen of Sinope. Use the FIRST reference for this saint's exact traditional appearance, age, hairstyle, gaze, posture, gesture, clothing and objects. White veil framing the dark braids, straight frontal face, bright red jacket, pale green sash, large cross in her right hand, left palm upright. The SECOND reference is only the collection style, warm tempera on softly textured antique gold, gently modeled natural faces. Make the forehead smooth continuous skin with subtle natural light, no circular marks, parallel bright ridges, extra brows or spots of mismatched color. Restrained fine natural eyebrows. Do not reproduce cracks, damage, inscriptions, banners, frames or lettering. Thin complete circular halo behind head; fully visible top of halo. Robes continue through the lower edge. Do not add objects from the style reference. Keep the saint recognizable and the hands anatomically coherent.",
+      "imagePath": "Klimax/Assets.xcassets/saint-eleniparthenomartys.imageset/saint-eleniparthenomartys.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part6-eleniparthenomartys.jpg",
+      "referenceSHA256": "aa4755e25ea40276640f17dc3ced2c917ca845f057fe095c4565982a9a8a7027",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/01NovEng.pdf"
+    }
+  ]
+}

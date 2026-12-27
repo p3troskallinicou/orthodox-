@@ -11,6 +11,7 @@
 //
 
 import SwiftUI
+import AVFoundation
 // MARK: - Βοηθητικοὶ τύποι
 
 enum HomilySleep: Equatable {
@@ -32,54 +33,77 @@ struct HomilyChapter: Identifiable {
 //  Στὶς παλιότερες ἐκδόσεις τυλίγεται μόνη της σὲ γυαλί (glassWrapped).
 
 struct HomilyMiniBar: View {
+    @Environment(\.locale) private var locale
     @ObservedObject private var player = HomilyPlayer.shared
+    // Resolve against the page, outside the native glass accessory's vibrancy.
+    let appearance: ColorScheme
     var glassWrapped: Bool = false
+
+    private var ink: Color { appearance == .dark ? .white : Color(red: 0.12, green: 0.11, blue: 0.09) }
 
     var body: some View {
         if let h = player.current {
-            let row = HStack(spacing: 10) {
-                AthosPodcastCover(title: player.contextTitle, showsTitle: false, fades: false)
-                .frame(width: 38, height: 38)
-                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+            let row = HStack(spacing: 0) {
+                Button { player.fullScreenHomily = h } label: {
+                    HStack(spacing: 8) {
+                        AthosPodcastCover(title: h.subject, showsTitle: false, fades: false)
+                            .frame(width: 38, height: 38)
+                            .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
 
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(h.title)
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(AthosPalette.ink)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(h.title)
+                                .font(.system(size: 14, weight: .semibold))
+                                .foregroundStyle(ink)
+                            Text(player.playbackFailed ? locale.orthodox("Η αναπαραγωγή απέτυχε") : (h.speakerByline ?? player.contextTitle.interfaceGreek))
+                                .font(.system(size: 11))
+                                .foregroundStyle(ink.opacity(0.65))
+                        }
                         .lineLimit(1)
-                    Text(player.contextTitle.interfaceGreek)
-                        .font(.system(size: 11))
-                        .foregroundStyle(AthosAudioPalette.secondary)
-                        .lineLimit(1)
-                }
-
-                Spacer(minLength: 6)
-
-                Button { player.toggle() } label: {
-                    Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
-                        .font(.system(size: 16))
-                        .foregroundStyle(AthosPalette.ink)
-                        .frame(width: 34, height: 34)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(player.isPlaying ? "Παύση" : "Αναπαραγωγή")
+                .accessibilityHint("Άνοιγμα πλήρους οθόνης αναπαραγωγής")
+                .contextMenu {
+                    Button("Διακοπή αναπαραγωγής", systemImage: "stop.fill") { player.stop() }
+                }
+
+                Button { player.toggle() } label: {
+                    Image(systemName: player.playbackSymbol)
+                        .font(.system(size: 16))
+                        .foregroundStyle(ink)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(player.playbackLabel)
 
                 Button { player.skip(30) } label: {
                     Image(systemName: "goforward.30")
                         .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(AthosAudioPalette.secondary)
-                        .frame(width: 32, height: 32)
+                        .foregroundStyle(ink.opacity(0.65))
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Μπροστά 30 δευτερόλεπτα")
+                .disabled(player.playbackFailed)
+
+                Button { player.stop() } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(ink.opacity(0.75))
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Διακοπή και κλείσιμο αναπαραγωγής")
+                .accessibilityIdentifier("athos.audio.mini.close")
             }
-            .padding(.horizontal, 12)
+            .padding(.leading, 12)
+            .padding(.trailing, 4)
             .frame(maxWidth: .infinity, minHeight: 52)
-            // The native tab accessory (or the fallback below) supplies the glass.
-            // An opaque fill here would hide its translucency.
-            .contentShape(Rectangle())
-            .onTapGesture { player.fullScreenHomily = h }
-            .contextMenu { Button("Διακοπή αναπαραγωγής", systemImage: "stop.fill") { player.stop() } }
 
             if glassWrapped {
                 row
@@ -124,12 +148,26 @@ struct QueueSheet: View {
                         Text("Η ουρά είναι άδεια.").foregroundStyle(Paper.inkMute)
                     } else {
                         ForEach(player.queue) { h in
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(h.title).foregroundStyle(Paper.ink).lineLimit(1)
-                                if let d = h.durationSeconds {
-                                    Text(timeLabel(Double(d))).font(.caption).foregroundStyle(Paper.inkMute)
-                                }
+                            Button {
+                                player.playQueued(h)
+                                dismiss()
+                            } label: {
+                                HStack(spacing: 10) {
+                                    AthosSpeakerPortraits(episode: h, size: 34)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(h.title).foregroundStyle(Paper.ink).lineLimit(2)
+                                        if let byline = h.speakerByline {
+                                            Text(byline).font(.caption).foregroundStyle(Paper.inkMute).lineLimit(2)
+                                        }
+                                    }
+                                    Spacer(minLength: 0)
+                                    if let d = h.durationSeconds {
+                                        Text(timeLabel(Double(d))).font(.caption).foregroundStyle(Paper.inkMute)
+                                    }
+                                }.frame(minHeight: 44).contentShape(Rectangle())
                             }
+                            .buttonStyle(.plain)
+                            .accessibilityHint("Αναπαραγωγή τώρα")
                         }
                         .onMove { player.moveInQueue(from: $0, to: $1) }
                         .onDelete { idx in idx.map { player.queue[$0] }.forEach { player.removeFromQueue($0) } }
@@ -166,26 +204,44 @@ struct HomilyDownloadButton: View {
     var muted: Color = Paper.inkMute
     @ObservedObject private var downloads = HomilyDownloads.shared
 
+    @State private var confirmRemoval = false
+    @State private var message: String?
+
     var body: some View {
         let state = downloads.state(id: homily.id, remote: homily.audioURL)
         Button {
             switch state {
-            case .none: if let u = homily.audioURL { downloads.download(id: homily.id, remote: u) }
-            case .downloaded: downloads.remove(id: homily.id, remote: homily.audioURL)
+            case .none: downloads.download(homily)
+            case .downloaded: confirmRemoval = true
             case .downloading: break
             }
         } label: {
-            if compact {
-                icon(for: state)
-            } else {
-                VStack(spacing: 3) {
+            Group {
+                if compact {
                     icon(for: state)
-                    Text(label(for: state)).font(.system(size: 11))
+                } else {
+                    VStack(spacing: 3) {
+                        icon(for: state)
+                        Text(LocalizedStringKey(label(for: state))).font(.system(size: 11))
+                    }
+                    .foregroundStyle(state == .downloaded ? tint : muted)
                 }
-                .foregroundStyle(state == .downloaded ? tint : muted)
             }
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(LocalizedStringKey(state == .downloaded ? "Διαγραφή λήψης" : label(for: state)))
+        .confirmationDialog("Διαγραφή λήψης;", isPresented: $confirmRemoval) {
+            Button("Διαγραφή λήψης", role: .destructive) {
+                downloads.remove(id: homily.id, remote: homily.audioURL)
+            }
+            Button("Ακύρωση", role: .cancel) {}
+        } message: { Text(homily.title) }
+        .onChange(of: downloads.failures[homily.id]) { _, error in message = error }
+        .alert("Athos Audio", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
+            Button("Εντάξει", role: .cancel) {}
+        } message: { Text(LocalizedStringKey(message ?? "")) }
     }
 
     @ViewBuilder private func icon(for s: HomilyDownloadState) -> some View {
@@ -213,7 +269,7 @@ struct HomilyDownloadButton: View {
         switch s {
         case .none: return "Λήψη"
         case .downloading: return "Λήψη…"
-        case .downloaded: return "Κατεβασμένο"
+        case .downloaded: return "Στις λήψεις"
         }
     }
 }
@@ -222,86 +278,140 @@ struct HomilyDownloadButton: View {
 final class HomilyDownloads: ObservableObject {
     static let shared = HomilyDownloads()
 
-    @Published private var states: [String: HomilyDownloadState] = [:]
+    @Published private var active = Set<String>()
+    @Published private(set) var savedFiles: [String: URL] = [:]
+    @Published private(set) var failures: [String: String] = [:]
+    private let folder: URL
+    // Keep the title, album and credits available if a recording disappears
+    // from the feed. File URLs are always resolved in the current app container.
+    private var metadata: [String: Homily] = [:]
+    private var indexURL: URL { folder.appendingPathComponent("episodes-v1.json") }
 
-    private init() {}
-
-    private var folder: URL {
+    init(directory: URL? = nil) {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        let dir = base.appendingPathComponent("KlimaxHomilies", isDirectory: true)
-        if !FileManager.default.fileExists(atPath: dir.path) {
-            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        var dir = directory ?? base.appendingPathComponent("KlimaxHomilies", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        var attributes = URLResourceValues()
+        attributes.isExcludedFromBackup = true
+        try? dir.setResourceValues(attributes)
+        folder = dir
+        let files = (try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: [.fileSizeKey],
+                                                                  options: .skipsHiddenFiles)) ?? []
+        for url in files where Self.extensions.contains(url.pathExtension.lowercased()) {
+            if (try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0 > 0 {
+                savedFiles[url.deletingPathExtension().lastPathComponent] = url
+            }
         }
-        return dir
+        if !savedFiles.isEmpty, let data = try? Data(contentsOf: indexURL),
+           let entries = try? JSONDecoder().decode([String: Homily].self, from: data) {
+            metadata = entries.filter { savedFiles[$0.key] != nil && $0.key == Self.key($0.value.id) }
+        }
     }
 
-    private func safe(_ id: String) -> String {
+    nonisolated private static let extensions: Set<String> = ["mp3", "m4a", "mp4", "aac", "wav", "caf"]
+    nonisolated static func key(_ id: String) -> String {
         id.replacingOccurrences(of: "[^A-Za-z0-9]", with: "_", options: .regularExpression)
     }
 
-    private func fileName(id: String, remote: URL?) -> String {
-        let ext = (remote?.pathExtension.isEmpty == false) ? remote!.pathExtension : "m4a"
-        return "\(safe(id)).\(ext)"
+    func isSaved(_ episode: Homily) -> Bool { savedFiles[Self.key(episode.id)] != nil }
+
+    func downloadedEpisodes(in catalogue: [Homily]) -> [Homily] {
+        guard !savedFiles.isEmpty else { return [] }
+        // Prefer current catalogue metadata. Earlier downloads without an
+        // index are still matched by the same stable on-disk key.
+        var records = metadata
+        for item in catalogue where !item.isVideo {
+            let key = Self.key(item.id)
+            if savedFiles[key] != nil { records[key] = item }
+        }
+        return records.compactMap { key, item -> Homily? in
+            guard !item.isVideo, let url = savedFiles[key] else { return nil }
+            var local = item
+            local.audioUrl = url.absoluteString
+            return local
+        }.sorted {
+            ($0.subject, $0.episodeNumber ?? 9999, $0.title, $0.id)
+                < ($1.subject, $1.episodeNumber ?? 9999, $1.title, $1.id)
+        }
     }
 
     func localURL(id: String, remote: URL?) -> URL? {
-        let u = folder.appendingPathComponent(fileName(id: id, remote: remote))
-        return FileManager.default.fileExists(atPath: u.path) ? u : nil
+        savedFiles[Self.key(id)]
     }
 
     func state(id: String, remote: URL?) -> HomilyDownloadState {
         if localURL(id: id, remote: remote) != nil { return .downloaded }
-        return states[id] ?? .none
+        return active.contains(id) ? .downloading(0) : .none
     }
 
-    func download(id: String, remote: URL) {
-        guard localURL(id: id, remote: remote) == nil else { return }
-        if case .downloading = (states[id] ?? .none) { return }
-        states[id] = .downloading(0)
-        let dest = folder.appendingPathComponent(fileName(id: id, remote: remote))
-        #if DEBUG
-        print("KlimaxAudio download start \(id) <- \(remote.absoluteString)")
-        #endif
-
+    func download(_ episode: Homily) {
+        guard !episode.isVideo, let remote = episode.audioURL else { return }
+        let id = episode.id
+        let key = Self.key(id)
+        guard !key.isEmpty, savedFiles[key] == nil, active.insert(id).inserted else { return }
+        failures[id] = nil
+        let ext = remote.pathExtension.lowercased()
+        let destination = folder.appendingPathComponent(key).appendingPathExtension(Self.extensions.contains(ext) ? ext : "m4a")
         Task {
-            var req = URLRequest(url: remote)
-            // Μερικοὶ servers ἀπορρίπτουν αἰτήματα χωρὶς κανονικὸ User-Agent
-            // (ἐνῶ ὁ AVPlayer περνᾶ), γι' αὐτὸ στέλνουμε ἕνα κανονικό.
-            req.setValue(
-                "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
-                forHTTPHeaderField: "User-Agent")
-            req.setValue("*/*", forHTTPHeaderField: "Accept")
+            defer { active.remove(id) }
             do {
-                let (tmp, resp) = try await URLSession.shared.download(for: req)
-                if let http = resp as? HTTPURLResponse {
-                    #if DEBUG
-                    print("KlimaxAudio download HTTP \(http.statusCode) len=\(http.expectedContentLength) \(id)")
-                    #endif
-                    guard (200..<400).contains(http.statusCode) else {
-                        states[id] = HomilyDownloadState.none
-                        return
-                    }
-                }
-                try? FileManager.default.removeItem(at: dest)
-                try FileManager.default.moveItem(at: tmp, to: dest)
-                states[id] = .downloaded
-                #if DEBUG
-                let attrs = try? FileManager.default.attributesOfItem(atPath: dest.path)
-                let size = (attrs?[.size] as? Int) ?? 0
-                print("KlimaxAudio download done \(id) -> \(dest.lastPathComponent) size=\(size) bytes")
-                #endif
+                try await Self.save(remote, to: destination)
+                var record = episode
+                record.audioUrl = nil
+                metadata[key] = record
+                persistMetadata(for: id)
+                savedFiles[key] = destination
             } catch {
-                states[id] = HomilyDownloadState.none
-                #if DEBUG
-                let ns = error as NSError
-                print("KlimaxAudio download failed \(id): [\(ns.domain) \(ns.code)] \(error.localizedDescription)")
-                #endif
+                failures[id] = "Η λήψη απέτυχε. Έλεγξε τη σύνδεση, την πρόσβαση στο αρχείο και τον διαθέσιμο χώρο."
             }
         }
     }
 
+    private func persistMetadata(for id: String) {
+        do {
+            if metadata.isEmpty {
+                if FileManager.default.fileExists(atPath: indexURL.path) {
+                    try FileManager.default.removeItem(at: indexURL)
+                }
+            } else {
+                try JSONEncoder().encode(metadata).write(to: indexURL, options: .atomic)
+            }
+        } catch {
+            failures[id] = "Δεν ήταν δυνατή η ενημέρωση του καταλόγου λήψεων."
+        }
+    }
+
+    nonisolated private static func save(_ source: URL, to destination: URL) async throws {
+        let staging = destination.deletingLastPathComponent()
+            .appendingPathComponent("." + UUID().uuidString).appendingPathExtension(destination.pathExtension)
+        defer { try? FileManager.default.removeItem(at: staging) }
+        if source.isFileURL {
+            try FileManager.default.copyItem(at: source, to: staging)
+        } else {
+            guard source.scheme == "https" else { throw URLError(.unsupportedURL) }
+            let (temp, response) = try await URLSession.shared.download(from: source)
+            guard let http = response as? HTTPURLResponse, http.statusCode == 200,
+                  http.mimeType?.hasPrefix("text/") != true,
+                  http.mimeType != "application/json" else { throw URLError(.badServerResponse) }
+            try FileManager.default.moveItem(at: temp, to: staging)
+        }
+        let asset = AVURLAsset(url: staging)
+        guard try await asset.load(.isPlayable),
+              try await !asset.loadTracks(withMediaType: .audio).isEmpty else { throw URLError(.cannotDecodeContentData) }
+        try FileManager.default.moveItem(at: staging, to: destination)
+    }
+
     func remove(id: String, remote: URL?) {
-        if let u = localURL(id: id, remote: remote) { try? FileManager.default.removeItem(at: u) }
-        states[id] = HomilyDownloadState.none
+        let key = Self.key(id)
+        guard let url = savedFiles[key] else { return }
+        do {
+            if FileManager.default.fileExists(atPath: url.path) { try FileManager.default.removeItem(at: url) }
+            failures[id] = nil
+            if metadata.removeValue(forKey: key) != nil { persistMetadata(for: id) }
+            savedFiles[key] = nil
+            if remote == url { Task { await HomilyStore.shared.rebuild() } }
+        } catch {
+            failures[id] = "Δεν ήταν δυνατή η διαγραφή της λήψης."
+        }
     }
 }

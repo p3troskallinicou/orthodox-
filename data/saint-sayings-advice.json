@@ -1,0 +1,2062 @@
+{
+  "sourceVersion": "2.11",
+  "title": "Λόγια Αγίων – Συμβουλές για την καθημερινή ζωή",
+  "saints": [
+    {
+      "id": "nektarios",
+      "name": "Άγιος Νεκτάριος",
+      "shortName": "Άγιος Νεκτάριος",
+      "subtitle": "Ο Πενταπόλεως"
+    },
+    {
+      "id": "chrysostomos",
+      "name": "Άγιος Ιωάννης ο Χρυσόστομος",
+      "shortName": "Άγιος Ιωάννης ο Χρυσόστομος",
+      "subtitle": "Ο Χρυσόστομος"
+    },
+    {
+      "id": "vasileios",
+      "name": "Μέγας Βασίλειος",
+      "shortName": "Μέγας Βασίλειος",
+      "subtitle": "Ο Καισαρείας"
+    },
+    {
+      "id": "kosmas-aitolos",
+      "name": "Άγιος Κοσμάς ο Αιτωλός",
+      "shortName": "Άγιος Κοσμάς ο Αιτωλός",
+      "subtitle": "Ο Αιτωλός"
+    },
+    {
+      "id": "grigorios-theologos",
+      "name": "Άγιος Γρηγόριος ο Θεολόγος",
+      "shortName": "Άγιος Γρηγόριος ο Θεολόγος",
+      "subtitle": "Ο Θεολόγος"
+    },
+    {
+      "id": "silouanos",
+      "name": "Άγιος Σιλουανός ο Αθωνίτης",
+      "shortName": "Άγιος Σιλουανός",
+      "subtitle": "Ο Αθωνίτης"
+    },
+    {
+      "id": "serafeim-sarof",
+      "name": "Άγιος Σεραφείμ του Σάρωφ",
+      "shortName": "Άγιος Σεραφείμ",
+      "subtitle": "Του Σάρωφ"
+    },
+    {
+      "id": "sophronios-essex",
+      "name": "Άγιος Σωφρόνιος του Έσσεξ",
+      "shortName": "Άγιος Σωφρόνιος",
+      "subtitle": "Του Έσσεξ"
+    },
+    {
+      "id": "amfilochios-makris",
+      "name": "Άγιος Αμφιλόχιος Μακρής",
+      "shortName": "Άγιος Αμφιλόχιος",
+      "subtitle": "Ο Μακρής"
+    },
+    {
+      "id": "iosif-isychastis",
+      "name": "Άγιος Ιωσήφ ο Ησυχαστής",
+      "shortName": "Άγιος Ιωσήφ ο Ησυχαστής",
+      "subtitle": "Ο Ησυχαστής"
+    },
+    {
+      "id": "efraim-katounakiotis",
+      "name": "Άγιος Εφραίμ Κατουνακιώτης",
+      "shortName": "Άγιος Εφραίμ Κατουνακιώτης",
+      "subtitle": "Ο Κατουνακιώτης"
+    },
+    {
+      "id": "loukas-iatros",
+      "name": "Άγιος Λουκάς ο Ιατρός",
+      "shortName": "Άγιος Λουκάς ο Ιατρός",
+      "subtitle": "Ο Ιατρός"
+    },
+    {
+      "id": "maximos-omologitis",
+      "name": "Άγιος Μάξιμος ο Ομολογητής",
+      "shortName": "Άγιος Μάξιμος",
+      "subtitle": "Ο Ομολογητής"
+    },
+    {
+      "id": "ioannis-klimakos",
+      "name": "Άγιος Ιωάννης της Κλίμακος",
+      "shortName": "Άγιος Ιωάννης της Κλίμακος",
+      "subtitle": "Της Κλίμακος"
+    },
+    {
+      "id": "isaak-syros",
+      "name": "Άγιος Ισαάκ ο Σύρος",
+      "shortName": "Άγιος Ισαάκ ο Σύρος",
+      "subtitle": "Ο Σύρος"
+    },
+    {
+      "id": "efraim-syros",
+      "name": "Άγιος Εφραίμ ο Σύρος",
+      "shortName": "Άγιος Εφραίμ ο Σύρος",
+      "subtitle": "Ο Σύρος"
+    },
+    {
+      "id": "dorotheos-gazis",
+      "name": "Όσιος Δωρόθεος της Γάζας",
+      "shortName": "Όσιος Δωρόθεος",
+      "subtitle": "Της Γάζας"
+    },
+    {
+      "id": "antonios",
+      "name": "Μέγας Αντώνιος",
+      "shortName": "Μέγας Αντώνιος",
+      "subtitle": "Ο Μέγας"
+    },
+    {
+      "id": "makarios-aigyptios",
+      "name": "Άγιος Μακάριος ο Αιγύπτιος",
+      "shortName": "Άγιος Μακάριος",
+      "subtitle": "Ο Αιγύπτιος"
+    },
+    {
+      "id": "ioannis-kronstadt",
+      "name": "Άγιος Ιωάννης της Κρονστάνδης",
+      "shortName": "Άγιος Ιωάννης της Κρονστάνδης",
+      "subtitle": "Της Κρονστάνδης"
+    },
+    {
+      "id": "pavlos",
+      "name": "Άγιος Απόστολος Παύλος",
+      "shortName": "Απόστολος Παύλος",
+      "subtitle": "Ο Απόστολος"
+    },
+    {
+      "id": "ioannis-theologos",
+      "name": "Άγιος Ιωάννης ο Θεολόγος",
+      "shortName": "Άγιος Ιωάννης ο Θεολόγος",
+      "subtitle": "Ο Θεολόγος"
+    },
+    {
+      "id": "petros",
+      "name": "Άγιος Απόστολος Πέτρος",
+      "shortName": "Απόστολος Πέτρος",
+      "subtitle": "Ο Απόστολος"
+    },
+    {
+      "id": "iakovos-adelfotheos",
+      "name": "Άγιος Ιάκωβος ο Αδελφόθεος",
+      "shortName": "Άγιος Ιάκωβος ο Αδελφόθεος",
+      "subtitle": "Ο Αδελφόθεος"
+    }
+  ],
+  "categories": [
+    {
+      "id": "friendship",
+      "title": "Φιλία και σχέσεις",
+      "shortTitle": "Φιλία",
+      "symbol": "person.2"
+    }
+  ],
+  "sayings": [
+    {
+      "id": "advice-paisios-0001",
+      "saintID": "paisios",
+      "categoryID": "love",
+      "text": "Καταλαβαίνει ο άλλος αν τον πονάς ή υποκρίνεσαι.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/rimata_zois/katalaveni-o-allos/"
+    },
+    {
+      "id": "advice-paisios-0002",
+      "saintID": "paisios",
+      "categoryID": "love",
+      "text": "Μην αναρωτιέσαι αν σε αγαπούν οι άλλοι. Φρόντισε εσύ να τους αγαπάς πρώτος.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-na-prosefchese-ke-na/"
+    },
+    {
+      "id": "advice-paisios-0003",
+      "saintID": "paisios",
+      "categoryID": "love",
+      "text": "Μη μένεις στην απλή ανοχή του άλλου· προσπάθησε να κατανοήσεις τον πόνο του.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2021/07/osios-pa%CE%90sios-i-pragmatiki-ipomoni-ine-na-esthanome-enochi-gia-tin-katastasi-tou-ke-na-ton-ponao/"
+    },
+    {
+      "id": "advice-paisios-0004",
+      "saintID": "paisios",
+      "categoryID": "love",
+      "text": "Να προσεύχεσαι και να αγαπάς.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-na-prosefchese-ke-na/"
+    },
+    {
+      "id": "advice-paisios-0005",
+      "saintID": "paisios",
+      "categoryID": "love",
+      "text": "Όσο μεγαλώνει η αγάπη μέσα σου, τόσο περισσότερο θέλεις να χαίρονται οι άλλοι.",
+      "wording": "paraphrase",
+      "source": "https://kimisitheotokouilioup.gr/2018/10/09/%CE%B1%CE%B3%CE%B9%CE%BF%CF%83-%CF%80%CE%B1%CF%8A%CF%83%CE%B9%CE%BF%CF%83-%CF%80%CE%BF%CE%B9%CE%B1-%CE%B5%CE%B9%CE%BD%CE%B1%CE%B9-%CE%B7-%CE%B3%CE%BD%CE%B7%CF%83%CE%B9%CE%B1-%CE%B1%CE%B3%CE%B1%CF%80/"
+    },
+    {
+      "id": "advice-paisios-0006",
+      "saintID": "paisios",
+      "categoryID": "love",
+      "text": "Η ελεημοσύνη και η καλοσύνη μαλακώνουν την καρδιά, όπως το λάδι ελευθερώνει μια σκουριασμένη κλειδαριά.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2020/12/agios-pa%CE%90sios-ti-voitha-gia-na-malakosi-i-kardia-mas/"
+    },
+    {
+      "id": "advice-paisios-0007",
+      "saintID": "paisios",
+      "categoryID": "love",
+      "text": "Όσο περισσότερο προσφέρεσαι για τους άλλους, τόσο περισσότερο αισθάνεσαι τη χάρη του Θεού.",
+      "wording": "paraphrase",
+      "source": "https://pelagia.org/el/Article/F67AF961.aspx"
+    },
+    {
+      "id": "advice-paisios-0008",
+      "saintID": "paisios",
+      "categoryID": "humility",
+      "text": "Πριν αναζητήσεις ποιος φταίει, εξέτασε πρώτα μήπως έφταιξες εσύ.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2021/07/osios-pa%CE%90sios-o-kalos-logismos-echi-mesa-agapi-afoplizi-ton-allon-ke-ton-kani-na-sou-ferthi-kala/"
+    },
+    {
+      "id": "advice-paisios-0009",
+      "saintID": "paisios",
+      "categoryID": "humility",
+      "text": "Βελτιώνοντας τον εαυτό σου, βοηθάς αθόρυβα και τους ανθρώπους γύρω σου.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/den-krivete/"
+    },
+    {
+      "id": "advice-paisios-0010",
+      "saintID": "paisios",
+      "categoryID": "forgiveness",
+      "text": "Μην καταδικάζεις κάποιον για κάτι που δεν γνωρίζεις με βεβαιότητα ότι έκανε.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2021/07/osios-pa%CE%90sios-o-kalos-logismos-echi-mesa-agapi-afoplizi-ton-allon-ke-ton-kani-na-sou-ferthi-kala/"
+    },
+    {
+      "id": "advice-paisios-0011",
+      "saintID": "paisios",
+      "categoryID": "thoughts",
+      "text": "Ο καλός λογισμός έχει μέσα αγάπη.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/2021/07/osios-pa%CE%90sios-o-kalos-logismos-echi-mesa-agapi-afoplizi-ton-allon-ke-ton-kani-na-sou-ferthi-kala/"
+    },
+    {
+      "id": "advice-paisios-0012",
+      "saintID": "paisios",
+      "categoryID": "thoughts",
+      "text": "Ένας αγνός και καλός λογισμός έχει μεγαλύτερη δύναμη από κάθε πνευματική άσκηση.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2022/03/agios-pa%CE%90sios-enas-agnos-kalos-logismos-echi-megaliteri-dinami-apo-kathe-askisi/"
+    },
+    {
+      "id": "advice-paisios-0013",
+      "saintID": "paisios",
+      "categoryID": "thoughts",
+      "text": "Μην αποδίδεις αμέσως κακές προθέσεις στους ανθρώπους. Μπορεί να υπάρχει κάτι που δεν γνωρίζεις.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2021/07/osios-pa%CE%90sios-o-kalos-logismos-echi-mesa-agapi-afoplizi-ton-allon-ke-ton-kani-na-sou-ferthi-kala/"
+    },
+    {
+      "id": "advice-paisios-0014",
+      "saintID": "paisios",
+      "categoryID": "thoughts",
+      "text": "Οι καλοί λογισμοί μπορούν να εμποδίσουν τους κακούς προτού ριζώσουν μέσα μας.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2022/03/agios-pa%CE%90sios-enas-agnos-kalos-logismos-echi-megaliteri-dinami-apo-kathe-askisi/"
+    },
+    {
+      "id": "advice-paisios-0015",
+      "saintID": "paisios",
+      "categoryID": "thoughts",
+      "text": "Να ασχολείσαι με τη δική σου πνευματική κατάσταση, αντί να εξετάζεις διαρκώς τη συμπεριφορά των άλλων.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2021/07/osios-pa%CE%90sios-o-kalos-logismos-echi-mesa-agapi-afoplizi-ton-allon-ke-ton-kani-na-sou-ferthi-kala/"
+    },
+    {
+      "id": "advice-paisios-0016",
+      "saintID": "paisios",
+      "categoryID": "thoughts",
+      "text": "Να μοιάζεις στη μέλισσα, που αναζητά τα λουλούδια ακόμη και μέσα στα σκουπίδια, όχι στη μύγα, που βλέπει μόνο τη βρομιά.",
+      "wording": "paraphrase",
+      "source": "https://megalipanagiathivon.gr/%CE%BF%CF%83%CE%B9%CE%BF%CF%83-%CE%B3%CE%B5%CF%81%CE%BF%CE%BD%CF%84%CE%B1%CF%83-%CF%80%CE%B1%CF%8A%CF%83%CE%B9%CE%BF%CF%83/"
+    },
+    {
+      "id": "advice-paisios-0017",
+      "saintID": "paisios",
+      "categoryID": "porfyrios-soul-peace",
+      "text": "Όταν ο άνθρωπος είναι ευγνώμων για όσα έχει, βρίσκει περισσότερους λόγους να χαίρεται.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2020/12/osios-pa%CE%90sios-o-acharistos-me-tipote-den-ine-efcharistimenos-gkriniazi-ke-vasanizete-me-ola/"
+    },
+    {
+      "id": "advice-paisios-0018",
+      "saintID": "paisios",
+      "categoryID": "porfyrios-soul-peace",
+      "text": "Η αληθινή χαρά δεν βρίσκεται μόνο σε όσα παίρνεις, αλλά κυρίως σε όσα προσφέρεις.",
+      "wording": "paraphrase",
+      "source": "https://kimisitheotokouilioup.gr/2018/10/09/%CE%B1%CE%B3%CE%B9%CE%BF%CF%83-%CF%80%CE%B1%CF%8A%CF%83%CE%B9%CE%BF%CF%83-%CF%80%CE%BF%CE%B9%CE%B1-%CE%B5%CE%B9%CE%BD%CE%B1%CE%B9-%CE%B7-%CE%B3%CE%BD%CE%B7%CF%83%CE%B9%CE%B1-%CE%B1%CE%B3%CE%B1%CF%80/"
+    },
+    {
+      "id": "advice-paisios-0019",
+      "saintID": "paisios",
+      "categoryID": "porfyrios-soul-peace",
+      "text": "Απλοποίησε τη ζωή σου, για να μην σε βαραίνουν οι περιττές ανάγκες.",
+      "wording": "paraphrase",
+      "source": "https://www.diakonima.gr/pdf.php?id=223005"
+    },
+    {
+      "id": "advice-paisios-0020",
+      "saintID": "paisios",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Η εμπιστοσύνη στον Θεό είναι μια συνεχής μυστική προσευχή.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-i-empistosini-ston-theo/"
+    },
+    {
+      "id": "advice-paisios-0021",
+      "saintID": "paisios",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Πριν ξεκινήσεις οτιδήποτε, ζήτησε τη βοήθεια του Χριστού και της Παναγίας.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2022/11/i-empistosini-ston-theo-elkii-tin-voithia-tou/"
+    },
+    {
+      "id": "advice-paisios-0022",
+      "saintID": "paisios",
+      "categoryID": "porfyrios-children-family",
+      "text": "Οι διαφορές στον χαρακτήρα των συζύγων μπορούν να γίνουν πηγή αρμονίας, όταν ο ένας συμπληρώνει τον άλλον.",
+      "wording": "paraphrase",
+      "source": "https://www.romiosini.org.gr/E199108D.el.aspx"
+    },
+    {
+      "id": "advice-paisios-0023",
+      "saintID": "paisios",
+      "categoryID": "porfyrios-children-family",
+      "text": "Δείξε την αγάπη σου στους γονείς σου όσο είναι ακόμη κοντά σου, για να μην το μετανιώσεις αργότερα.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2019/05/agios-pa%CE%90sios-ine-megalo-pragma-na-ipomenoume-adikies/"
+    },
+    {
+      "id": "advice-paisios-0024",
+      "saintID": "paisios",
+      "categoryID": "porfyrios-humility-grace",
+      "text": "Η αγνότητα της ψυχής φαίνεται στην ειλικρίνεια, την τιμιότητα, την ανιδιοτέλεια και την καλοσύνη.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2023/09/osios-pa%CE%90sios-i-thia-charis-prodidi-ton-anthropo-akomi-ki-an-krivete/"
+    },
+    {
+      "id": "advice-paisios-0025",
+      "saintID": "paisios",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Η καλή πρόθεση χρειάζεται και γνώση και διάκριση, γιατί ακόμη και από απειρία μπορεί να βλάψουμε τον άλλο.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2022/12/agios-pa%CE%90sios-ti-ine-theologia/"
+    },
+    {
+      "id": "advice-paisios-0026",
+      "saintID": "paisios",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Εξέτασε αν ο πνευματικός σου αγώνας γίνεται μόνο από υποχρέωση ή και με την καρδιά σου.",
+      "wording": "paraphrase",
+      "source": "Λόγοι Ε΄, Πάθη και Αρετές, σ. 133"
+    },
+    {
+      "id": "advice-paisios-0027",
+      "saintID": "paisios",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Ο Χριστός εργάζεται αθόρυβα στην ψυχή του ανθρώπου που έχει καλή διάθεση και φιλότιμο.",
+      "wording": "paraphrase",
+      "source": "Λόγοι Ε΄, Πάθη και Αρετές, σ. 133"
+    },
+    {
+      "id": "advice-paisios-0028",
+      "saintID": "paisios",
+      "categoryID": "porfyrios-illness-trials",
+      "text": "Κάνε υπομονή, αδελφή μου, και μη χάνεις την ελπίδα σου στον Θεό.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/2023/10/osios-pa%CE%90sios-otan-episkeptete-o-ponos-ton-anthropo-tote-tou-kani-episkepsi-o-christos/"
+    },
+    {
+      "id": "advice-paisios-0029",
+      "saintID": "paisios",
+      "categoryID": "porfyrios-illness-trials",
+      "text": "Να θυμάσαι ότι ο Θεός βλέπει τις ταλαιπωρίες και τα δάκρυά σου.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2022/10/osios-pa%CE%90sios-stis-thlipsis-o-theos-dini-tin-alithini-parigoria/"
+    },
+    {
+      "id": "advice-paisios-0030",
+      "saintID": "paisios",
+      "categoryID": "porfyrios-illness-trials",
+      "text": "Όταν δεν αντέχεις τον πόνο της ασθένειας, μπορείς να ζητάς από τον Θεό τη θεραπεία σου.",
+      "wording": "paraphrase",
+      "source": "Λόγοι, απόσπασμα",
+      "url": "https://iporta.gr/wp-content/uploads/2022/05/a.Paisiou_2002_Logoi-4-polytoniko.pdf"
+    },
+    {
+      "id": "advice-porfyrios-0001",
+      "saintID": "porfyrios",
+      "categoryID": "love",
+      "text": "Να ενδιαφέρεσαι περισσότερο για το αν αγαπάς, παρά για το αν σε αγαπούν.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/etsi-gemizi/"
+    },
+    {
+      "id": "advice-porfyrios-0002",
+      "saintID": "porfyrios",
+      "categoryID": "love",
+      "text": "Να πλησιάζεις κάθε πλάσμα του Θεού με αγάπη.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/i-prosefchi-ine-agapi/"
+    },
+    {
+      "id": "advice-porfyrios-0003",
+      "saintID": "porfyrios",
+      "categoryID": "love",
+      "text": "Να επισκέπτεσαι όσους βρίσκονται σε νοσοκομεία, γηροκομεία ή άλλους χώρους μοναξιάς, από πραγματική αγάπη.",
+      "wording": "paraphrase",
+      "source": "https://www.diakonima.gr/pdf.php?id=572844"
+    },
+    {
+      "id": "advice-porfyrios-0004",
+      "saintID": "porfyrios",
+      "categoryID": "love",
+      "text": "Όταν κάποιος σε κουράζει, προσπάθησε να τον φροντίσεις με την αγάπη που θα φρόντιζες ένα πονεμένο μέλος του σώματός σου.",
+      "wording": "paraphrase",
+      "source": "ΙΕΠ, Φάκελος μαθητή Θρησκευτικών Α΄ Λυκείου, σ. 70",
+      "url": "https://www2.iep.edu.gr/images/IEP/EPISTIMONIKI_YPIRESIA/Epist_Grafeia/Graf_Ereynas_A/Nea_progr_spoyd_Thriskeytika/NEOI_FAKELOI/350951230-FAKELOS-MATHITI-THRISKEFTIKA-A-LYKEIOU.pdf"
+    },
+    {
+      "id": "advice-porfyrios-0005",
+      "saintID": "porfyrios",
+      "categoryID": "thoughts",
+      "text": "Άνοιξε το παράθυρο για να μπει το φως και μόνο τότε θα φύγει το σκοτάδι.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/rimata_zois/anixe-to-parathiro/"
+    },
+    {
+      "id": "advice-porfyrios-0006",
+      "saintID": "porfyrios",
+      "categoryID": "thoughts",
+      "text": "Αντί να συγκεντρώνεσαι στις αδυναμίες σου, στρέψε την ψυχή σου προς τον Χριστό.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2022/12/osios-porfirios-den-fevgi-to-skotadi-me-polemo/"
+    },
+    {
+      "id": "advice-porfyrios-0007",
+      "saintID": "porfyrios",
+      "categoryID": "porfyrios-soul-peace",
+      "text": "Ο Χριστός θέλει να γεμίζει την ψυχή μας με χαρά, γιατί Εκείνος είναι η πηγή της.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/afto-theli-pio-poli/"
+    },
+    {
+      "id": "advice-porfyrios-0008",
+      "saintID": "porfyrios",
+      "categoryID": "porfyrios-facing-evil",
+      "text": "Μην αφήνεις τις αδυναμίες σου να σε βυθίζουν στη στενοχώρια· χρησιμοποίησε τις δυνάμεις σου για το καλό.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2014/01/os-porfirios-choris-ti-thia-chari-o-anthr/"
+    },
+    {
+      "id": "advice-porfyrios-0009",
+      "saintID": "porfyrios",
+      "categoryID": "porfyrios-love-christ-neighbour",
+      "text": "Να αισθάνεσαι τον Χριστό φίλο σου και να Τον πλησιάζεις με αγάπη και εμπιστοσύνη.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/o-christos-ine-filos-mas%CE%87-to-lei-o-idios/"
+    },
+    {
+      "id": "advice-porfyrios-0010",
+      "saintID": "porfyrios",
+      "categoryID": "porfyrios-love-christ-neighbour",
+      "text": "Η ουσία είναι να είμαστε μαζί με τον Χριστό.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/rimata_zois/afto-theli-pio-poli/"
+    },
+    {
+      "id": "advice-porfyrios-0011",
+      "saintID": "porfyrios",
+      "categoryID": "porfyrios-love-christ-neighbour",
+      "text": "Όταν πέφτεις σε κάποιο λάθος, μην απομακρύνεσαι από τον Χριστό. Πλησίασέ Τον με μεγαλύτερη εμπιστοσύνη.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/o-christos-ine-filos-mas%CE%87-to-lei-o-idios/"
+    },
+    {
+      "id": "advice-porfyrios-0012",
+      "saintID": "porfyrios",
+      "categoryID": "porfyrios-love-christ-neighbour",
+      "text": "Να παρατηρείς τα δέντρα, τη θάλασσα, τα πουλιά και τον ουρανό με αγάπη και ευγνωμοσύνη προς τον Δημιουργό.",
+      "wording": "paraphrase",
+      "source": "https://www.diakonima.gr/pdf.php?id=572844"
+    },
+    {
+      "id": "advice-porfyrios-0013",
+      "saintID": "porfyrios",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Να προσεύχεσαι ήρεμα, χωρίς αγωνία, με εμπιστοσύνη στην αγάπη και την πρόνοια του Θεού.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/etsi-gemizi/"
+    },
+    {
+      "id": "advice-porfyrios-0014",
+      "saintID": "porfyrios",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Όταν δεν μπορείς να αλλάξεις μια δυσάρεστη κατάσταση, μπορείς να την κάνεις αφορμή για προσευχή.",
+      "wording": "paraphrase",
+      "source": "https://www.diakonima.gr/pdf.php?id=309424"
+    },
+    {
+      "id": "advice-porfyrios-0015",
+      "saintID": "porfyrios",
+      "categoryID": "porfyrios-children-family",
+      "text": "Λιγότερες παρατηρήσεις στα παιδιά, περισσότερη προσευχή και καλύτερο προσωπικό παράδειγμα.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-perissoteri-prosefchi/"
+    },
+    {
+      "id": "advice-porfyrios-0016",
+      "saintID": "porfyrios",
+      "categoryID": "porfyrios-children-family",
+      "text": "Να ανταποκρίνεσαι στην αγάπη των παιδιών με διάκριση.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-me-diakrisi/"
+    },
+    {
+      "id": "advice-porfyrios-0017",
+      "saintID": "porfyrios",
+      "categoryID": "porfyrios-children-family",
+      "text": "Να βοηθάτε τα παιδιά να καλλιεργούν την ταπείνωση, αντί να ενισχύετε τον εγωισμό τους.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2021/04/osios-porfirios-to-farmako-ke-to-megalo-mistiko-gia-tin-proodo-ton-pedion/"
+    },
+    {
+      "id": "advice-porfyrios-0018",
+      "saintID": "porfyrios",
+      "categoryID": "porfyrios-children-family",
+      "text": "Η καθημερινή ζωή των γονιών μέσα στο σπίτι επηρεάζει τα παιδιά περισσότερο από τα λόγια τους.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-ekino-pou-sozi/"
+    },
+    {
+      "id": "advice-porfyrios-0019",
+      "saintID": "porfyrios",
+      "categoryID": "porfyrios-humility-grace",
+      "text": "Η αληθινή ταπείνωση δεν μιλάει.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-i-alithini-tapinosi-den-milai/"
+    },
+    {
+      "id": "advice-porfyrios-0020",
+      "saintID": "porfyrios",
+      "categoryID": "porfyrios-humility-grace",
+      "text": "Η αληθινή ταπείνωση είναι να εμπιστεύεσαι ολοκληρωτικά τη ζωή σου στα χέρια του Θεού.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2022/06/agios-porfirios-na-kegese-gia-ton-theo%CE%87-afto-ine-to-pan/"
+    },
+    {
+      "id": "advice-porfyrios-0021",
+      "saintID": "porfyrios",
+      "categoryID": "porfyrios-humility-grace",
+      "text": "Η ταπείνωση δεν αποκτιέται με το να επαναλαμβάνεις πόσο ανάξιος είσαι.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-i-alithini-tapinosi-den-milai/"
+    },
+    {
+      "id": "advice-porfyrios-0022",
+      "saintID": "porfyrios",
+      "categoryID": "porfyrios-humility-grace",
+      "text": "Όταν αγωνίζεσαι να αποκτήσεις αγάπη προς τον Θεό και τον πλησίον, ο Θεός σού χαρίζει και την ταπείνωση.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-an-echete-agapi/"
+    },
+    {
+      "id": "advice-porfyrios-0023",
+      "saintID": "porfyrios",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Παντού μπορεί ν’ αγιάσει κανείς.",
+      "wording": "excerpt",
+      "source": "https://megalipanagiathivon.gr/%CF%80%CE%B1%CE%BD%CF%84%CE%BF%CF%8D-%CE%BC%CF%80%CE%BF%CF%81%CE%B5%CE%AF-%CE%BD-%CE%B1%CE%B3%CE%B9%CE%AC%CF%83%CE%B5%CE%B9-%CE%BA%CE%B1%CE%BD%CE%B5%CE%AF%CF%82/"
+    },
+    {
+      "id": "advice-porfyrios-0024",
+      "saintID": "porfyrios",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Κάνε την καθημερινή εργασία σου με προσοχή, χαρά και αγάπη, αντί να τη βλέπεις μόνο ως βάρος.",
+      "wording": "paraphrase",
+      "source": "https://theomitoros.gr/%CF%80%CF%8E%CF%82-%CE%B1%CE%B3%CE%B9%CE%AC%CE%B6%CE%B5%CF%84%CE%B1%CE%B9-%CE%B7-%CF%88%CF%85%CF%87%CE%AE-%CE%AC%CE%B3%CE%B9%CE%BF%CF%82-%CF%80%CE%BF%CF%81%CF%86%CF%8D%CF%81%CE%B9%CE%BF/"
+    },
+    {
+      "id": "advice-porfyrios-0025",
+      "saintID": "porfyrios",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Να ξεκινάς κάθε μέρα με ανανεωμένη διάθεση, ενθουσιασμό, αγάπη και προσευχή.",
+      "wording": "paraphrase",
+      "source": "https://theomitoros.gr/%CF%80%CF%8E%CF%82-%CE%B1%CE%B3%CE%B9%CE%AC%CE%B6%CE%B5%CF%84%CE%B1%CE%B9-%CE%B7-%CF%88%CF%85%CF%87%CE%AE-%CE%AC%CE%B3%CE%B9%CE%BF%CF%82-%CF%80%CE%BF%CF%81%CF%86%CF%8D%CF%81%CE%B9%CE%BF/"
+    },
+    {
+      "id": "advice-nektarios-0001",
+      "saintID": "nektarios",
+      "categoryID": "love",
+      "text": "Τα χαριτωμένα λόγια του χριστιανού χαρακτηρίζονται από λεπτότητα και ευγένεια.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/rimata_zois/gennai-misi/"
+    },
+    {
+      "id": "advice-nektarios-0002",
+      "saintID": "nektarios",
+      "categoryID": "love",
+      "text": "Ο άνθρωπος που δεν προσφέρει στερεί από τον εαυτό του τη χαρά της ευεργεσίας.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-ti-den-katalave/"
+    },
+    {
+      "id": "advice-nektarios-0003",
+      "saintID": "nektarios",
+      "categoryID": "humility",
+      "text": "Όποιος δεν αγωνίστηκε, δεν γνώρισε τον εαυτό του.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/2012/10/tipota-na-mi-sas-apelpizi/"
+    },
+    {
+      "id": "advice-nektarios-0004",
+      "saintID": "nektarios",
+      "categoryID": "humility",
+      "text": "Ο άνθρωπος που δείχνει επιείκεια φανερώνει τη γενναιότητα και την ευγένεια της ψυχής του.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-faneroni-evgenia/"
+    },
+    {
+      "id": "advice-nektarios-0005",
+      "saintID": "nektarios",
+      "categoryID": "forgiveness",
+      "text": "Να σκέφτεσαι: «Τον συγχωρώ από την καρδιά μου. Δεν θα πω τίποτα εναντίον του. Δεν θα του ανταποδώσω το κακό.»",
+      "wording": "introducedExcerpt",
+      "source": "https://www.pemptousia.gr/2020/03/i-sigchoritikotita-tou-agiou-nektariou-3/",
+      "introduction": "Να σκέφτεσαι:"
+    },
+    {
+      "id": "advice-nektarios-0006",
+      "saintID": "nektarios",
+      "categoryID": "forgiveness",
+      "text": "Η μετάνοια ξεκινά όταν συνειδητοποιείς τις συνέπειες του λάθους σου και επιθυμείς να συμφιλιωθείς με τον Θεό.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-to-megalo-kako/"
+    },
+    {
+      "id": "advice-nektarios-0007",
+      "saintID": "nektarios",
+      "categoryID": "porfyrios-soul-peace",
+      "text": "Η ευτυχία δεν βρίσκεται στα εξωτερικά αγαθά, αλλά στην καθαρότητα της καρδιάς σου.",
+      "wording": "paraphrase",
+      "source": "https://www.ekklisiaonline.gr/nea/agios-nektarios-i-eftychia-vriskete-mesa-ston-idio-sas-ton-eafto-4/"
+    },
+    {
+      "id": "advice-nektarios-0008",
+      "saintID": "nektarios",
+      "categoryID": "porfyrios-soul-peace",
+      "text": "Όσο η καρδιά προσεύχεται, τόσο αποδεσμεύεται από τις κοσμικές επιθυμίες και αναζητά ουσιαστικότερα αγαθά.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/mas-epiveveonoun/"
+    },
+    {
+      "id": "advice-nektarios-0009",
+      "saintID": "nektarios",
+      "categoryID": "porfyrios-facing-evil",
+      "text": "Η ευγένεια και τα καλά λόγια γεννούν ειρήνη, ενώ η αλόγιστη ομιλία προκαλεί συγκρούσεις.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/gennai-misi/"
+    },
+    {
+      "id": "advice-nektarios-0010",
+      "saintID": "nektarios",
+      "categoryID": "porfyrios-facing-evil",
+      "text": "Όταν σε μια συζήτηση επιδιώκεις μόνο να νικήσεις, παύεις να αναζητάς πραγματικά την αλήθεια.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/stamata-to-logiko-tous/"
+    },
+    {
+      "id": "advice-nektarios-0011",
+      "saintID": "nektarios",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Να ζητάς καθημερινά τον Θεό μέσα στην καρδιά σου.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2012/10/tipota-na-mi-sas-apelpizi/"
+    },
+    {
+      "id": "advice-nektarios-0012",
+      "saintID": "nektarios",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Τίποτα να μη σας απελπίζει.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/2012/10/tipota-na-mi-sas-apelpizi/"
+    },
+    {
+      "id": "advice-nektarios-0013",
+      "saintID": "nektarios",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Τα βαθιά ριζωμένα ελαττώματα δεν διορθώνονται από τη μια στιγμή στην άλλη, αλλά με υπομονή και επιμονή.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2012/10/tipota-na-mi-sas-apelpizi/"
+    },
+    {
+      "id": "advice-nektarios-0014",
+      "saintID": "nektarios",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Η προσευχή και οι πνευματικές ασκήσεις είναι τα μέσα προς τον σκοπό, όχι ο ίδιος ο σκοπός της ζωής.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2012/10/tipota-na-mi-sas-apelpizi/"
+    },
+    {
+      "id": "advice-nektarios-0015",
+      "saintID": "nektarios",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Όποιος λέει την αλήθεια τιμά πρώτα τον εαυτό του και ύστερα τον άνθρωπο που τον ακούει.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/stolizi-dipla/"
+    },
+    {
+      "id": "advice-nektarios-0016",
+      "saintID": "nektarios",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Η ακεραιότητα φαίνεται στην απλότητα, στην ακακία και στην καθαρότητα της καρδιάς.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/areti-ipsistis-axias/"
+    },
+    {
+      "id": "advice-nektarios-0017",
+      "saintID": "nektarios",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Ο ίδιος ο Θεός θέλει να παραμένει σεβαστή και απαραβίαστη η ελευθερία του ανθρώπου.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-sevasti-ke-aparaviasti/"
+    },
+    {
+      "id": "advice-nektarios-0018",
+      "saintID": "nektarios",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Πραγματικά ελεύθερος είναι ο άνθρωπος που επιλέγει το καλό, όχι εκείνος που έχει υποδουλωθεί στις επιθυμίες του.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-alithini-ke-pseftiki-eleftheria/"
+    },
+    {
+      "id": "advice-nektarios-0019",
+      "saintID": "nektarios",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Μην περιμένεις να ριζώσει μια κακή συμπεριφορά για να τη διορθώσεις. Μια συνήθεια, όταν σε κυριεύσει, δύσκολα σε αφήνει.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/den-afini-ta-chalinaria/"
+    },
+    {
+      "id": "advice-nektarios-0020",
+      "saintID": "nektarios",
+      "categoryID": "porfyrios-illness-trials",
+      "text": "Μετά τις δοκιμασίες ακολουθεί η πνευματική χαρά.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/rimata_zois/akolouthi-chara/"
+    },
+    {
+      "id": "advice-nektarios-0021",
+      "saintID": "nektarios",
+      "categoryID": "porfyrios-illness-trials",
+      "text": "Μέσα από τις δυσκολίες μπορεί να καλλιεργηθεί η υπομονή και μέσα από την υπομονή η ελπίδα.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/i-proti-ton-areton/"
+    },
+    {
+      "id": "advice-nektarios-0022",
+      "saintID": "nektarios",
+      "categoryID": "porfyrios-illness-trials",
+      "text": "Μην αφήνεις τις στενοχώριες να σε κάνουν να ξεχνάς ότι ο Θεός είναι κοντά σου.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/akolouthi-chara/"
+    },
+    {
+      "id": "advice-chrysostomos-0001",
+      "saintID": "chrysostomos",
+      "categoryID": "love",
+      "text": "Η αγάπη είναι η δύναμη που συγκρατεί ολόκληρη τη ζωή μας.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-pano-apo-ola/"
+    },
+    {
+      "id": "advice-chrysostomos-0002",
+      "saintID": "chrysostomos",
+      "categoryID": "thoughts",
+      "text": "Ο φθόνος βασανίζει πρώτα την ψυχή εκείνου που τον φιλοξενεί, ακόμη κι αν έχει όλα τα αγαθά.",
+      "wording": "paraphrase",
+      "source": "Ομιλία ΚΖ΄ στην προς Κορινθίους Β΄, §3, PG 61, 587"
+    },
+    {
+      "id": "advice-chrysostomos-0003",
+      "saintID": "chrysostomos",
+      "categoryID": "porfyrios-facing-evil",
+      "text": "Αυτός που κακολογεί τους άλλους έχει μεγαλύτερο λόγο να λυπάται από εκείνον που κακολογείται.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/gia-dio-monacha-logous/"
+    },
+    {
+      "id": "advice-chrysostomos-0004",
+      "saintID": "chrysostomos",
+      "categoryID": "porfyrios-children-family",
+      "text": "Μη φροντίζεις μόνο για την εμφάνιση του παιδιού σου, αλλά κυρίως για την ανατροφή της ψυχής του.",
+      "wording": "paraphrase",
+      "source": "Περί κενοδοξίας και ανατροφής των τέκνων"
+    },
+    {
+      "id": "advice-chrysostomos-0005",
+      "saintID": "chrysostomos",
+      "categoryID": "porfyrios-children-family",
+      "text": "Το να μάθεις στο παιδί σου να σκέφτεται σωστά είναι μεγαλύτερος πλούτος από οποιαδήποτε περιουσία.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-pano-apo-ola/"
+    },
+    {
+      "id": "advice-chrysostomos-0006",
+      "saintID": "chrysostomos",
+      "categoryID": "friendship",
+      "text": "Η πραγματική φιλία υπάρχει για να βοηθούν ο ένας τον άλλον να γίνεται καλύτερος.",
+      "wording": "paraphrase",
+      "source": "Ομιλία ΜΗ΄ εις το κατά Ματθαίον"
+    },
+    {
+      "id": "advice-chrysostomos-0007",
+      "saintID": "chrysostomos",
+      "categoryID": "friendship",
+      "text": "Οι αληθινοί φίλοι μένουν δίπλα σου ακόμη και στις δύσκολες στιγμές, όχι μόνο όταν όλα πηγαίνουν καλά.",
+      "wording": "paraphrase",
+      "source": "Ομιλία ΜΗ΄ εις το κατά Ματθαίον"
+    },
+    {
+      "id": "advice-chrysostomos-0008",
+      "saintID": "chrysostomos",
+      "categoryID": "friendship",
+      "text": "Ο πράος άνθρωπος με την καλοσύνη του μπορεί να μετατρέψει μια φιλονικία σε ειρήνη.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/theori-kerdos-ti-filia/"
+    },
+    {
+      "id": "advice-chrysostomos-0009",
+      "saintID": "chrysostomos",
+      "categoryID": "friendship",
+      "text": "Μερικοί που σε κολακεύουν μπορεί να σε βλάψουν περισσότερο από έναν φανερό εχθρό.",
+      "wording": "paraphrase",
+      "source": "Ομιλία ΜΗ΄ εις το κατά Ματθαίον, §7",
+      "url": "https://ebooksdl.cti.gr/bitstream/20.500.14040/26769/1/Arxaia_B_Gymnasiou_Biblio_LW_v1.0.pdf"
+    },
+    {
+      "id": "advice-chrysostomos-0010",
+      "saintID": "chrysostomos",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Μην αποθαρρύνεσαι επειδή άργησες να αλλάξεις. Ο Θεός δέχεται τον τελευταίο όπως και τον πρώτο.",
+      "wording": "paraphrase",
+      "source": "Κατηχητικός Λόγος του Πάσχα",
+      "url": "https://churchofcyprus.org.cy/75076"
+    },
+    {
+      "id": "advice-chrysostomos-0011",
+      "saintID": "chrysostomos",
+      "categoryID": "porfyrios-illness-trials",
+      "text": "Δόξα στον Θεό για όλα (Δόξα τῷ Θεῷ πάντων ἕνεκεν).",
+      "wording": "paraphrase",
+      "source": "Επιστολή ΙΑ΄ προς την Ολυμπιάδα"
+    },
+    {
+      "id": "advice-iakovos-tsalikis-0001",
+      "saintID": "iakovos-tsalikis",
+      "categoryID": "forgiveness",
+      "text": "Οι άνθρωποι που αντιμετωπίζονται με επιείκεια καταλαβαίνουν ευκολότερα τα λάθη τους και είναι πιο πρόθυμοι να αλλάξουν.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2020/11/osios-iakovos-otan-i-anthropi-krinonte-afstira-gia-ta-lathi-tous-panikovallonte-ke-fevgoun/"
+    },
+    {
+      "id": "advice-iakovos-tsalikis-0002",
+      "saintID": "iakovos-tsalikis",
+      "categoryID": "porfyrios-children-family",
+      "text": "Μην αφήνεις κάτι μέσα σου, γιατί αυτό μετά θα σε πνίξει.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/rimata_zois/afto-tha-se-pnixi/"
+    },
+    {
+      "id": "advice-iakovos-tsalikis-0003",
+      "saintID": "iakovos-tsalikis",
+      "categoryID": "porfyrios-children-family",
+      "text": "Όλα να αντιμετωπίζονται μέσα στον γάμο με αγάπη, πραότητα, υπομονή.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/rimata_zois/echi-polla-podaria/"
+    },
+    {
+      "id": "advice-iakovos-tsalikis-0004",
+      "saintID": "iakovos-tsalikis",
+      "categoryID": "porfyrios-children-family",
+      "text": "Να υπάρχει μεταξύ των συζύγων εμπιστοσύνη, ειλικρίνεια και λεπτότητα.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/afto-tha-se-pnixi/"
+    },
+    {
+      "id": "advice-iakovos-tsalikis-0005",
+      "saintID": "iakovos-tsalikis",
+      "categoryID": "porfyrios-children-family",
+      "text": "Όταν προκύπτει ένα πρόβλημα ανάμεσα στους συζύγους, ας το αντιμετωπίζουν μεταξύ τους με αγάπη και διάκριση.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/afto-tha-se-pnixi/"
+    },
+    {
+      "id": "advice-iakovos-tsalikis-0006",
+      "saintID": "iakovos-tsalikis",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Ό,τι κάνεις για τον Θεό να το κάνεις με ταπείνωση και όχι για να επιδειχθείς.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/panta-kani-kalo/"
+    },
+    {
+      "id": "advice-iakovos-tsalikis-0007",
+      "saintID": "iakovos-tsalikis",
+      "categoryID": "porfyrios-illness-trials",
+      "text": "Ο Θεός δεν θα σ’ αφήσει, θα σε ενισχύσει και θα σ’ ευλογεί.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/rimata_zois/den-tha-s-afisi/"
+    },
+    {
+      "id": "advice-vasileios-0001",
+      "saintID": "vasileios",
+      "categoryID": "porfyrios-soul-peace",
+      "text": "Να φροντίζεις να ομορφαίνεις την ψυχή σου με τις αρετές.",
+      "wording": "paraphrase",
+      "source": "Εις το «Πρόσεχε σεαυτώ»"
+    },
+    {
+      "id": "advice-vasileios-0002",
+      "saintID": "vasileios",
+      "categoryID": "porfyrios-soul-peace",
+      "text": "Μην αφήνεις την αγάπη για τον πλούτο, τη δόξα και την εξουσία να σε κάνει να παραμελείς την ψυχή σου.",
+      "wording": "paraphrase",
+      "source": "Εις το «Πρόσεχε σεαυτώ»"
+    },
+    {
+      "id": "advice-vasileios-0003",
+      "saintID": "vasileios",
+      "categoryID": "porfyrios-facing-evil",
+      "text": "Ο θυμός, όταν καθοδηγείται από τη λογική και εκφράζεται σωστά, μπορεί να ενισχύσει την εγκράτεια και την υπομονή.",
+      "wording": "paraphrase",
+      "source": "Ομιλία «Κατά οργιζομένων»",
+      "url": "https://www.pemptousia.gr/2025/01/megas-vasilios-otan-o-thimos-energi-antitheta-pros-ton-orthon-logon-ginete-trella/"
+    },
+    {
+      "id": "advice-vasileios-0004",
+      "saintID": "vasileios",
+      "categoryID": "porfyrios-love-christ-neighbour",
+      "text": "Όσους μπορούσες να βοηθήσεις και αρνήθηκες να βοηθήσεις, τόσους αδικείς.",
+      "wording": "paraphrase",
+      "source": "Περί πλεονεξίας, PG 31, 276–277"
+    },
+    {
+      "id": "advice-kosmas-aitolos-0001",
+      "saintID": "kosmas-aitolos",
+      "categoryID": "love",
+      "text": "Η αγάπη σε δυναμώνει για να κάνεις το καλό και σε εμποδίζει όταν πας να κάνεις το κακό.",
+      "wording": "paraphrase",
+      "source": "Διδαχή Η΄",
+      "url": "https://agiazoni.gr/slug-2119/"
+    },
+    {
+      "id": "advice-kosmas-aitolos-0002",
+      "saintID": "kosmas-aitolos",
+      "categoryID": "porfyrios-facing-evil",
+      "text": "Συγχώρησε τον εχθρό σου, βοήθησέ τον και προσευχήσου γι’ αυτόν.",
+      "wording": "paraphrase",
+      "source": "Διδαχή Γ΄",
+      "url": "https://apostoliki-diakonia.gr/didaxi-g/"
+    },
+    {
+      "id": "advice-kosmas-aitolos-0003",
+      "saintID": "kosmas-aitolos",
+      "categoryID": "porfyrios-facing-evil",
+      "text": "Όταν έχεις αδικήσει κάποιον, μη ζητάς μόνο συγχώρεση· προσπάθησε να διορθώσεις και την αδικία.",
+      "wording": "paraphrase",
+      "source": "Διδαχή Γ΄",
+      "url": "https://apostoliki-diakonia.gr/didaxi-g/"
+    },
+    {
+      "id": "advice-kosmas-aitolos-0004",
+      "saintID": "kosmas-aitolos",
+      "categoryID": "porfyrios-facing-evil",
+      "text": "Η αγάπη δεν σε αφήνει να κατηγορείς τον άλλο, να του λες ψέματα ή να τον αδικείς.",
+      "wording": "paraphrase",
+      "source": "Διδαχές Ε΄ και ΣΤ΄",
+      "url": "https://agioskosmas.gr/sindesmos.asp?artid=250&isue=40"
+    },
+    {
+      "id": "advice-kosmas-aitolos-0005",
+      "saintID": "kosmas-aitolos",
+      "categoryID": "porfyrios-love-christ-neighbour",
+      "text": "Η αγάπη προς τον Θεό και η αγάπη προς τον άνθρωπο είναι σαν τα δύο φτερά που χρειάζεται ένα πουλί για να πετάξει.",
+      "wording": "paraphrase",
+      "source": "https://www.agioskosmas.gr/periodiko.asp?artid=3702&isue=63"
+    },
+    {
+      "id": "advice-kosmas-aitolos-0006",
+      "saintID": "kosmas-aitolos",
+      "categoryID": "porfyrios-children-family",
+      "text": "Να φροντίζετε να μορφώνονται όλα τα παιδιά, τόσο τα φτωχά όσο και τα πλούσια.",
+      "wording": "paraphrase",
+      "source": "Διδαχή Α΄"
+    },
+    {
+      "id": "advice-kosmas-aitolos-0007",
+      "saintID": "kosmas-aitolos",
+      "categoryID": "porfyrios-humility-grace",
+      "text": "Όσα μας έδωσε ο Θεός είναι χαρίσματα· τίποτα δεν μας χρωστούσε.",
+      "wording": "paraphrase",
+      "source": "https://www.agioskosmas.gr/periodiko.asp?artid=3702&isue=63"
+    },
+    {
+      "id": "advice-kosmas-aitolos-0008",
+      "saintID": "kosmas-aitolos",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Ο Θεός περιμένει τη μετάνοιά μας με ανοιχτές αγκάλες.",
+      "wording": "paraphrase",
+      "source": "https://www.agioskosmas.gr/periodiko.asp?artid=3702&isue=63"
+    },
+    {
+      "id": "advice-grigorios-theologos-0001",
+      "saintID": "grigorios-theologos",
+      "categoryID": "love",
+      "text": "Ο Θεός στέλνει τη βροχή και τον ήλιο σε όλους. Ας μάθουμε κι εμείς να μοιραζόμαστε τα αγαθά που μας δόθηκαν.",
+      "wording": "paraphrase",
+      "source": "Λόγος ΙΔ΄, Περί φιλοπτωχίας",
+      "url": "https://www.koinoniaorthodoxias.org/pateriko-anthologio/i-philoptoxia/"
+    },
+    {
+      "id": "advice-grigorios-theologos-0002",
+      "saintID": "grigorios-theologos",
+      "categoryID": "friendship",
+      "text": "Ο πιστός φίλος είναι ένας ζωντανός θησαυρός, που μοιράζεται μαζί σου τον πλούτο της ψυχής του.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-pigi-sfragismeni/"
+    },
+    {
+      "id": "advice-grigorios-theologos-0003",
+      "saintID": "grigorios-theologos",
+      "categoryID": "friendship",
+      "text": "Να στηρίζεις τη φιλία σου στον καλό χαρακτήρα και την αρετή.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-pigi-sfragismeni/"
+    },
+    {
+      "id": "advice-silouanos-0001",
+      "saintID": "silouanos",
+      "categoryID": "love",
+      "text": "Ακόμη και η αγάπη προς τους εχθρούς γίνεται δυνατή με τη χάρη του Αγίου Πνεύματος.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/den-ine-dinati/"
+    },
+    {
+      "id": "advice-silouanos-0002",
+      "saintID": "silouanos",
+      "categoryID": "humility",
+      "text": "Η ταπεινή ψυχή έχει μεγάλη ανάπαυση, ενώ η υπερήφανη βασανίζει η ίδια τον εαυτό της.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/rimata_zois/vriskete-makria-tou/"
+    },
+    {
+      "id": "advice-silouanos-0003",
+      "saintID": "silouanos",
+      "categoryID": "porfyrios-soul-peace",
+      "text": "Ακόμη και αν διαθέτεις όλα τα πλούτη του κόσμου, χωρίς αγάπη προς τον πλησίον δεν μπορείς να βρεις αληθινή ειρήνη.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2024/09/agios-silouanos-an-kapios-prosefchete-poli-ke-nistevi-alla-den-echi-agapi-gia-tous-echthrous-i-psichi-tou-den-bori-na-echi-irini/"
+    },
+    {
+      "id": "advice-silouanos-0004",
+      "saintID": "silouanos",
+      "categoryID": "porfyrios-facing-evil",
+      "text": "Μην προσπαθείς να διορθώσεις κάποιον χωρίς πραότητα και αγάπη.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2024/09/agios-silouanos-an-kapios-prosefchete-poli-ke-nistevi-alla-den-echi-agapi-gia-tous-echthrous-i-psichi-tou-den-bori-na-echi-irini/"
+    },
+    {
+      "id": "advice-silouanos-0005",
+      "saintID": "silouanos",
+      "categoryID": "porfyrios-love-christ-neighbour",
+      "text": "Ο Θεός μάς αγαπά περισσότερο απ' όσο μπορεί να συλλάβει ο ανθρώπινος νους.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2024/04/agios-silouanos-o-kirios-mas-agapa-toso-poli-pou-ine-adinato-na-to-sillavi-o-nous-tou-anthropou/"
+    },
+    {
+      "id": "advice-silouanos-0006",
+      "saintID": "silouanos",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Αντί να φιλονικείς για την πίστη, προσευχήσου στον Θεό και στην Παναγία για φωτισμό.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2024/04/agios-silouanos-o-kirios-mas-agapa-toso-poli-pou-ine-adinato-na-to-sillavi-o-nous-tou-anthropou/"
+    },
+    {
+      "id": "advice-silouanos-0007",
+      "saintID": "silouanos",
+      "categoryID": "porfyrios-humility-grace",
+      "text": "Η ταπεινή ψυχή δεν επιδιώκει την πρώτη θέση. Επιθυμεί το καλό όλων.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/efcharistiete-me-ola/"
+    },
+    {
+      "id": "advice-silouanos-0008",
+      "saintID": "silouanos",
+      "categoryID": "porfyrios-humility-grace",
+      "text": "Δεν χρειάζεται να είσαι πλούσιος ή ιδιαίτερα μορφωμένος για να γνωρίσεις τον Θεό, αλλά να έχεις ταπείνωση και αγάπη.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/tha-tis-dosi-katheti/"
+    },
+    {
+      "id": "advice-serafeim-sarof-0001",
+      "saintID": "serafeim-sarof",
+      "categoryID": "porfyrios-soul-peace",
+      "text": "Απόκτησε ειρήνη μέσα σου και χιλιάδες άνθρωποι γύρω σου θα ωφεληθούν.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2020/10/i%CC%93rinin-diokete-meta-panton-evr-1214/"
+    },
+    {
+      "id": "advice-serafeim-sarof-0002",
+      "saintID": "serafeim-sarof",
+      "categoryID": "porfyrios-soul-peace",
+      "text": "Η σιωπή και η εσωτερική περισυλλογή βοηθούν τον άνθρωπο να αποκτήσει γαλήνη.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/na-prosarmozis-ke-ti-zoi-sou/"
+    },
+    {
+      "id": "advice-serafeim-sarof-0003",
+      "saintID": "serafeim-sarof",
+      "categoryID": "porfyrios-soul-peace",
+      "text": "Για να διατηρήσεις την ψυχική σου ειρήνη, απόφευγε την κατάκριση και δείχνε κατανόηση στις αδυναμίες των άλλων.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/ti-na-diochnis/"
+    },
+    {
+      "id": "advice-serafeim-sarof-0004",
+      "saintID": "serafeim-sarof",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Η μελέτη του λόγου του Θεού δεν είναι μόνο γνώση· χρειάζεται να καθοδηγεί και τη ζωή μας.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/na-prosarmozis-ke-ti-zoi-sou/"
+    },
+    {
+      "id": "advice-serafeim-sarof-0005",
+      "saintID": "serafeim-sarof",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Αν υποχωρήσεις σε κάποια αδυναμία, μην προσθέσεις κι άλλη πληγή με την απελπισία σου. Πάρε ξανά τον δρόμο της διόρθωσης.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/min-tarachthis/"
+    },
+    {
+      "id": "advice-serafeim-sarof-0006",
+      "saintID": "serafeim-sarof",
+      "categoryID": "porfyrios-illness-trials",
+      "text": "Η εσωτερική ειρήνη καλλιεργείται και μέσα από τις θλίψεις της ζωής.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-pos-apoktate-i-irini-tis/"
+    },
+    {
+      "id": "advice-sophronios-essex-0001",
+      "saintID": "sophronios-essex",
+      "categoryID": "porfyrios-soul-peace",
+      "text": "Είναι καλύτερα να κάνεις λίγα και να διατηρείς την ειρήνη της καρδιάς σου, παρά να επιδιώκεις πολλά και να τη χάνεις.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/ke-na-chanoume/"
+    },
+    {
+      "id": "advice-sophronios-essex-0002",
+      "saintID": "sophronios-essex",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Όταν πονάς για κάποιον άνθρωπο, προσευχήσου γι' αυτόν.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/ochi-fantastika/"
+    },
+    {
+      "id": "advice-sophronios-essex-0003",
+      "saintID": "sophronios-essex",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Όταν προσεύχεσαι, μην επαναλαμβάνεις τα λόγια μηχανικά. Να θυμάσαι σε Ποιον μιλάς.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/na-echoume-epignosi/"
+    },
+    {
+      "id": "advice-sophronios-essex-0004",
+      "saintID": "sophronios-essex",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Οι απορίες σου για την προσευχή λύνονται όταν αρχίσεις να προσεύχεσαι, όχι μόνο ακούγοντας να μιλούν γι’ αυτήν.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/ine-stigmiees/"
+    },
+    {
+      "id": "advice-amfilochios-makris-0001",
+      "saintID": "amfilochios-makris",
+      "categoryID": "love",
+      "text": "Όταν αγαπάς κάποιον πνευματικά, σε νοιάζει η πρόοδός του και προσεύχεσαι γι’ αυτόν.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/vriskete-entos-tou-theou/"
+    },
+    {
+      "id": "advice-amfilochios-makris-0002",
+      "saintID": "amfilochios-makris",
+      "categoryID": "thoughts",
+      "text": "Να γλυκαίνεις τις σκέψεις σου με ελπίδα και τα λόγια σου με αγάπη.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-i-skepi-tis-panagias/"
+    },
+    {
+      "id": "advice-amfilochios-makris-0003",
+      "saintID": "amfilochios-makris",
+      "categoryID": "porfyrios-soul-peace",
+      "text": "Πρέπει να είμαστε άνθρωποι της χάριτος και όποιος μας πλησιάζει να ξεκουράζεται.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/rimata_zois/na-mi-figi/"
+    },
+    {
+      "id": "advice-amfilochios-makris-0004",
+      "saintID": "amfilochios-makris",
+      "categoryID": "porfyrios-facing-evil",
+      "text": "Ο πειρασμός ξέρεις τι μάστορας είναι; τα ελάχιστα τα κάνει μεγάλα.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/rimata_zois/den-boroun-na-katalavoun/"
+    },
+    {
+      "id": "advice-amfilochios-makris-0005",
+      "saintID": "amfilochios-makris",
+      "categoryID": "porfyrios-love-christ-neighbour",
+      "text": "Να θυμάσαι τον Χριστό όχι μηχανικά, αλλά με την αγάπη με την οποία θυμάσαι ένα αγαπημένο πρόσωπο.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/ti-echis-sti-mnimi-sou/"
+    },
+    {
+      "id": "advice-amfilochios-makris-0006",
+      "saintID": "amfilochios-makris",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Να ζητάς πάντα με ελπίδα.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/rimata_zois/ochi-gia-to-fovo/"
+    },
+    {
+      "id": "advice-amfilochios-makris-0007",
+      "saintID": "amfilochios-makris",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Η ευχή είναι το σωσίβιο της ψυχής και του σώματος.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/rimata_zois/to-sosivio-tis-psichis/"
+    },
+    {
+      "id": "advice-amfilochios-makris-0008",
+      "saintID": "amfilochios-makris",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Παράδωσε τον εαυτό σου ολόκληρο στην προστασία και σκέπη της Παναγίας.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-i-skepi-tis-panagias/"
+    },
+    {
+      "id": "advice-amfilochios-makris-0009",
+      "saintID": "amfilochios-makris",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Η προσευχή είναι χάρη που ο Θεός χαρίζει στον άνθρωπο που έχει ζήλο και ταπείνωση.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/pote-ti-dini-o-theos/"
+    },
+    {
+      "id": "advice-amfilochios-makris-0010",
+      "saintID": "amfilochios-makris",
+      "categoryID": "porfyrios-humility-grace",
+      "text": "Να βλέπεις τους ανθρώπους με σεβασμό, παρά τις αδυναμίες που παρουσιάζουν.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/na-mi-figi/"
+    },
+    {
+      "id": "advice-amfilochios-makris-0011",
+      "saintID": "amfilochios-makris",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Να μετανοείς από αγάπη για τον Θεό, όχι από φόβο για την τιμωρία.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/ochi-gia-to-fovo/"
+    },
+    {
+      "id": "advice-amfilochios-makris-0012",
+      "saintID": "amfilochios-makris",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Να είσαι απλός στις πράξεις σου και καθαρός στη σκέψη και στα αισθήματά σου.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/pernai-efkola/"
+    },
+    {
+      "id": "advice-amfilochios-makris-0013",
+      "saintID": "amfilochios-makris",
+      "categoryID": "porfyrios-illness-trials",
+      "text": "Μην αφήνεις τη θλίψη να σου αφαιρεί το θάρρος να συνεχίσεις τον αγώνα σου.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/san-mikra-pedia/"
+    },
+    {
+      "id": "advice-iosif-isychastis-0001",
+      "saintID": "iosif-isychastis",
+      "categoryID": "love",
+      "text": "Ο άνθρωπος που δυσκολεύεται πνευματικά βοηθιέται με αγάπη, όχι με θυμό ή καταπίεση.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/i-sosti-therapia/"
+    },
+    {
+      "id": "advice-iosif-isychastis-0002",
+      "saintID": "iosif-isychastis",
+      "categoryID": "humility",
+      "text": "Με την υπομονή μαθαίνεις να ξεπερνάς τον εγωισμό και την επιθυμία για επαίνους.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/kerdizi-stefania/"
+    },
+    {
+      "id": "advice-iosif-isychastis-0003",
+      "saintID": "iosif-isychastis",
+      "categoryID": "forgiveness",
+      "text": "Όσο αντιμετωπίζεις με διακριτική αγάπη τα ελαττώματα του αδελφού σου, τόσο σε προστατεύει η χάρη του Θεού.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/mi-simmachis-me-ton-echthro/"
+    },
+    {
+      "id": "advice-iosif-isychastis-0004",
+      "saintID": "iosif-isychastis",
+      "categoryID": "porfyrios-facing-evil",
+      "text": "Η αγάπη προς τον Θεό και τον συνάνθρωπο βοηθά να ηρεμήσει ο θυμός και να νικηθούν τα πάθη.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/efkola-nikas/"
+    },
+    {
+      "id": "advice-iosif-isychastis-0005",
+      "saintID": "iosif-isychastis",
+      "categoryID": "porfyrios-love-christ-neighbour",
+      "text": "Η αγάπη προς τον Θεό δεν είναι μόνο συναίσθημα· φαίνεται όταν τηρείς τις εντολές Του.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/i-kinitirios-dinamis/"
+    },
+    {
+      "id": "advice-iosif-isychastis-0006",
+      "saintID": "iosif-isychastis",
+      "categoryID": "porfyrios-illness-trials",
+      "text": "Η υπομονή είναι απαραίτητη για να ωριμάσει πνευματικά ο άνθρωπος.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/den-matheni/"
+    },
+    {
+      "id": "advice-iosif-isychastis-0007",
+      "saintID": "iosif-isychastis",
+      "categoryID": "porfyrios-illness-trials",
+      "text": "Όταν δοκιμάζεσαι, μην ψάχνεις συνεχώς ποιος φταίει. Αντιμετώπισε τη δυσκολία με υπομονή.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/na-di-tin-proeresi/"
+    },
+    {
+      "id": "advice-efraim-katounakiotis-0001",
+      "saintID": "efraim-katounakiotis",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Η ποσότητα της προσευχής, θα φέρει την ποιότητα της προσευχής.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/rimata_zois/pos-apodikniete/"
+    },
+    {
+      "id": "advice-efraim-katounakiotis-0002",
+      "saintID": "efraim-katounakiotis",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Μην υποτιμάς τη μικρή ευχή: Κύριε Ιησού Χριστέ, ελέησόν με. Επανέλαβέ την όσο μπορείς μέσα στην ημέρα.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/ine-i-vasilissa/"
+    },
+    {
+      "id": "advice-efraim-katounakiotis-0003",
+      "saintID": "efraim-katounakiotis",
+      "categoryID": "porfyrios-illness-trials",
+      "text": "Όταν αντιμετωπίζεις τον σταυρό σου με αγάπη για τον Χριστό, το βάρος του γίνεται ελαφρύτερο.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-fellos-i-varis/"
+    },
+    {
+      "id": "advice-loukas-iatros-0001",
+      "saintID": "loukas-iatros",
+      "categoryID": "love",
+      "text": "Δεν αρκεί να αγαπάμε μόνο τους δικούς μας ανθρώπους. Καλούμαστε να αγαπάμε και εκείνους που θεωρούμε ξένους.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2021/03/agios-loukas-o-iatros-pio-ine-to-pio-charaktiristiko-gnorisma-tis-agapis/"
+    },
+    {
+      "id": "advice-loukas-iatros-0002",
+      "saintID": "loukas-iatros",
+      "categoryID": "love",
+      "text": "Ο Θεός ζητά από εμάς να δείχνουμε έμπρακτα το έλεος και την αγάπη μας.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-ti-zitai-apo-mas-o-theos/"
+    },
+    {
+      "id": "advice-loukas-iatros-0003",
+      "saintID": "loukas-iatros",
+      "categoryID": "love",
+      "text": "Αν θέλεις να σου φέρονται με σεβασμό και να σε βοηθούν, φρόντισε να φέρεσαι κι εσύ έτσι στους άλλους.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2021/03/agios-loukas-o-iatros-pio-ine-to-pio-charaktiristiko-gnorisma-tis-agapis/"
+    },
+    {
+      "id": "advice-loukas-iatros-0004",
+      "saintID": "loukas-iatros",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Μη φοβάσαι τον πνευματικό αγώνα· πάρε δύναμη από το όνομα του Ιησού.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2025/06/aglouks/"
+    },
+    {
+      "id": "advice-loukas-iatros-0005",
+      "saintID": "loukas-iatros",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Κάνε την καρδιά σου μοναστήρι, έναν τόπο προσευχής.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/ine-dipla-sou/"
+    },
+    {
+      "id": "advice-loukas-iatros-0006",
+      "saintID": "loukas-iatros",
+      "categoryID": "porfyrios-illness-trials",
+      "text": "Ήταν σκληρή και δύσκολη η ζωή μου, αλλά ουδέποτε προσευχήθηκα στον Θεό να γίνει εύκολη.",
+      "wording": "excerpt",
+      "source": "https://www.pemptousia.gr/rimata_zois/skliri-ke-diskoli/"
+    },
+    {
+      "id": "advice-maximos-omologitis-0001",
+      "saintID": "maximos-omologitis",
+      "categoryID": "humility",
+      "text": "Όποιος γνωρίζει τις ανθρώπινες αδυναμίες δεν περιφρονεί κανέναν.",
+      "wording": "paraphrase",
+      "source": "Περί αγάπης, Β΄39"
+    },
+    {
+      "id": "advice-maximos-omologitis-0002",
+      "saintID": "maximos-omologitis",
+      "categoryID": "humility",
+      "text": "Μην κάνεις το καλό για να κερδίσεις τον θαυμασμό των ανθρώπων.",
+      "wording": "paraphrase",
+      "source": "Περί αγάπης, Β΄35–37"
+    },
+    {
+      "id": "advice-maximos-omologitis-0003",
+      "saintID": "maximos-omologitis",
+      "categoryID": "humility",
+      "text": "Ο Θεός βλέπει την πρόθεση που κρύβεται πίσω από κάθε πράξη.",
+      "wording": "paraphrase",
+      "source": "Περί αγάπης, Β΄37"
+    },
+    {
+      "id": "advice-maximos-omologitis-0004",
+      "saintID": "maximos-omologitis",
+      "categoryID": "humility",
+      "text": "Όταν συναντάς μια δυσκολία, αντί να κατηγορείς τους άλλους, αναζήτησε πώς μπορείς εσύ να διορθωθείς.",
+      "wording": "paraphrase",
+      "source": "Περί αγάπης, Β΄42"
+    },
+    {
+      "id": "advice-maximos-omologitis-0005",
+      "saintID": "maximos-omologitis",
+      "categoryID": "forgiveness",
+      "text": "Η πραγματική αγάπη δεν παύει να υπάρχει, ακόμη κι όταν υποφέρει.",
+      "wording": "paraphrase",
+      "source": "Περί αγάπης, Α΄37"
+    },
+    {
+      "id": "advice-maximos-omologitis-0006",
+      "saintID": "maximos-omologitis",
+      "categoryID": "forgiveness",
+      "text": "Συμφιλιώσου με τον αδελφό σου πριν κοιμηθείς, αντί να κρατήσεις τον θυμό μέσα σου.",
+      "wording": "paraphrase",
+      "source": "Περί αγάπης, Α΄53"
+    },
+    {
+      "id": "advice-maximos-omologitis-0007",
+      "saintID": "maximos-omologitis",
+      "categoryID": "thoughts",
+      "text": "Όποιος αγαπά τον Θεό προσπαθεί να σκέφτεται το καλό για κάθε άνθρωπο.",
+      "wording": "paraphrase",
+      "source": "Περί αγάπης, Α΄42"
+    },
+    {
+      "id": "advice-maximos-omologitis-0008",
+      "saintID": "maximos-omologitis",
+      "categoryID": "thoughts",
+      "text": "Μη γεμίζεις την ψυχή σου με κακούς λογισμούς, αλλά άφησε χώρο για την ειρήνη του Θεού.",
+      "wording": "paraphrase",
+      "source": "Περί αγάπης, Α΄44"
+    },
+    {
+      "id": "advice-maximos-omologitis-0009",
+      "saintID": "maximos-omologitis",
+      "categoryID": "porfyrios-love-christ-neighbour",
+      "text": "Όποιος αγαπά αληθινά τον Θεό αγαπά κάθε άνθρωπο όπως τον εαυτό του.",
+      "wording": "paraphrase",
+      "source": "Κεφάλαια περί αγάπης, Α΄13"
+    },
+    {
+      "id": "advice-maximos-omologitis-0010",
+      "saintID": "maximos-omologitis",
+      "categoryID": "porfyrios-love-christ-neighbour",
+      "text": "Η αγάπη προς τον συνάνθρωπο φαίνεται στη διάθεση για προσφορά και στην υπομονή.",
+      "wording": "paraphrase",
+      "source": "Κεφάλαια περί αγάπης, Α΄40"
+    },
+    {
+      "id": "advice-maximos-omologitis-0011",
+      "saintID": "maximos-omologitis",
+      "categoryID": "porfyrios-love-christ-neighbour",
+      "text": "Να μοιράζεσαι τα αγαθά σου με εκείνους που έχουν ανάγκη.",
+      "wording": "paraphrase",
+      "source": "Κεφάλαια περί αγάπης, Α΄23"
+    },
+    {
+      "id": "advice-maximos-omologitis-0012",
+      "saintID": "maximos-omologitis",
+      "categoryID": "porfyrios-humility-grace",
+      "text": "Μην αποδίδεις αποκλειστικά στον εαυτό σου τα κατορθώματά σου, αλλά αναγνώριζε και τη βοήθεια του Θεού.",
+      "wording": "paraphrase",
+      "source": "Κεφάλαια περί αγάπης, Β΄38"
+    },
+    {
+      "id": "advice-ioannis-klimakos-0001",
+      "saintID": "ioannis-klimakos",
+      "categoryID": "porfyrios-soul-peace",
+      "text": "Αληθινή πραότητα είναι να διατηρείς τη γαλήνη σου τόσο στις προσβολές όσο και στους επαίνους.",
+      "wording": "paraphrase",
+      "source": "Κλίμαξ, Λόγος Η΄"
+    },
+    {
+      "id": "advice-ioannis-klimakos-0002",
+      "saintID": "ioannis-klimakos",
+      "categoryID": "porfyrios-facing-evil",
+      "text": "Το πρώτο βήμα για να νικήσεις τον θυμό είναι να σωπαίνεις όταν ταράζεται η καρδιά σου.",
+      "wording": "paraphrase",
+      "source": "Κλίμαξ, Λόγος Η΄"
+    },
+    {
+      "id": "advice-ioannis-klimakos-0003",
+      "saintID": "ioannis-klimakos",
+      "categoryID": "porfyrios-facing-evil",
+      "text": "Η ταπείνωση διώχνει την πικρία και τον θυμό, όπως το φως διώχνει το σκοτάδι.",
+      "wording": "paraphrase",
+      "source": "Κλίμαξ, Λόγος Η΄"
+    },
+    {
+      "id": "advice-ioannis-klimakos-0004",
+      "saintID": "ioannis-klimakos",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Μην αναζητάς περίτεχνα λόγια στην προσευχή. Συχνά αρκούν τα απλά λόγια ενός παιδιού.",
+      "wording": "paraphrase",
+      "source": "Κλίμαξ, Λόγος ΚΗ΄"
+    },
+    {
+      "id": "advice-ioannis-klimakos-0005",
+      "saintID": "ioannis-klimakos",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Πριν ζητήσεις κάτι από τον Θεό, ξεκίνα την προσευχή σου με ευχαριστία.",
+      "wording": "paraphrase",
+      "source": "Κλίμαξ, Λόγος ΚΗ΄"
+    },
+    {
+      "id": "advice-ioannis-klimakos-0006",
+      "saintID": "ioannis-klimakos",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Μην απογοητεύεσαι όταν προσεύχεσαι για πολύ καιρό και δεν βλέπεις ακόμη αποτέλεσμα.",
+      "wording": "paraphrase",
+      "source": "Κλίμαξ, Λόγος ΚΗ΄"
+    },
+    {
+      "id": "advice-ioannis-klimakos-0007",
+      "saintID": "ioannis-klimakos",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Όταν ο νους σου ξεφεύγει κατά την προσευχή, φέρε τον ξανά στα λόγια της.",
+      "wording": "paraphrase",
+      "source": "Κλίμαξ, Λόγος ΚΗ΄"
+    },
+    {
+      "id": "advice-ioannis-klimakos-0008",
+      "saintID": "ioannis-klimakos",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Η μετάνοια είναι παιδί της ελπίδας και άρνηση της απελπισίας.",
+      "wording": "paraphrase",
+      "source": "Κλίμαξ, Λόγος Ε΄"
+    },
+    {
+      "id": "advice-ioannis-klimakos-0009",
+      "saintID": "ioannis-klimakos",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Ο συνετός άνθρωπος αναζητά τις αρετές των άλλων, ενώ ο ασύνετος τα ελαττώματά τους.",
+      "wording": "paraphrase",
+      "source": "Κλίμαξ, Λόγος Ι΄"
+    },
+    {
+      "id": "advice-isaak-syros-0001",
+      "saintID": "isaak-syros",
+      "categoryID": "porfyrios-soul-peace",
+      "text": "Να συμφιλιωθείς με τον εαυτό σου και θα βρεις ειρήνη με τον ουρανό και τη γη.",
+      "wording": "paraphrase",
+      "source": "Ασκητικοί λόγοι, Λόγος 30"
+    },
+    {
+      "id": "advice-isaak-syros-0002",
+      "saintID": "isaak-syros",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Να θυμάσαι εκείνους που έπεσαν και μετανόησαν, για να παίρνεις θάρρος στον δικό σου αγώνα.",
+      "wording": "paraphrase",
+      "source": "Λόγοι ασκητικοί, Λόγος 30"
+    },
+    {
+      "id": "advice-efraim-syros-0001",
+      "saintID": "efraim-syros",
+      "categoryID": "love",
+      "text": "Όταν αγαπάς, δεν χαίρεσαι με την πτώση του άλλου· του συμπαραστέκεσαι και τον βοηθάς να σηκωθεί.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-echis-agapi/"
+    },
+    {
+      "id": "advice-efraim-syros-0002",
+      "saintID": "efraim-syros",
+      "categoryID": "love",
+      "text": "Εκείνος που έχει αγάπη δεν βλέπει κανέναν σαν ξένο, αλλά νιώθει όλους τους ανθρώπους δικούς του.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/rimata-zois-echis-agapi/"
+    },
+    {
+      "id": "advice-efraim-syros-0003",
+      "saintID": "efraim-syros",
+      "categoryID": "forgiveness",
+      "text": "Κύριε, χάρισέ μου να βλέπω τα δικά μου λάθη και να μην κατακρίνω τον αδελφό μου.",
+      "wording": "paraphrase",
+      "source": "Ευχή της Μεγάλης Τεσσαρακοστής",
+      "url": "https://churchofcyprus.org.cy/14694"
+    },
+    {
+      "id": "advice-efraim-syros-0004",
+      "saintID": "efraim-syros",
+      "categoryID": "porfyrios-humility-grace",
+      "text": "Κύριε, χάρισέ μου σωφροσύνη, ταπείνωση, υπομονή και αγάπη.",
+      "wording": "paraphrase",
+      "source": "Ευχή της Μεγάλης Τεσσαρακοστής",
+      "url": "https://churchofcyprus.org.cy/14694"
+    },
+    {
+      "id": "advice-dorotheos-gazis-0001",
+      "saintID": "dorotheos-gazis",
+      "categoryID": "humility",
+      "text": "Όποιος θέλει να προοδεύσει, ασχολείται με τα δικά του ελαττώματα και όχι με των άλλων.",
+      "wording": "paraphrase",
+      "source": "Διδασκαλία ΣΤ΄"
+    },
+    {
+      "id": "advice-dorotheos-gazis-0002",
+      "saintID": "dorotheos-gazis",
+      "categoryID": "forgiveness",
+      "text": "Βλέπεις την αμαρτία του άλλου, αλλά δεν γνωρίζεις τη μετάνοιά του.",
+      "wording": "paraphrase",
+      "source": "Διδασκαλία ΣΤ΄"
+    },
+    {
+      "id": "advice-dorotheos-gazis-0003",
+      "saintID": "dorotheos-gazis",
+      "categoryID": "forgiveness",
+      "text": "Πού ξέρεις πόσο αγωνίστηκε ο άλλος πριν κάνει το λάθος του;",
+      "wording": "paraphrase",
+      "source": "Διδασκαλία ΣΤ΄"
+    },
+    {
+      "id": "advice-dorotheos-gazis-0004",
+      "saintID": "dorotheos-gazis",
+      "categoryID": "forgiveness",
+      "text": "Άλλο να πεις ότι κάποιος θύμωσε και άλλο να τον χαρακτηρίσεις θυμώδη.",
+      "wording": "paraphrase",
+      "source": "Διδασκαλία ΣΤ΄"
+    },
+    {
+      "id": "advice-dorotheos-gazis-0005",
+      "saintID": "dorotheos-gazis",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Από τις μικρές παραλείψεις δημιουργούνται μεγάλες κακές συνήθειες.",
+      "wording": "paraphrase",
+      "source": "Διδασκαλίες, ΣΤ΄"
+    },
+    {
+      "id": "advice-antonios-0001",
+      "saintID": "antonios",
+      "categoryID": "porfyrios-love-christ-neighbour",
+      "text": "Όταν κερδίζουμε με αγάπη τον συνάνθρωπό μας, κερδίζουμε τον Θεό.",
+      "wording": "paraphrase",
+      "source": "Γεροντικό",
+      "url": "https://theomitoros.gr/%CE%B4%CE%B9%CE%B4%CE%B1%CF%83%CE%BA%CE%B1%CE%BB%CE%B9%CE%B5%CF%83-%CF%84%CE%BF%CF%85-%CE%BC%CE%B5%CE%B3%CE%B1%CE%BB%CE%BF%CF%85-%CE%B1%CE%BD%CF%84%CF%89%CE%BD%CE%B9%CE%BF%CF%85-%CE%B1%CF%80%CE%BF/"
+    },
+    {
+      "id": "advice-antonios-0002",
+      "saintID": "antonios",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Όπου κι αν βρίσκεσαι, να θυμάσαι πάντοτε τον Θεό.",
+      "wording": "paraphrase",
+      "source": "Γεροντικό, Αββάς Αντώνιος"
+    },
+    {
+      "id": "advice-makarios-aigyptios-0001",
+      "saintID": "makarios-aigyptios",
+      "categoryID": "forgiveness",
+      "text": "Μην κάνεις κακό σε κανέναν και μην κατακρίνεις κανέναν.",
+      "wording": "paraphrase",
+      "source": "Γεροντικό, Αποφθέγματα του Αββά Μακαρίου"
+    },
+    {
+      "id": "advice-ioannis-kronstadt-0001",
+      "saintID": "ioannis-kronstadt",
+      "categoryID": "love",
+      "text": "Υποδέξου κάθε επισκέπτη, γνωστό ή άγνωστο, όπως θα υποδεχόσουν τον Χριστό αν σου χτυπούσε την πόρτα.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/agkaliase-ton/"
+    },
+    {
+      "id": "advice-ioannis-kronstadt-0002",
+      "saintID": "ioannis-kronstadt",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Να ευχαριστείς τον Θεό και για τα μικρά πράγματα: την αναπνοή, το φως, το ψωμί και κάθε καλή σκέψη.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/rimata_zois/se-ferni-s-epikinonia/"
+    },
+    {
+      "id": "advice-ioannis-kronstadt-0003",
+      "saintID": "ioannis-kronstadt",
+      "categoryID": "porfyrios-illness-trials",
+      "text": "Όταν η ασθένεια σε φοβίζει, στρέψου στον Θεό με προσευχή και εμπιστοσύνη στη σοφία και την αγαθότητά Του.",
+      "wording": "paraphrase",
+      "source": "https://www.pemptousia.gr/2021/11/agios-ioannis-tis-kronstandis-mikri-prosefchi-gia-osous-ine-asthenis/"
+    },
+    {
+      "id": "advice-pavlos-0001",
+      "saintID": "pavlos",
+      "categoryID": "love",
+      "text": "Η πραγματική αγάπη δεν επιδιώκει το δικό της συμφέρον.",
+      "wording": "paraphrase",
+      "source": "Α΄ Κορινθίους 13:5"
+    },
+    {
+      "id": "advice-pavlos-0002",
+      "saintID": "pavlos",
+      "categoryID": "love",
+      "text": "Να χαίρεσαι με όσους χαίρονται και να κλαις με όσους κλαίνε.",
+      "wording": "paraphrase",
+      "source": "Ρωμαίους 12:15"
+    },
+    {
+      "id": "advice-pavlos-0003",
+      "saintID": "pavlos",
+      "categoryID": "love",
+      "text": "Να σηκώνετε ο ένας τα βάρη του άλλου.",
+      "wording": "paraphrase",
+      "source": "Γαλάτας 6:2"
+    },
+    {
+      "id": "advice-pavlos-0004",
+      "saintID": "pavlos",
+      "categoryID": "love",
+      "text": "Η αγάπη έχει υπομονή, δείχνει καλοσύνη και δεν ζηλεύει.",
+      "wording": "paraphrase",
+      "source": "Α΄ Κορινθίους 13:4"
+    },
+    {
+      "id": "advice-pavlos-0005",
+      "saintID": "pavlos",
+      "categoryID": "love",
+      "text": "Ο Θεός αγαπά τον άνθρωπο που προσφέρει με χαρά.",
+      "wording": "paraphrase",
+      "source": "Β΄ Κορινθίους 9:7"
+    },
+    {
+      "id": "advice-pavlos-0006",
+      "saintID": "pavlos",
+      "categoryID": "love",
+      "text": "Μη λες λόγια που πληγώνουν· να λες κάτι που βοηθά και οικοδομεί τον άλλο, ανάλογα με την ανάγκη του.",
+      "wording": "paraphrase",
+      "source": "Εφεσίους 4:29"
+    },
+    {
+      "id": "advice-pavlos-0007",
+      "saintID": "pavlos",
+      "categoryID": "love",
+      "text": "Να μιλάμε την αλήθεια με αγάπη.",
+      "wording": "paraphrase",
+      "source": "Εφεσίους 4:15"
+    },
+    {
+      "id": "advice-pavlos-0008",
+      "saintID": "pavlos",
+      "categoryID": "humility",
+      "text": "Να θεωρείς τους άλλους ανώτερους από τον εαυτό σου.",
+      "wording": "paraphrase",
+      "source": "Φιλιππησίους 2:3"
+    },
+    {
+      "id": "advice-pavlos-0009",
+      "saintID": "pavlos",
+      "categoryID": "humility",
+      "text": "Μην υπερηφανεύεσαι για όσα έχεις, γιατί όλα όσα έχεις τα έλαβες.",
+      "wording": "paraphrase",
+      "source": "Α΄ Κορινθίους 4:7"
+    },
+    {
+      "id": "advice-pavlos-0010",
+      "saintID": "pavlos",
+      "categoryID": "humility",
+      "text": "Να μη θεωρείς τον εαυτό σου κάτι σπουδαιότερο από αυτό που πραγματικά είναι.",
+      "wording": "paraphrase",
+      "source": "Ρωμαίους 12:3"
+    },
+    {
+      "id": "advice-pavlos-0011",
+      "saintID": "pavlos",
+      "categoryID": "forgiveness",
+      "text": "Συγχωρείτε ο ένας τον άλλον, όπως σας συγχώρησε ο Χριστός.",
+      "wording": "paraphrase",
+      "source": "Κολοσσαείς 3:13"
+    },
+    {
+      "id": "advice-pavlos-0012",
+      "saintID": "pavlos",
+      "categoryID": "forgiveness",
+      "text": "Μην αφήνεις την ημέρα να τελειώσει όσο είσαι ακόμη θυμωμένος.",
+      "wording": "paraphrase",
+      "source": "Εφεσίους 4:26"
+    },
+    {
+      "id": "advice-pavlos-0013",
+      "saintID": "pavlos",
+      "categoryID": "forgiveness",
+      "text": "Η αγάπη δεν κρατά λογαριασμό για τα κακά που της έκαναν.",
+      "wording": "paraphrase",
+      "source": "Α΄ Κορινθίους 13:5"
+    },
+    {
+      "id": "advice-pavlos-0014",
+      "saintID": "pavlos",
+      "categoryID": "thoughts",
+      "text": "Να σκέφτεσαι όσα είναι αληθινά, δίκαια, αγνά και αξιαγάπητα.",
+      "wording": "paraphrase",
+      "source": "Φιλιππησίους 4:8"
+    },
+    {
+      "id": "advice-pavlos-0015",
+      "saintID": "pavlos",
+      "categoryID": "porfyrios-soul-peace",
+      "text": "Έμαθα να είμαι αυτάρκης όποιες κι αν είναι οι περιστάσεις της ζωής μου.",
+      "wording": "paraphrase",
+      "source": "Φιλιππησίους 4:11–12"
+    },
+    {
+      "id": "advice-pavlos-0016",
+      "saintID": "pavlos",
+      "categoryID": "porfyrios-facing-evil",
+      "text": "Μην αφήνεις το κακό να σε νικήσει, αλλά νίκησέ το με το καλό.",
+      "wording": "paraphrase",
+      "source": "Ρωμαίους 12:21"
+    },
+    {
+      "id": "advice-pavlos-0017",
+      "saintID": "pavlos",
+      "categoryID": "porfyrios-facing-evil",
+      "text": "Μην αφήνεις την κακία των άλλων να σε μετατρέψει σε άνθρωπο που ανταποδίδει το κακό.",
+      "wording": "paraphrase",
+      "source": "Α΄ Θεσσαλονικείς 5:15"
+    },
+    {
+      "id": "advice-pavlos-0018",
+      "saintID": "pavlos",
+      "categoryID": "porfyrios-facing-evil",
+      "text": "Αν ο εχθρός σου πεινάει, δώσε του να φάει· αν διψάει, δώσε του να πιει.",
+      "wording": "paraphrase",
+      "source": "Ρωμαίους 12:20"
+    },
+    {
+      "id": "advice-pavlos-0019",
+      "saintID": "pavlos",
+      "categoryID": "porfyrios-facing-evil",
+      "text": "Όσο εξαρτάται από εσένα, να ζεις ειρηνικά με όλους τους ανθρώπους.",
+      "wording": "paraphrase",
+      "source": "Ρωμαίους 12:18"
+    },
+    {
+      "id": "advice-pavlos-0020",
+      "saintID": "pavlos",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Αντί να αφήνεις τις ανησυχίες σου να σε καταβάλλουν, μίλησε στον Θεό γι' αυτές με προσευχή.",
+      "wording": "paraphrase",
+      "source": "Φιλιππησίους 4:6"
+    },
+    {
+      "id": "advice-pavlos-0021",
+      "saintID": "pavlos",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Να είσαι χαρούμενος, να προσεύχεσαι πάντοτε και να ευχαριστείς τον Θεό για όλα.",
+      "wording": "paraphrase",
+      "source": "Α΄ Θεσσαλονικείς 5:16–18"
+    },
+    {
+      "id": "advice-pavlos-0022",
+      "saintID": "pavlos",
+      "categoryID": "porfyrios-children-family",
+      "text": "Γονείς, μην προκαλείτε θυμό στα παιδιά σας, αλλά μεγαλώστε τα με τη διδασκαλία και την καθοδήγηση του Κυρίου.",
+      "wording": "paraphrase",
+      "source": "Εφεσίους 6:4"
+    },
+    {
+      "id": "advice-pavlos-0023",
+      "saintID": "pavlos",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Να εξετάζετε τα πάντα και να κρατάτε ό,τι είναι καλό.",
+      "wording": "paraphrase",
+      "source": "Α΄ Θεσσαλονικείς 5:21"
+    },
+    {
+      "id": "advice-pavlos-0024",
+      "saintID": "pavlos",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Ας μην κουραζόμαστε να κάνουμε το καλό· στον κατάλληλο καιρό θα δούμε τους καρπούς του.",
+      "wording": "paraphrase",
+      "source": "Γαλάτας 6:9"
+    },
+    {
+      "id": "advice-pavlos-0025",
+      "saintID": "pavlos",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Μη μένεις κολλημένος σε όσα πέρασαν, αλλά προχώρα προς τον σκοπό που έχεις μπροστά σου.",
+      "wording": "paraphrase",
+      "source": "Φιλιππησίους 3:13–14 (στο πλαίσιο του πνευματικού αγώνα)"
+    },
+    {
+      "id": "advice-pavlos-0026",
+      "saintID": "pavlos",
+      "categoryID": "porfyrios-illness-trials",
+      "text": "Να χαίρεστε με την ελπίδα, να υπομένετε στις δυσκολίες και να επιμένετε στην προσευχή.",
+      "wording": "paraphrase",
+      "source": "Ρωμαίους 12:12"
+    },
+    {
+      "id": "advice-pavlos-0027",
+      "saintID": "pavlos",
+      "categoryID": "porfyrios-illness-trials",
+      "text": "Μπορώ να αντιμετωπίσω τα πάντα με τη δύναμη που μου δίνει ο Χριστός.",
+      "wording": "paraphrase",
+      "source": "Φιλιππησίους 4:13"
+    },
+    {
+      "id": "advice-ioannis-theologos-0001",
+      "saintID": "ioannis-theologos",
+      "categoryID": "love",
+      "text": "Να αγαπάς όχι μόνο με τα λόγια, αλλά με τις πράξεις σου και με αλήθεια.",
+      "wording": "paraphrase",
+      "source": "Α΄ Ιωάννου 3:18"
+    },
+    {
+      "id": "advice-ioannis-theologos-0002",
+      "saintID": "ioannis-theologos",
+      "categoryID": "porfyrios-love-christ-neighbour",
+      "text": "Όποιος λέει ότι αγαπά τον Θεό, αλλά μισεί τον αδελφό του, δεν λέει την αλήθεια.",
+      "wording": "paraphrase",
+      "source": "Α΄ Ιωάννου 4:20"
+    },
+    {
+      "id": "advice-ioannis-theologos-0003",
+      "saintID": "ioannis-theologos",
+      "categoryID": "porfyrios-love-christ-neighbour",
+      "text": "Ο Θεός είναι αγάπη.",
+      "wording": "paraphrase",
+      "source": "Α΄ Ιωάννου 4:8"
+    },
+    {
+      "id": "advice-ioannis-theologos-0004",
+      "saintID": "ioannis-theologos",
+      "categoryID": "porfyrios-love-christ-neighbour",
+      "text": "Η τέλεια αγάπη διώχνει τον φόβο.",
+      "wording": "paraphrase",
+      "source": "Α΄ Ιωάννου 4:18"
+    },
+    {
+      "id": "advice-petros-0001",
+      "saintID": "petros",
+      "categoryID": "love",
+      "text": "Να υπηρετείτε ο ένας τον άλλο με το χάρισμα που έχει λάβει ο καθένας.",
+      "wording": "paraphrase",
+      "source": "Α΄ Πέτρου 4:10"
+    },
+    {
+      "id": "advice-petros-0002",
+      "saintID": "petros",
+      "categoryID": "love",
+      "text": "Να φιλοξενείτε ο ένας τον άλλο χωρίς γκρίνια.",
+      "wording": "paraphrase",
+      "source": "Α΄ Πέτρου 4:9"
+    },
+    {
+      "id": "advice-petros-0003",
+      "saintID": "petros",
+      "categoryID": "humility",
+      "text": "Να απαντάς σε όποιον σε ρωτά για την ελπίδα σου με πραότητα και σεβασμό.",
+      "wording": "paraphrase",
+      "source": "Α΄ Πέτρου 3:15–16"
+    },
+    {
+      "id": "advice-petros-0004",
+      "saintID": "petros",
+      "categoryID": "forgiveness",
+      "text": "Μην ανταποδίδεις την προσβολή με προσβολή, αλλά με ευλογία.",
+      "wording": "paraphrase",
+      "source": "Α΄ Πέτρου 3:9"
+    },
+    {
+      "id": "advice-petros-0005",
+      "saintID": "petros",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Να εμπιστεύεσαι τις ανησυχίες σου στον Θεό, γιατί Εκείνος φροντίζει για σένα.",
+      "wording": "paraphrase",
+      "source": "Α΄ Πέτρου 5:7"
+    },
+    {
+      "id": "advice-iakovos-adelfotheos-0001",
+      "saintID": "iakovos-adelfotheos",
+      "categoryID": "thoughts",
+      "text": "Να είσαι γρήγορος στο να ακούς, αργός στο να μιλάς και αργός στο να θυμώνεις.",
+      "wording": "paraphrase",
+      "source": "Ιακώβου 1:19"
+    },
+    {
+      "id": "advice-iakovos-adelfotheos-0002",
+      "saintID": "iakovos-adelfotheos",
+      "categoryID": "porfyrios-facing-evil",
+      "text": "Ο θυμός του ανθρώπου δεν υπηρετεί τη δικαιοσύνη του Θεού.",
+      "wording": "paraphrase",
+      "source": "Ιακώβου 1:20"
+    },
+    {
+      "id": "advice-iakovos-adelfotheos-0003",
+      "saintID": "iakovos-adelfotheos",
+      "categoryID": "porfyrios-prayer-trust",
+      "text": "Όταν σου λείπει η σοφία, ζήτησέ την από τον Θεό, που δίνει γενναιόδωρα.",
+      "wording": "paraphrase",
+      "source": "Ιακώβου 1:5"
+    },
+    {
+      "id": "advice-iakovos-adelfotheos-0004",
+      "saintID": "iakovos-adelfotheos",
+      "categoryID": "porfyrios-humility-grace",
+      "text": "Ο Θεός αντιστέκεται στους υπερήφανους, αλλά δίνει χάρη στους ταπεινούς.",
+      "wording": "paraphrase",
+      "source": "Ιακώβου 4:6"
+    },
+    {
+      "id": "advice-iakovos-adelfotheos-0005",
+      "saintID": "iakovos-adelfotheos",
+      "categoryID": "porfyrios-christian-life",
+      "text": "Μην αρκείσαι στο να ακούς τον λόγο του Θεού· κάνε τον πράξη.",
+      "wording": "paraphrase",
+      "source": "Ιακώβου 1:22"
+    }
+  ]
+}

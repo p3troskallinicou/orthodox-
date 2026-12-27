@@ -1,0 +1,148 @@
+{
+  "entries": [
+    {
+      "id": "dalmatiosfaystos",
+      "art": "saint-dalmatiosfaystos",
+      "imagePath": "Klimax/Assets.xcassets/saint-dalmatiosfaystos.imageset/saint-dalmatiosfaystos.png",
+      "source": "https://www.saint.gr/2199/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part7-dalmatiosfaystos.jpg",
+      "referenceSHA256": "18ed81c40dae61b5f9992d9b61526672220385128485bda400dc440150721357",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/08-August/03AugEng.pdf#page=1",
+      "referenceNote": "Three full-length monks, left to right Faustus, Dalmatius and Isaacius. The August 3 Iconological Synaxarion identifies the pair and Isaacius in separate illustrations on page 1. The combined composition and closed roll are adaptations.",
+      "publishedChecksum": "66e2bbd616fdb0cb4cd0658ae3d93da16e33d1f95f0d5e35db9b3e83bb1b6222"
+    },
+    {
+      "id": "eygeniosaitolos",
+      "art": "saint-eygeniosaitolos",
+      "imagePath": "Klimax/Assets.xcassets/saint-eygeniosaitolos.imageset/saint-eygeniosaitolos.png",
+      "source": "https://www.saint.gr/2232/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part7-eygeniosaitolos.jpg",
+      "referenceSHA256": "d057d301d87a2701451314829db79ce558acb7fcaa422785c7066983d54503e3",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0805/OsiosEugeniosEtolos01.jpg",
+      "referenceNote": "The Aetolian elder turns to his left, holding the red closed book with both hands, following the named icon.",
+      "publishedChecksum": "87c7872653bdc6cad910afa285a1036426e2ab38730d9be22f4488acd0c42707"
+    },
+    {
+      "id": "theodosiosneos_2",
+      "art": "saint-theodosiosneos_2",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodosiosneos_2.imageset/saint-theodosiosneos_2.png",
+      "source": "https://www.saint.gr/760/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part7-theodosiosneos_2.jpg",
+      "referenceSHA256": "4ba4afef87c97641e640e35c4eee2ae0c35fbae407417c9356b2264540ca83f3",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0807/OsiosTheodosios03s.jpg",
+      "referenceNote": "Theodosios the healer of Argos in a dark blue hood, with a large wooden cross against his shoulder and his mantle extended in his other hand.",
+      "publishedChecksum": "8183183c1c1035b9f159e6f8e376729cde9535b4db670ba4a33643b7753d0292"
+    },
+    {
+      "id": "nikanorthaymatoyrgos",
+      "art": "saint-nikanorthaymatoyrgos",
+      "imagePath": "Klimax/Assets.xcassets/saint-nikanorthaymatoyrgos.imageset/saint-nikanorthaymatoyrgos.png",
+      "source": "https://www.saint.gr/758/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part7-nikanorthaymatoyrgos.jpg",
+      "referenceSHA256": "b712e6053847d770c113afb8dd676ffe7c24e0fb0d1abbb3c33ace341f03c29a",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0807/AgiosNikanor01.jpg",
+      "referenceNote": "Nikanor’s dark hat and veil, brown beard, blessing hand and church model follow the named Zavorda icon.",
+      "publishedChecksum": "0957fd99c20cdcb43c7248ef127cf7b91fa0f4b963515df63eb1cb009dba3bd9"
+    },
+    {
+      "id": "dorotheos",
+      "art": "saint-dorotheos",
+      "imagePath": "Klimax/Assets.xcassets/saint-dorotheos.imageset/saint-dorotheos.png",
+      "source": "https://www.saint.gr/971/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part7-dorotheos.jpg",
+      "referenceSHA256": "a35448024d732cfed4b0ad35f4251ff25d2298776141d7cd5e292e894e174a84",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0813/OsiosDorotheos01.jpg",
+      "referenceNote": "The pen drawing of Dorotheos shows him inclined toward his walking staff. The earth tones of the habit are interpretive.",
+      "publishedChecksum": "72af93471030c07d5a5663b081fa561475ca62984739044c306153b7063b77aa"
+    },
+    {
+      "id": "dositheosypotaktikos",
+      "art": "saint-dositheosypotaktikos",
+      "imagePath": "Klimax/Assets.xcassets/saint-dositheosypotaktikos.imageset/saint-dositheosypotaktikos.png",
+      "source": "https://www.saint.gr/972/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part7-dositheosypotaktikos.jpg",
+      "referenceSHA256": "069a5f6d1311b5f3520713e43520d322d0386c18bd6f8d7012bb9a5361df69aa",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0813/OsiosDositheos02s.jpg",
+      "referenceNote": "The individual fresco depicts the young disciple with cropped hair, mantle tied at the chest and hands close together.",
+      "publishedChecksum": "538a8fdb6467d11a560ebaadc6bf530f634e951dfb02d5791fc6c13509270278"
+    },
+    {
+      "id": "theofanisneos",
+      "art": "saint-theofanisneos",
+      "imagePath": "Klimax/Assets.xcassets/saint-theofanisneos.imageset/saint-theofanisneos.png",
+      "source": "https://www.saint.gr/2217/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part7-theofanisneos.jpg",
+      "referenceSHA256": "7eb7ea59d1e30730c2715900255053450c4802b6dab30c6062cb80e01bf32120",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0819/OsiosTheofanis01.jpg",
+      "referenceNote": "Pointed hood, grey beard, blessing hand and pale church model follow the named icon of Theophanes the New.",
+      "publishedChecksum": "45cf2ec7f72c010d86dea41da2d6ec3ef31c993c1bea510c6c508248f6d9d474"
+    },
+    {
+      "id": "poimin",
+      "art": "saint-poimin",
+      "imagePath": "Klimax/Assets.xcassets/saint-poimin.imageset/saint-poimin.png",
+      "source": "https://www.saint.gr/913/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part7-poimin.jpg",
+      "referenceSHA256": "e679ff94677b31428e5fc0f9b35f1b89fbda45be9e96737e36d94765216f2767",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0913/photos/OsiosPoimin01s.jpg",
+      "referenceNote": "Poemen in an ochre tunic and brown cloak with the pale roll held closed and the right hand raised.",
+      "publishedChecksum": "d49f9a4f44bbf11e2e80c9b6abac03c455c058dbe6bc23ffdb78ef1ade354e6f"
+    },
+    {
+      "id": "moysisaithiopas",
+      "art": "saint-moysisaithiopas",
+      "imagePath": "Klimax/Assets.xcassets/saint-moysisaithiopas.imageset/saint-moysisaithiopas.png",
+      "source": "https://www.saint.gr/2208/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part7-moysisaithiopas.jpg",
+      "referenceSHA256": "b014d8f609b26ae97990d7361b38b2c10b1309fa56292ad828cfbcc13b0969e6",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0828/OsiosMoisis02s.jpg",
+      "referenceNote": "Moses the Ethiopian with closely curled white hair, cropped white beard, right hand raised and small closed scroll after the named icon.",
+      "publishedChecksum": "5cb494278439cebfba427e4fe5c6c539e13c19469b918f15c59a0bdb763452df"
+    },
+    {
+      "id": "ioasafgios",
+      "art": "saint-ioasafgios",
+      "imagePath": "Klimax/Assets.xcassets/saint-ioasafgios.imageset/saint-ioasafgios.png",
+      "source": "https://www.saint.gr/899/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part7-ioasafgios.jpg",
+      "referenceSHA256": "af29db65cac5f4c545fa9d7a02559a00b92485d9dfa61a7e969c761ab43691c3",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0826/AgiosIoasaph02.jpg",
+      "referenceNote": "Crown, dark curls, monastic mantle and outward palm after the sixteenth-century Varlaam fresco. The scroll gives its closing words ΤΟ ΘΕΛΗΜΑ ΑΥΤΟΥ ΓΕΝΕΣΘΩ. Clothing colours interpret a monochrome reproduction.",
+      "publishedChecksum": "c8f0d790bacd4ea9f509106e829f837b610f19c4987b6e7fd1072667fd7a4b6f"
+    },
+    {
+      "id": "fantinosthaymatoyrgos",
+      "art": "saint-fantinosthaymatoyrgos",
+      "imagePath": "Klimax/Assets.xcassets/saint-fantinosthaymatoyrgos.imageset/saint-fantinosthaymatoyrgos.png",
+      "source": "https://www.saint.gr/847/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part7-fantinosthaymatoyrgos.jpg",
+      "referenceSHA256": "ca2f8562dc8004e76e8801159859aa348791845f6f3060c1a9ad63450b4f32d1",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0830/OsiosFantinos01.jpg",
+      "referenceNote": "The inscribed fresco shows Fantinos with divided white beard, brown mantle and a slim roll held diagonally. Its lettering is indistinct; the roll is shown closed.",
+      "publishedChecksum": "ea19bd1b4abb6f691eb7a6fcfd220c634a95b41de78382dbbbe2580d3687f97c"
+    },
+    {
+      "id": "athanasios-hamakiotis",
+      "art": "saint-athanasios-hamakiotis",
+      "imagePath": "Klimax/Assets.xcassets/saint-athanasios-hamakiotis.imageset/saint-athanasios-hamakiotis.png",
+      "source": "https://ec-patr.org/anakoinothen-gia-tis-ergasies-tis-agia-16/",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part7-athanasios-hamakiotis.jpg",
+      "referenceSHA256": "c56af6abb3122f06798ae02b79a19bac41d84ff66f0087f7a30f4baf3c4f42a1",
+      "identityImageURL": "https://www.panagia-amarousiou.gr/images/stories/pdf/2024/15102024_1.pdf#page=43",
+      "referenceNote": "After the named illustration on page 43 of the liturgical publication hosted by Panagia Amarousiou. Black hat, divided white beard, decorated vestments, blessing hand and closed Gospel. Colours interpret the monochrome reproduction.",
+      "publishedChecksum": "fc6a7e3458002ca65d550159834d54b46a749b4eced86747ccf02e80bef21a99"
+    }
+  ]
+}

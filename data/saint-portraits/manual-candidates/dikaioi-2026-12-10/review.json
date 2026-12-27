@@ -1,0 +1,95 @@
+{
+  "entries": [
+    {
+      "id": "ioakeim-anna",
+      "art": "saint-ioakeim-anna",
+      "imagePath": "Klimax/Assets.xcassets/saint-ioakeim-anna.imageset/saint-ioakeim-anna.png",
+      "source": "https://www.saint.gr/994/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/dikaioi-2026-12-10-ioakeim-anna.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0994/photos/DikaioiIoakeimAnna01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/994/saint.aspx",
+      "referenceSHA256": "1f85dffc612b5e8fdda1516ce061af7daf0f13fa6ab5d73c5067c00083969739",
+      "referenceNote": "Synaxarion family icon for September 9. Anna and Joachim stand either side of the young Theotokos.",
+      "publishedChecksum": "2414f93fac64767cbfe636404790f7dcf0974b2b7f60eab5e1672b1fa5e092c4"
+    },
+    {
+      "id": "symeon-theodochos",
+      "art": "saint-symeon-theodochos",
+      "imagePath": "Klimax/Assets.xcassets/saint-symeon-theodochos.imageset/saint-symeon-theodochos.png",
+      "source": "https://www.oca.org/saints/lives/2026/02/03/100409-holy-righteous-simeon-the-god-receiver",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/dikaioi-2026-12-10-symeon-theodochos.jpg",
+      "identityImageURL": "https://images.oca.org/icons/lg/february/0203simeon.jpg",
+      "identitySourcePageUrl": "https://www.oca.org/saints/lives/2026/02/03/100409-holy-righteous-simeon-the-god-receiver",
+      "referenceSHA256": "0f5a2b5d043b44a1548bbecc47aedefed780d9a11e178c05fef59a810076674c",
+      "referenceNote": "OCA icon of the God-receiver holding Christ, with bowed head and the infant turned toward him.",
+      "publishedChecksum": "a271165f4a1a3254e4274192c6a5ffc01be8a7248dbc3da51c70b7ef98a5e775"
+    },
+    {
+      "id": "lazaros-tetraimeros",
+      "art": "saint-lazaros-tetraimeros",
+      "imagePath": "Klimax/Assets.xcassets/saint-lazaros-tetraimeros.imageset/saint-lazaros-tetraimeros.png",
+      "source": "https://www.oca.org/saints/lives/2026/10/17/102991-translation-of-the-relics-of-saint-lazarus-of-the-four-days-in-t",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/dikaioi-2026-12-10-lazaros-tetraimeros.jpg",
+      "identityImageURL": "https://images.oca.org/icons/lg/october/1017lazarus-bp-kition.jpg",
+      "identitySourcePageUrl": "https://www.oca.org/saints/lives/2026/10/17/102991-translation-of-the-relics-of-saint-lazarus-of-the-four-days-in-t",
+      "referenceSHA256": "ee9a5f2e356113863b1a98920db0c2373aa74f25d698213601494fb36ad518f0",
+      "referenceNote": "OCA episcopal icon of Lazarus of Bethany, Bishop of Kition. The closed Gospel and omophorion distinguish the personal portrait from the raising scene.",
+      "publishedChecksum": "c96dbd43e9a8fee579af8083658faa11612180eb861d0dc1b4aea3c451cf4542"
+    },
+    {
+      "id": "avraam-lot",
+      "art": "saint-avraam-lot",
+      "imagePath": "Klimax/Assets.xcassets/saint-avraam-lot.imageset/saint-avraam-lot.png",
+      "source": "https://www.saint.gr/1028/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/dikaioi-2026-12-10-avraam-lot.jpg",
+      "identityImageURL": "https://www.pravenc.ru/data/2017/02/28/1236678113/i400.jpg",
+      "identitySourcePageUrl": "https://www.pravenc.ru/text/2110743.html",
+      "referenceSHA256": "abe2cabdddc06e1585db3a6378b26c815845d3794b5acafaa7ff452ff4582ecc",
+      "referenceNote": "Two central figures from the fifth-century Parting of Abraham and Lot mosaic, Santa Maria Maggiore. Abraham is on the left and Lot on the right. Their families and the narrative setting are omitted for the joint commemoration.",
+      "publishedChecksum": "8abe17f3be98f7f60d27aba25aa236661e3bc5d9836de56498fead5933204cbf"
+    },
+    {
+      "id": "syllipsiagias",
+      "art": "saint-syllipsiagias",
+      "imagePath": "Klimax/Assets.xcassets/saint-syllipsiagias.imageset/saint-syllipsiagias.png",
+      "source": "https://www.oca.org/saints/lives/2026/12/09/103506-conception-of-the-most-holy-theotokos-by-saint-anna",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/dikaioi-2026-12-10-syllipsiagias.jpg",
+      "identityImageURL": "https://images.oca.org/icons/lg/december/1209aannasconception.jpg",
+      "identitySourcePageUrl": "https://www.oca.org/saints/lives/2026/12/09/103506-conception-of-the-most-holy-theotokos-by-saint-anna",
+      "referenceSHA256": "860369d009b6f560e9647faa2d039b0f1851eb38eac88623cd292f71e5a205b0",
+      "referenceNote": "OCA festal icon of the Conception of the Theotokos. Joachim and Anna embrace before the gate.",
+      "publishedChecksum": "64c5aa8b2864ec98c184d9b1be34449005159d4c688cd5c80277348b0c903ea9"
+    },
+    {
+      "id": "anna-profitis",
+      "art": "saint-anna-profitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-anna-profitis.imageset/saint-anna-profitis.png",
+      "source": "https://www.saint.gr/3212/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/dikaioi-2026-12-10-anna-profitis.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1209/DikaiaAnna01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3212/saint.aspx",
+      "referenceSHA256": "326b95af119c40a65c0d15f0ee31e1107575798085804f3fd838077f2495357a",
+      "referenceNote": "Named Synaxarion icon of Hannah, mother of Samuel. Rose head covering, blue gown and crossed hands.",
+      "publishedChecksum": "65a557c0a54839fbc1e0d0234d8c35e10236aeffb1e5c8137090fbf2724c19e7"
+    },
+    {
+      "id": "olga-kwethluk",
+      "art": "saint-olga-kwethluk",
+      "imagePath": "Klimax/Assets.xcassets/saint-olga-kwethluk.imageset/saint-olga-kwethluk.png",
+      "source": "https://www.oca.org/fs/st-olga-alaska",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/dikaioi-2026-12-10-olga-kwethluk.jpg",
+      "identityImageURL": "https://www.oca.org/Images/FeastsSaints/framedpics/1026-stolga.jpg",
+      "identitySourcePageUrl": "https://www.oca.org/fs/st-olga-alaska",
+      "referenceSHA256": "a390703671d13678310a91bcd000b701803ee8986561838cc56500b4d50637ae",
+      "referenceNote": "OCA icon of Saint Olga of Kwethluk. Patterned headscarf, raised palm and the textile held against her dress.",
+      "publishedChecksum": "d17871280fe3495e0115f6b74c398225b60badfd4fe518a60f0bba42d80c91df"
+    }
+  ]
+}

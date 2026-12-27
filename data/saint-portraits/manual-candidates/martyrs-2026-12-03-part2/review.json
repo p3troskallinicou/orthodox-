@@ -1,0 +1,106 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/ioannis-theologos.imageset/ioannis-theologos.png",
+  "visualReview": "Compared each individual portrait with its named reference, including the pose, clothing, objects and waist-up framing. Each face was inspected in a separate facial close-up for forehead rings, raised brow arcs and discontinuous skin tones.",
+  "entries": [
+    {
+      "id": "karteriosieromartyras",
+      "art": "saint-karteriosieromartyras",
+      "referenceNote": "Carterius of Caesarea (8 January), the inscribed individual icon. Adult priest with curly dark hair and parted beard, lilac episcopal-style garments as actually depicted, white stole with dark crosses; right hand blessing and left forearm bearing a closed red and gold Gospel.",
+      "source": "https://www.saint.gr/123/saint.aspx",
+      "prompt": "Create a single 3:4 waist-up Orthodox saint portrait. Reference 1 defines the specific person's costume, individual features, head turn, hands and attributes. The second image supplies the collection's warm tempera and gold ground only. Preserve youthful or mature facial proportions as shown, calm eyes, single natural eyebrows, softly modeled continuous skin from hairline to brow without decorative marks, loops, rims or abrupt colour changes. A complete fine halo above the head and robe continuing cleanly to the bottom edge. No printed letters, frames, cropped neighbour figures, extra objects or bottom stripe. Carterius of Caesarea (8 January), the inscribed individual icon. Adult priest with curly dark hair and parted beard, lilac episcopal-style garments as actually depicted, white stole with dark crosses; right hand blessing and left forearm bearing a closed red and gold Gospel. Final retouch: Refine only Carterius's face. Give him a quiet, gentle expression. Keep the face oval and long with naturally aligned brown eyes, one pair of soft eyebrows and a single continuous skin tone from hairline to brow. Eliminate hard circular modelling and bright ridges in the forehead, glabella and cheeks, and the pinched shadow between eyebrows. The second source gives his individual facial type and curl pattern, the third image the collection's soft tempera handling. Keep his curly dark hair and parted beard, hand, vestments, red Gospel, halo and framing.",
+      "imagePath": "Klimax/Assets.xcassets/saint-karteriosieromartyras.imageset/saint-karteriosieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part2-karteriosieromartyras.jpg",
+      "referenceSHA256": "34c679655ab5f0f8365be7c172d916ddf79c284fd6e2e58c93ba06fbada97bea",
+      "identityImageURL": "https://files.saint.gr/filesnew/01/0123/photos/AgiosKarterios01.jpg"
+    },
+    {
+      "id": "neofytosmartyras",
+      "art": "saint-neofytosmartyras",
+      "referenceNote": "Neophytos of Nicaea (21 January), the young martyr with the dove perched on his right shoulder, beardless face turned towards viewer's right. Coral mantle, blue tunic, his left hand holds the slanting thin cross, right palm rests upturned below.",
+      "source": "https://www.saint.gr/966/saint.aspx",
+      "prompt": "Create a single 3:4 waist-up Orthodox saint portrait. Reference 1 defines the specific person's costume, individual features, head turn, hands and attributes. The second image supplies the collection's warm tempera and gold ground only. Preserve youthful or mature facial proportions as shown, calm eyes, single natural eyebrows, softly modeled continuous skin from hairline to brow without decorative marks, loops, rims or abrupt colour changes. A complete fine halo above the head and robe continuing cleanly to the bottom edge. No printed letters, frames, cropped neighbour figures, extra objects or bottom stripe. Neophytos of Nicaea (21 January), the young martyr with the dove perched on his right shoulder, beardless face turned towards viewer's right. Coral mantle, blue tunic, his left hand holds the slanting thin cross, right palm rests upturned below.",
+      "imagePath": "Klimax/Assets.xcassets/saint-neofytosmartyras.imageset/saint-neofytosmartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part2-neofytosmartyras.jpg",
+      "referenceSHA256": "f795c24a8fd86ee626e00fdab878781db4722465e382d4ae4475600246e5a14b",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0121/AgiosNeofitos02.jpg"
+    },
+    {
+      "id": "tryfonmartyras",
+      "art": "saint-tryfonmartyras",
+      "referenceNote": "Tryphon (1 February), named icon with youthful centre-parted chestnut hair curling at the ears, olive-green tunic and decorated reddish-brown cloak. Faces forwards holding a slender cross upright in the right hand, left palm raised outward.",
+      "source": "https://www.saint.gr/554/saint.aspx",
+      "prompt": "Create a single 3:4 waist-up Orthodox saint portrait. Reference 1 defines the specific person's costume, individual features, head turn, hands and attributes. The second image supplies the collection's warm tempera and gold ground only. Preserve youthful or mature facial proportions as shown, calm eyes, single natural eyebrows, softly modeled continuous skin from hairline to brow without decorative marks, loops, rims or abrupt colour changes. A complete fine halo above the head and robe continuing cleanly to the bottom edge. No printed letters, frames, cropped neighbour figures, extra objects or bottom stripe. Tryphon (1 February), named icon with youthful centre-parted chestnut hair curling at the ears, olive-green tunic and decorated reddish-brown cloak. Faces forwards holding a slender cross upright in the right hand, left palm raised outward.",
+      "imagePath": "Klimax/Assets.xcassets/saint-tryfonmartyras.imageset/saint-tryfonmartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part2-tryfonmartyras.jpg",
+      "referenceSHA256": "ee1fe164e118dbb06041ba6f019a36cb5d53e51485a08cd813c4172123f6cd0e",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0554/photos/AgiosTryfon01.jpg"
+    },
+    {
+      "id": "nikitasneos",
+      "art": "saint-nikitasneos",
+      "referenceNote": "Niketas of Serres (19 February), explicitly identified on the icon by name and place. Dark beard, blue-grey monastic head covering, deep red robe with ochre drapery. Right palm raised, left hand extended at waist.",
+      "source": "https://www.saint.gr/3758/saint.aspx",
+      "prompt": "Create a single 3:4 waist-up Orthodox saint portrait. Reference 1 defines the specific person's costume, individual features, head turn, hands and attributes. The second image supplies the collection's warm tempera and gold ground only. Preserve youthful or mature facial proportions as shown, calm eyes, single natural eyebrows, softly modeled continuous skin from hairline to brow without decorative marks, loops, rims or abrupt colour changes. A complete fine halo above the head and robe continuing cleanly to the bottom edge. No printed letters, frames, cropped neighbour figures, extra objects or bottom stripe. Niketas of Serres (19 February), explicitly identified on the icon by name and place. Dark beard, blue-grey monastic head covering, deep red robe with ochre drapery. Right palm raised, left hand extended at waist. Final retouch: Edit this exact finished icon. Retouch only the four short lines of Greek lettering, on the gold background to the left and right of the head. Inpaint those areas with matching uninterrupted gold-leaf texture seamlessly. The entire finished image must be completely text-free. Preserve the original saint, face, eyes, halo, gesture, fabrics, body size and bottom edge, same 3:4 vertical format. All gold surrounding the fine halo must be clean, no shapes resembling letters.",
+      "imagePath": "Klimax/Assets.xcassets/saint-nikitasneos.imageset/saint-nikitasneos.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part2-nikitasneos.jpg",
+      "referenceSHA256": "142afc7169dfd8c5fdce84d570b4331de465734d8fad3bff9aacdabeed817b65",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0219/AgiosNikitasSerres01.jpg"
+    },
+    {
+      "id": "riginosieromartyras",
+      "art": "saint-riginosieromartyras",
+      "referenceNote": "Reginos, bishop of Skopelos (25 February). The named enthroned bishop has centre-parted dark hair and beard, coral vestments and blue-green and white omophorion with dark crosses. Right hand blessing; closed Gospel supported on his lap by the left hand. Retain seated upper body in the waist-up crop.",
+      "source": "https://www.saint.gr/3669/saint.aspx",
+      "prompt": "Create a single 3:4 waist-up Orthodox saint portrait. Reference 1 defines the specific person's costume, individual features, head turn, hands and attributes. The second image supplies the collection's warm tempera and gold ground only. Preserve youthful or mature facial proportions as shown, calm eyes, single natural eyebrows, softly modeled continuous skin from hairline to brow without decorative marks, loops, rims or abrupt colour changes. A complete fine halo above the head and robe continuing cleanly to the bottom edge. No printed letters, frames, cropped neighbour figures, extra objects or bottom stripe. Reginos, bishop of Skopelos (25 February). The named enthroned bishop has centre-parted dark hair and beard, coral vestments and blue-green and white omophorion with dark crosses. Right hand blessing; closed Gospel supported on his lap by the left hand. Retain seated upper body in the waist-up crop.",
+      "imagePath": "Klimax/Assets.xcassets/saint-riginosieromartyras.imageset/saint-riginosieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part2-riginosieromartyras.jpg",
+      "referenceSHA256": "c9031315f8b00c31e614b9a672ec0bfb518de7e647daaa039e22acbd1d2eab02",
+      "identityImageURL": "https://files.saint.gr/filesnew/08/3669/photos/AgiosRiginos03.jpg"
+    },
+    {
+      "id": "foteinimegalomartys",
+      "art": "saint-foteinimegalomartys",
+      "referenceNote": "Photini the Samaritan woman (26 February), inscribed portrait. Distinctive wrapped pale striped head covering with long braids, green mantle with decorated shoulders over red, thin cross in right hand and open left palm raised.",
+      "source": "https://www.saint.gr/3660/saint.aspx",
+      "prompt": "Create a single 3:4 waist-up Orthodox saint portrait. Reference 1 defines the specific person's costume, individual features, head turn, hands and attributes. The second image supplies the collection's warm tempera and gold ground only. Preserve youthful or mature facial proportions as shown, calm eyes, single natural eyebrows, softly modeled continuous skin from hairline to brow without decorative marks, loops, rims or abrupt colour changes. A complete fine halo above the head and robe continuing cleanly to the bottom edge. No printed letters, frames, cropped neighbour figures, extra objects or bottom stripe. Photini the Samaritan woman (26 February), inscribed portrait. Distinctive wrapped pale striped head covering with long braids, green mantle with decorated shoulders over red, thin cross in right hand and open left palm raised.",
+      "imagePath": "Klimax/Assets.xcassets/saint-foteinimegalomartys.imageset/saint-foteinimegalomartys.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part2-foteinimegalomartys.jpg",
+      "referenceSHA256": "b6c0b78b26139a162285bba8dd2d5a25870f42b81c2c0e61cbd11eb9ceeeb81c",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0226/AgiaPhotini02.jpg"
+    },
+    {
+      "id": "theodotosepiskopos",
+      "art": "saint-theodotosepiskopos",
+      "referenceNote": "Theodotos of Kyrenia (2 March). The inscribed central bishop within the original group detail, black monastic headdress, grey forked beard, cross-patterned gold and brown vestment, right hand blessing and left supporting the closed red and gold Gospel. Isolate him for his individual entry.",
+      "source": "https://www.saint.gr/3881/saint.aspx",
+      "prompt": "Create a single 3:4 waist-up Orthodox saint portrait. Reference 1 defines the specific person's costume, individual features, head turn, hands and attributes. The second image supplies the collection's warm tempera and gold ground only. Preserve youthful or mature facial proportions as shown, calm eyes, single natural eyebrows, softly modeled continuous skin from hairline to brow without decorative marks, loops, rims or abrupt colour changes. A complete fine halo above the head and robe continuing cleanly to the bottom edge. No printed letters, frames, cropped neighbour figures, extra objects or bottom stripe. Theodotos of Kyrenia (2 March). The inscribed central bishop within the original group detail, black monastic headdress, grey forked beard, cross-patterned gold and brown vestment, right hand blessing and left supporting the closed red and gold Gospel. Isolate him for his individual entry.",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodotosepiskopos.imageset/saint-theodotosepiskopos.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part2-theodotosepiskopos.jpg",
+      "referenceSHA256": "8d4d35cef149a992aedb48a8038a681c2033ccc70a0a67769ed4a47e5f049571",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0302/AgiosTheodotos02.jpg"
+    },
+    {
+      "id": "eythaliaparthenomartys",
+      "art": "saint-eythaliaparthenomartys",
+      "referenceNote": "Euthalia (2 March), named figure in the calendar icon detail. Light blue veil with coral lining, plum mantle, coral dress. Her right palm is raised and her left hand holds a slender cross angled toward her shoulder. Show her alone.",
+      "source": "https://www.saint.gr/3883/saint.aspx",
+      "prompt": "Create a single 3:4 waist-up Orthodox saint portrait. Reference 1 defines the specific person's costume, individual features, head turn, hands and attributes. The second image supplies the collection's warm tempera and gold ground only. Preserve youthful or mature facial proportions as shown, calm eyes, single natural eyebrows, softly modeled continuous skin from hairline to brow without decorative marks, loops, rims or abrupt colour changes. A complete fine halo above the head and robe continuing cleanly to the bottom edge. No printed letters, frames, cropped neighbour figures, extra objects or bottom stripe. Euthalia (2 March), named figure in the calendar icon detail. Light blue veil with coral lining, plum mantle, coral dress. Her right palm is raised and her left hand holds a slender cross angled toward her shoulder. Show her alone.",
+      "imagePath": "Klimax/Assets.xcassets/saint-eythaliaparthenomartys.imageset/saint-eythaliaparthenomartys.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part2-eythaliaparthenomartys.jpg",
+      "referenceSHA256": "c74eda14bf990ab956aa3da2332a3f13241ee2706e6e549f003dd8e9d29af1cd",
+      "identityImageURL": "https://files.saint.gr/filesnew/08/3883/photos/AgiaEuthalia01.jpg"
+    },
+    {
+      "id": "avramiosieromartyras",
+      "art": "saint-avramiosieromartyras",
+      "referenceNote": "Abraham of Arbela, shown as Abraham the Persian. The Orthodox Church in America identifies this fresco detail on its 4 February entry; the surviving Greek epithet reads Ο ΠΕΡϹΟϹ. Short dark hair, short curling beard touched with grey, head turned gently to the viewer's left, right hand blessing high beside shoulder and left arm bearing a tall closed red Gospel. White and dark checkered episcopal vestment with broad dark crosses.",
+      "source": "https://www.oca.org/saints/lives/2026/02/04/100428-hieromartyr-abramius-bishop-of-arbela-in-assyria",
+      "prompt": "Create a single 3:4 waist-up Orthodox saint portrait. Reference 1 defines the specific person's costume, individual features, head turn, hands and attributes. The second image supplies the collection's warm tempera and gold ground only. Preserve youthful or mature facial proportions as shown, calm eyes, single natural eyebrows, softly modeled continuous skin from hairline to brow without decorative marks, loops, rims or abrupt colour changes. A complete fine halo above the head and robe continuing cleanly to the bottom edge. No printed letters, frames, cropped neighbour figures, extra objects or bottom stripe. Abraham of Arbela, shown as Abraham the Persian. The Orthodox Church in America identifies this fresco detail on its 4 February entry; the surviving Greek epithet reads Ο ΠΕΡϹΟϹ. Short dark hair, short curling beard touched with grey, head turned gently to the viewer's left, right hand blessing high beside shoulder and left arm bearing a tall closed red Gospel. White and dark checkered episcopal vestment with broad dark crosses. Final retouch: Repair only Abraham's face. The large curved brown ledge across the middle of his forehead looks like a raised patch outlined in dark pigment. Completely remove that shape. Paint one gently rounded unbroken forehead in a continuous warm skin tone from his hairline to his single pair of eyebrows. Soft, natural eye sockets, kind eyes with matching irises. His short salt-and-pepper beard and gaze to the viewer's left should match the original. Use sparse restrained modeling as in the first Apostles. Keep his head shape, hair, hand, vestments, gold ground, thin halo, and composition.",
+      "imagePath": "Klimax/Assets.xcassets/saint-avramiosieromartyras.imageset/saint-avramiosieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part2-avramiosieromartyras.jpg",
+      "referenceSHA256": "98c5e539990fa99751ad0d037927a9b670303ae6c96c27e0d773cec11988bc35",
+      "identityImageURL": "https://images.oca.org/icons/lg/february/0204avramiosthepersian.jpg"
+    }
+  ]
+}

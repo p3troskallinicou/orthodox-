@@ -1,0 +1,213 @@
+{
+  "entries": [
+    {
+      "id": "romanosmelodos",
+      "art": "saint-romanosmelodos",
+      "imagePath": "Klimax/Assets.xcassets/saint-romanosmelodos.imageset/saint-romanosmelodos.png",
+      "source": "https://www.saint.gr/2571/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part9-romanosmelodos.jpg",
+      "referenceSHA256": "4dc58dc7ed5d93dd1e1226d0b42be977e32f5b66ff38f128da2188323ed68861",
+      "identityImageURL": "https://files.saint.gr/filesnew/06/2571/photos/OsiosRomanosMelodos02s.jpg",
+      "referenceNote": "Youthful deacon with censer and model church.",
+      "publishedChecksum": "835b777843b62fd96402ae59c7e710ff08a4dae17aed420cff4475a7f7dec320"
+    },
+    {
+      "id": "ioannispsaltis",
+      "art": "saint-ioannispsaltis",
+      "imagePath": "Klimax/Assets.xcassets/saint-ioannispsaltis.imageset/saint-ioannispsaltis.png",
+      "source": "https://www.saint.gr/2568/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part9-ioannispsaltis.jpg",
+      "referenceSHA256": "1137284f4b374ce9606d7d819c25d7d479459827543bba41f0e79e7d0dcf77d5",
+      "identityImageURL": "https://files.saint.gr/filesnew/06/2568/photos/OsiosIoannisKoukouzelis04s.jpg",
+      "referenceNote": "Peaked hat, russet outer garment and hand at chest after the manuscript portrait of Koukouzeles.",
+      "publishedChecksum": "d7f2a5e94435566d617d9a2f6518ca87030187ece846d27867dbdba33af27447"
+    },
+    {
+      "id": "ioannislampadistis",
+      "art": "saint-ioannislampadistis",
+      "imagePath": "Klimax/Assets.xcassets/saint-ioannislampadistis.imageset/saint-ioannislampadistis.png",
+      "source": "https://www.saint.gr/2592/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part9-ioannislampadistis.jpg",
+      "referenceSHA256": "02afe5340fe6a17314c6983eec9d1cc381cc7057152ceec02ac1683934f871a6",
+      "identityImageURL": "https://files.saint.gr/filesnew/06/2592/photos/OsiosIoannisLampadistis03s.jpg",
+      "referenceNote": "Youthful face, purple tunic and both hands raised as in the Lampadistis fresco.",
+      "publishedChecksum": "0359e0973826ff477fd99d450706dc007e1d29947746d604344431fc8121b017"
+    },
+    {
+      "id": "methodiakimoloy",
+      "art": "saint-methodiakimoloy",
+      "imagePath": "Klimax/Assets.xcassets/saint-methodiakimoloy.imageset/saint-methodiakimoloy.png",
+      "source": "https://www.saint.gr/2673/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part9-methodiakimoloy.jpg",
+      "referenceSHA256": "f336aa487c5a103b15de83227f75d70a72d5cf3a88d15b4e5ab827fad3dee258",
+      "identityImageURL": "https://www.pigizois.gr/sinaxaristis/10/05_methodia.jpg",
+      "referenceNote": "Dark habit, veil, cross and prayer rope after the named icon of Methodia.",
+      "publishedChecksum": "86a3f7e01aba2f9c5fd87ef817595a08d177e9de711f3011459820e0e9870cf0"
+    },
+    {
+      "id": "ioanniserimitis",
+      "art": "saint-ioanniserimitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-ioanniserimitis.imageset/saint-ioanniserimitis.png",
+      "source": "https://www.saint.gr/2698/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part9-ioanniserimitis.jpg",
+      "referenceSHA256": "aded24ea43ef37b989b265ce75c28f99b9ff29614ce940be0edaccb4240348e2",
+      "identityImageURL": "https://files.saint.gr/filesnew/06/2698/photos/OsiosIoannisErimitis02s.jpg",
+      "referenceNote": "John alone, after his individual depiction in the entry commemorating John and the ninety-eight fathers of Crete.",
+      "publishedChecksum": "6a130cdd124cea76b4a56e51b94c43e0fc45074fd8a703925593d57f13582356"
+    },
+    {
+      "id": "andronikos-athanasia",
+      "art": "saint-andronikos-athanasia",
+      "imagePath": "Klimax/Assets.xcassets/saint-andronikos-athanasia.imageset/saint-andronikos-athanasia.png",
+      "source": "https://www.saint.gr/1031/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part9-andronikos-athanasia.jpg",
+      "referenceSHA256": "fb3c3812f57316f58c2241169f5795c476b5f49f69ee839b6362286da24dc51b",
+      "identityImageURL": "https://files.saint.gr/filesnew/03/1031/photos/OsiosAndronikosOsiaAthanasia03s.jpg",
+      "referenceNote": "The two monastics stand together facing one another, after their named joint icon.",
+      "publishedChecksum": "e28ad928915e6d12856929fab6928558133b128b559ffebe25859f52947d0ce0"
+    },
+    {
+      "id": "kleopatra",
+      "art": "saint-kleopatra",
+      "imagePath": "Klimax/Assets.xcassets/saint-kleopatra.imageset/saint-kleopatra.png",
+      "source": "https://www.saint.gr/2769/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part9-kleopatra.jpg",
+      "referenceSHA256": "e780803f830edc05afb10e4018fbfc39802c409f132823b7eded68ac605105e2",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1019/OsiaKleopatra01.jpg",
+      "referenceNote": "Rose veil, white dress and clasped hands from the named icon of Cleopatra.",
+      "publishedChecksum": "0d0ac3464c4c9c9ace4066b552e15ec3322847527390c130deee2567e9455501"
+    },
+    {
+      "id": "matronachiopolitida",
+      "art": "saint-matronachiopolitida",
+      "imagePath": "Klimax/Assets.xcassets/saint-matronachiopolitida.imageset/saint-matronachiopolitida.png",
+      "source": "https://www.saint.gr/812/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part9-matronachiopolitida.jpg",
+      "referenceSHA256": "0faf6fc76abbbb65dbce931eb6a1b61ec93bbc3ace987f20c63bec809975e71b",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1020/AgiaMatrona01.jpg",
+      "referenceNote": "Red habit, white coif, hand cross and open palm from the Chios icon.",
+      "publishedChecksum": "2e694747ae386ee133a92a23df5100d7b597792986e32358f1c64de2944a19f0"
+    },
+    {
+      "id": "ilarionmegas",
+      "art": "saint-ilarionmegas",
+      "imagePath": "Klimax/Assets.xcassets/saint-ilarionmegas.imageset/saint-ilarionmegas.png",
+      "source": "https://www.saint.gr/2563/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part9-ilarionmegas.jpg",
+      "referenceSHA256": "94c4d36386ede0e2128343c1e56705319d934d0f5f2c06f920df5d7d2eb91023",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1021/OsiosIlarionMegas02.jpg",
+      "referenceNote": "Wavy grey hair, silver beard, brown mantle, extended palm and closed roll after the named fresco.",
+      "publishedChecksum": "1f23b63c5300336ba5164e43f52a3b1306e932de55db83fda638464693ae995a"
+    },
+    {
+      "id": "filotheosagioreitis",
+      "art": "saint-filotheosagioreitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-filotheosagioreitis.imageset/saint-filotheosagioreitis.png",
+      "source": "https://www.saint.gr/2561/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part9-filotheosagioreitis.jpg",
+      "referenceSHA256": "2df2a01b5699337278786354ed2ae4c01df1a9afa9a57617059297c721006338",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1021/OsiosGilotheosAgioritis03s.jpg",
+      "referenceNote": "Dark cowl, hand cross and open palm of Philotheos from his named icon.",
+      "publishedChecksum": "7efc27a0d24ad766ff2ba7f276aea19af06f7f97ed8ceb6dd225925d09569b14"
+    },
+    {
+      "id": "avramiosmaria",
+      "art": "saint-avramiosmaria",
+      "imagePath": "Klimax/Assets.xcassets/saint-avramiosmaria.imageset/saint-avramiosmaria.png",
+      "source": "https://www.saint.gr/2835/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part9-avramiosmaria.jpg",
+      "referenceSHA256": "17b497ed7dbd4729da3b8d4fdbf32b89dc31bc8c9505682e7cfcd5c89e519d71",
+      "identityImageURL": "https://files.saint.gr/filesnew/06/2835/photos/OsiosAbramios01.jpg",
+      "referenceNote": "Both full-length figures use individually named references, Abrahamios with the closed book and Mary with her hands folded.",
+      "publishedChecksum": "0ff975f341d8e86baeabb33694c5f0f1c1731fe7af355f2bc4b721f5744d5431",
+      "additionalIdentityReference": {
+        "path": "data/saint-portraits/identity-sources/osioi-2026-12-06-part9-avramiosmaria-maria.jpg",
+        "imageUrl": "https://files.saint.gr/filesnew/06/2835/photos/OsiaMaria01.jpg",
+        "sha256": "0715a6c0d1a7384ec5f3781e48f214c1b782f79d3edeab9eac420ee16a4be7f9"
+      }
+    },
+    {
+      "id": "theofilosomologitis",
+      "art": "saint-theofilosomologitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-theofilosomologitis.imageset/saint-theofilosomologitis.png",
+      "source": "https://www.saint.gr/2576/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part9-theofilosomologitis.jpg",
+      "referenceSHA256": "dbc7e75112545f580d5ba56ef3b0352653b947f467c260ff5a8a721f7be75e91",
+      "identityImageURL": "https://files.saint.gr/filesnew/06/2576/photos/OsiosTheofilosOmologitis01s.jpg",
+      "referenceNote": "After the October 2 icon by Fr Georgios Betas. The scroll is closed because the lettering could not be read reliably.",
+      "publishedChecksum": "1802fb12210bc109a57fff4fa9fc9ecc8895f869f833632fd607c035a8f35764"
+    },
+    {
+      "id": "pelagia_2",
+      "art": "saint-pelagia_2",
+      "imagePath": "Klimax/Assets.xcassets/saint-pelagia_2.imageset/saint-pelagia_2.png",
+      "source": "https://www.saint.gr/1423/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part9-pelagia_2.jpg",
+      "referenceSHA256": "33c1c5b420aa4757c3913a1fb723649c335b15c8a92f99ba57c3e3a668909e18",
+      "identityImageURL": "https://www.pigizois.gr/sinaxaristis/10/08.jpg",
+      "referenceNote": "Transcribed from the source scroll and checked in the finished portrait: ΟΣΤΙΣ ΣΩΜΑ ΕΝΙΚΗΣΕΝ ΟΥΤΟΣ ΦΥΣΙΝ ΕΝΙΚΗΣΕΝ Ο ΔΕ ΦΥΣΙΝ ΝΙΚΗΣΑΣ ΟΥΤΟΣ ΥΠΕΡ ΦΥΣΙΝ ΕΓΕΝΕΤΟ.",
+      "publishedChecksum": "b9d58cca4786ea89c3c72daf6130f7f9727792632c737e4b04d13dee0aa6714c"
+    },
+    {
+      "id": "theofilos-omologitis",
+      "art": "saint-theofilos-omologitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-theofilos-omologitis.imageset/saint-theofilos-omologitis.png",
+      "source": "https://www.saint.gr/2708/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part9-theofilos-omologitis.jpg",
+      "referenceSHA256": "a586d7603bfe97ddb08941cb37fff60300a49c547805380be186aafb3b792234",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1010/AgiosTheofilos01.jpg",
+      "referenceNote": "After the named figure on the October 10 icon. The horizontal scroll reads Η ΤΙΜΗ ΤΗΣ ΕΙΚΟΝΟΣ ΕΠΙ ΤΟ ΠΡΩΤΟΤΥΠΟΝ ΔΙΑΒΑΙΝΕΙ.",
+      "publishedChecksum": "e634c2ffee60b539e389ab49555f439c8543e9ceb907466b14de7ba66338dabf"
+    },
+    {
+      "id": "symeonneos",
+      "art": "saint-symeonneos",
+      "imagePath": "Klimax/Assets.xcassets/saint-symeonneos.imageset/saint-symeonneos.png",
+      "source": "https://www.saint.gr/2723/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part9-symeonneos.jpg",
+      "referenceSHA256": "58d572e305e9758a8bf14179f6170762d4f15cd78690c1ecfdf3f2e8098a5989",
+      "identityImageURL": "https://files.saint.gr/filesnew/06/2723/photos/OsiosSimeonNeosTheologos05.jpg",
+      "referenceNote": "Inclined writing pose adapted from the named engraving. The page is seen at a shallow angle, before any lettering.",
+      "publishedChecksum": "3001db10c9f99a3eab3deb31b8a39afc0e1d1b3f823ff2fed90ad89f8bb36d3b"
+    },
+    {
+      "id": "paraskeyinea",
+      "art": "saint-paraskeyinea",
+      "imagePath": "Klimax/Assets.xcassets/saint-paraskeyinea.imageset/saint-paraskeyinea.png",
+      "source": "https://www.saint.gr/2750/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part9-paraskeyinea.jpg",
+      "referenceSHA256": "07a6b427269129d6488ff131370efd84ef86087c27b45955b31ba19ffa7c012f",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1014/OsiaParaskeui03s.jpg",
+      "referenceNote": "Pale mantle, lilac veil and slender hand cross from the named individual icon.",
+      "publishedChecksum": "becb441a01606fe8f4cfa78da6f6bfcbd46b5cf9fddf4d785f680c06641c78a8"
+    },
+    {
+      "id": "stefanossavvaitis_2",
+      "art": "saint-stefanossavvaitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-stefanossavvaitis.imageset/saint-stefanossavvaitis.png",
+      "source": "https://www.saint.gr/2091/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part9-stefanossavvaitis_2.jpg",
+      "referenceSHA256": "7d3ed513b479c9865118758e3f4e66c3ee3ee63c036e5ee577aff47b7fd94fe8",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1028/OsiosStephanos01.jpg",
+      "referenceNote": "The October entry uses the same published portrait as the July commemoration of Stephen the Sabaite. Both source pages show the same icon.",
+      "publishedChecksum": "50d1f7f5cacdb0faad19dc7896bf64c9f5893243415eb679005001a7ca0b5ca3"
+    }
+  ]
+}

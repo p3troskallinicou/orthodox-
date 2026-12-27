@@ -37,29 +37,50 @@ enum ReadingState {
 }
 
 struct ScriptureLibraryView: View {
+    @Environment(\.locale) private var locale
+    @Environment(\.scriptureGuide) private var guide
+    @Namespace private var bookZoom
+    var topInset: CGFloat = 82
+    var showsHeading = true
     @Environment(ScriptureStore.self) private var store
 
     @AppStorage(ReadingState.lastBookKey)    private var lastBookID = ""
-    @AppStorage(ReadingState.lastChapterKey) private var lastChapter = 0
     @AppStorage(ReadingState.recentsKey)     private var recentsCSV = ""
 
     @State private var testamentID = ""        // resolved on appear
     @State private var query = ""
-    @State private var verseSearchIndex: [VerseSearchIndexEntry] = []
-    @State private var verseSearchResults: [VerseSearchHit] = []
-    @State private var isVerseSearchLoading = false
-    @State private var isBuildingVerseIndex = false
-    @State private var searchTask: Task<Void, Never>?
-    @State private var indexTask: Task<Void, Never>?
+    @State private var search = ScriptureSearch()
 
-    private let cols = [GridItem(.flexible(), spacing: 9), GridItem(.flexible(), spacing: 9)]
+    @Environment(\.dynamicTypeSize) private var typeSize
+    private var cols: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: 12), count: typeSize.isAccessibilitySize ? 1 : 2)
+    }
 
-    var body: some View {
+    @ViewBuilder var body: some View {
+        if let guide {
+            ScrollViewReader { reader in
+                library
+                    .onChange(of: guide.wrappedValue, initial: true) { _, step in
+                        testamentID = step == .testament ? "ot" : "nt"
+                    }
+                    .task(id: testamentID) {
+                        await Task.yield()
+                        guard !Task.isCancelled else { return }
+                        if testamentID == "nt" { reader.scrollTo("john", anchor: .center) }
+                        else { reader.scrollTo("testament", anchor: .center) }
+                    }
+            }
+        } else {
+            library
+        }
+    }
+
+    private var library: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 18) {
-                header
-                    .logosBlockRise(0)
+                if showsHeading { header.logosBlockRise(0) }
                 searchField
+                    .allowsHitTesting(guide == nil).accessibilityHidden(guide != nil)
                     .logosBlockRise(1)
 
                 if store.isLoading && store.testaments.isEmpty {
@@ -69,40 +90,45 @@ struct ScriptureLibraryView: View {
                     searchResults
                         .logosBlockRise(2)
                 } else {
-                    if let card = continueTarget {
+                    if guide == nil, let card = continueTarget {
                         continueCard(card.0, card.1)
                             .logosBlockRise(2)
                     }
-                    recentsRow
-                        .logosBlockRise(3)
-                    testamentBar
+                    if guide == nil { recentsRow.logosBlockRise(3) }
+                    testamentBar.id("testament")
                         .logosBlockRise(4)
+                    if testamentID == "ot" {
+                        HStack(spacing: 14) {
+                            Image(systemName: "book.pages")
+                                .font(.title2)
+                                .foregroundStyle(Gild.accentForeground)
+                                .accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("Σύνοψη και ερμηνεία")
+                                    .font(.headline).foregroundStyle(Paper.ink)
+                                Text("Έρχεται σύντομα")
+                                    .font(.subheadline).foregroundStyle(Paper.inkSoft)
+                            }
+                            .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .padding(16)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Gild.accentForeground.opacity(0.06), in: RoundedRectangle(cornerRadius: 16))
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("scripture.ot.studyNotice")
+                    }
                     sections
                 }
 
                 Spacer(minLength: 24)
             }
             .padding(.horizontal, 20)
-            .padding(.top, 82)
+            .padding(.top, topInset)
         }
         .background(Color.clear)
-        .onAppear {
-            resolveTestament()
-        }
-        .onChange(of: store.testaments.count) { _, _ in
-            resolveTestament()
-            if !query.isEmpty {
-                rebuildVerseSearchIndex()
-            }
-        }
-        .onChange(of: query) { _, newValue in
-            if newValue.isEmpty {
-                scheduleVerseSearch(newValue)
-            } else if verseSearchIndex.isEmpty {
-                rebuildVerseSearchIndex()
-            } else {
-                scheduleVerseSearch(newValue)
-            }
+        .onChange(of: store.testaments.count, initial: true) { _, _ in resolveTestament() }
+        .task(id: ScriptureSearch.Request(query: query, edition: store.bible?.version)) {
+            await search.update(query, in: store.bible)
         }
     }
 
@@ -144,27 +170,25 @@ struct ScriptureLibraryView: View {
 
     // MARK: Continue + recents
 
-    /// Last position the reader recorded, else the store's default.
     private var continueTarget: (Book, ChapterRoute)? {
-        if !lastBookID.isEmpty, let b = store.book(id: lastBookID) {
-            return (b, ChapterRoute(bookID: lastBookID, chapterNumber: max(1, lastChapter)))
-        }
         if let r = store.continueReading(), let b = store.book(id: r.bookID) { return (b, r) }
         return nil
     }
 
     private func continueCard(_ book: Book, _ route: ChapterRoute) -> some View {
-        NavigationLink(value: route) {
+        NavigationLink { ChapterReadingView(route: route) } label: {
             HStack(spacing: 14) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("ΣΥΝΕΧΕΙΑ")
                         .font(.system(size: 10, weight: .semibold)).tracking(2.5)
                         .foregroundStyle(Paper.gold)
-                    Text("\(book.titleGreek.interfaceGreek) \(route.chapterNumber)")
+                    Text("\(locale.bibleBookName(book)) \(route.chapterNumber)")
                         .font(.system(size: 23, weight: .regular, design: .serif))
                         .foregroundStyle(Paper.ink)
-                    Text(book.titleEnglish)
+                    #if !GREEK_ONLY
+                    Text(locale.isOrthodoxEnglish ? book.titleGreek.interfaceGreek : AppLanguage.english.locale.bibleBookName(book))
                         .font(.system(size: 12)).foregroundStyle(Paper.inkMute)
+                    #endif
                     if book.progress > 0 {
                         ProgressBar(fraction: book.progress).frame(height: 4).padding(.top, 6)
                     }
@@ -178,7 +202,7 @@ struct ScriptureLibraryView: View {
                 .shadow(color: Paper.gold.opacity(0.4), radius: 8, y: 3)
             }
             .padding(16)
-            .klimaxLiquidGlass(in: RoundedRectangle(cornerRadius: 20, style: .continuous), selected: true)
+            .modifier(YouCardSurface(cornerRadius: 24))
             .overlay(alignment: .leading) {
                 RoundedRectangle(cornerRadius: 3)
                     .fill(Paper.gold).frame(width: 4)
@@ -198,8 +222,8 @@ struct ScriptureLibraryView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 9) {
                         ForEach(recents) { book in
-                            NavigationLink(value: book) {
-                                Text(book.titleGreek.interfaceGreek)
+                            NavigationLink { BookChaptersView(book: book) } label: {
+                                Text(locale.bibleBookName(book))
                                     .font(.system(size: 15, design: .serif))
                                     .foregroundStyle(Paper.ink)
                                     .padding(.vertical, 7).padding(.horizontal, 15)
@@ -220,28 +244,14 @@ struct ScriptureLibraryView: View {
     // MARK: Testament selector + sections
 
     private var testamentBar: some View {
-        HStack(spacing: 0) {
-            ForEach(store.testaments) { t in
-                Button {
-                    withAnimation(.easeInOut(duration: 0.2)) { testamentID = t.id }
-                } label: {
-                    Text(t.titleGreek.interfaceGreek)
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(testamentID == t.id ? Paper.ink : Paper.inkMute)
-                        .frame(maxWidth: .infinity).padding(.vertical, 9)
-                        .background {
-                            if testamentID == t.id {
-                                RoundedRectangle(cornerRadius: 11, style: .continuous)
-                                    .fill(Paper.card)
-                            }
-                        }
-                }
-                .buttonStyle(.plain)
+        ScriptureTestamentBar(testaments: store.testaments, testamentID: testamentID,
+                               identifier: guide == nil ? "scripture.testament" : "guide.scripture.testament") { id in
+            if let guide {
+                if id == "nt" { guide.wrappedValue = .gospel }
+            } else {
+                withAnimation(.easeInOut(duration: 0.2)) { testamentID = id }
             }
         }
-        .padding(4)
-        .background(Paper.ink.opacity(0.055), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .padding(.top, 4)
     }
 
     private struct BookSection: Identifiable { let id: String; let books: [Book] }
@@ -250,14 +260,13 @@ struct ScriptureLibraryView: View {
         if let testament = store.testaments.first(where: { $0.id == testamentID }) {
             ForEach(groupedSections(testament)) { section in
                 VStack(alignment: .leading, spacing: 9) {
-                    Text(section.id)
+                    Text(locale.orthodox(section.id))
                         .font(.system(size: 10.5, weight: .semibold)).tracking(3)
                         .foregroundStyle(Paper.gold)
                         .padding(.horizontal, 4).padding(.top, 16)
                     LazyVGrid(columns: cols, spacing: 9) {
                         ForEach(section.books) { book in
-                            NavigationLink(value: book) { BookCell(book: book) }
-                                .buttonStyle(.plain)
+                            bookTile(book)
                         }
                     }
                 }
@@ -265,11 +274,30 @@ struct ScriptureLibraryView: View {
         }
     }
 
+    @ViewBuilder private func bookTile(_ book: Book) -> some View {
+        if let guide {
+            let target = guide.wrappedValue == .gospel && book.id == "john"
+            Button { guide.wrappedValue = .chapter } label: { BookCell(book: book) }
+                .buttonStyle(.plain)
+                .allowsHitTesting(target)
+                .accessibilityHidden(!target)
+                .accessibilityIdentifier("guide.scripture.book.\(book.id)")
+                .guideFocus(target, radius: 12)
+                .id(book.id)
+        } else {
+            NavigationLink {
+                BookChaptersView(book: book).cardZoom(from: book.id, in: bookZoom)
+            } label: { BookCell(book: book) }
+            .buttonStyle(.plain)
+            .cardZoomSource(book.id, in: bookZoom)
+        }
+    }
+
     // MARK: Search
 
     @ViewBuilder private var searchResults: some View {
-        let bookResults = store.testaments.flatMap(\.books).filter { bookMatches($0, query) }
-        if bookResults.isEmpty && verseSearchResults.isEmpty && !isVerseSearchLoading {
+        let bookResults = search.books
+        if bookResults.isEmpty && search.verses.isEmpty && !search.isLoading {
             Text("Κανένα βιβλίο ή χωρίο δεν ταιριάζει με «\(query)».")
                 .font(.system(size: 15, design: .serif))
                 .foregroundStyle(Paper.inkMute)
@@ -284,29 +312,28 @@ struct ScriptureLibraryView: View {
                             .padding(.horizontal, 4)
                         LazyVGrid(columns: cols, spacing: 9) {
                             ForEach(bookResults) { book in
-                                NavigationLink(value: book) { BookCell(book: book) }
-                                    .buttonStyle(.plain)
+                                bookTile(book)
                             }
                         }
                     }
                 }
 
-                if isVerseSearchLoading && verseSearchResults.isEmpty {
+                if search.isLoading && search.verses.isEmpty {
                     ProgressView()
                         .tint(Paper.gold)
                         .frame(maxWidth: .infinity)
                         .padding(.top, 16)
                 }
 
-                if !verseSearchResults.isEmpty {
+                if !search.verses.isEmpty {
                     VStack(alignment: .leading, spacing: 9) {
                         Text("ΣΤΙΧΟΙ")
                             .font(.system(size: 10.5, weight: .semibold)).tracking(3)
                             .foregroundStyle(Paper.gold)
                             .padding(.horizontal, 4)
                         LazyVStack(spacing: 9) {
-                            ForEach(verseSearchResults) { hit in
-                                NavigationLink(value: hit.route) { VerseHitCell(hit: hit) }
+                            ForEach(search.verses) { hit in
+                                NavigationLink { ChapterReadingView(route: hit.route, initialVerse: hit.verse) } label: { VerseHitCell(hit: hit) }
                                     .buttonStyle(CalmCardStyle())
                             }
                         }
@@ -320,107 +347,13 @@ struct ScriptureLibraryView: View {
     // MARK: Helpers
 
     private func resolveTestament() {
+        guard guide == nil else { return }
         guard testamentID.isEmpty || !store.testaments.contains(where: { $0.id == testamentID }) else { return }
         if !lastBookID.isEmpty,
            let t = store.testaments.first(where: { $0.books.contains { $0.id == lastBookID } }) {
             testamentID = t.id
         } else {
             testamentID = store.testaments.first?.id ?? "ot"
-        }
-    }
-
-    private func bookMatches(_ book: Book, _ q: String) -> Bool {
-        let needle = scriptureSearchKey(q)
-        guard !needle.isEmpty else { return false }
-        return scriptureSearchKey(book.titleGreek).contains(needle)
-            || scriptureSearchKey(book.titleEnglish).contains(needle)
-    }
-
-    private func rebuildVerseSearchIndex() {
-        guard !isBuildingVerseIndex, !store.testaments.isEmpty else { return }
-        indexTask?.cancel()
-        isBuildingVerseIndex = true
-        isVerseSearchLoading = true
-        let snapshot: [VerseSearchSnapshot] = store.testaments.flatMap { testament in
-            testament.books.flatMap { book in
-                book.chapters.flatMap { chapter in
-                    chapter.verses.map { verse in
-                        VerseSearchSnapshot(
-                            bookID: book.id,
-                            bookTitle: book.titleGreek,
-                            chapter: chapter.number,
-                            verse: verse.number,
-                            ancient: verse.ancient,
-                            modern: verse.modern ?? ""
-                        )
-                    }
-                }
-            }
-        }
-
-        indexTask = Task {
-            let index = await Task.detached(priority: .utility) {
-                snapshot.map { item in
-                    VerseSearchIndexEntry(
-                        hit: VerseSearchHit(
-                            id: "\(item.bookID)-\(item.chapter)-\(item.verse)",
-                            bookID: item.bookID,
-                            bookTitle: item.bookTitle,
-                            chapter: item.chapter,
-                            verse: item.verse,
-                            text: item.ancient
-                        ),
-                        ancientText: item.ancient,
-                        modernText: item.modern,
-                        ancientKey: scriptureSearchKey(item.ancient),
-                        modernKey: scriptureSearchKey(item.modern)
-                    )
-                }
-            }.value
-
-            guard !Task.isCancelled else {
-                isBuildingVerseIndex = false
-                return
-            }
-            verseSearchIndex = index
-            isBuildingVerseIndex = false
-            scheduleVerseSearch(query)
-        }
-    }
-
-    private func scheduleVerseSearch(_ q: String) {
-        searchTask?.cancel()
-        let needle = scriptureSearchKey(q)
-        guard !needle.isEmpty else {
-            verseSearchResults = []
-            isVerseSearchLoading = false
-            return
-        }
-
-        let index = verseSearchIndex
-        isVerseSearchLoading = true
-
-        searchTask = Task {
-            try? await Task.sleep(nanoseconds: 160_000_000)
-            guard !Task.isCancelled else { return }
-
-            let results = await Task.detached(priority: .userInitiated) {
-                var hits: [VerseSearchHit] = []
-                for entry in index {
-                    let ancientMatches = entry.ancientKey.contains(needle)
-                    let modernMatches = entry.modernKey.contains(needle)
-                    guard ancientMatches || modernMatches else { continue }
-
-                    let displayText = modernMatches && !ancientMatches ? entry.modernText : entry.ancientText
-                    hits.append(entry.hit.withText(displayText))
-                    if hits.count >= 80 { return hits }
-                }
-                return hits
-            }.value
-
-            guard !Task.isCancelled else { return }
-            verseSearchResults = results
-            isVerseSearchLoading = false
         }
     }
 
@@ -459,9 +392,9 @@ struct ScriptureLibraryView: View {
     }
 }
 
-// MARK: - Compact book cell (two-column grid)
+// MARK: - Shared by the Bible and the whole Λόγος library
 
-private struct VerseSearchHit: Identifiable, Sendable {
+struct VerseSearchHit: Identifiable, Sendable {
     let id: String
     let bookID: String
     let bookTitle: String
@@ -470,28 +403,82 @@ private struct VerseSearchHit: Identifiable, Sendable {
     let text: String
 
     var route: ChapterRoute { ChapterRoute(bookID: bookID, chapterNumber: chapter) }
-    var reference: String { "\(bookTitle) \(chapter):\(verse)" }
+    func reference(bookName: String) -> String { "\(bookName) \(chapter):\(verse)" }
+}
 
-    func withText(_ text: String) -> VerseSearchHit {
-        VerseSearchHit(id: id, bookID: bookID, bookTitle: bookTitle, chapter: chapter, verse: verse, text: text)
+@MainActor @Observable
+final class ScriptureSearch {
+    struct Request: Equatable {
+        let query: String
+        let edition: String?
     }
-}
 
-private struct VerseSearchSnapshot: Sendable {
-    let bookID: String
-    let bookTitle: String
-    let chapter: Int
-    let verse: Int
-    let ancient: String
-    let modern: String
-}
+    private let index = VerseIndex()
+    private var completed: Request?
+    private(set) var books: [Book] = []
+    private(set) var verses: [VerseSearchHit] = []
+    private(set) var isLoading = false
 
-private struct VerseSearchIndexEntry: Sendable {
-    let hit: VerseSearchHit
-    let ancientText: String
-    let modernText: String
-    let ancientKey: String
-    let modernKey: String
+    func update(_ query: String, in bible: Bible?) async {
+        let request = Request(query: query, edition: bible?.version)
+        guard !Task.isCancelled, request != completed else { return }
+        completed = nil
+        let needle = scriptureSearchKey(query)
+        verses = []
+        books = []
+        isLoading = false
+        guard !needle.isEmpty, let bible else { return }
+        books = bible.testaments.flatMap(\.books).filter {
+            scriptureSearchKey($0.titleGreek).contains(needle) || scriptureSearchKey($0.titleEnglish ?? "").contains(needle)
+        }
+        isLoading = true
+        try? await Task.sleep(for: .milliseconds(160))
+        guard !Task.isCancelled else { return }
+        let hits = await index.matches(needle, in: bible)
+        guard !Task.isCancelled else { return }
+        verses = hits
+        isLoading = false
+        completed = request
+    }
+
+    // Fold verse text only once per search session. Keep the completed prefix
+    // when a new keystroke cancels a search, and discard it on edition changes.
+    private actor VerseIndex {
+        private var edition: String?
+        private var keys: [Data] = []
+
+        func matches(_ needle: String, in bible: Bible) -> [VerseSearchHit] {
+            if edition != bible.version {
+                edition = bible.version
+                keys.removeAll(keepingCapacity: true)
+            }
+            var hits: [VerseSearchHit] = []
+            // Both sides have already been folded to plain Greek. Byte matching
+            // avoids a second Unicode comparison on every verse for each edit.
+            let bytes = Data(needle.utf8)
+            var position = 0
+            for testament in bible.testaments {
+                for book in testament.books {
+                    for chapter in book.chapters {
+                        guard !Task.isCancelled else { return [] }
+                        for verse in chapter.verses {
+                            if position == keys.count { keys.append(Data(scriptureSearchKey(verse.ancient).utf8)) }
+                            let key = keys[position]
+                            position += 1
+                            guard key.range(of: bytes) != nil else { continue }
+                            hits.append(VerseSearchHit(
+                                id: "\(book.id)-\(chapter.number)-\(verse.number)",
+                                bookID: book.id, bookTitle: book.titleGreek, chapter: chapter.number,
+                                verse: verse.number, text: verse.ancient
+                            ))
+                            if hits.count == 80 { return hits }
+                        }
+                    }
+                }
+            }
+            return hits
+        }
+    }
 }
 
 private func scriptureSearchKey(_ text: String) -> String {
@@ -515,25 +502,81 @@ private func scriptureSearchKey(_ text: String) -> String {
 }
 
 private struct BookCell: View {
+    @Environment(\.locale) private var locale
     let book: Book
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(book.titleGreek.interfaceGreek)
-                .font(.system(size: 16, weight: .regular, design: .serif))
-                .foregroundStyle(Paper.ink)
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .top) {
+                LogosOrthodoxCross()
+                    .stroke(LogosObjectKind.foil, style: StrokeStyle(lineWidth: 1.3, lineCap: .round))
+                    .frame(width: 20, height: 29).accessibilityHidden(true)
+                Spacer(minLength: 4)
+                Text(locale.isOrthodoxEnglish ? String(locale.bibleBookName(book).prefix(3)).uppercased() : book.coverMonogram).font(.system(size: 9, weight: .medium, design: .serif)).tracking(1)
+                    .foregroundStyle(LogosObjectKind.foil.opacity(0.85)).accessibilityHidden(true)
+            }
+            Text(locale.bibleBookName(book))
+                .font(.system(size: 19, weight: .semibold, design: .serif))
+                .foregroundStyle(LogosObjectKind.scripture.ink)
                 .lineLimit(2).minimumScaleFactor(0.85)
-                .fixedSize(horizontal: false, vertical: true)
-            Text("\(book.chapters.count) κεφ.")
-                .font(.system(size: 11)).foregroundStyle(Paper.inkMute)
+                .frame(minHeight: 46, alignment: .topLeading)
+            if let opening = book.chapters.first?.verses.first?.ancient, !opening.isEmpty {
+                Text(opening)
+                    .font(.system(size: 13, design: .serif)).italic()
+                    .foregroundStyle(LogosObjectKind.scripture.secondaryInk).lineSpacing(3).lineLimit(2)
+                    .frame(minHeight: 36, alignment: .topLeading)
+            }
+            HStack {
+                Text(locale.isOrthodoxEnglish && book.chapters.count == 1 ? "1 chapter" : "\(book.chapters.count) \(locale.orthodox("κεφάλαια"))").font(.system(size: 10))
+                Spacer()
+                Image(systemName: "arrow.right").font(.caption2).accessibilityHidden(true)
+            }.foregroundStyle(LogosObjectKind.foil)
         }
-        .frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
-        .padding(.vertical, 11).padding(.horizontal, 13)
-        .scriptureStaticSurface(cornerRadius: 14)
-        .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.leading, 25).padding(.trailing, 17).padding(.vertical, 19)
+        .modifier(LogosObjectSurface(kind: .scripture))
+        .contentShape(RoundedRectangle(cornerRadius: LogosObjectKind.scripture.radius))
+    }
+}
+
+struct ScriptureTestamentBar: View {
+    @Environment(\.locale) private var locale
+    @Environment(\.scriptureGuide) private var guide
+    let testaments: [Testament]
+    let testamentID: String
+    var identifier = "scripture.testament"
+    let choose: (String) -> Void
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(testaments) { t in
+                Button {
+                    choose(t.id)
+                } label: {
+                    Text(locale.catalogueTitle(t.titleGreek, english: t.titleEnglish))
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(testamentID == t.id ? Paper.ink : Paper.inkMute)
+                        .frame(maxWidth: .infinity).padding(.vertical, 9)
+                        .background {
+                            if testamentID == t.id {
+                                RoundedRectangle(cornerRadius: 11, style: .continuous)
+                                    .fill(Paper.card)
+                            }
+                        }
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(testamentID == t.id ? .isSelected : [])
+                .accessibilityIdentifier("\(identifier).\(t.id)")
+                .guideFocus(guide?.wrappedValue == .testament && t.id == "nt", radius: 11)
+            }
+        }
+        .padding(4)
+        .background(Paper.ink.opacity(0.055), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .padding(.top, 4)
     }
 }
 
 private struct VerseHitCell: View {
+    @Environment(\.locale) private var locale
     let hit: VerseSearchHit
 
     var body: some View {
@@ -545,7 +588,7 @@ private struct VerseHitCell: View {
                 .padding(.top, 2)
 
             VStack(alignment: .leading, spacing: 5) {
-                Text(hit.reference)
+                Text(hit.reference(bookName: locale.orthodox(hit.bookTitle)))
                     .font(.system(size: 11, weight: .semibold)).tracking(1.2)
                     .foregroundStyle(Paper.gold)
                 Text(hit.text)

@@ -1,0 +1,88 @@
+{
+  "entries": [
+    {
+      "id": "iakovosaskitis",
+      "art": "saint-iakovosaskitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-iakovosaskitis.imageset/saint-iakovosaskitis.png",
+      "source": "https://www.saint.gr/3538/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part4-iakovosaskitis.jpg",
+      "referenceSHA256": "5ebe67aecf6642aa65e465fcfd88f33c923fb87c2f96f24a90903329c26b09bc",
+      "identityImageURL": "https://4.bp.blogspot.com/-VMzYaHbHMDk/Tmx55AFFMQI/AAAAAAAAI64/ke3xObl5GWw/s1600/%25CF%2583%25CE%25AC%25CF%2581%25CF%2589%25CF%2583%25CE%25B70004.jpg",
+      "referenceNote": "Three-quarter pose, clasped mantle and diagonal scroll after the named drawing. The excerpt ΗΝΙΚΑ ΑΝ ΜΕΤΑΝΟΩΜΕΝ is from the final lines of the source; the habit colors are interpretive.",
+      "publishedChecksum": "ac51917bca743a67deaa4efe69bc5407078571b234ae7707aa3b35a0375d3064"
+    },
+    {
+      "id": "ignatiossinaitis",
+      "art": "saint-ignatiossinaitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-ignatiossinaitis.imageset/saint-ignatiossinaitis.png",
+      "source": "https://www.saint.gr/3557/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part4-ignatiossinaitis.jpg",
+      "referenceSHA256": "b59be6b85d27f6c163574c73380636912ae64f83db8bcd3f184b08698313d198",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0129/OsioiIgnatiosNikandros01s.jpg",
+      "referenceNote": "Individual portrait of the seated teacher at left, identified in the caption as Ignatios teaching Nikandros. The scroll is rolled in the adaptation because the inscription was indistinct.",
+      "publishedChecksum": "bc34f42b1eb1435d3d89ffab3b131d084e45c93f3e8358ead1f2d84b07d84ae4"
+    },
+    {
+      "id": "arseniosneos",
+      "art": "saint-arseniosneos",
+      "imagePath": "Klimax/Assets.xcassets/saint-arseniosneos.imageset/saint-arseniosneos.png",
+      "source": "https://www.saint.gr/3572/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part4-arseniosneos.jpg",
+      "referenceSHA256": "7386d49de6fcb90e5d684d0cb32db5097265f204349d6ba2dde3159b8f064940",
+      "identityImageURL": "https://files.saint.gr/filesnew/08/3572/photos/OsiosArseniosParos03.jpg",
+      "referenceNote": "Blue mantle, white beard, red stole and staff from the named Paros icon.",
+      "publishedChecksum": "d50cb6610c4ad1459fd8cf892370a41e97fc5c012357d67066007bacf0569327"
+    },
+    {
+      "id": "isidorospiloysiotis",
+      "art": "saint-isidorospiloysiotis",
+      "imagePath": "Klimax/Assets.xcassets/saint-isidorospiloysiotis.imageset/saint-isidorospiloysiotis.png",
+      "source": "https://www.saint.gr/1378/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part4-isidorospiloysiotis.jpg",
+      "referenceSHA256": "d952f77fa581a3396784157b64e309caa972081d2ed466350cb06f2a9938407e",
+      "identityImageURL": "https://www.pigizois.gr/sinaxaristis/02/04.jpg",
+      "referenceNote": "Hood, long divided beard and open scroll from the named Pelusium icon. The four lines of the scroll were checked against the source in uppercase transcription.",
+      "publishedChecksum": "bda781e066f877ce13fb230d55e29d8e269c51d5572f965f07c3ccb2178b0150"
+    },
+    {
+      "id": "nikolaosomologitis",
+      "art": "saint-nikolaosomologitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-nikolaosomologitis.imageset/saint-nikolaosomologitis.png",
+      "source": "https://www.saint.gr/1377/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part4-nikolaosomologitis.jpg",
+      "referenceSHA256": "f08e1a64a75730d96b71d8f65f940348716ecc16edf0e9ce7fdd78ea260d5861",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0204/OsiosNikolaos01.jpg",
+      "referenceNote": "Short grey beard and small painted panel of Christ held upright, following the Stoudios reference.",
+      "publishedChecksum": "8e0c8728cfcc681b59407f993e0bd20a832229c8d601eb9e3d40f286a94e741f"
+    },
+    {
+      "id": "loykassteirio",
+      "art": "saint-loykassteirio",
+      "imagePath": "Klimax/Assets.xcassets/saint-loykassteirio.imageset/saint-loykassteirio.png",
+      "source": "https://www.saint.gr/3624/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part4-loykassteirio.jpg",
+      "referenceSHA256": "214a38822e69ab125d3a5cfe5fedcbf60ed3360aafbb3297eb78e55cc2a17a68",
+      "identityImageURL": "https://files.saint.gr/filesnew/08/3624/photos/OsiosLoukas01.jpg",
+      "referenceNote": "Central figure of the Steiris icon shown individually. Short chestnut beard, right palm open, model church on left hand.",
+      "publishedChecksum": "e81f817b015ce352791eb7d6f057990b0771bb00a7580302ba30236167997ab4"
+    },
+    {
+      "id": "zinontachydromos",
+      "art": "saint-zinontachydromos",
+      "imagePath": "Klimax/Assets.xcassets/saint-zinontachydromos.imageset/saint-zinontachydromos.png",
+      "source": "https://www.saint.gr/1206/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part4-zinontachydromos.jpg",
+      "referenceSHA256": "58c756800ae1af3dc57108af71296852c0a7e8afcb58bdb932a44f8fb5155c3c",
+      "identityImageURL": "https://4.bp.blogspot.com/-CIfhqeUS6Rg/URYnM1UapmI/AAAAAAAAFfA/mQpKJmIq9ig/s1600/agioszinonas.jpg",
+      "referenceNote": "Green hood, brown beard, cross and bundled rolls from the named Zeno the Courier icon.",
+      "publishedChecksum": "36521416c5615d83c2f02bb2005660b16f02bdc799e3f6a66ad494edaee826ba"
+    }
+  ]
+}

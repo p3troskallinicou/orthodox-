@@ -8,161 +8,432 @@ import SwiftUI
 import AVFoundation
 
 struct ProfileView: View {
-    @AppStorage("profile.displayName") private var displayName = "Προσκυνητής"
-    @AppStorage("profile.nickname") private var nickname = "στο μονοπάτι"
+    var tour: ProfileTour?
+    @Environment(\.locale) private var locale
+    @AppStorage("profile.displayName") private var displayName: String?
     @AppStorage("profile.joinedAt") private var joinedAt = 0.0
-    @AppStorage("profile.favoriteSaying") private var favoriteSaying = "Μικρά βήματα. Σταθερή καρδιά."
+    @AppStorage("profile.favoriteSaying") private var favoriteSaying: String?
     @AppStorage("profile.photoData") private var photoData = Data()
-
+    @AppStorage("profile.backgroundFigure.v1") private var figureID = ProfileFigure.christ.rawValue
+    @ObservedObject private var notes = NotebookStore.shared
+    @ObservedObject private var goals = StreakStore.shared
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var showingEditor = false
+    @State private var showingAppearance = false
+    @State private var showingGuide = false
+    @State private var headerIsRaised = false
+    @Namespace private var navigationZoom
 
-    private var joinedDate: Date {
-        joinedAt > 0 ? Date(timeIntervalSince1970: joinedAt) : Date()
+    private var figure: ProfileFigure { ProfileFigure(rawValue: figureID) ?? .christ }
+    private var joinedDate: Date { joinedAt > 0 ? Date(timeIntervalSince1970: joinedAt) : Date() }
+
+    // Defaults follow the interface language. Saving a photo alone must never
+    // replace them with a fixed translation or alter the user's own words.
+    private func profileField(_ saved: Binding<String?>, fallback: String) -> Binding<String> {
+        let placeholder = locale.orthodox(fallback)
+        return Binding(get: { saved.wrappedValue ?? placeholder }, set: { value in
+            if saved.wrappedValue != nil || value != placeholder { saved.wrappedValue = value }
+        })
     }
+
+    private var nameField: Binding<String> { profileField($displayName, fallback: "Προσκυνητής") }
+    private var sayingField: Binding<String> { profileField($favoriteSaying, fallback: "Μικρά βήματα. Σταθερή καρδιά.") }
 
     var body: some View {
         ZStack(alignment: .top) {
-            AppAtmosphere().ignoresSafeArea()
-
+            YouAtmosphere().ignoresSafeArea()
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 16) {
-                    ProfileIdentityCard(
-                        displayName: displayName,
-                        nickname: nickname,
-                        joinedDate: joinedDate,
-                        favoriteSaying: favoriteSaying,
-                        photoData: photoData,
-                        editProfile: { showingEditor = true }
-                    )
-                    profileSectionLabel("Ο προσωπικός σου χώρος")
-                    NotebookSummaryCard()
-                    VirtualIconostasisCard()
-                    profileSectionLabel("Η πορεία σου")
-                    StreakSummaryCard()
+                VStack(alignment: .leading, spacing: 22) {
+                    identity.allowsHitTesting(tour == nil)
+                    if typeSize.isAccessibilitySize {
+                        VStack(spacing: 12) { destinations }
+                    } else {
+                        HStack(alignment: .top, spacing: 12) { destinations }
+                    }
+                    YouSectionHeading(title: "Ο δικός σου χώρος", subtitle: "Όσα θέλεις να κρατάς κοντά σου.")
+                    VirtualIconostasisCard(tour: tour)
+                        .id(GuideTopic.iconostasis)
+                    profileLink(id: "collection") {
+                        PersonalCollectionView().cardZoom(from: "collection", in: navigationZoom)
+                    } label: {
+                        CollectionEntryCard()
+                    }.buttonStyle(.plain).cardZoomSource("collection", in: navigationZoom)
+                    #if PROFILE_KELLI
                     ProgressionSummaryCard()
+                    #endif
+                    VStack(spacing: KSpace.sm) {
+                        VStack(spacing: 0) {
+                            profileLink(id: "notifications", topic: .reminders) {
+                                NotificationSettingsView()
+                            } label: {
+                                profileSetting("Ειδοποιήσεις", symbol: "bell")
+                            }
+                            .id(GuideTopic.reminders)
+                            Divider()
+                            #if !GREEK_ONLY
+                            AppLanguageMenu(inSettings: true).allowsHitTesting(tour == nil)
+                            Divider()
+                            #endif
+                            profileInfoLink(.support)
+                        }
+                        .padding(.horizontal, 16).padding(.vertical, 4).modifier(YouCardSurface())
+                        profileInfoLink(.privacy)
+                            .padding(.horizontal, 16).padding(.vertical, 4).modifier(YouCardSurface())
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(Paper.ink)
                 }
                 .padding(.horizontal, KSpace.gutter)
-                .padding(.top, 92)
-                .padding(.bottom, 100)
+                .padding(.top, 72)
+                .padding(.bottom, 112)
             }
             .scrollIndicators(.hidden)
-
-            profileHeader
+            .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 120 } action: { _, raised in
+                withAnimation(.easeInOut(duration: 0.2)) { headerIsRaised = raised }
+            }
+            profileHeader.allowsHitTesting(tour == nil)
         }
         .toolbar(.hidden, for: .navigationBar)
-        .onAppear {
-            if joinedAt <= 0 {
-                joinedAt = Date().timeIntervalSince1970
+        .fullScreenCover(isPresented: $showingGuide) {
+            ApplicationGuide { showingGuide = false }
+                .onOpenURL { url in
+                    if url.opensSaintsQuiz || (url.scheme == "klimax" && url.host == "widget") {
+                        showingGuide = false
+                    }
+                }
+        }
+        .onAppear { if tour == nil && joinedAt <= 0 { joinedAt = Date().timeIntervalSince1970 } }
+        .task(priority: .utility) {
+            // Prepare the selected portrait first, then the appearance gallery.
+            for item in [figure] + ProfileFigure.allCases.filter({ $0 != figure }) {
+                guard !Task.isCancelled else { return }
+                _ = await ProfileImageLoader.shared.portrait(item.asset)
             }
         }
         .sheet(isPresented: $showingEditor) {
-            ProfileEditorSheet(
-                displayName: $displayName,
-                nickname: $nickname,
-                favoriteSaying: $favoriteSaying,
-                photoData: $photoData
-            )
-            .presentationDetents([.medium, .large])
+            ProfileEditorSheet(displayName: nameField, favoriteSaying: sayingField, photoData: $photoData)
+                .presentationDetents([.large])
+        }
+        .sheet(isPresented: $showingAppearance) {
+            ProfileAppearanceSheet(selection: $figureID)
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
         }
     }
 
-    private func profileSectionLabel(_ title: String) -> some View {
-        Text(title).font(.system(size: 12, weight: .semibold))
-            .foregroundStyle(Paper.inkMute)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 4).padding(.top, 8)
-            .accessibilityAddTraits(.isHeader)
+    @ViewBuilder private func profileLink<Destination: View, Label: View>(
+        id: String, topic: GuideTopic? = nil,
+        @ViewBuilder destination: () -> Destination, @ViewBuilder label: () -> Label
+    ) -> some View {
+        if let tour {
+            let active = topic != nil && tour.target == topic && !tour.previewing
+            Button {
+                if let topic { tour.select(topic) } else { tour.openCollection() }
+            } label: { label() }
+            .allowsHitTesting(!tour.previewing && (tour.target == nil || active))
+            .accessibilityHidden(tour.previewing || (tour.target != nil && !active))
+            .accessibilityIdentifier(topic.map { "guide.open.\($0.id)" } ?? "guide.profile.collection")
+            .guideFocus(active)
+        } else {
+            NavigationLink { destination() } label: { label() }
+                .accessibilityIdentifier("profile.\(id)")
+        }
+    }
+
+    private func profileInfoLink(_ page: OrthodoxInfoPage) -> some View {
+        NavigationLink {
+            OrthodoxInfoView(page: page)
+        } label: {
+            profileSetting(page.title, symbol: page.symbol)
+        }.allowsHitTesting(tour == nil)
+    }
+
+    private func profileSetting(_ title: String, symbol: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: symbol).foregroundStyle(Gild.accentForeground)
+                .frame(width: 24)
+            Text(LocalizedStringKey(title)).font(.subheadline.weight(.medium))
+            Spacer()
+            Image(systemName: "chevron.right").font(.caption).foregroundStyle(Paper.inkMute)
+        }
+        .frame(minHeight: 50).contentShape(Rectangle())
+    }
+
+    private var identity: some View {
+        let name = nameField.wrappedValue
+        let favoriteSaying = sayingField.wrappedValue
+        let visibleName = name.isEmpty ? locale.orthodox("Προσκυνητής") : name
+        return VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .top) {
+                Button { showingEditor = true } label: {
+                    ProfileAvatar(photoData: photoData, name: visibleName, size: 64)
+                        .overlay(alignment: .bottomTrailing) {
+                            Image(systemName: "pencil").font(.system(size: 10, weight: .bold))
+                                .foregroundStyle(Paper.ink).frame(width: 24, height: 24)
+                                .background(Paper.card, in: Circle())
+                        }
+                }.buttonStyle(.plain).accessibilityLabel("Επεξεργασία προφίλ")
+                Spacer()
+            }
+            Spacer(minLength: 126)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(verbatim: visibleName)
+                    .font(.system(size: 34, weight: .semibold, design: .serif))
+                    .foregroundStyle(Paper.ink).fixedSize(horizontal: false, vertical: true)
+                if !favoriteSaying.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    Text(favoriteSaying).font(.system(.body, design: .serif)).lineSpacing(4)
+                        .foregroundStyle(Paper.inkSoft).padding(.top, 8)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            HStack(alignment: .center, spacing: 8) {
+                Text("Μαζί από \(joinedDate.formatted(.dateTime.month(.abbreviated).year().locale(locale)))")
+                    .font(.caption).foregroundStyle(Paper.inkMute)
+                Spacer(minLength: 4)
+                Button { showingAppearance = true } label: {
+                    Label("Εμφάνιση", systemImage: "paintpalette")
+                        .font(.caption.weight(.semibold)).foregroundStyle(Gild.accentForeground)
+                        .padding(.horizontal, 12).padding(.vertical, 11)
+                        .glassCircleFallback(shape: Capsule())
+                }.buttonStyle(.plain)
+            }.padding(.top, 4)
+        }
+        .padding(.top, 12)
+        .background(alignment: .topTrailing) {
+            // Leave room for the full cross halo beneath the profile controls.
+            ProfilePortrait(figure: figure)
+                .frame(width: 275, height: figure == .christ ? 345 : 370)
+                .mask(LinearGradient(stops: [.init(color: .white, location: 0), .init(color: .white, location: 0.58), .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom))
+                .offset(x: 32, y: figure == .christ ? -10 : -34)
+                .allowsHitTesting(false)
+        }
+    }
+
+    @ViewBuilder private var destinations: some View {
+        profileLink(id: "notes", topic: .notes) {
+            NotebookView().cardZoom(from: "notes", in: navigationZoom)
+        } label: {
+            ProfileDestinationTile(title: "Σημειώσεις", value: "\(notes.notes.count)",
+                                   detail: notes.notes.count == 1 ? "σελίδα σκέψεων" : "σελίδες σκέψεων", icon: "book.pages", tint: Gild.accentForeground)
+        }.buttonStyle(.plain).cardZoomSource("notes", in: navigationZoom)
+            .id(GuideTopic.notes)
+        NavigationLink {
+            StreakDashboardView(store: goals).cardZoom(from: "goals", in: navigationZoom)
+        } label: {
+            let today = Date()
+            let daily = goals.dailyGoalTally(on: today)
+            let tally = daily.scheduled > 0 ? daily : goals.weeklyGoalTally(on: today)
+            ProfileDestinationTile(title: "Στόχοι", value: "\(tally.completed)/\(tally.scheduled)",
+                                   detail: daily.scheduled == 0 && tally.scheduled > 0 ? "αυτή την εβδομάδα" : "ολοκληρώθηκαν σήμερα",
+                                   icon: "checkmark.seal", tint: Color.adaptive(Color(red: 0.22, green: 0.39, blue: 0.32), Color(red: 0.57, green: 0.75, blue: 0.63)))
+        }.buttonStyle(.plain).cardZoomSource("goals", in: navigationZoom)
+            .allowsHitTesting(tour == nil)
     }
 
     private var profileHeader: some View {
-        HStack(spacing: 14) {
-            Text("Προφίλ")
-                .font(.system(size: 25, weight: .bold, design: .serif))
-                .foregroundStyle(Paper.ink)
+        HStack {
+            Text("Προφίλ").rootTabTitle()
                 .padding(.leading, 12)
-
             Spacer()
-
-            Image(systemName: "person.fill")
-                .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(Paper.gold)
-                .frame(width: 42, height: 42)
-                .logosSectionGlass()
+            Button { showingGuide = true } label: {
+                Image(systemName: "questionmark").font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(Paper.ink).frame(width: 44, height: 44).logosSectionGlass()
+                    .contentShape(Rectangle())
+            }.buttonStyle(.plain).accessibilityLabel("Οδηγός εφαρμογής")
+                .accessibilityIdentifier("profile.guide")
+            Button { showingAppearance = true } label: {
+                Image(systemName: "slider.horizontal.3").font(.system(size: 17, weight: .medium))
+                    .foregroundStyle(Paper.ink).frame(width: 44, height: 44).logosSectionGlass()
+                    .contentShape(Rectangle())
+            }.buttonStyle(.plain).accessibilityLabel("Εμφάνιση προφίλ")
         }
-        .padding(.horizontal, KSpace.gutter)
-        .frame(height: 76)
-        .background { AppHeaderSurface(condensed: false) }
+        .padding(.horizontal, KSpace.gutter).frame(height: 68)
+        .background { if headerIsRaised { Rectangle().fill(.regularMaterial).ignoresSafeArea(edges: .top) } }
     }
 }
 
-private struct ProfileIdentityCard: View {
-    let displayName: String
-    let nickname: String
-    let joinedDate: Date
-    let favoriteSaying: String
-    let photoData: Data
-    let editProfile: () -> Void
+// Profile appearance has its own preference; it never changes Today's artwork.
+enum ProfileFigure: String, CaseIterable, Identifiable {
+    case christ, theotokos, paisios, porphyrios, iakovos
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .christ: "Χριστός"
+        case .theotokos: "Παναγία"
+        case .paisios: "Άγιος Παΐσιος"
+        case .porphyrios: "Άγιος Πορφύριος"
+        case .iakovos: "Άγιος Ιάκωβος Τσαλίκης"
+        }
+    }
+    var asset: String {
+        switch self {
+        case .christ: "ProfileChrist"
+        case .theotokos: "ProfileTheotokos"
+        case .paisios: "ProfilePaisios"
+        case .porphyrios: "ProfilePorphyrios"
+        case .iakovos: "ProfileIakovos"
+        }
+    }
+}
 
-    private var joinedLabel: String {
-        joinedDate.formatted(.dateTime.month(.wide).year())
+// NSCache is thread-safe; the actor serializes decoding and avoids duplicate
+// work when the profile and the appearance sheet request the same image.
+private final class ProfileImageCache: @unchecked Sendable {
+    static let shared = ProfileImageCache()
+    let images: NSCache<NSString, UIImage> = {
+        let cache = NSCache<NSString, UIImage>()
+        cache.totalCostLimit = 40 * 1024 * 1024
+        return cache
+    }()
+}
+
+private actor ProfileImageLoader {
+    static let shared = ProfileImageLoader()
+    private var avatarData: Data?
+    private var avatarImage: UIImage?
+
+    func portrait(_ asset: String) -> UIImage? {
+        let cache = ProfileImageCache.shared.images
+        if let image = cache.object(forKey: asset as NSString) { return image }
+        guard !Task.isCancelled, let source = UIImage(named: asset) else { return nil }
+        let image = source.preparingForDisplay() ?? source
+        let cost = image.cgImage.map { $0.bytesPerRow * $0.height } ?? 0
+        cache.setObject(image, forKey: asset as NSString, cost: cost)
+        return image
+    }
+
+    func avatar(_ data: Data) -> UIImage? {
+        if data == avatarData { return avatarImage }
+        let image = UIImage(data: data)?.preparingThumbnail(of: CGSize(width: 320, height: 320))
+        avatarData = data
+        avatarImage = image
+        return image
+    }
+}
+
+private struct ProfilePortrait: View {
+    let figure: ProfileFigure
+    @Environment(\.colorScheme) private var scheme
+    @State private var prepared: UIImage?
+
+    init(figure: ProfileFigure) {
+        self.figure = figure
+        _prepared = State(initialValue: ProfileImageCache.shared.images.object(forKey: figure.asset as NSString))
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            HStack(alignment: .top, spacing: 14) {
-                ProfileAvatar(photoData: photoData, name: displayName, size: 60)
+        GeometryReader { proxy in
+            Group {
+                if let prepared {
+                    Image(uiImage: prepared).resizable().scaledToFit()
+                } else { Color.clear }
+            }
+            .frame(width: proxy.size.width, height: proxy.size.height, alignment: .top)
+            .opacity(scheme == .dark ? 0.72 : 0.83)
+            .blendMode(scheme == .dark ? .normal : .multiply)
+        }.clipped().accessibilityHidden(true)
+            .task(id: figure) {
+                let image = await ProfileImageLoader.shared.portrait(figure.asset)
+                guard !Task.isCancelled else { return }
+                prepared = image
+            }
+    }
+}
 
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack(alignment: .firstTextBaseline) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(displayName.isEmpty ? "Προσκυνητής" : displayName)
-                                .font(.system(size: 23, weight: .semibold, design: .serif))
-                                .foregroundStyle(Paper.ink)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.76)
-                            Text("@\(nickname.isEmpty ? "στο μονοπάτι" : nickname)")
-                                .font(.system(size: 13, weight: .semibold))
-                                .foregroundStyle(Gild.accentForeground)
-                                .lineLimit(1)
-                        }
-                        Spacer(minLength: 8)
-                        Button(action: editProfile) {
-                            Image(systemName: "pencil")
-                                .font(.system(size: 14, weight: .bold))
-                                .foregroundStyle(Paper.ink)
-                                .frame(width: 44, height: 44)
-                                .glassCircleFallback(shape: Circle())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Επεξεργασία προφίλ")
-                    }
+struct YouAtmosphere: View {
+    var body: some View {
+        LinearGradient(colors: [Color.adaptive(Color(red: 0.97, green: 0.965, blue: 0.95), Color(red: 0.095, green: 0.09, blue: 0.085)),
+                                Color.adaptive(.white, Color(red: 0.055, green: 0.052, blue: 0.05))],
+                       startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
+}
 
-                    HStack(spacing: 7) {
-                        Image(systemName: "sparkles")
-                            .font(.system(size: 11, weight: .bold))
-                            .foregroundStyle(Paper.gold)
-                        Text("Μαζί από \(joinedLabel)")
-                            .font(.system(size: 12, weight: .medium))
-                            .foregroundStyle(Paper.inkMute)
+struct YouSectionHeading: View {
+    let title: String
+    var subtitle: String? = nil
+    var body: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Text(LocalizedStringKey(title)).font(.system(.title3, design: .serif).weight(.semibold)).foregroundStyle(Paper.ink)
+            if let subtitle { Text(LocalizedStringKey(subtitle)).font(.subheadline).foregroundStyle(Paper.inkMute) }
+        }.accessibilityAddTraits(.isHeader)
+    }
+}
+
+struct ProfileDestinationTile: View {
+    let title: String
+    let value: String
+    let detail: String
+    let icon: String
+    let tint: Color
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Image(systemName: icon).font(.system(size: 22, weight: .regular)).foregroundStyle(tint)
+                Spacer()
+                Image(systemName: "arrow.up.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(Paper.inkMute)
+            }
+            Text(LocalizedStringKey(title)).font(.system(.headline, design: .serif)).foregroundStyle(Paper.ink)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(value).font(.system(size: 27, weight: .medium, design: .rounded)).foregroundStyle(Paper.ink)
+                Text(LocalizedStringKey(detail)).font(.caption).foregroundStyle(Paper.inkMute).fixedSize(horizontal: false, vertical: true)
+                    .frame(minHeight: 34, alignment: .top)
+            }
+        }.padding(18).frame(minWidth: 125, maxWidth: .infinity, alignment: .leading)
+            .modifier(YouCardSurface())
+    }
+}
+
+private struct ProfileAppearanceSheet: View {
+    @Binding var selection: String
+    @State private var figure: ProfileFigure
+    @Environment(\.dismiss) private var dismiss
+
+    init(selection: Binding<String>) {
+        _selection = selection
+        _figure = State(initialValue: ProfileFigure(rawValue: selection.wrappedValue) ?? .christ)
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 140, maximum: 240), spacing: 12)], spacing: 12) {
+                    ForEach(ProfileFigure.allCases) { item in
+                        choice(item)
                     }
+                }.padding(20)
+            }
+            .background(YouAtmosphere().ignoresSafeArea())
+            .navigationTitle("Εμφάνιση προφίλ").navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Άκυρο") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Εφαρμογή") {
+                        selection = figure.rawValue
+                        dismiss()
+                    }.fontWeight(.semibold)
                 }
             }
+        }.tint(Gild.accentForeground)
+    }
 
-            if !favoriteSaying.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            Text("“\(favoriteSaying)”")
-                .font(.system(size: 16, weight: .regular, design: .serif))
-                .foregroundStyle(Paper.ink)
-                .lineSpacing(4)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.leading, 12)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .overlay(alignment: .leading) { Capsule().fill(Paper.gold.opacity(0.25)).frame(width: 2) }
-            }
-
-        }
-        .padding(18)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .modifier(YouCardSurface())
+    private func choice(_ item: ProfileFigure) -> some View {
+        let selected = item == figure
+        return Button { figure = item } label: {
+            VStack(alignment: .leading, spacing: 7) {
+                Color.clear.aspectRatio(1, contentMode: .fit)
+                    .overlay { ProfilePortrait(figure: item).background(Paper.card) }
+                    .overlay(alignment: .topTrailing) {
+                        if selected {
+                            Image(systemName: "checkmark").font(.caption.bold()).foregroundStyle(.white)
+                                .padding(7).background(.black.opacity(0.72), in: Circle()).padding(8)
+                        }
+                    }
+                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(selected ? Gild.accentForeground : Paper.hairline, lineWidth: selected ? 2 : 0.7))
+                Text(LocalizedStringKey(item.title)).font(.subheadline.weight(.semibold)).foregroundStyle(Paper.ink)
+                    .multilineTextAlignment(.leading)
+            }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+        }.buttonStyle(.plain).accessibilityLabel(LocalizedStringKey(item.title)).accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
 
@@ -170,6 +441,7 @@ private struct ProfileAvatar: View {
     let photoData: Data
     let name: String
     let size: CGFloat
+    @State private var preparedPhoto: UIImage?
 
     private var initials: String {
         let pieces = name.split(separator: " ")
@@ -180,7 +452,7 @@ private struct ProfileAvatar: View {
 
     var body: some View {
         ZStack {
-            if let uiImage = UIImage(data: photoData) {
+            if let uiImage = preparedPhoto {
                 Image(uiImage: uiImage)
                     .resizable()
                     .scaledToFill()
@@ -199,6 +471,11 @@ private struct ProfileAvatar: View {
             }
         }
         .frame(width: size, height: size)
+        .task(id: photoData) {
+            let image = await ProfileImageLoader.shared.avatar(photoData)
+            guard !Task.isCancelled else { return }
+            preparedPhoto = image
+        }
         .clipShape(Circle())
         .overlay(Circle().stroke(Color.white.opacity(0.42), lineWidth: 1.2))
         .shadow(color: Paper.gold.opacity(0.20), radius: 14, x: 0, y: 7)
@@ -207,64 +484,70 @@ private struct ProfileAvatar: View {
 
 private struct ProfileEditorSheet: View {
     @Binding var displayName: String
-    @Binding var nickname: String
     @Binding var favoriteSaying: String
     @Binding var photoData: Data
-
     @Environment(\.dismiss) private var dismiss
     @State private var selectedItem: PhotosPickerItem?
+    @State private var nameDraft: String
+    @State private var sayingDraft: String
+    @State private var photoDraft: Data
+
+    init(displayName: Binding<String>, favoriteSaying: Binding<String>, photoData: Binding<Data>) {
+        _displayName = displayName
+        _favoriteSaying = favoriteSaying
+        _photoData = photoData
+        _nameDraft = State(initialValue: displayName.wrappedValue)
+        _sayingDraft = State(initialValue: favoriteSaying.wrappedValue)
+        _photoDraft = State(initialValue: photoData.wrappedValue)
+    }
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section {
-                    HStack(spacing: 16) {
-                        ProfileAvatar(photoData: photoData, name: displayName, size: 70)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 26) {
+                    VStack(spacing: 14) {
+                        ProfileAvatar(photoData: photoDraft, name: nameDraft, size: 94)
                         PhotosPicker(selection: $selectedItem, matching: .images) {
-                            Label(photoData.isEmpty ? "Διάλεξε φωτογραφία" : "Άλλαξε φωτογραφία", systemImage: "photo")
+                            Label("Αλλαγή φωτογραφίας", systemImage: "camera")
+                                .font(.subheadline.weight(.semibold))
                         }
-                    }
-                    if !photoData.isEmpty {
-                        Button(role: .destructive) {
-                            photoData = Data()
-                        } label: {
-                            Label("Αφαίρεση φωτογραφίας", systemImage: "trash")
+                        if !photoDraft.isEmpty {
+                            Button("Αφαίρεση φωτογραφίας", role: .destructive) { photoDraft = Data() }
+                                .font(.caption)
                         }
+                    }.frame(maxWidth: .infinity).padding(.vertical, 16)
+                    VStack(alignment: .leading, spacing: 12) {
+                        YouSectionHeading(title: "Πώς σε λένε")
+                        TextField("Το όνομά σου", text: $nameDraft).font(.title3)
+                            .textContentType(.givenName).textInputAutocapitalization(.words)
+                    }.padding(20).modifier(YouCardSurface())
+                    VStack(alignment: .leading, spacing: 12) {
+                        YouSectionHeading(title: "Μια φράση για σένα", subtitle: "Οι λέξεις που θέλεις να σε συνοδεύουν.")
+                        TextField("Γράψε τη φράση σου…", text: $sayingDraft, axis: .vertical)
+                            .font(.system(.title3, design: .serif)).lineLimit(3...6)
+                    }.padding(20).modifier(YouCardSurface())
+                }.padding(20).padding(.bottom, 32)
+            }.background(YouAtmosphere().ignoresSafeArea())
+                .navigationTitle("Το προφίλ σου").navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) { Button("Άκυρο") { dismiss() } }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Αποθήκευση") {
+                            displayName = nameDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+                            favoriteSaying = sayingDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+                            photoData = photoDraft
+                            dismiss()
+                        }.fontWeight(.semibold)
                     }
                 }
-
-                Section("Ταυτότητα") {
-                    TextField("Όνομα", text: $displayName)
-                    TextField("Nickname", text: $nickname)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
+                .task(id: selectedItem) {
+                    guard let selectedItem,
+                          let data = try? await selectedItem.loadTransferable(type: Data.self),
+                          !Task.isCancelled, let image = UIImage(data: data),
+                          let compressed = image.jpegData(compressionQuality: 0.72) else { return }
+                    photoDraft = compressed
                 }
-
-                Section("Αγαπημένη φράση") {
-                    TextField("Μια μικρή φράση που σε κρατά", text: $favoriteSaying, axis: .vertical)
-                        .lineLimit(2...4)
-                }
-            }
-            .scrollContentBackground(.hidden)
-            .background(Paper.bg)
-            .navigationTitle("Το προφίλ σου")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Τέλος") { dismiss() }
-                }
-            }
-            .onChange(of: selectedItem) { _, item in
-                Task {
-                    if let data = try? await item?.loadTransferable(type: Data.self),
-                       let image = UIImage(data: data),
-                       let compressed = image.jpegData(compressionQuality: 0.72) {
-                        photoData = compressed
-                    }
-                }
-            }
-        }
-        .tint(Paper.gold)
+        }.tint(Gild.accentForeground)
     }
 }
 
@@ -350,7 +633,7 @@ private struct ProfileVerseChoice: Identifiable, Equatable {
     init(book: Book, chapter: Chapter, verse: Verse) {
         id = "\(book.id)-\(chapter.number)-\(verse.number)"
         reference = "\(book.titleGreek) \(chapter.number):\(verse.number)"
-        text = verse.modern?.isEmpty == false ? (verse.modern ?? verse.ancient) : verse.ancient
+        text = verse.ancient
     }
 
     var chapterRouteValue: String? {
@@ -508,7 +791,8 @@ struct NotebookAnchor: Codable, Hashable, Identifiable {
     var contextTitle: String? = nil
 
     var cleanTitle: String {
-        title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? kind.title : title
+        if title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return kind.title }
+        return kind == .didaches ? AudioEpisodeTitle.display(title) : title
     }
 
     var cleanExcerpt: String {
@@ -569,7 +853,7 @@ final class NotebookStore: ObservableObject {
         notes.first { $0.id == id }
     }
 
-    func upsert(_ note: NotebookNote) {
+    func upsert(_ note: NotebookNote, notify: Bool = true) {
         var next = note
         let cleanTitle = next.title.trimmingCharacters(in: .whitespacesAndNewlines)
         next.title = cleanTitle.isEmpty ? "Άτιτλη σελίδα" : cleanTitle
@@ -581,7 +865,7 @@ final class NotebookStore: ObservableObject {
             notes.insert(next, at: 0)
         }
         save()
-        NotebookNoticeCenter.shared.show("Η σημείωση αποθηκεύτηκε")
+        if notify { NotebookNoticeCenter.shared.show("Η σημείωση αποθηκεύτηκε") }
     }
 
     func delete(_ note: NotebookNote) {
@@ -630,10 +914,12 @@ struct NotebookSourceNoteDraft: Identifiable {
 struct NotebookSourceNoteSheet: View {
     @Environment(\.dismiss) private var dismiss
     let draft: NotebookSourceNoteDraft
+    let onSaved: ((NotebookNote) -> Void)?
     @State private var excerpt: String
     @State private var bodyText: String
 
-    init(draft: NotebookSourceNoteDraft) {
+    init(draft: NotebookSourceNoteDraft, onSaved: ((NotebookNote) -> Void)? = nil) {
+        self.onSaved = onSaved
         self.draft = draft
         _excerpt = State(initialValue: draft.anchor.excerpt)
         _bodyText = State(initialValue: draft.body)
@@ -643,6 +929,9 @@ struct NotebookSourceNoteSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
+                    if onSaved != nil {
+                        GuideHint("Κράτησε τον λόγο", "Αν θέλεις, γράψε κάτι στις «Σκέψεις». Πάτησε «Αποθήκευση» πάνω δεξιά. Η σημείωση θα μείνει στο σημειωματάριό σου.")
+                    }
                     NotebookSourcePreview(anchor: previewAnchor, showsOpenHint: false)
                     DisclosureGroup("Απόσπασμα στη σημείωση") {
                         TextEditor(text: $excerpt)
@@ -713,7 +1002,8 @@ struct NotebookSourceNoteSheet: View {
             createdAt: Date(),
             updatedAt: Date()
         )
-        NotebookStore.shared.upsert(note)
+        NotebookStore.shared.upsert(note, notify: onSaved == nil)
+        onSaved?(note)
         dismiss()
     }
 }
@@ -745,9 +1035,12 @@ struct NotebookSummaryCard: View {
                             .foregroundStyle(Paper.ink)
                             .lineLimit(1)
                             .minimumScaleFactor(0.72)
-                        Text("\(store.notes.count) \(store.notes.count == 1 ? "σελίδα" : "σελίδες")")
-                            .font(.system(size: 13, weight: .medium))
-                            .foregroundStyle(Paper.inkMute)
+                        Group {
+                            if store.notes.count == 1 { Text("1 σελίδα") }
+                            else { Text("\(store.notes.count) σελίδες") }
+                        }
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(Paper.inkMute)
                     }
 
                     Spacer()
@@ -799,7 +1092,7 @@ private struct NotebookMiniCategory: View {
             Text("\(count)")
                 .font(.system(size: 12, weight: .black))
             }
-            Text(category.title).font(.system(size: 10, weight: .medium))
+            Text(LocalizedStringKey(category.title)).font(.system(size: 10, weight: .medium))
                 .lineLimit(1).minimumScaleFactor(0.8)
         }
         .foregroundStyle(category.tint)
@@ -868,7 +1161,7 @@ private struct NotebookNoteCard: View {
 
                 VStack(alignment: .leading, spacing: 5) {
                     if let category = note.category {
-                        Text(category.title)
+                        Text(LocalizedStringKey(category.title))
                             .font(.system(size: 10, weight: .black))
                             .tracking(2.4)
                             .foregroundStyle(category.tint)
@@ -898,7 +1191,7 @@ private struct NotebookNoteCard: View {
                     ForEach(note.anchors.prefix(3)) { anchor in
                         HStack(spacing: 5) {
                             Image(systemName: anchor.kind.icon)
-                            Text(anchor.kind.title)
+                            Text(LocalizedStringKey(anchor.kind.title))
                         }
                         .font(.system(size: 10, weight: .black))
                         .foregroundStyle(anchor.kind.tint)
@@ -932,7 +1225,7 @@ private struct NotebookNoteDetailView: View {
                     VStack(alignment: .leading, spacing: 18) {
                         VStack(alignment: .leading, spacing: 10) {
                             if let category = note.category {
-                                Label(category.title, systemImage: category.icon)
+                                Label(LocalizedStringKey(category.title), systemImage: category.icon)
                                     .font(.system(size: 12, weight: .black))
                                     .tracking(2.6)
                                     .foregroundStyle(category.tint)
@@ -943,7 +1236,7 @@ private struct NotebookNoteDetailView: View {
                                 .foregroundStyle(Paper.ink)
                                 .fixedSize(horizontal: false, vertical: true)
 
-                            Text(note.updatedAt.formatted(date: .abbreviated, time: .shortened))
+                            Text(note.updatedAt, format: .dateTime.month(.abbreviated).day().year().hour().minute())
                                 .font(.system(size: 13, weight: .bold))
                                 .foregroundStyle(Paper.inkMute)
                         }
@@ -1028,7 +1321,7 @@ struct NotebookAnchorCard: View {
     private var resolvedAnchor: NotebookAnchor {
         var source = anchor
         if source.kind == .didaches, let homily = originalHomily {
-            source.audioUrl = homily.audioUrl
+            source.audioUrl = homily.isVideo ? nil : homily.audioURL?.absoluteString
             source.contextTitle = source.contextTitle ?? homily.subject
         }
         return source
@@ -1058,12 +1351,13 @@ struct NotebookAnchorCard: View {
     }
 
     private var didachesContent: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        let stream = Homily.streamURL(resolvedAnchor.audioUrl)
+        return VStack(alignment: .leading, spacing: 0) {
             Button { openFullHomily() } label: { content }
                 .buttonStyle(.plain)
-                .disabled(resolvedAnchor.audioUrl.flatMap(URL.init(string:)) == nil)
+                .disabled(stream == nil)
             HStack(spacing: 10) {
-                NotebookClipPreviewButton(audioUrl: resolvedAnchor.audioUrl, start: anchor.startTime ?? 0,
+                NotebookClipPreviewButton(stream: stream, start: anchor.startTime ?? 0,
                                           end: anchor.endTime ?? ((anchor.startTime ?? 0) + 15))
                 Spacer(minLength: 0)
                 Button { openFullHomily() } label: {
@@ -1071,7 +1365,7 @@ struct NotebookAnchorCard: View {
                         .font(.subheadline.weight(.semibold)).foregroundStyle(anchor.kind.tint)
                         .frame(minHeight: 44)
                 }.buttonStyle(.plain)
-                    .disabled(resolvedAnchor.audioUrl.flatMap(URL.init(string:)) == nil)
+                    .disabled(stream == nil)
             }.padding(.horizontal, 18).padding(.bottom, 10)
         }
         .background(Paper.card, in: RoundedRectangle(cornerRadius: 22))
@@ -1080,12 +1374,12 @@ struct NotebookAnchorCard: View {
     }
 
     private func openFullHomily() {
-        guard let audioUrl = resolvedAnchor.audioUrl else { return }
+        guard let stream = Homily.streamURL(resolvedAnchor.audioUrl) else { return }
         let homily = originalHomily ?? Homily(
             id: anchor.routeValue ?? UUID().uuidString,
             title: anchor.cleanTitle,
             episodeNumber: nil,
-            audioUrl: audioUrl,
+            audioUrl: stream.absoluteString,
             durationSeconds: nil,
             hook: anchor.cleanExcerpt,
             isShort: nil,
@@ -1347,7 +1641,7 @@ struct AnchorComposerSheet: View {
                                     } label: {
                                         HStack(spacing: 7) {
                                             Image(systemName: item.icon)
-                                            Text(item.title)
+                                            Text(LocalizedStringKey(item.title))
                                         }
                                         .font(.system(size: 13, weight: .bold))
                                         .foregroundStyle(kind == item ? .white : item.tint)
@@ -1402,7 +1696,7 @@ struct AnchorComposerSheet: View {
                                     routeValue: homily.id,
                                     startTime: start,
                                     endTime: end,
-                                    audioUrl: homily.audioUrl,
+                                    audioUrl: homily.audioURL?.absoluteString,
                                     contextTitle: homily.subject
                                 )
                             )
@@ -1414,7 +1708,7 @@ struct AnchorComposerSheet: View {
                                 NotebookAnchor(
                                     kind: .prayer,
                                     title: prayer.titleGreek,
-                                    excerpt: prayer.body.first ?? category.titleGreek,
+                                    excerpt: prayer.spokenExcerpt ?? category.titleGreek,
                                     routeValue: "\(category.id):\(prayer.id)"
                                 )
                             )
@@ -1547,7 +1841,7 @@ private struct DidachesSourcePicker: View {
     let onPick: (Homily, Double, Double) -> Void
 
     private var allHomilies: [Homily] {
-        store.subjects.flatMap(\.episodes).filter { !$0.isVideo && $0.audioUrl != nil }
+        store.subjects.flatMap(\.episodes).filter { !$0.isVideo && $0.isAudioAvailable }
     }
 
     private var visibleHomilies: [Homily] {
@@ -1602,7 +1896,7 @@ private struct DidachesSourcePicker: View {
                     }
 
                     HStack(spacing: 10) {
-                        NotebookClipPreviewButton(audioUrl: selectedHomily.audioUrl, start: start, end: end)
+                        NotebookClipPreviewButton(stream: selectedHomily.audioURL, start: start, end: end)
                         Button {
                             onPick(selectedHomily, start, end)
                         } label: {
@@ -1744,7 +2038,7 @@ private struct NotebookPickerSearchField: View {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 14, weight: .bold))
                 .foregroundStyle(Paper.inkMute)
-            TextField(placeholder, text: $text)
+            TextField(LocalizedStringKey(placeholder), text: $text)
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(Paper.ink)
                 .autocorrectionDisabled()
@@ -1799,7 +2093,7 @@ private struct NotebookSourceRow: View {
 }
 
 private struct NotebookClipPreviewButton: View {
-    let audioUrl: String?
+    let stream: URL?
     let start: Double
     let end: Double
     @State private var player: AVPlayer?
@@ -1817,15 +2111,16 @@ private struct NotebookClipPreviewButton: View {
                 .background(NotebookAnchorKind.didaches.tint, in: Circle())
         }
         .buttonStyle(.plain)
-        .disabled(audioUrl.flatMap(URL.init(string:)) == nil)
-        .opacity(audioUrl.flatMap(URL.init(string:)) == nil ? 0.45 : 1)
+        .disabled(stream == nil)
+        .opacity(stream == nil ? 0.45 : 1)
+        .onChange(of: stream) { _, _ in stop() }
         .onDisappear { stop() }
     }
 
     private func play() {
-        guard let audioUrl, let url = URL(string: audioUrl) else { return }
+        guard let stream else { return }
         stop()
-        let player = AVPlayer(url: url)
+        let player = AVPlayer(url: stream)
         self.player = player
         player.seek(to: CMTime(seconds: start, preferredTimescale: 600))
         player.play()
@@ -1853,10 +2148,15 @@ struct YouCardSurface: ViewModifier {
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         content
-            .background(shape.fill(Paper.card)
-                .overlay(shape.fill(LinearGradient(colors: [Paper.gold.opacity(0.025), .clear],
-                    startPoint: .topLeading, endPoint: .bottomTrailing))))
-            .overlay(shape.stroke(Paper.hairline, lineWidth: 0.8))
+            .background {
+                // Shadow the card silhouette, not its text/image subtree. During
+                // a navigation zoom the latter needs a new alpha mask per frame.
+                shape.fill(Color.adaptive(Color.white.opacity(0.82), Color(white: 0.12)))
+                    .overlay(shape.fill(LinearGradient(colors: [Color.white.opacity(0.08), .clear],
+                        startPoint: .topLeading, endPoint: .bottomTrailing)))
+                    .shadow(color: Color.black.opacity(0.025), radius: 14, y: 5)
+            }
+            .overlay(shape.stroke(Paper.hairline.opacity(0.65), lineWidth: 0.7))
     }
 }
 
@@ -1899,5 +2199,281 @@ extension View {
     NavigationStack {
         ProfileView()
             .environment(ScriptureStore())
+    }
+}
+
+// The same documents can be published as support pages. Keep them available offline.
+enum OrthodoxInfoPage: String, CaseIterable {
+    case privacy = "PrivacyPolicy"
+    case support = "Support"
+
+    var title: String { self == .privacy ? "Πολιτική απορρήτου" : "Υποστήριξη" }
+    var symbol: String { self == .privacy ? "hand.raised" : "questionmark.circle" }
+
+    func paragraphs(english: Bool) -> [String] {
+        let resource = rawValue + (english ? "-en" : "")
+        guard let url = Bundle.main.url(forResource: resource, withExtension: "md"),
+              let document = try? String(contentsOf: url, encoding: .utf8) else { return [] }
+        return document.components(separatedBy: "\n\n")
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty && !$0.hasPrefix("# ") }
+    }
+}
+
+struct OrthodoxInfoView: View {
+    let page: OrthodoxInfoPage
+    private let greekText: [String]
+    #if GREEK_ONLY
+    private var english: Bool { false }
+    private var paragraphs: [String] { greekText }
+    #else
+    private let englishText: [String]
+    @Environment(\.locale) private var locale
+    @State private var englishOverride: Bool?
+    private var english: Bool { englishOverride ?? locale.isOrthodoxEnglish }
+    private var paragraphs: [String] { english ? englishText : greekText }
+    #endif
+    @AppStorage(AthosVideoAccess.key) private var videoAllowed = false
+    @State private var justRevoked = false
+
+    init(page: OrthodoxInfoPage) {
+        self.page = page
+        greekText = page.paragraphs(english: false)
+        #if !GREEK_ONLY
+        englishText = page.paragraphs(english: true)
+        #endif
+    }
+
+    private var online: URL {
+        let path = page == .privacy ? "privacy/" : ""
+        return URL(string: "https://p3troskallinicou.github.io/orthodoxplusapp/" + path + (english ? "#en" : "#el"))!
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            #if !GREEK_ONLY
+            Picker(english ? "Language" : "Γλώσσα", selection: Binding(get: { english }, set: { englishOverride = $0 })) {
+                Text(verbatim: "Ελληνικά").tag(false)
+                Text(verbatim: "English").tag(true)
+            }
+            .pickerStyle(.segmented)
+            .frame(maxWidth: 620)
+            .padding(.horizontal, KSpace.gutter).padding(.vertical, 10)
+            .accessibilityIdentifier("orthodox.info.language")
+            #endif
+            Group {
+                if page == .support {
+                    SupportGuide(paragraphs: paragraphs, english: english, online: online)
+                } else {
+                    document
+                }
+            }
+            .id(english)
+            .environment(\.locale, Locale(identifier: english ? "en" : "el_GR"))
+        }
+        .foregroundStyle(Paper.ink).background(Paper.bg.ignoresSafeArea())
+        .tint(Gild.accentForeground)
+        .navigationTitle(english ? (page == .privacy ? "Privacy Policy" : "Support") : page.title)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .navigationBar)
+    }
+
+    private var document: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 14) {
+                Link(destination: online) {
+                    Label(english ? "View privacy policy online" : "Πολιτική απορρήτου στο διαδίκτυο",
+                          systemImage: "arrow.up.right.square")
+                        .frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("orthodox.privacy.online")
+                if videoAllowed {
+                    Button(english ? "Withdraw YouTube consent" : "Ανάκληση συγκατάθεσης για το YouTube") {
+                        videoAllowed = false
+                        justRevoked = true
+                    }
+                    .frame(minHeight: 44).accessibilityIdentifier("athos.youtube.revoke")
+                } else if justRevoked {
+                    Label(english ? "YouTube is now off." : "Το YouTube απενεργοποιήθηκε.", systemImage: "checkmark.circle")
+                        .font(.subheadline)
+                }
+                ForEach(paragraphs, id: \.self) { paragraph in
+                    if paragraph.hasPrefix("## ") {
+                        Text(paragraph.dropFirst(3)).font(.title3.bold())
+                            .padding(.top, 8).accessibilityAddTraits(.isHeader)
+                    } else if let address = OrthodoxEmailContact.address(in: paragraph) {
+                        OrthodoxEmailContact(address: address, english: english)
+                    } else {
+                        Text(LocalizedStringKey(paragraph))
+                            .lineSpacing(4).textSelection(.enabled)
+                    }
+                }
+            }
+            .frame(maxWidth: 620, alignment: .leading)
+            .padding(.horizontal, KSpace.gutter).padding(.vertical, 22).padding(.bottom, 66)
+        }
+    }
+}
+
+private struct SupportGuide: View {
+    struct Topic: Identifiable {
+        let question: String
+        let answer: String
+        var id: String { question }
+    }
+
+    struct Section: Identifiable {
+        let title: String
+        var topics: [Topic] = []
+        var id: String { title }
+    }
+
+    private let intro: String
+    private let address: String?
+    private let sections: [Section]
+    private let english: Bool
+    private let online: URL
+    @State private var search = ""
+    @FocusState private var searching: Bool
+
+    init(paragraphs: [String], english: Bool, online: URL) {
+        self.english = english
+        self.online = online
+        intro = paragraphs.first ?? ""
+        address = paragraphs.compactMap(OrthodoxEmailContact.address(in:)).first
+        var groups: [Section] = []
+        for (index, line) in paragraphs.enumerated() {
+            if line.hasPrefix("## ") {
+                groups.append(Section(title: String(line.dropFirst(3))))
+            } else if line.hasPrefix("### "), !groups.isEmpty, index + 1 < paragraphs.count {
+                groups[groups.count - 1].topics.append(Topic(question: String(line.dropFirst(4)),
+                                                             answer: paragraphs[index + 1]))
+            }
+        }
+        sections = groups
+    }
+
+    private var matches: [Section] {
+        let words = search.split(whereSeparator: \.isWhitespace)
+        guard !words.isEmpty else { return sections }
+        return sections.compactMap { group in
+            let topics = group.topics.filter { topic in
+                let text = group.title + " " + topic.question + " " + topic.answer
+                return words.allSatisfy { text.localizedStandardContains(String($0)) }
+            }
+            return topics.isEmpty ? nil : Section(title: group.title, topics: topics)
+        }
+    }
+
+    var body: some View {
+        let groups = matches
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                if search.isEmpty {
+                    Text(intro).font(.subheadline).foregroundStyle(Paper.inkSoft)
+                }
+                if groups.isEmpty {
+                    ContentUnavailableView {
+                        Label(english ? "No topics found" : "Δεν βρέθηκε θέμα", systemImage: "magnifyingglass")
+                    } description: {
+                        Text(english ? "Try another word or email us." : "Δοκίμασε άλλη λέξη ή γράψε μας.")
+                    }
+                }
+                ForEach(groups) { group in
+                    VStack(alignment: .leading, spacing: 10) {
+                        YouSectionHeading(title: group.title)
+                        VStack(spacing: 0) {
+                            ForEach(group.topics) { topic in
+                                if topic.id != group.topics.first?.id { Divider() }
+                                DisclosureGroup {
+                                    Text(topic.answer)
+                                        .font(.subheadline).foregroundStyle(Paper.inkSoft)
+                                        .lineSpacing(4).textSelection(.enabled)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .padding(.bottom, 14)
+                                } label: {
+                                    Text(topic.question)
+                                        .font(.body.weight(.medium)).foregroundStyle(Paper.ink)
+                                        .multilineTextAlignment(.leading)
+                                        .padding(.vertical, 13).frame(minHeight: 50)
+                                }
+                                .fixedSize(horizontal: false, vertical: true)
+                                .simultaneousGesture(TapGesture().onEnded { searching = false })
+                            }
+                        }
+                        .padding(.horizontal, 16).modifier(YouCardSurface())
+                    }
+                }
+                if let address { OrthodoxEmailContact(address: address, english: english) }
+                Link(destination: online) {
+                    Label(english ? "View support online" : "Υποστήριξη στο διαδίκτυο", systemImage: "arrow.up.right.square")
+                        .frame(minHeight: 44)
+                }
+            }
+            .frame(maxWidth: 620, alignment: .leading)
+            .padding(.horizontal, KSpace.gutter).padding(.top, 16).padding(.bottom, 96)
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always),
+                    prompt: Text(english ? "Search help" : "Αναζήτηση βοήθειας"))
+        .searchFocused($searching)
+    }
+}
+
+private struct OrthodoxEmailContact: View {
+    let address: String
+    let english: Bool
+    @Environment(\.openURL) private var openURL
+    @State private var mailUnavailable = false
+    @State private var copied = false
+
+    // Keep the address identical to the one published in the web documents.
+    static func address(in paragraph: String) -> String? {
+        guard paragraph.hasPrefix("["), let end = paragraph.firstIndex(of: "]") else { return nil }
+        let address = String(paragraph[paragraph.index(after: paragraph.startIndex)..<end])
+        guard paragraph == "[\(address)](mailto:\(address))", address.contains("@") else { return nil }
+        return address
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(verbatim: address)
+                .font(.headline)
+                .foregroundStyle(Gild.accentForeground)
+                .textSelection(.enabled)
+                .fixedSize(horizontal: false, vertical: true)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 22) { actions }
+                VStack(alignment: .leading, spacing: 0) { actions }
+            }
+            .font(.subheadline.weight(.medium))
+            .buttonStyle(.borderless)
+            if mailUnavailable {
+                Text(english ? "Copy the address and use your preferred email app." : "Αντίγραψε τη διεύθυνση και χρησιμοποίησέ τη στην εφαρμογή ηλεκτρονικής αλληλογραφίας που προτιμάς.")
+                    .font(.footnote)
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Gild.accentForeground.opacity(0.06), in: RoundedRectangle(cornerRadius: 18))
+    }
+
+    @ViewBuilder private var actions: some View {
+        Button {
+            guard let url = URL(string: "mailto:\(address)") else { mailUnavailable = true; return }
+            openURL(url) { accepted in mailUnavailable = !accepted }
+        } label: {
+            Label(english ? "New email" : "Νέο μήνυμα", systemImage: "envelope").frame(minHeight: 44)
+        }
+        .accessibilityIdentifier("support.email")
+        Button {
+            UIPasteboard.general.string = address
+            copied = true
+        } label: {
+            Label(english ? (copied ? "Copied" : "Copy") : (copied ? "Αντιγράφηκε" : "Αντιγραφή"),
+                  systemImage: copied ? "checkmark" : "doc.on.doc")
+                .frame(minHeight: 44)
+        }
+        .accessibilityIdentifier("support.copy")
     }
 }

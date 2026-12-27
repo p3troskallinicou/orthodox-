@@ -212,7 +212,6 @@ final class ProgressionStore: ObservableObject {
         XPEvent(id: "morning_rule", title: "Πρωινός κανόνας προσευχής", value: 35, cap: 1, scope: .day, icon: "sunrise.fill", subtitle: "Όριο μία φορά την ημέρα"),
         XPEvent(id: "evening_rule", title: "Βραδινός κανόνας προσευχής", value: 35, cap: 1, scope: .day, icon: "moon.stars.fill", subtitle: "Όριο μία φορά την ημέρα"),
         XPEvent(id: "scripture_daily", title: "Ημερήσια περικοπή Γραφής", value: 20, cap: 1, scope: .day, icon: "book.closed.fill", subtitle: "Όριο μία φορά την ημέρα"),
-        XPEvent(id: "lesson_klimax", title: "Μάθημα Βιβλικής Πορείας", value: 20, cap: 2, scope: .day, icon: "map.fill", subtitle: "Όριο δύο φορές την ημέρα"),
         XPEvent(id: "gerontikon_saying", title: "Ρήση Γεροντικού", value: 10, cap: 2, scope: .day, icon: "quote.bubble.fill", subtitle: "Όριο δύο φορές την ημέρα"),
         XPEvent(id: "review_sm2", title: "Συνεδρία επαναλήψεως", value: 10, cap: 1, scope: .day, icon: "arrow.triangle.2.circlepath", subtitle: "Όριο μία φορά την ημέρα"),
         XPEvent(id: "game_activity", title: "Δραστηριότητα παιχνιδιού", value: 5, cap: 2, scope: .day, icon: "sparkles", subtitle: "Όριο δύο φορές την ημέρα")
@@ -398,6 +397,7 @@ enum StreakKind: String, CaseIterable, Codable, Identifiable {
     case stories
     case scripture
     case didaches
+    case sayings, psalter, services, prayerRope, saints
 
     var id: String { rawValue }
 
@@ -408,7 +408,12 @@ enum StreakKind: String, CaseIterable, Codable, Identifiable {
         case .games: "Bible Path"
         case .stories: "Stories"
         case .scripture: "Scripture"
-        case .didaches: "Didaches"
+        case .didaches: "Athos Audio"
+        case .sayings: "Λόγοι Αγίων"
+        case .psalter: "Ψαλτήρι"
+        case .services: "Ακολουθίες"
+        case .prayerRope: "Κομποσχοίνι"
+        case .saints: "Βίοι Αγίων"
         }
     }
 
@@ -420,6 +425,11 @@ enum StreakKind: String, CaseIterable, Codable, Identifiable {
         case .stories: "Gerontikon reading"
         case .scripture: "Daily Scripture"
         case .didaches: "Homily listening"
+        case .sayings: "Λόγοι που διάβασες"
+        case .psalter: "Ανάγνωση Ψαλτηρίου"
+        case .services: "Ανάγνωση ακολουθιών"
+        case .prayerRope: "Ολοκληρωμένοι κύκλοι"
+        case .saints: "Βίοι που διάβασες"
         }
     }
 
@@ -431,6 +441,11 @@ enum StreakKind: String, CaseIterable, Codable, Identifiable {
         case .stories: "text.quote"
         case .scripture: "book.closed.fill"
         case .didaches: "waveform"
+        case .sayings: "quote.bubble.fill"
+        case .psalter: "book.pages.fill"
+        case .services: "text.book.closed.fill"
+        case .prayerRope: "circle.dotted"
+        case .saints: "person.crop.square"
         }
     }
 
@@ -442,11 +457,20 @@ enum StreakKind: String, CaseIterable, Codable, Identifiable {
         case .stories: Color(red: 0.82, green: 0.55, blue: 0.26)
         case .scripture: Color(red: 0.32, green: 0.68, blue: 0.92)
         case .didaches: Color(red: 0.78, green: 0.50, blue: 1.00)
+        case .sayings, .psalter, .services, .prayerRope, .saints: Paper.ink
         }
     }
 }
 
 struct StreakRecord: Codable, Hashable {
+    // Corrections belong to the goal. The same reading/listening session may
+    // legitimately count for another goal, or for the reader's collection.
+    struct ExcludedActivity: Codable, Hashable {
+        let source: GoalSource
+        var completionIDs: Set<String> = []
+        var listeningSeconds: [String: Double] = [:]
+    }
+
     var current: Int = 0
     var best: Int = 0
     var lastDayStamp: Int?
@@ -456,6 +480,7 @@ struct StreakRecord: Codable, Hashable {
     var dailyItems: [Int: Set<String>] = [:]   // distinct item ids counted (count metric)
     var dailySeconds: [Int: Double] = [:]      // accumulated listened seconds (minutes metric)
     var plannerCompletedDays: Set<Int> = []    // explicit completions from the Today planner
+    var excludedActivity: [Int: ExcludedActivity] = [:]
 
     init(current: Int = 0,
          best: Int = 0,
@@ -476,7 +501,7 @@ struct StreakRecord: Codable, Hashable {
 
 extension StreakRecord {
     enum CodingKeys: String, CodingKey {
-        case current, best, lastDayStamp, activeDays, dailyItems, dailySeconds, plannerCompletedDays
+        case current, best, lastDayStamp, activeDays, dailyItems, dailySeconds, plannerCompletedDays, excludedActivity
     }
 
     init(from decoder: Decoder) throws {
@@ -488,6 +513,7 @@ extension StreakRecord {
         dailyItems = (try? c.decode([Int: Set<String>].self, forKey: .dailyItems)) ?? [:]
         dailySeconds = (try? c.decode([Int: Double].self, forKey: .dailySeconds)) ?? [:]
         plannerCompletedDays = (try? c.decode(Set<Int>.self, forKey: .plannerCompletedDays)) ?? []
+        excludedActivity = (try? c.decode([Int: ExcludedActivity].self, forKey: .excludedActivity)) ?? [:]
     }
 }
 
@@ -507,9 +533,9 @@ enum GoalCadenceType: String, CaseIterable, Codable, Identifiable {
 
     var title: String {
         switch self {
-        case .daily: "Every day"
-        case .weekly: "Once a week"
-        case .weekdays: "Specific days"
+        case .daily: "Κάθε μέρα"
+        case .weekly: "Κάθε εβδομάδα"
+        case .weekdays: "Συγκεκριμένες ημέρες"
         }
     }
 }
@@ -521,16 +547,23 @@ struct GoalCadence: Codable, Hashable {
     static let daily = GoalCadence(type: .daily, weekdays: [])
     static let weekly = GoalCadence(type: .weekly, weekdays: [])
 
+    // Match the Monday–Sunday rail in Today, including in Sunday-first locales.
+    static var weekCalendar: Calendar {
+        var calendar = Calendar.current
+        calendar.firstWeekday = 2
+        return calendar
+    }
+
     var title: String {
         switch type {
         case .daily:
-            return "Every day"
+            return "Κάθε μέρα"
         case .weekly:
-            return "Once a week"
+            return "Κάθε εβδομάδα"
         case .weekdays:
             let names = Self.weekdaySymbols
             let selected = weekdays.sorted().compactMap { names[$0] }
-            return selected.isEmpty ? "Specific days" : selected.joined(separator: ", ")
+            return selected.isEmpty ? "Συγκεκριμένες ημέρες" : selected.joined(separator: ", ")
         }
     }
 
@@ -545,11 +578,11 @@ struct GoalCadence: Codable, Hashable {
     }
 
     static let weekdayOptions: [(value: Int, label: String)] = [
-        (2, "Mon"), (3, "Tue"), (4, "Wed"), (5, "Thu"), (6, "Fri"), (7, "Sat"), (1, "Sun")
+        (2, "Δευ"), (3, "Τρί"), (4, "Τετ"), (5, "Πέμ"), (6, "Παρ"), (7, "Σάβ"), (1, "Κυρ")
     ]
 
     private static let weekdaySymbols: [Int: String] = [
-        1: "Sun", 2: "Mon", 3: "Tue", 4: "Wed", 5: "Thu", 6: "Fri", 7: "Sat"
+        1: "Κυρ", 2: "Δευ", 3: "Τρί", 4: "Τετ", 5: "Πέμ", 6: "Παρ", 7: "Σάβ"
     ]
 }
 
@@ -561,30 +594,41 @@ enum GoalSource: String, CaseIterable, Codable, Identifiable {
     case stories
     case scripture
     case didaches
+    case sayings, psalter, services, prayerRope, saints
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
-        case .manual: "Manual check-in"
-        case .prayer: "Prayer button"
-        case .church: "Church/service"
-        case .games: "Bible Path lessons"
-        case .stories: "Gerontikon stories"
-        case .scripture: "Scripture reading"
-        case .didaches: "Didaches listening"
+        case .manual: "Προσωπικός στόχος"
+        case .prayer: "Προσευχή"
+        case .church: "Εκκλησιασμός"
+        case .games: "Βιβλική Πορεία"
+        case .stories: "Γεροντικό"
+        case .scripture: "Αγία Γραφή"
+        case .didaches: "Athos Audio"
+        case .sayings: "Λόγοι Αγίων"
+        case .psalter: "Ψαλτήρι"
+        case .services: "Ακολουθίες / Λειτουργίες"
+        case .prayerRope: "Κομποσχοίνι"
+        case .saints: "Βίοι Αγίων"
         }
     }
 
     var subtitle: String {
         switch self {
-        case .manual: "You decide when it counts"
-        case .prayer: "Completes when you mark prayer"
-        case .church: "For church goals you track"
-        case .games: "Completes after lesson practice"
-        case .stories: "Completes when stories open"
-        case .scripture: "Completes when a chapter opens"
-        case .didaches: "Completes when a homily plays"
+        case .manual: "Το σημειώνεις εσύ όταν τελειώσεις"
+        case .prayer: "Κάθε προσευχή που ολοκληρώνεις"
+        case .church: "Σημείωσε την παρουσία σου στον ναό"
+        case .games: "Με κάθε ολοκληρωμένο μάθημα"
+        case .stories: "Με τις ιστορίες που διαβάζεις"
+        case .scripture: "Με τα κεφάλαια που διαβάζεις"
+        case .didaches: "Επεισόδια ή λεπτά ακρόασης"
+        case .sayings: "Όταν σημειώνεις ότι διάβασες τον λόγο"
+        case .psalter: "Όταν ολοκληρώνεις την ανάγνωση"
+        case .services: "Ανάγνωση κειμένων, όχι παρουσία στον ναό"
+        case .prayerRope: "Κάθε πλήρης κύκλος μετρά αυτόματα"
+        case .saints: "Όταν σημειώνεις ότι διάβασες τον βίο"
         }
     }
 
@@ -597,6 +641,11 @@ enum GoalSource: String, CaseIterable, Codable, Identifiable {
         case .stories: "text.quote"
         case .scripture: "book.closed.fill"
         case .didaches: "waveform"
+        case .sayings: "quote.bubble.fill"
+        case .psalter: "book.pages.fill"
+        case .services: "text.book.closed.fill"
+        case .prayerRope: "circle.dotted"
+        case .saints: "person.crop.square"
         }
     }
 
@@ -609,6 +658,11 @@ enum GoalSource: String, CaseIterable, Codable, Identifiable {
         case .stories: .stories
         case .scripture: .scripture
         case .didaches: .didaches
+        case .sayings: .sayings
+        case .psalter: .psalter
+        case .services: .services
+        case .prayerRope: .prayerRope
+        case .saints: .saints
         }
     }
 
@@ -620,6 +674,11 @@ enum GoalSource: String, CaseIterable, Codable, Identifiable {
         case .stories: self = .stories
         case .scripture: self = .scripture
         case .didaches: self = .didaches
+        case .sayings: self = .sayings
+        case .psalter: self = .psalter
+        case .services: self = .services
+        case .prayerRope: self = .prayerRope
+        case .saints: self = .saints
         }
     }
 
@@ -646,6 +705,23 @@ private enum GoalPalette {
 }
 
 struct StreakGoal: Codable, Hashable, Identifiable {
+    // Keep a compact rule only when tracking changes. The live goal keeps
+    // one UUID and one activity history for its planner rows and reminders.
+    struct PriorRule: Codable, Hashable {
+        let until: Date   // local midnight, exclusive
+        let cadence: GoalCadence
+        let tracking: ActivityTarget
+    }
+
+    struct Archive: Codable, Hashable {
+        let cancelledOn: Date
+        // A partial final day stays visible without becoming a missed deadline.
+        let finalProgress: Int
+        let lastDeadline: Date?
+        // Later readings that day must not change the frozen checklist.
+        var finalPrayerIDs: Set<String>?
+    }
+
     var id: UUID = UUID()
     var title: String
     var subtitle: String
@@ -653,19 +729,75 @@ struct StreakGoal: Codable, Hashable, Identifiable {
     var tintIndex: Int
     var cadence: GoalCadence
     var source: GoalSource
+    // Old saves did not store a start date. Keep their existing history accessible.
+    var startsOn: Date?
     var record: StreakRecord = StreakRecord()
     var targetPerDay: Int = 1
     var metric: GoalMetric = .count
     var allowedItemIDs: Set<String> = []   // empty means any item of the source counts
+    var archive: Archive?
+    var priorRules: [PriorRule] = []
+    var isArchived: Bool { archive != nil }
+    var trackingRule: ActivityTarget {
+        ActivityTarget(source: source, target: targetPerDay, metric: metric, allowedItemIDs: allowedItemIDs)
+    }
+    var selectedPrayerIDs: Set<String> { trackingRule.selectedPrayerIDs }
 
-    var tint: Color { GoalPalette.color(tintIndex) }
-    var unitLabel: String { cadence.type == .weekly ? "week" : "day" }
+    /// Display a dated rule, without overwriting the live editor's settings.
+    func ruleSnapshot(on date: Date) -> StreakGoal {
+        guard let prior = priorRules.first(where: { date < $0.until }) else { return self }
+        var goal = self
+        goal.cadence = prior.cadence
+        goal.source = prior.tracking.source
+        goal.metric = prior.tracking.metric
+        goal.targetPerDay = prior.tracking.amount
+        goal.allowedItemIDs = prior.tracking.allowedItemIDs
+        return goal
+    }
+
+    func ruleStart(on date: Date) -> Date? {
+        priorRules.last(where: { $0.until <= date })?.until ?? startsOn
+    }
+
+    var tint: Color { Paper.ink }
+    var firstScheduledDay: Date? {
+        guard let startsOn else { return nil }
+        for start in [startsOn] + priorRules.map(\.until) {
+            for offset in 0..<7 {
+                if let day = Calendar.current.date(byAdding: .day, value: offset, to: start),
+                   isScheduled(on: day) { return day }
+            }
+        }
+        return nil
+    }
+
+    func isScheduled(on date: Date) -> Bool {
+        if let startsOn, Calendar.current.compare(date, to: startsOn, toGranularity: .day) == .orderedAscending {
+            return false
+        }
+        if let archive {
+            switch Calendar.current.compare(date, to: archive.cancelledOn, toGranularity: .day) {
+            case .orderedDescending: return false
+            case .orderedSame: return archive.finalProgress > 0
+            case .orderedAscending: break
+            }
+        }
+        return ruleSnapshot(on: date).cadence.isScheduled(on: date)
+    }
+
+    func isDue(on date: Date) -> Bool {
+        if let archive {
+            guard let last = archive.lastDeadline,
+                  Calendar.current.compare(date, to: last, toGranularity: .day) != .orderedDescending else { return false }
+        }
+        return isScheduled(on: date)
+    }
 }
 
 extension StreakGoal {
     enum CodingKeys: String, CodingKey {
-        case id, title, subtitle, icon, tintIndex, cadence, source, record
-        case targetPerDay, metric, allowedItemIDs
+        case id, title, subtitle, icon, tintIndex, cadence, source, startsOn, record
+        case targetPerDay, metric, allowedItemIDs, archive, priorRules
     }
 
     init(from decoder: Decoder) throws {
@@ -677,21 +809,80 @@ extension StreakGoal {
         tintIndex = (try? c.decode(Int.self, forKey: .tintIndex)) ?? 0
         cadence = (try? c.decode(GoalCadence.self, forKey: .cadence)) ?? .daily
         source = (try? c.decode(GoalSource.self, forKey: .source)) ?? .manual
+        startsOn = try? c.decodeIfPresent(Date.self, forKey: .startsOn)
         record = (try? c.decode(StreakRecord.self, forKey: .record)) ?? StreakRecord()
         targetPerDay = max(1, (try? c.decode(Int.self, forKey: .targetPerDay)) ?? 1)
         metric = (try? c.decode(GoalMetric.self, forKey: .metric)) ?? .count
         allowedItemIDs = (try? c.decode(Set<String>.self, forKey: .allowedItemIDs)) ?? []
+        archive = try c.decodeIfPresent(Archive.self, forKey: .archive)
+        priorRules = try c.decodeIfPresent([PriorRule].self, forKey: .priorRules) ?? []
+    }
+}
+
+/// A source rule independent of a goal. Empty item filters accept every item.
+struct ActivityTarget: Codable, Hashable {
+    var source: GoalSource = .manual
+    var target: Int = 1
+    var metric: GoalMetric = .count
+    var allowedItemIDs: Set<String> = []
+    var isAutomatic: Bool { !source.isManualEntry }
+    var selectedPrayerIDs: Set<String> { source == .prayer ? allowedItemIDs : [] }
+    var amount: Int { selectedPrayerIDs.isEmpty ? max(1, target) : selectedPrayerIDs.count }
+}
+
+/// Events are deduplicated by completion identity, but retain the content ID for filters.
+/// Prayer sessions may repeat; reading the same chapter/story counts once per day.
+struct ActivityDay: Codable {
+    var completions: [String: String] = [:]
+    var listeningSeconds: [String: Double] = [:]
+    var playedSeconds: [String: Double]? = nil
+
+    func progress(for rule: ActivityTarget) -> Double {
+        func accepts(_ id: String) -> Bool { rule.allowedItemIDs.isEmpty || rule.allowedItemIDs.contains(id) }
+        if !rule.selectedPrayerIDs.isEmpty {
+            return Double(rule.selectedPrayerIDs.intersection(completions.values).count)
+        }
+        if rule.metric == .minutes {
+            return listeningSeconds.filter { accepts($0.key) }.values.reduce(0, +) / 60
+        }
+        return Double(completions.values.filter(accepts).count)
     }
 }
 
 private struct StreakSave: Codable {
     var goals: [StreakGoal]
+    var archivedGoals: [StreakGoal] = []
     var freezesEquipped: Int
+    var lastCelebrationDay: Int?
+    var activity: [String: [Int: ActivityDay]] = [:]
+    var mediaCompletedPlayback: [String: Double] = [:]
+    var countsDistinctPrayers = true
+    static let empty = StreakSave(goals: [], freezesEquipped: 2)
 
-    static let empty = StreakSave(
-        goals: [],
-        freezesEquipped: 2
-    )
+    enum CodingKeys: String, CodingKey { case goals, archivedGoals, freezesEquipped, activity, mediaCompletedPlayback, lastCelebrationDay, countsDistinctPrayers }
+    init(goals: [StreakGoal], freezesEquipped: Int) {
+        self.goals = goals; self.freezesEquipped = freezesEquipped
+    }
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        goals = try c.decode([StreakGoal].self, forKey: .goals)
+        archivedGoals = try c.decodeIfPresent([StreakGoal].self, forKey: .archivedGoals) ?? []
+        freezesEquipped = try c.decode(Int.self, forKey: .freezesEquipped)
+        lastCelebrationDay = try c.decodeIfPresent(Int.self, forKey: .lastCelebrationDay)
+        activity = try c.decodeIfPresent([String: [Int: ActivityDay]].self, forKey: .activity) ?? [:]
+        mediaCompletedPlayback = try c.decodeIfPresent([String: Double].self, forKey: .mediaCompletedPlayback) ?? [:]
+        countsDistinctPrayers = try c.decodeIfPresent(Bool.self, forKey: .countsDistinctPrayers) ?? false
+        if !c.contains(.activity) { seedActivityFromLegacyGoals() }
+    }
+    mutating func seedActivityFromLegacyGoals() {
+        for goal in goals where !goal.source.isManualEntry {
+            for (stamp, items) in goal.record.dailyItems {
+                for id in items where !id.hasPrefix("manual:\(stamp):") { activity[goal.source.rawValue, default: [:]][stamp, default: ActivityDay()].completions[id] = id }
+            }
+            // Legacy minutes have no content identity; retain them in the goal record.
+            // Do not invent attribution to particular homilies in the shared history.
+        }
+    }
 }
 
 private struct LegacyStreakSave: Codable {
@@ -703,7 +894,11 @@ private struct LegacyStreakSave: Codable {
 final class StreakStore: ObservableObject {
     static let shared = StreakStore()
 
-    @Published private var save: StreakSave
+    @Published private var save: StreakSave {
+        didSet { dailyTallies.removeAll(keepingCapacity: true) }
+    }
+    // The dashboard, calendar and seven widget entries often ask for the same day.
+    private var dailyTallies: [Int: DailyGoalTally] = [:]
 
     private let defaults: UserDefaults
     private let storageKey = "klimax.streaks.v1"
@@ -714,6 +909,9 @@ final class StreakStore: ObservableObject {
         if let data = defaults.data(forKey: storageKey),
            let decoded = try? JSONDecoder().decode(StreakSave.self, from: data) {
             save = decoded
+            if !decoded.countsDistinctPrayers || allGoals.contains(where: { $0.targetPerDay != $0.trackingRule.amount }) {
+                migratePrayerSelections()
+            }
         } else if let data = defaults.data(forKey: storageKey),
                   let legacy = try? JSONDecoder().decode(LegacyStreakSave.self, from: data) {
             save = Self.migrate(legacy)
@@ -724,154 +922,746 @@ final class StreakStore: ObservableObject {
     }
 
     var goals: [StreakGoal] { save.goals }
+    // Calendars include history. Editors, notifications and check-ins use active goals only.
+    var allGoals: [StreakGoal] { save.goals + save.archivedGoals }
 
-    var freezesEquipped: Int {
-        min(2, max(0, save.freezesEquipped))
+    // The diary stores readings by day. The collection needs lifetime, distinct chapters.
+    private var scriptureChapterCache: [String: Set<Int>]?
+    var completedScriptureChapters: [String: Set<Int>] {
+        if let scriptureChapterCache { return scriptureChapterCache }
+        var chapters: [String: Set<Int>] = [:]
+        for day in save.activity[GoalSource.scripture.rawValue, default: [:]].values {
+            for id in day.completions.values {
+                let parts = id.split(separator: ":")
+                if parts.count == 2, let number = Int(parts[1]), number > 0 {
+                    chapters[String(parts[0]), default: []].insert(number)
+                }
+            }
+        }
+        scriptureChapterCache = chapters
+        return chapters
     }
 
-    var globalCurrentStreak: Int {
-        consecutiveDaysEndingNow(from: allActiveDays)
+    var globalCurrentStreak: Int { globalStreak(on: Date()) }
+
+    // Future dates are for planning only. Use local calendar days so a tap
+    // later today is valid, including on days with a daylight-saving change.
+    static func isFuture(_ date: Date) -> Bool {
+        Calendar.current.startOfDay(for: date) > Date()
+    }
+
+    // A flexible weekly quota has no daily deadline. Rebuild credit from the
+    // actual goals for this date, including saves made before the all-goal rule.
+    func dailyGoalTally(on date: Date) -> DailyGoalTally {
+        let stamp = Self.dayStamp(date)
+        if Self.isFuture(date) {
+            // Never cache a preview as the actual result when midnight passes.
+            return goalTally(on: date, stamp: stamp, weekly: false, preview: true)
+        }
+        if let cached = dailyTallies[stamp] { return cached }
+        let tally = goalTally(on: date, stamp: stamp, weekly: false)
+        dailyTallies[stamp] = tally
+        return tally
+    }
+
+    func weeklyGoalTally(on date: Date) -> DailyGoalTally {
+        goalTally(on: date, stamp: Self.dayStamp(date), weekly: true)
+    }
+
+    private func goalTally(on date: Date, stamp: Int, weekly: Bool, preview: Bool = false) -> DailyGoalTally {
+        var tally = DailyGoalTally()
+        for goal in allGoals where (goal.ruleSnapshot(on: date).cadence.type == .weekly) == weekly && goal.isDue(on: date) {
+            tally.scheduled += 1
+            if !preview && hasMetTarget(goal, on: date, stamp: stamp) { tally.completed += 1 }
+        }
+        return tally
+    }
+
+    // Each schedule repeats within a week. Between schedules there may be
+    // months with no goals at all, so jump directly to the last archived due day.
+    private func previousScheduledDay(before day: Date, calendar: Calendar, for goal: StreakGoal? = nil) -> Date? {
+        for offset in 1...7 {
+            guard let earlier = calendar.date(byAdding: .day, value: -offset, to: day),
+                  earlier < day else { return nil }
+            if goal?.isDue(on: earlier) ?? (dailyGoalTally(on: earlier).scheduled > 0) {
+                return earlier
+            }
+        }
+        // A schedule change can put more than seven days between deadlines,
+        // e.g. switching from a Monday goal to a flexible weekly quota.
+        let candidates = goal.map { [$0] } ?? allGoals
+        var nearest: Date?
+        for candidate in candidates {
+            func counts(_ date: Date) -> Bool {
+                (goal != nil || candidate.ruleSnapshot(on: date).cadence.type != .weekly)
+                    && candidate.isDue(on: date)
+            }
+            if let last = candidate.archive?.lastDeadline, last < day, counts(last) {
+                nearest = max(nearest ?? last, last)
+            }
+            for rule in candidate.priorRules.reversed() where rule.until <= day {
+                if let nearest, nearest >= rule.until { break }
+                for offset in 1...7 {
+                    if let prior = calendar.date(byAdding: .day, value: -offset, to: rule.until), counts(prior) {
+                        nearest = max(nearest ?? prior, prior)
+                        break
+                    }
+                }
+            }
+        }
+        return nearest
+    }
+
+    // Weekly goals do not earn a day or block its celebration. Every Sunday
+    // crossed by a run must have been complete, including across long rest periods.
+    private func metWeeklyDeadlines(from earlier: Date, to later: Date) -> Bool {
+        let calendar = GoalCadence.weekCalendar
+        guard let start = calendar.dateInterval(of: .weekOfYear, for: later)?.start, earlier < start,
+              allGoals.contains(where: { goal in
+                  goal.cadence.type == .weekly || goal.priorRules.contains { $0.cadence.type == .weekly }
+              }) else { return true }
+        var boundary = start
+        while earlier < boundary {
+            guard let sunday = calendar.date(byAdding: .day, value: -1, to: boundary) else { break }
+            let tally = weeklyGoalTally(on: sunday)
+            if tally.completed < tally.scheduled { return false }
+            guard let previous = calendar.date(byAdding: .day, value: -7, to: boundary) else { break }
+            boundary = previous
+        }
+        return true
+    }
+
+    func globalStreak(on date: Date) -> Int {
+        // A rest day preserves the run. Today's deadline is still open.
+        let calendar = Calendar.current
+        var day = calendar.startOfDay(for: date)
+        var count = dailyGoalTally(on: day).isComplete ? 1 : 0
+        while let previous = previousScheduledDay(before: day, calendar: calendar),
+              dailyGoalTally(on: previous).isComplete,
+              metWeeklyDeadlines(from: previous, to: day) {
+            count += 1
+            day = previous
+        }
+        return count
     }
 
     var globalBestStreak: Int {
-        max(save.goals.map { $0.record.best }.max() ?? 0, globalCurrentStreak)
+        let calendar = Calendar.current
+        let reference = calendar.startOfDay(for: Date(timeIntervalSinceReferenceDate: 0))
+        let today = Self.dayStamp(Date())
+        var candidates = Set<Int>()
+        for goal in allGoals where goal.cadence.type != .weekly || goal.priorRules.contains(where: { $0.cadence.type != .weekly }) {
+            candidates.formUnion(goal.record.activeDays)
+            candidates.formUnion(goal.record.plannerCompletedDays)
+            candidates.formUnion(goal.record.dailyItems.keys)
+            candidates.formUnion(goal.record.dailySeconds.keys)
+            let sources = Set(goal.priorRules.map(\.tracking.source) + [goal.source])
+            for source in sources {
+                if let activity = save.activity[source.rawValue] { candidates.formUnion(activity.keys) }
+            }
+        }
+        var previous: Int?
+        var run = 0
+        var best = 0
+        for stamp in candidates.sorted() where stamp <= today {
+            guard let day = calendar.date(byAdding: .day, value: stamp, to: reference),
+                  dailyGoalTally(on: day).isComplete else { continue }
+            if let previous, let due = previousScheduledDay(before: day, calendar: calendar),
+               Self.dayStamp(due) == previous, metWeeklyDeadlines(from: due, to: day) {
+                run += 1
+            } else {
+                run = 1
+            }
+            best = max(best, run)
+            previous = stamp
+        }
+        return best
     }
 
-    var completedToday: Bool {
-        let today = Self.dayStamp(Date())
-        return allActiveDays.contains(today)
-    }
+    var completedToday: Bool { dailyGoalTally(on: Date()).isComplete }
 
     var completedGoalsToday: Int {
         save.goals.filter { isDoneToday($0) }.count
     }
 
-    // Today progress toward the goal target. For count metric this is the number
-    // of distinct items done today; for minutes it is whole minutes accumulated.
-    func progressToday(_ goal: StreakGoal, date: Date = Date()) -> Int {
-        let stamp = Self.dayStamp(date)
-        if goal.record.plannerCompletedDays.contains(stamp) {
-            return targetToday(goal)
-        }
-        switch goal.metric {
-        case .count:
-            return goal.record.dailyItems[stamp]?.count ?? 0
-        case .minutes:
-            return Int((goal.record.dailySeconds[stamp] ?? 0) / 60.0)
+    /// Past-day views never include later activity.
+    static func periodStamps(on date: Date, weekly: Bool) -> [Int] {
+        let end = dayStamp(date)
+        guard weekly, let start = GoalCadence.weekCalendar.dateInterval(of: .weekOfYear, for: date)?.start else { return [end] }
+        return Array(dayStamp(start)...end)
+    }
+
+    func completedItemIDs(for source: GoalSource, on date: Date,
+                          weekly: Bool = false, since: Date? = nil) -> Set<String> {
+        guard let days = save.activity[source.rawValue] else { return [] }
+        let start = since.map(Self.dayStamp) ?? Int.min
+        return Self.periodStamps(on: date, weekly: weekly).reduce(into: Set<String>()) { ids, stamp in
+            if stamp >= start, let day = days[stamp] { ids.formUnion(day.completions.values) }
         }
     }
 
+    func activityProgress(_ rule: ActivityTarget, on date: Date, weekly: Bool = false, since: Date? = nil) -> Int {
+        guard rule.isAutomatic else { return 0 }
+        if !rule.selectedPrayerIDs.isEmpty {
+            let completed = completedItemIDs(for: .prayer, on: date, weekly: weekly, since: since)
+            return rule.selectedPrayerIDs.intersection(completed).count
+        }
+        let days = save.activity[rule.source.rawValue] ?? [:]
+        let start = since.map(Self.dayStamp) ?? Int.min
+        let stamps = Self.periodStamps(on: date, weekly: weekly).filter { $0 >= start }
+        return Int(stamps.reduce(0.0) { $0 + (days[$1]?.progress(for: rule) ?? 0) })
+    }
+
+    private func activity(for goal: StreakGoal, stamp: Int) -> ActivityDay? {
+        guard var day = save.activity[goal.source.rawValue]?[stamp] else { return nil }
+        if let excluded = goal.record.excludedActivity[stamp], excluded.source == goal.source {
+            for id in excluded.completionIDs { day.completions.removeValue(forKey: id) }
+            for (id, seconds) in excluded.listeningSeconds {
+                day.listeningSeconds[id] = max(0, (day.listeningSeconds[id] ?? 0) - seconds)
+            }
+        }
+        return day
+    }
+
+    private func stamps(for goal: StreakGoal, through date: Date) -> [Int] {
+        let start = goal.ruleStart(on: date).map(Self.dayStamp) ?? Int.min
+        let weekly = goal.ruleSnapshot(on: date).cadence.type == .weekly
+        return Self.periodStamps(on: date, weekly: weekly).filter { $0 >= start }
+    }
+
+    private func periodEnd(for goal: StreakGoal, on date: Date) -> Date {
+        guard goal.ruleSnapshot(on: date).cadence.type == .weekly,
+              let week = GoalCadence.weekCalendar.dateInterval(of: .weekOfYear, for: date) else { return date }
+        let nextRule = goal.priorRules.first { date < $0.until }?.until
+        return min(nextRule ?? week.end, week.end).addingTimeInterval(-1)
+    }
+
+    // A named prayer counts once in the entire period, across the reader,
+    // explicit checkmarks and older per-goal records. Old anonymous taps are
+    // kept as separate units instead of guessing which prayer the reader meant.
+    private func prayerProgress(for goal: StreakGoal, through date: Date) -> (ids: Set<String>, unassigned: Int) {
+        let goal = goal.ruleSnapshot(on: date)
+        let selected = goal.selectedPrayerIDs
+        guard !selected.isEmpty, goal.isScheduled(on: date) else { return ([], 0) }
+        if let archive = goal.archive, let ids = archive.finalPrayerIDs,
+           Calendar.current.isDate(date, inSameDayAs: archive.cancelledOn) {
+            return (ids, max(0, archive.finalProgress - ids.count))
+        }
+        var ids = Set<String>()
+        var unassigned = 0
+        for stamp in stamps(for: goal, through: date) {
+            if let day = activity(for: goal, stamp: stamp) { ids.formUnion(day.completions.values) }
+            let prefix = "manual:\(stamp):prayer:"
+            for item in goal.record.dailyItems[stamp] ?? [] {
+                if item.hasPrefix(prefix) {
+                    ids.insert(String(item.dropFirst(prefix.count)))
+                } else if item.hasPrefix("manual:\(stamp):") {
+                    unassigned += 1
+                } else {
+                    ids.insert(item)
+                }
+            }
+        }
+        ids.formIntersection(selected)
+        return (ids, unassigned)
+    }
+
+    func completedPrayerIDs(for goal: StreakGoal, on date: Date) -> Set<String> {
+        prayerProgress(for: goal, through: date).ids
+    }
+
+    func unassignedPrayerCount(for goal: StreakGoal, on date: Date) -> Int {
+        prayerProgress(for: goal, through: date).unassigned
+    }
+
+    func progressToday(_ goal: StreakGoal, date: Date = Date()) -> Int {
+        let goal = goal.ruleSnapshot(on: date)
+        guard goal.isScheduled(on: date) else { return 0 }
+        if let archive = goal.archive, Calendar.current.isDate(date, inSameDayAs: archive.cancelledOn) {
+            return archive.finalProgress
+        }
+        if !goal.selectedPrayerIDs.isEmpty {
+            let progress = prayerProgress(for: goal, through: date)
+            // Legacy taps may overlap the named sessions. Never stack them.
+            return min(targetToday(goal), max(progress.ids.count, progress.unassigned))
+        }
+        let stamps = stamps(for: goal, through: date)
+        if !goal.record.plannerCompletedDays.isDisjoint(with: stamps) { return targetToday(goal) }
+        let rule = goal.trackingRule
+        let amount = stamps.reduce(0.0) { total, stamp in
+            let shared = rule.isAutomatic ? (activity(for: goal, stamp: stamp)?.progress(for: rule) ?? 0) : 0
+            if goal.metric == .minutes {
+                return total + (goal.record.dailySeconds[stamp] ?? 0) / 60 + shared
+            }
+            // Legacy automatic IDs may already be in the shared activity log.
+            // A manual check-in is additional work local to this goal only.
+            let items = goal.record.dailyItems[stamp] ?? []
+            let manual = items.filter { $0.hasPrefix("manual:\(stamp):") }.count
+            return total + Double(manual) + max(Double(items.count - manual), shared)
+        }
+        return Int(amount)
+    }
+
+    func isManuallyCompleted(_ goal: StreakGoal, on date: Date) -> Bool {
+        !goal.record.plannerCompletedDays.isDisjoint(with: stamps(for: goal, through: date))
+    }
+
     func targetToday(_ goal: StreakGoal) -> Int {
-        max(1, goal.targetPerDay)
+        goal.trackingRule.amount
     }
 
     func isDoneToday(_ goal: StreakGoal) -> Bool {
         isDone(goal, on: Date())
     }
 
+    // A period total is also used to suppress reminders and populate future
+    // widget timelines. A future calendar preview must not show it as a check-in.
     func isDone(_ goal: StreakGoal, on date: Date) -> Bool {
-        goal.record.activeDays.contains(Self.dayStamp(date))
+        guard goal.isScheduled(on: date) else { return false }
+        return hasMetTarget(goal, on: date, stamp: Self.dayStamp(date))
+    }
+
+    private func hasMetTarget(_ goal: StreakGoal, on date: Date, stamp: Int) -> Bool {
+        if goal.record.activeDays.contains(stamp) { return true }
+        let goal = goal.ruleSnapshot(on: date)
+        if goal.cadence.type == .weekly,
+           !goal.record.activeDays.isDisjoint(with: stamps(for: goal, through: date)) { return true }
+        // One recorded activity can finish multiple linked goals in the same update.
+        return progressToday(goal, date: date) >= targetToday(goal)
     }
 
     func goalStatuses(on date: Date) -> [(goal: StreakGoal, isDone: Bool)] {
-        save.goals.map { ($0, isDone($0, on: date)) }
+        let preview = Self.isFuture(date)
+        return allGoals.filter { $0.isScheduled(on: date) }.map {
+            ($0.ruleSnapshot(on: date), !preview && isDone($0, on: date))
+        }
     }
 
-    func didAnyActivity(on date: Date) -> Bool {
-        let stamp = Self.dayStamp(date)
-        return allActiveDays.contains(stamp)
+    struct GoalDay {
+        let date: Date
+        let scheduled: Bool
+        let weekly: Bool
+        let amount: Int
+        let target: Int
+        let completed: Bool
+
+        /// A weekly calendar cell represents only the amount added on that date.
+        var calendarProgress: Double? {
+            guard scheduled else { return nil }
+            return min(1, max(0, Double(amount) / Double(max(1, target))))
+        }
+    }
+
+    static func profileDays(ending date: Date) -> [Date] {
+        let calendar = Calendar.current
+        return (-6...0).compactMap { offset in
+            calendar.date(byAdding: .day, value: offset, to: date).map(calendar.startOfDay(for:))
+        }
+    }
+
+    static let profilePeriodLimit = 7
+
+    /// The profile card follows the goal's schedule. Each weekly quota gets
+    /// one result as of the last applicable date, even in a partial week.
+    func profilePeriods(for goal: StreakGoal, through date: Date) -> [GoalDay] {
+        let calendar = GoalCadence.weekCalendar
+        let end = calendar.startOfDay(for: min(date, Date()))
+        guard var before = calendar.date(byAdding: .day, value: 1, to: end) else { return [] }
+        let start = goal.startsOn.map(calendar.startOfDay(for:)) ?? .distantPast
+        var periods: [GoalDay] = []
+        var lastWeeklyStart: Date?
+        while periods.count < Self.profilePeriodLimit, before > start,
+              let day = previousScheduledDay(before: before, calendar: calendar, for: goal),
+              day >= start, day < before {
+            before = day
+            let rule = goal.ruleSnapshot(on: day)
+            guard rule.cadence.type == .weekly else {
+                periods.append(profileDay(for: goal, on: day))
+                continue
+            }
+            guard let week = calendar.dateInterval(of: .weekOfYear, for: day) else { break }
+            // Preserve any daily opportunities preceding a midweek change.
+            before = max(week.start, goal.ruleStart(on: day) ?? week.start)
+            guard lastWeeklyStart != week.start else { continue }
+            lastWeeklyStart = week.start
+            let done = isDone(goal, on: day)
+            let target = targetToday(rule)
+            periods.append(GoalDay(date: day, scheduled: true, weekly: true,
+                                   amount: done ? target : progressToday(goal, date: day),
+                                   target: target, completed: done))
+        }
+        return periods.reversed()
+    }
+
+    func profileDay(for goal: StreakGoal, on date: Date) -> GoalDay {
+        let calendar = Calendar.current
+        let day = calendar.startOfDay(for: date)
+        let rule = goal.ruleSnapshot(on: day)
+        let weekly = rule.cadence.type == .weekly
+        let target = targetToday(rule)
+        guard goal.isScheduled(on: day) else {
+            return GoalDay(date: day, scheduled: false, weekly: weekly, amount: 0, target: target, completed: false)
+        }
+        if Self.isFuture(day) {
+            return GoalDay(date: day, scheduled: true, weekly: weekly, amount: 0, target: target, completed: false)
+        }
+        if !weekly {
+            let done = isDone(goal, on: day)
+            return GoalDay(date: day, scheduled: true, weekly: false,
+                           amount: done ? target : progressToday(goal, date: day), target: target, completed: done)
+        }
+
+        // A weekly dot marks new credit on this day. Compare cumulative totals
+        // only within the same week and rule, including partial starting weeks.
+        func cumulative(_ date: Date) -> Int {
+            max(progressToday(goal, date: date), isDone(goal, on: date) ? target : 0)
+        }
+        var amount = cumulative(day)
+        if stamps(for: goal, through: day).count > 1,
+           let previous = calendar.date(byAdding: .day, value: -1, to: day) {
+            amount = max(0, amount - cumulative(previous))
+        }
+        return GoalDay(date: day, scheduled: true, weekly: true,
+                       amount: amount, target: target, completed: amount > 0)
     }
 
     func weekStatus(for goalID: UUID? = nil, date: Date = Date()) -> [(date: Date, isActive: Bool, isToday: Bool)] {
-        let calendar = Calendar.current
+        let calendar = GoalCadence.weekCalendar
         let start = calendar.dateInterval(of: .weekOfYear, for: date)?.start ?? calendar.startOfDay(for: date)
-        let days = goalID.flatMap { id in save.goals.first(where: { $0.id == id })?.record.activeDays } ?? allActiveDays
+        let days = goalID.flatMap { id in allGoals.first(where: { $0.id == id })?.record.activeDays }
         let actualToday = Self.dayStamp(Date())
         return (0..<7).map { offset in
             let day = calendar.date(byAdding: .day, value: offset, to: start) ?? date
             let stamp = Self.dayStamp(day)
-            return (day, days.contains(stamp), stamp == actualToday)
+            let active = stamp <= actualToday && (days?.contains(stamp) ?? dailyGoalTally(on: day).isComplete)
+            return (day, active, stamp == actualToday)
         }
     }
 
-    // A genuine completion of an in app action. Advances every count goal whose
-    // source matches, respecting each goal's allowed item filter, counting the
-    // item only once per day. Called on real completion, never on open.
-    func record(_ kind: StreakKind, itemID: String, date: Date = Date()) {
-        let today = Self.dayStamp(date)
+    func recordPrayer(itemID: String, categoryID: String, occurrenceID: String, date: Date = Date()) {
+        record(.prayer, itemID: itemID, occurrenceID: occurrenceID, date: date)
+        if categoryID == "psaltirion" {
+            record(.psalter, itemID: itemID, date: date)
+        } else if ["akolouthiai", "orologion", "theotokos", "parakliseis", "megali-evdomada", "mystiria"].contains(categoryID) {
+            record(.services, itemID: itemID, date: date)
+        }
+    }
+
+    /// Record once at the activity boundary, even when no goal exists yet.
+    func record(_ kind: StreakKind, itemID: String, occurrenceID: String? = nil, date: Date = Date()) {
+        guard !itemID.isEmpty, !Self.isFuture(date) else { return }
+        let stamp = Self.dayStamp(date)
         let source = GoalSource(kind: kind)
-        var changed = false
-        for index in save.goals.indices {
-            let goal = save.goals[index]
-            guard goal.source == source, goal.metric == .count else { continue }
-            if !goal.allowedItemIDs.isEmpty && !goal.allowedItemIDs.contains(itemID) { continue }
-            let wasDone = goal.record.activeDays.contains(today)
-            var items = goal.record.dailyItems[today] ?? []
-            let (inserted, _) = items.insert(itemID)
-            guard inserted else { continue }
-            save.goals[index].record.dailyItems[today] = items
-            changed = true
-            if !wasDone { finalizeIfComplete(index: index, date: date, celebrate: true) }
+        let eventID = occurrenceID.map { "session:\($0)" } ?? itemID
+        var day = save.activity[source.rawValue]?[stamp] ?? ActivityDay()
+        guard day.completions[eventID] == nil else { return }
+        if kind == .scripture { scriptureChapterCache = nil }
+        day.completions[eventID] = itemID
+        save.activity[source.rawValue, default: [:]][stamp] = day
+        for index in save.goals.indices where save.goals[index].ruleSnapshot(on: date).source == source {
+            finalizeIfComplete(index: index, date: date, celebrate: true)
         }
-        if changed { persist() }
+        persist()
     }
 
-    // Accumulated listening time for minutes based didaches goals. Feed it small
-    // positive deltas from the audio player and the AthosTV player while playing.
-    func addListeningSeconds(_ delta: Double, date: Date = Date()) {
-        guard delta > 0 else { return }
-        let today = Self.dayStamp(date)
-        var changed = false
-        var finalized = false
-        for index in save.goals.indices {
-            let goal = save.goals[index]
-            guard goal.source == .didaches, goal.metric == .minutes else { continue }
-            if goal.record.activeDays.contains(today) { continue } // already met today
-            save.goals[index].record.dailySeconds[today, default: 0] += delta
-            changed = true
-            let before = save.goals[index].record.activeDays.contains(today)
-            finalizeIfComplete(index: index, date: date, celebrate: true)
-            if !before && save.goals[index].record.activeDays.contains(today) { finalized = true }
+    // Persist the ledger even with no listening goal. One publication per five
+    // seconds keeps per-second player callbacks from invalidating the whole planner.
+    private var pendingListening: [Int: [String: Double]] = [:]
+    private var pendingPlayback: [Int: [String: Double]] = [:]
+    func addListeningSeconds(_ delta: Double, itemID: String, playbackSeconds: Double? = nil, date: Date = Date()) {
+        guard delta.isFinite, delta > 0, delta <= 5, !itemID.isEmpty, !Self.isFuture(date) else { return }
+        let played = playbackSeconds ?? delta
+        guard played.isFinite, played > 0, played <= 10 else { return }
+        pendingListening[Self.dayStamp(date), default: [:]][itemID, default: 0] += delta
+        pendingPlayback[Self.dayStamp(date), default: [:]][itemID, default: 0] += played
+        if date.timeIntervalSince(lastListeningPersist) >= 5 {
+            flushListeningProgress(date: date)
         }
-        if changed {
-            if finalized || Date().timeIntervalSince(lastListeningPersist) > 5 {
-                lastListeningPersist = Date()
-                persist()
+    }
+
+    func flushListeningProgress(date: Date = Date()) {
+        guard !pendingListening.isEmpty else { return }
+        var next = save
+        for (stamp, items) in pendingListening {
+            for (id, seconds) in items {
+                var day = next.activity[GoalSource.didaches.rawValue]?[stamp] ?? ActivityDay()
+                day.listeningSeconds[id, default: 0] += seconds
+                var played = day.playedSeconds ?? [:]
+                played[id, default: 0] += pendingPlayback[stamp]?[id] ?? 0
+                day.playedSeconds = played
+                next.activity[GoalSource.didaches.rawValue, default: [:]][stamp] = day
             }
         }
+        let affectedDays = pendingListening.keys.sorted()
+        pendingListening.removeAll()
+        pendingPlayback.removeAll()
+        save = next
+        lastListeningPersist = date
+        let calendar = Calendar.current
+        let reference = calendar.startOfDay(for: Date(timeIntervalSinceReferenceDate: 0))
+        for stamp in affectedDays {
+            guard let activityDate = calendar.date(byAdding: .day, value: stamp, to: reference) else { continue }
+            for index in save.goals.indices where save.goals[index].ruleSnapshot(on: activityDate).source == .didaches {
+                finalizeIfComplete(index: index, date: activityDate, celebrate: calendar.isDate(activityDate, inSameDayAs: date))
+            }
+        }
+        persist()
     }
 
-    // Manual tap on a card. Only for sources with no in app action of their own.
+    /// Seeking to the end must not count as listening to a whole episode.
     @discardableResult
-    func record(goalID: UUID, date: Date = Date()) -> StreakGoal? {
+    func recordMediaCompletion(itemID: String, duration: Double, date: Date = Date()) -> Bool {
+        guard duration.isFinite, duration > 0, !Self.isFuture(date) else { return false }
+        let stamp = Self.dayStamp(date)
+        if save.activity[GoalSource.didaches.rawValue]?[stamp]?.completions[itemID] != nil { return true }
+        let pending = pendingPlayback.filter { $0.key <= stamp }.values.reduce(0.0) { $0 + ($1[itemID] ?? 0) }
+        let played = (save.activity[GoalSource.didaches.rawValue] ?? [:])
+            .filter { $0.key <= stamp }.values.reduce(0.0) { $0 + ($1.playedSeconds?[itemID] ?? 0) }
+        guard played + pending - (save.mediaCompletedPlayback[itemID] ?? 0) >= duration * 0.9 else { return false }
+        flushListeningProgress(date: date)
+        save.mediaCompletedPlayback[itemID] = played + pending
+        record(.didaches, itemID: itemID, date: date)
+        return true
+    }
+
+    func refreshForCurrentDate() {
+        dailyTallies.removeAll(keepingCapacity: true)
+        objectWillChange.send()
+    }
+
+    // An explicit tap adds one unit, even for goals that also track in-app activity.
+    @discardableResult
+    func record(goalID: UUID, date: Date = Date(), celebrate: Bool = true) -> StreakGoal? {
+        guard !Self.isFuture(date) else { return nil }
         let today = Self.dayStamp(date)
         guard let index = save.goals.firstIndex(where: { $0.id == goalID }) else { return nil }
-        guard save.goals[index].source.isManualEntry else { return save.goals[index] }
-        if save.goals[index].record.activeDays.contains(today) { return save.goals[index] }
+        guard save.goals[index].isScheduled(on: date) else { return save.goals[index] }
+        let rule = save.goals[index].ruleSnapshot(on: date)
+        guard rule.metric == .count else { return save.goals[index] }
+        if isDone(save.goals[index], on: date) { return save.goals[index] }
+        let selected = rule.selectedPrayerIDs
+        guard selected.count <= 1 else { return save.goals[index] }
         var items = save.goals[index].record.dailyItems[today] ?? []
-        items.insert("manual:\(today):\(items.count)")
+        let item = selected.first.map { "prayer:\($0)" } ?? UUID().uuidString
+        items.insert("manual:\(today):\(item)")
         save.goals[index].record.dailyItems[today] = items
-        finalizeIfComplete(index: index, date: date, celebrate: true)
+        finalizeIfComplete(index: index, date: date, celebrate: celebrate)
         persist()
         return save.goals[index]
     }
 
+    func canUndoCheckIn(_ goal: StreakGoal, on date: Date) -> Bool {
+        guard !Self.isFuture(date) else { return false }
+        let goal = goal.ruleSnapshot(on: date)
+        guard !goal.isArchived, goal.selectedPrayerIDs.count <= 1 else { return false }
+        if isManuallyCompleted(goal, on: date) { return true }
+        guard lastManualCheckIn(for: goal, on: date) != nil else { return false }
+        if let id = goal.selectedPrayerIDs.first {
+            // A later reader session may have independently confirmed a tap.
+            // Only the explicit prayer checklist can uncheck both together.
+            return !stamps(for: goal, through: date).contains {
+                activity(for: goal, stamp: $0)?.completions.values.contains(id) == true
+            }
+        }
+        return true
+    }
+
+    // Both surfaces act on the live record. An automatic activity is never a manual tap.
+    func toggleCheckIn(goalID: UUID, on date: Date = Date(), celebrate: Bool = true) {
+        guard !Self.isFuture(date), let goal = goals.first(where: { $0.id == goalID })?.ruleSnapshot(on: date),
+              goal.isScheduled(on: date) else { return }
+        guard goal.selectedPrayerIDs.count <= 1 else { return }
+        if isManuallyCompleted(goal, on: date) {
+            setPlannerCompletion(goalID: goalID, completed: false, date: date)
+        } else if isDone(goal, on: date) {
+            undoManualCheckIn(goalID: goalID, on: date)
+        } else if goal.metric == .minutes {
+            // Tapping a time goal confirms the duration without inventing playback events.
+            setPlannerCompletion(goalID: goalID, completed: true, date: date, celebrate: celebrate)
+        } else {
+            record(goalID: goalID, date: date, celebrate: celebrate)
+        }
+    }
+
+    /// A named correction is local to this goal. Remove only the sessions
+    /// already seen for this prayer, so a later reading can count again.
+    func togglePrayerCheckIn(goalID: UUID, itemID: String, on date: Date, celebrate: Bool = true) {
+        guard !Self.isFuture(date), let index = save.goals.firstIndex(where: { $0.id == goalID }) else { return }
+        var goal = save.goals[index].ruleSnapshot(on: date)
+        guard goal.isScheduled(on: date), goal.selectedPrayerIDs.contains(itemID) else { return }
+        let period = stamps(for: goal, through: date)
+        if completedPrayerIDs(for: goal, on: date).contains(itemID) {
+            for stamp in period {
+                goal.record.dailyItems[stamp]?.remove("manual:\(stamp):prayer:\(itemID)")
+                goal.record.dailyItems[stamp]?.remove(itemID)
+                excludeActivity(for: &goal, stamp: stamp, itemID: itemID)
+            }
+            save.goals[index].record = goal.record
+            repairAfterUndo(index: index, from: period.first ?? Self.dayStamp(date), on: date)
+        } else {
+            let stamp = Self.dayStamp(date)
+            goal.record.dailyItems[stamp, default: []].insert("manual:\(stamp):prayer:\(itemID)")
+            save.goals[index].record = goal.record
+            finalizeIfComplete(index: index, date: date, celebrate: celebrate)
+        }
+        persist()
+    }
+
+    func lastManualCheckIn(for goal: StreakGoal, on date: Date) -> (stamp: Int, id: String)? {
+        let goal = goal.ruleSnapshot(on: date)
+        guard goal.metric == .count, goal.isScheduled(on: date) else { return nil }
+        var named: (stamp: Int, id: String)?
+        for stamp in stamps(for: goal, through: date).reversed() {
+            for id in goal.record.dailyItems[stamp] ?? [] where id.hasPrefix("manual:\(stamp):") {
+                if !id.hasPrefix("manual:\(stamp):prayer:") { return (stamp, id) }
+                if named == nil { named = (stamp, id) }
+            }
+        }
+        return named
+    }
+
+    func undoManualCheckIn(goalID: UUID, on date: Date) {
+        guard !Self.isFuture(date), let index = save.goals.firstIndex(where: { $0.id == goalID }) else { return }
+        let goal = save.goals[index]
+        guard !isManuallyCompleted(goal, on: date), let entry = lastManualCheckIn(for: goal, on: date) else { return }
+        save.goals[index].record.dailyItems[entry.stamp]?.remove(entry.id)
+
+        repairAfterUndo(index: index, from: entry.stamp, on: date)
+        persist()
+    }
+
+    private func excludeActivity(for goal: inout StreakGoal, stamp: Int, itemID: String? = nil) {
+        guard let day = save.activity[goal.source.rawValue]?[stamp] else { return }
+        var excluded = goal.record.excludedActivity[stamp] ?? .init(source: goal.source)
+        if excluded.source != goal.source { excluded = .init(source: goal.source) }
+        let allowed = goal.allowedItemIDs
+        if goal.metric == .minutes {
+            for (id, seconds) in day.listeningSeconds where allowed.isEmpty || allowed.contains(id) {
+                excluded.listeningSeconds[id] = seconds
+            }
+        } else {
+            for (event, item) in day.completions where allowed.isEmpty || allowed.contains(item) {
+                if itemID == nil || item == itemID { excluded.completionIDs.insert(event) }
+            }
+        }
+        goal.record.excludedActivity[stamp] = excluded
+    }
+
+    /// Clear a single scheduled day or one flexible weekly quota, even after
+    /// stopping the goal. The shared reading and listening ledger stays intact.
+    func clearGoalProgress(goalID: UUID, on date: Date) {
+        guard !Self.isFuture(date) else { return }
+        flushListeningProgress()
+        guard var goal = allGoals.first(where: { $0.id == goalID }),
+              goal.isScheduled(on: date) else { return }
+        let end = min(periodEnd(for: goal, on: date), Date())
+        var history = goal.ruleSnapshot(on: date)
+        let period = stamps(for: goal, through: min(end, goal.archive?.cancelledOn ?? end))
+        for stamp in period {
+            history.record.dailyItems.removeValue(forKey: stamp)
+            history.record.dailySeconds.removeValue(forKey: stamp)
+            excludeActivity(for: &history, stamp: stamp)
+        }
+        goal.record = history.record
+        goal.record.activeDays.subtract(period)
+        goal.record.plannerCompletedDays.subtract(period)
+        if let archive = goal.archive, period.contains(Self.dayStamp(archive.cancelledOn)) {
+            setArchive(for: &goal, on: archive.cancelledOn, progress: 0)
+        }
+        refreshStats(for: &goal)
+        if let index = save.goals.firstIndex(where: { $0.id == goalID }) {
+            save.goals[index] = goal
+        } else if let index = save.archivedGoals.firstIndex(where: { $0.id == goalID }) {
+            if goal.archive == nil { save.archivedGoals.remove(at: index) }
+            else { save.archivedGoals[index] = goal }
+        }
+        StreakCelebrationCenter.shared.cancelPending(for: goalID)
+        persist()
+    }
+
+    private func refreshStats(for goal: inout StreakGoal) {
+        goal.record.lastDayStamp = goal.record.activeDays.max()
+        goal.record.current = currentStreak(for: goal)
+        goal.record.best = bestStreak(for: goal)
+    }
+
+    private func repairAfterUndo(index: Int, from first: Int, on date: Date) {
+        // An edit on a past date can move the day a weekly target was reached.
+        let goal = save.goals[index]
+        let calendar = GoalCadence.weekCalendar
+        let day = calendar.startOfDay(for: date)
+        let lastStamp = Self.dayStamp(min(periodEnd(for: goal, on: day), Date()))
+        guard first <= lastStamp else { return }
+        let affected = first...lastStamp
+        save.goals[index].record.activeDays.subtract(affected)
+        for stamp in affected {
+            if let candidate = calendar.date(byAdding: .day, value: stamp - Self.dayStamp(day), to: day) {
+                finalizeIfComplete(index: index, date: candidate, celebrate: false)
+            }
+        }
+        save.goals[index].record.lastDayStamp = save.goals[index].record.activeDays.max()
+        save.goals[index].record.current = currentStreak(for: save.goals[index])
+        if !isDone(save.goals[index], on: date) {
+            StreakCelebrationCenter.shared.cancelPending(for: goal.id)
+        }
+        if goal.record.activeDays != save.goals[index].record.activeDays {
+            save.goals[index].record.best = bestStreak(for: save.goals[index])
+        }
+    }
+
+    // Undo may have removed a new personal best. Compare consecutive
+    // scheduled dates (or week starts), skipping unscheduled weekdays.
+    private func bestStreak(for goal: StreakGoal) -> Int {
+        let calendar = GoalCadence.weekCalendar
+        let reference = calendar.startOfDay(for: Date(timeIntervalSinceReferenceDate: 0))
+        var previous: Int?
+        var previousWasWeekly = false
+        var run = 0
+        var best = 0
+        for stamp in goal.record.activeDays.sorted() {
+            guard let day = calendar.date(byAdding: .day, value: stamp, to: reference),
+                  goal.isScheduled(on: day) else { continue }
+            let goal = goal.ruleSnapshot(on: day)
+            let weekly = goal.cadence.type == .weekly
+            if previousWasWeekly != weekly { previous = nil }
+            previousWasWeekly = weekly
+            var current = stamp
+            var distance = 1
+            if weekly, let week = calendar.dateInterval(of: .weekOfYear, for: day) {
+                current = Self.dayStamp(week.start)
+                distance = 7
+            } else if goal.cadence.type == .weekdays {
+                let weekday = calendar.component(.weekday, from: day)
+                distance = (1...7).first { goal.cadence.weekdays.contains((weekday + 6 - $0) % 7 + 1) } ?? 1
+            }
+            if previous == current { continue }
+            run = previous == current - distance ? run + 1 : 1
+            best = max(best, run)
+            previous = current
+        }
+        return best
+    }
+
     /// Keeps an explicitly linked Today item and its Goal in one reversible state.
-    func setPlannerCompletion(goalID: UUID, completed: Bool, date: Date = Date()) {
+    func setPlannerCompletion(goalID: UUID, completed: Bool, date: Date = Date(), celebrate: Bool = false) {
+        guard !Self.isFuture(date) else { return }
         let stamp = Self.dayStamp(date)
         guard let index = save.goals.firstIndex(where: { $0.id == goalID }) else { return }
+        let goal = save.goals[index].ruleSnapshot(on: date)
+        guard goal.isScheduled(on: date) else { return }
+        if !goal.selectedPrayerIDs.isEmpty {
+            guard goal.selectedPrayerIDs.count == 1 else { return }
+            if completed { record(goalID: goalID, date: date, celebrate: celebrate) }
+            else { undoManualCheckIn(goalID: goalID, on: date) }
+            return
+        }
         if completed {
             save.goals[index].record.plannerCompletedDays.insert(stamp)
-            // Today supplies its own green fill and success haptic, so keep this
-            // interaction immediate instead of covering it with the streak sheet.
-            finalizeIfComplete(index: index, date: date, celebrate: false)
+            finalizeIfComplete(index: index, date: date, celebrate: celebrate)
         } else {
-            save.goals[index].record.plannerCompletedDays.remove(stamp)
-            if progressToday(save.goals[index], date: date) < targetToday(save.goals[index]) {
-                save.goals[index].record.activeDays.remove(stamp)
-                save.goals[index].record.current = currentStreak(for: save.goals[index], date: date)
-                save.goals[index].record.lastDayStamp = save.goals[index].record.activeDays.max()
-            }
+            let period = stamps(for: goal, through: date)
+            save.goals[index].record.plannerCompletedDays.subtract(period)
+            repairAfterUndo(index: index, from: period.first ?? stamp, on: date)
         }
         persist()
     }
@@ -879,18 +1669,37 @@ final class StreakStore: ObservableObject {
     // When today's progress reaches the target, mark the day complete once and
     // recompute the streak. Celebration fires only on this crossing.
     private func finalizeIfComplete(index: Int, date: Date, celebrate: Bool) {
+        guard !Self.isFuture(date) else { return }
         let today = Self.dayStamp(date)
-        var goal = save.goals[index]
-        guard !goal.record.activeDays.contains(today) else { return }
+        var goal = save.goals[index].ruleSnapshot(on: date)
+        guard goal.isScheduled(on: date),
+              goal.record.activeDays.isDisjoint(with: stamps(for: goal, through: date)) else { return }
         guard progressToday(goal, date: date) >= targetToday(goal) else { return }
         goal.record.activeDays.insert(today)
         goal.record.current = currentStreak(for: goal, date: date)
         goal.record.best = max(goal.record.best, goal.record.current)
         goal.record.lastDayStamp = today
-        save.goals[index] = goal
-        if celebrate {
-            StreakCelebrationCenter.shared.show(goal: goal, count: goal.record.current, started: goal.record.current == 1)
+        save.goals[index].record = goal.record
+        if celebrate, goal.cadence.type != .weekly, completedGoalCountForCelebration(on: date) != nil {
+            StreakCelebrationCenter.shared.showDay(in: self, date: date, finishingGoalID: goal.id)
         }
+    }
+
+    private func completedGoalCountForCelebration(on date: Date) -> Int? {
+        guard save.lastCelebrationDay != Self.dayStamp(date) else { return nil }
+        let tally = dailyGoalTally(on: date)
+        return tally.isComplete ? tally.scheduled : nil
+    }
+
+    // Recheck after the animation or sheet dismissal. An interrupted check-in
+    // must not consume today's one celebration.
+    fileprivate func takeDailyCelebration(on date: Date) -> StreakCelebration? {
+        guard let total = completedGoalCountForCelebration(on: date) else { return nil }
+        let streak = globalStreak(on: date)
+        guard streak > 0 else { return nil }
+        save.lastCelebrationDay = Self.dayStamp(date)
+        persist()
+        return StreakCelebration(goalCount: total, count: streak)
     }
 
     @discardableResult
@@ -902,85 +1711,140 @@ final class StreakStore: ObservableObject {
                  tintIndex: Int,
                  targetPerDay: Int = 1,
                  metric: GoalMetric = .count,
-                 allowedItemIDs: Set<String> = []) -> StreakGoal? {
+                 allowedItemIDs: Set<String> = [],
+                 startsOn: Date = Date()) -> StreakGoal? {
         let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
-        let goal = StreakGoal(
+        var goal = StreakGoal(
             title: trimmed,
             subtitle: subtitle.trimmingCharacters(in: .whitespacesAndNewlines),
             icon: icon,
             tintIndex: tintIndex,
             cadence: cadence,
             source: source,
+            startsOn: Calendar.current.startOfDay(for: startsOn),
             targetPerDay: max(1, targetPerDay),
-            metric: metric,
+            metric: source.supportsMinutes ? metric : .count,
             allowedItemIDs: allowedItemIDs
         )
+        goal.targetPerDay = targetToday(goal)
         save.goals.insert(goal, at: 0)
+        let now = Date()
+        if !Calendar.current.isDateInToday(startsOn) && startsOn < now {
+            finalizeIfComplete(index: 0, date: startsOn, celebrate: false)
+        }
+        finalizeIfComplete(index: 0, date: now, celebrate: false)
         persist()
-        return goal
+        return save.goals[0]
     }
 
-    func deleteGoal(_ goal: StreakGoal) {
-        save.goals.removeAll { $0.id == goal.id }
+    func updateGoal(_ updated: StreakGoal, date: Date = Date()) {
+        guard let index = save.goals.firstIndex(where: { $0.id == updated.id }) else { return }
+        let old = save.goals[index]
+        var goal = updated
+        goal.title = goal.title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !goal.title.isEmpty else { return }
+        if !goal.source.supportsMinutes { goal.metric = .count }
+        goal.targetPerDay = targetToday(goal)
+        goal.record = old.record
+        goal.priorRules = old.priorRules
+        let changedRule = old.source != goal.source || old.metric != goal.metric || old.allowedItemIDs != goal.allowedItemIDs
+        let recompute = changedRule || old.targetPerDay != goal.targetPerDay || old.cadence != goal.cadence
+        if recompute {
+            // A weekly quota is edited as one period. Switching between
+            // cadences starts today and cannot absorb earlier daily entries.
+            let calendar = GoalCadence.weekCalendar
+            let sameWeek = old.cadence.type == .weekly && goal.cadence.type == .weekly
+            let start = sameWeek ? calendar.dateInterval(of: .weekOfYear, for: date)?.start : nil
+            let boundary = max(start ?? calendar.startOfDay(for: date), old.priorRules.last?.until ?? .distantPast)
+            if boundary <= date, old.priorRules.last?.until != boundary,
+               old.startsOn.map({ calendar.startOfDay(for: $0) < boundary }) ?? true {
+                goal.priorRules.append(.init(until: boundary, cadence: old.cadence, tracking: old.trackingRule))
+            }
+            let first = Self.dayStamp(boundary)
+            let period = Self.periodStamps(on: date, weekly: sameWeek).filter { $0 >= first }
+            goal.record.activeDays.subtract(period)
+            goal.record.plannerCompletedDays.subtract(period)
+            if changedRule {
+                for day in period {
+                    if !old.selectedPrayerIDs.isEmpty, !goal.selectedPrayerIDs.isEmpty {
+                        let prefix = "manual:\(day):prayer:"
+                        let kept = goal.selectedPrayerIDs
+                        goal.record.dailyItems[day] = goal.record.dailyItems[day]?.filter {
+                            kept.contains($0) || ($0.hasPrefix(prefix) && kept.contains(String($0.dropFirst(prefix.count))))
+                        }
+                    } else {
+                        goal.record.dailyItems.removeValue(forKey: day)
+                    }
+                    goal.record.dailySeconds.removeValue(forKey: day)
+                }
+            }
+            refreshStats(for: &goal)
+        }
+        save.goals[index] = goal
+        finalizeIfComplete(index: index, date: date, celebrate: false)
         persist()
+    }
+
+    func deleteGoal(_ goal: StreakGoal, on date: Date = Date()) {
+        guard let index = save.goals.firstIndex(where: { $0.id == goal.id }) else { return }
+        let calendar = Calendar.current
+        let day = calendar.startOfDay(for: date)
+        var ended = save.goals[index]
+        let done = isDone(ended, on: day)
+        let amount = max(progressToday(ended, date: day), done ? targetToday(ended) : 0)
+        setArchive(for: &ended, on: day, progress: amount)
+        var updated = save
+        updated.goals.remove(at: index)
+        if ended.isArchived { updated.archivedGoals.append(ended) }
+        save = updated
+        StreakCelebrationCenter.shared.cancelPending(for: goal.id)
+        persist()
+    }
+
+    private func setArchive(for goal: inout StreakGoal, on day: Date, progress: Int) {
+        // The stopping day is a deadline only if the goal was actually met.
+        // Look up the previous due date without the old cancellation boundary.
+        goal.archive = nil
+        let last = progress >= targetToday(goal) ? day :
+            previousScheduledDay(before: day, calendar: .current, for: goal)
+        if last != nil || progress > 0 {
+            var checked: Set<String>?
+            if !goal.selectedPrayerIDs.isEmpty {
+                let ids = completedPrayerIDs(for: goal, on: day)
+                // Older archives retained only the amount. If the journal
+                // contains more names now, the original ones are unknown.
+                checked = ids.count <= progress ? ids : []
+            }
+            goal.archive = .init(cancelledOn: day, finalProgress: progress, lastDeadline: last, finalPrayerIDs: checked)
+        }
     }
 
     func currentStreak(for goal: StreakGoal, date: Date = Date()) -> Int {
-        if goal.cadence.type == .weekly {
-            return weeklyStreak(from: goal.record.activeDays, date: date)
+        if goal.ruleSnapshot(on: date).cadence.type == .weekly {
+            let lastDaily = goal.priorRules.last { $0.until <= date && $0.cadence.type != .weekly }
+            let start = lastDaily.map { Self.dayStamp($0.until) } ?? Int.min
+            return weeklyStreak(from: goal.record.activeDays.filter { $0 >= start }, date: date)
         }
         return scheduledDayStreak(goal: goal, date: date)
     }
 
-    private var allActiveDays: Set<Int> {
-        save.goals.reduce(into: Set<Int>()) { result, goal in
-            result.formUnion(goal.record.activeDays)
-        }
-    }
-
-    private func consecutiveDaysEndingNow(from days: Set<Int>) -> Int {
-        guard !days.isEmpty else { return 0 }
-        let today = Self.dayStamp(Date())
-        let start = days.contains(today) ? today : today - 1
-        var count = 0
-        var cursor = start
-        while days.contains(cursor) {
-            count += 1
-            cursor -= 1
-        }
-        return count
-    }
-
     private func scheduledDayStreak(goal: StreakGoal, date: Date) -> Int {
         let calendar = Calendar.current
-        var cursor = calendar.startOfDay(for: date)
-        let todayStamp = Self.dayStamp(cursor)
-        if !goal.record.activeDays.contains(todayStamp) || !goal.cadence.isScheduled(on: cursor) {
-            repeat {
-                cursor = calendar.date(byAdding: .day, value: -1, to: cursor) ?? cursor
-            } while !goal.cadence.isScheduled(on: cursor)
-        }
-
-        var count = 0
-        var guardrail = 0
-        while guardrail < 520 {
-            guardrail += 1
-            if goal.cadence.isScheduled(on: cursor) {
-                let stamp = Self.dayStamp(cursor)
-                guard goal.record.activeDays.contains(stamp) else { break }
-                count += 1
-            }
-            repeat {
-                cursor = calendar.date(byAdding: .day, value: -1, to: cursor) ?? cursor
-            } while !goal.cadence.isScheduled(on: cursor) && guardrail < 520
+        var day = calendar.startOfDay(for: date)
+        var count = goal.isScheduled(on: day) && goal.record.activeDays.contains(Self.dayStamp(day)) ? 1 : 0
+        while let previous = previousScheduledDay(before: day, calendar: calendar, for: goal),
+              goal.ruleSnapshot(on: previous).cadence.type != .weekly,
+              goal.record.activeDays.contains(Self.dayStamp(previous)) {
+            count += 1
+            day = previous
         }
         return count
     }
 
     private func weeklyStreak(from days: Set<Int>, date: Date) -> Int {
         guard !days.isEmpty else { return 0 }
-        let calendar = Calendar.current
+        let calendar = GoalCadence.weekCalendar
         let activeWeeks = Set(days.compactMap { day -> Int? in
             guard let activeDate = calendar.date(byAdding: .day, value: day, to: calendar.startOfDay(for: Date(timeIntervalSinceReferenceDate: 0))),
                   let start = calendar.dateInterval(of: .weekOfYear, for: activeDate)?.start else { return nil }
@@ -1013,14 +1877,66 @@ final class StreakStore: ObservableObject {
         return calendar.dateComponents([.day], from: reference, to: start).day ?? 0
     }
 
+    // Older versions cached a completion as soon as the numerical target
+    // was met, even if it was just one of several selected prayers. Repair
+    // that cache once, including any frozen final day of a stopped goal.
+    private func migratePrayerSelections() {
+        var updated = save
+        updated.countsDistinctPrayers = true
+        let calendar = Calendar.current
+        let reference = calendar.startOfDay(for: Date(timeIntervalSinceReferenceDate: 0))
+        let prayerDays = Set(save.activity[GoalSource.prayer.rawValue, default: [:]].keys)
+        func migrateSelection(_ old: StreakGoal) -> StreakGoal {
+            guard !old.selectedPrayerIDs.isEmpty else { return old }
+            var goal = old
+            goal.targetPerDay = targetToday(goal)
+            goal.metric = .count
+            let marked = old.record.activeDays.union(old.record.plannerCompletedDays)
+            var candidates = prayerDays.union(marked).union(old.record.dailyItems.keys)
+            let lastDay = old.archive.map { Self.dayStamp($0.cancelledOn) }
+            if let lastDay { candidates.insert(lastDay) }
+            goal.record.activeDays.removeAll()
+            goal.record.plannerCompletedDays.removeAll()
+            for stamp in candidates.sorted() {
+                guard let day = calendar.date(byAdding: .day, value: stamp, to: reference),
+                      old.isScheduled(on: day) else { continue }
+                let progress = prayerProgress(for: goal, through: day)
+                var amount = max(progress.ids.count, progress.unassigned)
+                if amount == 0, marked.contains(stamp) || stamp == lastDay {
+                    // A legacy manual confirmation had a quantity but no
+                    // named items. Keep its units individually reversible.
+                    let recorded = stamp == lastDay ? old.archive?.finalProgress : nil
+                    amount = min(recorded ?? old.targetPerDay, goal.targetPerDay)
+                    for unit in 0..<amount {
+                        goal.record.dailyItems[stamp, default: []].insert("manual:\(stamp):legacy:\(unit)")
+                    }
+                }
+                if let archive = old.archive, stamp == lastDay {
+                    amount = min(archive.finalProgress, amount)
+                    setArchive(for: &goal, on: day, progress: amount)
+                }
+                if amount >= goal.targetPerDay, goal.record.activeDays.isDisjoint(with: stamps(for: goal, through: day)) {
+                    goal.record.activeDays.insert(stamp)
+                }
+            }
+            refreshStats(for: &goal)
+            return goal
+        }
+        updated.goals = save.goals.map(migrateSelection)
+        updated.archivedGoals = save.archivedGoals.map(migrateSelection).filter(\.isArchived)
+        let changed = updated.goals != save.goals || updated.archivedGoals != save.archivedGoals
+        save = updated
+        if changed { persist() }
+    }
+
     private static func migrate(_ legacy: LegacyStreakSave) -> StreakSave {
         let goals = legacy.records.compactMap { kind, record -> StreakGoal? in
             guard !record.activeDays.isEmpty else { return nil }
             let source = GoalSource(kind: kind)
             let tintIndex = StreakKind.allCases.firstIndex(of: kind) ?? 0
             return StreakGoal(
-                title: kind.title,
-                subtitle: kind.subtitle,
+                title: Bundle.main.localizedString(forKey: source.title, value: source.title, table: "Localizable"),
+                subtitle: source.subtitle,
                 icon: kind.icon,
                 tintIndex: tintIndex,
                 cadence: .daily,
@@ -1028,40 +1944,102 @@ final class StreakStore: ObservableObject {
                 record: record
             )
         }
-        return StreakSave(goals: goals, freezesEquipped: legacy.freezesEquipped)
+        var migrated = StreakSave(goals: goals, freezesEquipped: legacy.freezesEquipped)
+        migrated.seedActivityFromLegacyGoals()
+        return migrated
+    }
+}
+
+struct ActivityReadButton: View {
+    let kind: StreakKind
+    let itemID: String
+    var onImage = false
+    @ObservedObject private var store = StreakStore.shared
+    private var complete: Bool {
+        store.activityProgress(ActivityTarget(source: GoalSource(kind: kind), allowedItemIDs: [itemID]), on: Date()) > 0
+    }
+    var body: some View {
+        Button {
+            store.record(kind, itemID: itemID)
+        } label: {
+            Label(LocalizedStringKey(complete ? "Διαβάστηκε" : "Το διάβασα"), systemImage: complete ? "checkmark.circle.fill" : "checkmark.circle")
+                .font(.caption.weight(.medium)).padding(.horizontal, 12).frame(minHeight: 44)
+                .foregroundStyle(complete ? Color.green : (onImage ? .white : Paper.ink))
+                .background(onImage ? Color.black.opacity(0.25) : Paper.ink.opacity(0.06), in: Capsule())
+        }
+        .buttonStyle(.plain).disabled(complete)
+        .accessibilityIdentifier("activity.read.\(itemID)")
     }
 }
 
 struct StreakCelebration: Identifiable {
     let id = UUID()
-    let goalID: UUID
-    let title: String
-    let icon: String
-    let tintIndex: Int
+    let goalCount: Int
     let count: Int
-    let unitLabel: String
-    let started: Bool
-
-    var tint: Color { GoalPalette.color(tintIndex) }
+    var previousCount: Int { max(0, count - 1) }
 }
 
 @MainActor
 final class StreakCelebrationCenter: ObservableObject {
     static let shared = StreakCelebrationCenter()
-    @Published var celebration: StreakCelebration?
+    @Published private(set) var celebration: StreakCelebration?
+    enum Presentation { case prayer, goalDetails }
+    private var deferredBy: Presentation?
+    var hasPendingCelebration: Bool { pending != nil }
+    var pendingGoalID: UUID? { pending?.goalID }
+    private var pending: (goalID: UUID, store: StreakStore, date: Date)?
+    private var feedbackAnimations = Set<UUID>()
 
     private init() {}
 
-    func show(goal: StreakGoal, count: Int, started: Bool) {
-        celebration = StreakCelebration(
-            goalID: goal.id,
-            title: goal.title,
-            icon: goal.icon,
-            tintIndex: goal.tintIndex,
-            count: count,
-            unitLabel: goal.unitLabel,
-            started: started
-        )
+    // Save on the tap, but keep the result behind both the checkmark
+    // animation and any covering sheet. Taps can finish out of order.
+    func animateProgress(_ animation: Animation?, changes: () -> Void, completion: @escaping () -> Void = {}) {
+        let id = beginFeedback()
+        withAnimation(animation, completionCriteria: .removed) {
+            changes()
+        } completion: {
+            self.finishFeedback(id)
+            completion()
+        }
+    }
+
+    func beginFeedback() -> UUID {
+        let id = UUID()
+        feedbackAnimations.insert(id)
+        return id
+    }
+
+    func finishFeedback(_ id: UUID) {
+        guard feedbackAnimations.remove(id) != nil else { return }
+        presentIfReady()
+    }
+
+    func cancelPending(for goalID: UUID) {
+        if pending?.goalID == goalID { pending = nil }
+    }
+
+    func deferUntilDismissal(of presentation: Presentation) {
+        deferredBy = presentation
+    }
+
+    func didDismiss(_ presentation: Presentation) {
+        guard deferredBy == presentation else { return }
+        deferredBy = nil
+        presentIfReady()
+    }
+
+    func showDay(in store: StreakStore, date: Date, finishingGoalID: UUID) {
+        pending = (finishingGoalID, store, date)
+        presentIfReady()
+    }
+
+    private func presentIfReady() {
+        guard deferredBy == nil, feedbackAnimations.isEmpty, let pending else { return }
+        self.pending = nil
+        if let result = pending.store.takeDailyCelebration(on: pending.date) {
+            celebration = result
+        }
     }
 
     func dismiss(_ id: UUID? = nil) {
@@ -1071,109 +2049,116 @@ final class StreakCelebrationCenter: ObservableObject {
 }
 
 struct StreakCelebrationView: View {
+    @Environment(\.locale) private var locale
     let celebration: StreakCelebration
     let dismiss: () -> Void
-    @StateObject private var store = StreakStore.shared
-    @State private var lit = false
-    @State private var revealCount = false
+    @ObservedObject private var store = StreakStore.shared
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var revealed = false
+    @State private var advancedID: UUID?
+
+    private var displayedCount: Int {
+        reduceMotion || advancedID == celebration.id ? celebration.count : celebration.previousCount
+    }
+
+    private func unit(for count: Int) -> String {
+        count == 1 ? "μέρα συνέπειας" : "μέρες συνέπειας"
+    }
 
     var body: some View {
         ZStack {
-            streakBackground
-                .ignoresSafeArea()
-            LinearGradient(
-                colors: [
-                    celebration.tint.opacity(0.20),
-                    streakOrange.opacity(0.14),
-                    .clear
-                ],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            .ignoresSafeArea()
-
-            VStack(spacing: 24) {
-                Spacer(minLength: 30)
-
-                ZStack {
-                    Circle()
-                        .fill(streakOrange.opacity(lit ? 0.18 : 0.04))
-                        .frame(width: 230, height: 230)
-                        .blur(radius: 28)
-                        .scaleEffect(lit ? 1.08 : 0.72)
-                    StreakFlame(size: 150, active: true)
-                        .scaleEffect(lit ? 1.0 : 0.72)
-                        .rotationEffect(.degrees(lit ? 0 : -5))
-                }
-                .animation(.spring(response: 0.58, dampingFraction: 0.62), value: lit)
-
-                VStack(spacing: 8) {
-                    Text(revealCount ? "\(celebration.count)" : "0")
-                        .font(.system(size: 92, weight: .black, design: .rounded))
-                        .foregroundStyle(streakNumberGradient)
-                        .contentTransition(.numericText())
-                    Text("\(celebration.unitLabel) streak")
-                        .font(.system(size: 28, weight: .black, design: .rounded))
-                        .foregroundStyle(streakOrange)
-                }
-
-                VStack(spacing: 8) {
-                    Label(celebration.started ? "\(celebration.title) started" : "\(celebration.title) extended", systemImage: celebration.icon)
-                        .font(.system(size: 17, weight: .black, design: .rounded))
-                        .foregroundStyle(celebration.tint)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.76)
-                    Text(message)
-                        .font(.system(size: 17, weight: .semibold))
-                        .foregroundStyle(Paper.inkSoft)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 34)
-                }
-
-                StreakWeekRail(days: store.weekStatus(for: celebration.goalID), compact: false)
-                    .padding(.horizontal, 22)
-                    .padding(.vertical, 16)
-                    .streakGlass(cornerRadius: 26, active: true)
-                    .padding(.horizontal, 24)
-
-                Spacer(minLength: 20)
-
-                Button {
-                    dismiss()
-                } label: {
-                    Text("CONTINUE")
-                        .font(.system(size: 16, weight: .black, design: .rounded))
-                        .tracking(1.5)
-                        .foregroundStyle(Color(red: 0.07, green: 0.15, blue: 0.18))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 18)
-                        .background(Color(red: 0.28, green: 0.74, blue: 0.96), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-                        .shadow(color: Color(red: 0.16, green: 0.52, blue: 0.78).opacity(0.34), radius: 0, y: 5)
-                }
-                .buttonStyle(.plain)
-                .padding(.horizontal, 24)
-                .padding(.bottom, 26)
+            Color.black.opacity(0.27).ignoresSafeArea()
+                .contentShape(Rectangle()).onTapGesture(perform: dismiss).accessibilityHidden(true)
+            ViewThatFits(in: .vertical) {
+                card
+                ScrollView { card }.scrollIndicators(.hidden)
             }
+            .frame(maxWidth: 420)
+            .padding(18)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .accessibilityAddTraits(.isModal)
+        .accessibilityAction(.escape, dismiss)
         .task(id: celebration.id) {
-            lit = false
-            revealCount = false
-            try? await Task.sleep(nanoseconds: 120_000_000)
-            lit = true
-            try? await Task.sleep(nanoseconds: 250_000_000)
-            withAnimation(.spring(response: 0.34, dampingFraction: 0.72)) {
-                revealCount = true
+            guard !reduceMotion, celebration.previousCount != celebration.count else {
+                advancedID = celebration.id
+                return
+            }
+            // Let the previous value register while the card fades in.
+            do { try await Task.sleep(for: .milliseconds(340)) } catch { return }
+            withAnimation(.smooth(duration: 0.46)) {
+                advancedID = celebration.id
             }
         }
-        .accessibilityLabel("\(celebration.title) streak \(celebration.count)")
+        .onAppear {
+            withAnimation(reduceMotion ? nil : .spring(response: 0.34, dampingFraction: 0.85)) {
+                revealed = true
+            }
+        }
     }
 
-    private var message: String {
-        if celebration.started {
-            return "You brought this streak to life today."
+    private var card: some View {
+        VStack(spacing: 22) {
+            Label("Στόχοι ημέρας · \(celebration.goalCount)/\(celebration.goalCount)", systemImage: "checkmark.seal.fill")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Gild.accentForeground)
+                .multilineTextAlignment(.center)
+                .padding(.vertical, 10).padding(.horizontal, 16)
+                .background(Paper.gold.opacity(0.07), in: Capsule())
+            VStack(spacing: 4) {
+                Image(systemName: "flame.fill")
+                    .font(.system(size: 42, weight: .medium))
+                    .foregroundStyle(LinearGradient(colors: [Color.orange, Gild.goldBright],
+                                                    startPoint: .top, endPoint: .bottom))
+                    .scaleEffect(revealed || reduceMotion ? 1 : 0.75)
+                    .accessibilityHidden(true)
+                Text(displayedCount.formatted())
+                    .font(.system(size: 74, weight: .semibold, design: .serif))
+                    .monospacedDigit()
+                    .contentTransition(.numericText(value: Double(displayedCount)))
+                    .foregroundStyle(Paper.ink)
+                Text(LocalizedStringKey(unit(for: displayedCount)))
+                    .font(.system(.title3, design: .serif).weight(.medium))
+                    .contentTransition(.opacity)
+                    .foregroundStyle(Paper.inkSoft)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(celebration.count) \(unit(for: celebration.count))")
+
+            HStack(spacing: 4) {
+                ForEach(store.weekStatus(), id: \.date) { day in
+                    VStack(spacing: 8) {
+                        Text(day.date.formatted(.dateTime.weekday(.narrow).locale(locale)))
+                            .font(.caption.weight(.medium)).foregroundStyle(Paper.inkSoft)
+                        ZStack {
+                            Circle().fill(day.isActive ? Paper.gold : Paper.ink.opacity(0.045))
+                            if day.isActive {
+                                Image(systemName: "checkmark").font(.caption.bold()).foregroundStyle(Gild.onGold)
+                            } else {
+                                Text(day.date.formatted(.dateTime.day().locale(locale))).font(.caption).foregroundStyle(Paper.inkSoft)
+                            }
+                        }
+                        .frame(maxWidth: 34).aspectRatio(1, contentMode: .fit)
+                        .overlay(Circle().strokeBorder(day.isToday ? Gild.accentForeground : .clear, lineWidth: 1))
+                    }
+                    .frame(maxWidth: .infinity)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(day.date.formatted(.dateTime.weekday(.wide).locale(locale)))
+                    .accessibilityValue(day.isActive ? locale.orthodox("Ολοκληρώθηκε") : "")
+                }
+            }
+            Button(action: dismiss) {
+                Text("Συνέχεια").font(.headline).foregroundStyle(Gild.onGold)
+                    .frame(maxWidth: .infinity).padding(.vertical, 16)
+                    .background(Paper.gold, in: Capsule())
+            }
+            .buttonStyle(.plain)
         }
-        return "You kept the rhythm alive. Come back tomorrow."
+        .padding(22)
+        .background {
+            RoundedRectangle(cornerRadius: 32, style: .continuous)
+                .fill(Paper.card)
+                .shadow(color: .black.opacity(0.12), radius: 24, y: 12)
+        }
     }
 }
 
@@ -1199,7 +2184,7 @@ struct StreakSummaryCard: View {
                             .font(.system(size: 15, weight: .heavy, design: .rounded))
                             .foregroundStyle(Paper.ink)
                     }
-                    StreakWeekRail(days: store.weekStatus(), compact: true)
+                    StreakWeekRail(days: store.weekStatus())
                 }
                 Spacer()
                 Image(systemName: "chevron.right")
@@ -1216,29 +2201,47 @@ struct StreakSummaryCard: View {
 
 struct StreakDashboardView: View {
     @ObservedObject var store: StreakStore
+    @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showingGoalComposer = false
+    @State private var selectedDay: Date?
 
     var body: some View {
+        let today = Date()
+        let days = StreakStore.profileDays(ending: today)
+        let week: [StreakWeekRail.Day] = days.map { day in
+            (day, store.dailyGoalTally(on: day).isComplete, Calendar.current.isDate(day, inSameDayAs: today))
+        }
         ScrollView {
-            LazyVStack(spacing: 22) {
-                hero
-                streakCalendar
-                goalList
-                rewards
+            VStack(alignment: .leading, spacing: 20) {
+                hero(today: today, week: week)
+                if let selectedDay {
+                    dayPanel(selectedDay)
+                        .transition(.offset(y: -18).combined(with: .opacity))
+                }
+                overview(today: today)
             }
             .padding(.horizontal, KSpace.gutter)
-            .padding(.top, KSpace.lg)
+            .padding(.top, KSpace.md)
             .padding(.bottom, KSpace.xxl)
         }
-        .background(streakBackground.ignoresSafeArea())
-        .navigationTitle("Goals")
+        .background(YouAtmosphere().ignoresSafeArea())
+        .tint(Gild.accentForeground)
+        .navigationTitle("Οι στόχοι σου")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                NavigationLink {
+                    GoalCalendarView(store: store, date: selectedDay ?? Date())
+                } label: {
+                    Image(systemName: "calendar")
+                }
+                .accessibilityLabel("Ημερολόγιο στόχων")
+                .accessibilityIdentifier("goals.calendar")
                 Button { showingGoalComposer = true } label: {
                     Image(systemName: "plus").font(.system(size: 15, weight: .black))
                 }
-                .accessibilityLabel("Add goal")
+                .accessibilityLabel("Προσθήκη στόχου")
             }
         }
         .sheet(isPresented: $showingGoalComposer) {
@@ -1247,100 +2250,120 @@ struct StreakDashboardView: View {
         }
     }
 
-    private var hero: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack(spacing: 18) {
-            StreakFlame(size: 68, active: store.completedToday)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("\(store.globalCurrentStreak)")
-                    .font(.system(size: 48, weight: .bold, design: .rounded))
-                    .foregroundStyle(streakNumberGradient)
-                Text("goal streak")
-                    .font(.system(size: 18, weight: .semibold, design: .serif))
-                    .foregroundStyle(streakOrange)
+    private func hero(today: Date, week: [StreakWeekRail.Day]) -> some View {
+        let count = store.globalStreak(on: today)
+        let summary = HStack(spacing: 12) {
+            Image(systemName: "flame.fill")
+                .font(.system(size: 38, weight: .medium))
+                .foregroundStyle(LinearGradient(colors: [.orange, Gild.goldBright], startPoint: .top, endPoint: .bottom))
+                .opacity(count > 0 ? 1 : 0.4)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(count.formatted())
+                    .font(.system(size: 44, weight: .semibold, design: .serif))
+                    .monospacedDigit()
+                    .contentTransition(.numericText(value: Double(count)))
+                    .foregroundStyle(Paper.ink)
+                Text(LocalizedStringKey(count == 1 ? "μέρα συνέπειας" : "μέρες συνέπειας"))
+                    .font(.system(.subheadline, design: .serif).weight(.medium))
+                    .foregroundStyle(Paper.inkSoft)
             }
-            Spacer(minLength: 0)
-            }
-
-            StreakWeekRail(days: store.weekStatus(), compact: false)
-                .padding(.top, 4)
-
-            Text(store.goals.isEmpty ? "Create the goals you actually want to keep." : (store.completedToday ? "\(store.completedGoalsToday) goals completed today." : "Choose one goal and keep the rhythm."))
-                .font(.system(size: 14))
-                .foregroundStyle(Paper.inkSoft)
-                .multilineTextAlignment(.leading)
         }
-        .padding(20)
-        .frame(maxWidth: .infinity)
-        .streakGlass(cornerRadius: 30, active: store.completedToday)
+        .accessibilityElement(children: .combine)
+
+        return VStack(alignment: .leading, spacing: 16) {
+            if let start = week.first?.date, let end = week.last?.date {
+                let range = Text((start..<end).formatted(.interval.day().month(.abbreviated).locale(locale)))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Gild.accentForeground)
+                    .monospacedDigit()
+                ViewThatFits(in: .horizontal) {
+                    HStack { summary; Spacer(minLength: 8); range }
+                    VStack(alignment: .leading, spacing: 10) { summary; range }
+                }
+            }
+            StreakWeekRail(days: week, selected: selectedDay, onSelect: toggleDay)
+            NavigationLink {
+                GoalCalendarView(store: store, date: selectedDay ?? today)
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "calendar")
+                    Text("Όλο το ημερολόγιο")
+                    Spacer(minLength: 4)
+                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold))
+                }
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Gild.onGold)
+                .padding(.horizontal, 16).padding(.vertical, 6)
+                .frame(minHeight: 46)
+                .modifier(GoalCalendarGlass())
+                .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("goals.week.calendar")
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassCircleFallback(shape: RoundedRectangle(cornerRadius: 23, style: .continuous), interactive: false)
     }
 
-    private var streakCalendar: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                Text("Goal Calendar")
-                    .font(.system(size: 24, weight: .black, design: .rounded))
-                    .foregroundStyle(Paper.ink)
-                Spacer()
-                Text("\(store.freezesEquipped)/2 freezes")
-                    .font(.system(size: 12, weight: .heavy))
-                    .foregroundStyle(Color(red: 0.34, green: 0.74, blue: 1.0))
-            }
-
-            StreakMonthGrid(store: store)
+    private func toggleDay(_ day: Date) {
+        withAnimation(reduceMotion ? nil : .smooth(duration: 0.34)) {
+            selectedDay = selectedDay == day ? nil : day
         }
     }
 
-    private var goalList: some View {
+    private func dayPanel(_ date: Date) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Text("Your goals")
-                    .font(.system(size: 24, weight: .black, design: .rounded))
-                    .foregroundStyle(Paper.ink)
-                Spacer()
-                Button { showingGoalComposer = true } label: {
-                    Label("Add", systemImage: "plus")
-                        .font(.system(size: 12, weight: .black, design: .rounded))
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .background(streakOrange.opacity(0.14), in: Capsule())
+                CalendarSelectionHeading(date: date, calendar: .current)
+                Spacer(minLength: 4)
+                Button { toggleDay(date) } label: {
+                    Label("Κλείσιμο", systemImage: "chevron.up")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(Gild.accentForeground)
+                        .padding(.horizontal, 12).padding(.vertical, 9)
+                        .glassCircleFallback(shape: Capsule())
+                        .frame(minHeight: 44).contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Σύμπτυξη ημέρας")
+                .accessibilityIdentifier("goals.week.collapse")
             }
+            GoalDayHistory(store: store, date: date)
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassCircleFallback(shape: RoundedRectangle(cornerRadius: 23, style: .continuous), interactive: false)
+    }
 
-            if store.goals.isEmpty {
-                EmptyGoalsCard { showingGoalComposer = true }
-            } else {
-                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+    @ViewBuilder private func overview(today: Date) -> some View {
+        if store.goals.isEmpty {
+            EmptyGoalsCard { showingGoalComposer = true }
+        } else {
+            VStack(alignment: .leading, spacing: 12) {
+                YouSectionHeading(title: "Όλοι οι στόχοι")
+                LazyVStack(spacing: 12) {
                     ForEach(store.goals) { goal in
-                        GoalCard(goal: goal, store: store)
+                        GoalWeekCard(goal: goal, store: store, today: today)
                     }
                 }
+                Label("Πάτησε έναν στόχο για να δεις την πορεία του ανά μήνα ή μια ημερομηνία στο πάνω μέρος για να διορθώσεις τις καταγραφές σου.", systemImage: "hand.tap")
+                    .font(.footnote).foregroundStyle(Paper.inkSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 4)
             }
         }
     }
+}
 
-    private var rewards: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 10) {
-                Image(systemName: "slider.horizontal.3")
-                    .font(.system(size: 22, weight: .bold))
-                    .foregroundStyle(Color(red: 0.38, green: 0.78, blue: 1.0))
-                    .frame(width: 44, height: 44)
-                    .background(Color(red: 0.38, green: 0.78, blue: 1.0).opacity(0.14), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("Flexible rhythm")
-                        .font(.system(size: 19, weight: .black, design: .rounded))
-                        .foregroundStyle(Paper.ink)
-                    Text("Manual goals stay fully yours. App-linked goals count when you act inside orthodox+.")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(Paper.inkMute)
-                }
-            }
+private struct GoalCalendarGlass: ViewModifier {
+    @ViewBuilder func body(content: Content) -> some View {
+        if #available(iOS 26.0, *) {
+            content.glassEffect(.regular.tint(Paper.gold).interactive(), in: Capsule())
+        } else {
+            content.background(Paper.gold, in: Capsule())
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .streakGlass(cornerRadius: 24, active: false)
     }
 }
 
@@ -1350,660 +2373,360 @@ private struct EmptyGoalsCard: View {
     var body: some View {
         Button(action: add) {
             VStack(alignment: .leading, spacing: 12) {
-                Image(systemName: "target")
-                    .font(.system(size: 26, weight: .black))
-                    .foregroundStyle(streakOrange)
-                    .frame(width: 54, height: 54)
-                    .background(streakOrange.opacity(0.14), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-                Text("Build your own rhythm")
-                    .font(.system(size: 22, weight: .black, design: .rounded))
+                Label("Ξεκίνα με κάτι μικρό", systemImage: "target")
+                    .font(.system(.title3, design: .serif).weight(.semibold))
                     .foregroundStyle(Paper.ink)
-                Text("Name a goal, choose when it counts, and decide whether it is manual or connected to an action in the app.")
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(Paper.inkMute)
-                    .lineSpacing(3)
-                Label("Create goal", systemImage: "plus.circle.fill")
-                    .font(.system(size: 14, weight: .black, design: .rounded))
-                    .foregroundStyle(streakOrange)
+                Text("Δώσε όνομα στον στόχο σου και διάλεξε τις ημέρες που θέλεις να τον ακολουθείς.")
+                    .font(.subheadline).foregroundStyle(Paper.inkSoft)
+                Label("Δημιουργία στόχου", systemImage: "plus")
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(Gild.onGold)
+                    .frame(maxWidth: .infinity, minHeight: 44).padding(.horizontal, 12)
+                    .background(Paper.gold, in: Capsule())
+                    .padding(.top, 4)
             }
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
             .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .streakGlass(cornerRadius: 24, active: false)
+            .glassCircleFallback(shape: RoundedRectangle(cornerRadius: 23, style: .continuous), interactive: false)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityLabel("Δημιουργία στόχου")
     }
 }
 
-private struct GoalCard: View {
+struct StopGoalButton: View {
     let goal: StreakGoal
-    @ObservedObject var store: StreakStore
-
-    private var done: Bool { store.isDoneToday(goal) }
-    private var count: Int { store.currentStreak(for: goal) }
-    private var progress: Int { store.progressToday(goal) }
-    private var target: Int { store.targetToday(goal) }
-    private var fraction: Double { target > 0 ? min(1, Double(progress) / Double(target)) : 0 }
-    private var tappable: Bool { goal.source.isManualEntry }
-    private var doneGreen: Color { Color(red: 0.32, green: 0.88, blue: 0.55) }
-
-    private var progressText: String {
-        goal.metric == .minutes ? "\(progress)/\(target) min" : "\(progress)/\(target)"
-    }
+    let store: StreakStore
+    var displayedDate: Date = Date()
 
     var body: some View {
-        Button {
-            guard tappable else { return }
-            withAnimation(.spring(response: 0.28, dampingFraction: 0.84)) {
-                _ = store.record(goalID: goal.id)
-            }
-        } label: {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    ZStack {
-                        Circle()
-                            .stroke(goal.tint.opacity(0.16), lineWidth: 3)
-                            .frame(width: 46, height: 46)
-                        Circle()
-                            .trim(from: 0, to: fraction)
-                            .stroke(done ? doneGreen : goal.tint,
-                                    style: StrokeStyle(lineWidth: 3, lineCap: .round))
-                            .rotationEffect(.degrees(-90))
-                            .frame(width: 46, height: 46)
-                        Image(systemName: goal.icon)
-                            .font(.system(size: 16, weight: .bold))
-                            .foregroundStyle(goal.tint)
-                            .frame(width: 34, height: 34)
-                            .background(goal.tint.opacity(0.14), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
-                    }
-                    Spacer()
-                    Image(systemName: done ? "checkmark.circle.fill" : (tappable ? "plus.circle.fill" : "link.circle.fill"))
-                        .font(.system(size: 22, weight: .bold))
-                        .foregroundStyle(done ? doneGreen : Paper.inkMute.opacity(0.55))
-                }
-
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(goal.title)
-                        .font(.system(size: 17, weight: .black, design: .rounded))
-                        .foregroundStyle(Paper.ink)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.78)
-                    Text(goal.subtitle.isEmpty ? goal.cadence.title : goal.subtitle)
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(Paper.inkMute)
-                        .lineLimit(1)
-                }
-
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text(progressText)
-                        .font(.system(size: 15, weight: .black, design: .rounded))
-                        .foregroundStyle(done ? doneGreen : goal.tint)
-                    Text("today")
-                        .font(.system(size: 10, weight: .heavy))
-                        .foregroundStyle(Paper.inkMute)
-                    Spacer(minLength: 0)
-                }
-
-                HStack(alignment: .firstTextBaseline, spacing: 5) {
-                    Text("\(count)")
-                        .font(.system(size: 24, weight: .black, design: .rounded))
-                        .foregroundStyle(done ? streakNumberGradient : LinearGradient(colors: [Paper.ink, Paper.ink], startPoint: .leading, endPoint: .trailing))
-                    Text("\(goal.unitLabel)s")
-                        .font(.system(size: 12, weight: .heavy))
-                        .foregroundStyle(Paper.inkMute)
-                }
-
-                Text(goal.source.title)
-                    .font(.system(size: 10, weight: .black))
-                    .tracking(0.7)
-                    .foregroundStyle(goal.tint.opacity(0.92))
-                    .lineLimit(1)
-            }
-            .padding(14)
-            .frame(maxWidth: .infinity, minHeight: 188, alignment: .leading)
-            .background(
-                ZStack {
-                    RoundedRectangle(cornerRadius: 22, style: .continuous)
-                        .fill(Paper.card.opacity(0.76))
-                    Circle()
-                        .fill(goal.tint.opacity(done ? 0.16 : 0.06))
-                        .frame(width: 92, height: 92)
-                        .blur(radius: 9)
-                        .offset(x: 56, y: 54)
-                }
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .stroke(goal.tint.opacity(done ? 0.26 : 0.10), lineWidth: 1)
-            )
-            .contextMenu {
-                Button(role: .destructive) {
-                    store.deleteGoal(goal)
-                } label: {
-                    Label("Delete goal", systemImage: "trash")
-                }
-            }
-            .shadow(color: Color.adaptive(.black.opacity(0.035), .black.opacity(0.10)), radius: 8, y: 4)
+        Button(role: .destructive) { store.deleteGoal(goal) } label: {
+            Label(LocalizedStringKey(Calendar.current.isDateInToday(displayedDate) ? "Διακοπή στόχου" : "Διακοπή στόχου από σήμερα"),
+                  systemImage: "archivebox")
         }
-        .buttonStyle(CalmCardStyle())
-        .accessibilityLabel("\(goal.title), \(progressText) today, \(count) \(goal.unitLabel) streak")
     }
 }
 
-private struct GoalComposerView: View {
-    @ObservedObject var store: StreakStore
-    @Environment(\.dismiss) private var dismiss
+private struct GoalWeekCard: View {
+    @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var typeSize
+    let goal: StreakGoal
+    let store: StreakStore
+    let today: Date
+    @State private var editing = false
 
-    @State private var title = ""
-    @State private var subtitle = ""
-    @State private var cadenceType: GoalCadenceType = .daily
-    @State private var weekdays: Set<Int> = [2, 3, 4, 5, 6, 7, 1]
-    @State private var source: GoalSource = .manual
-    @State private var tintIndex = 0
-    @State private var targetPerDay = 1
-    @State private var metric: GoalMetric = .count
-    @State private var selectedPrayerIDs: Set<String> = []
-    @State private var prayerStore = PrayerStore()
-
-    private var minutesMode: Bool { source.supportsMinutes && metric == .minutes }
-
-    private var resolvedCadence: GoalCadence {
-        switch cadenceType {
-        case .daily:
-            return .daily
-        case .weekly:
-            return .weekly
-        case .weekdays:
-            return GoalCadence(type: .weekdays, weekdays: weekdays.isEmpty ? [Calendar.current.component(.weekday, from: Date())] : weekdays)
-        }
+    private var schedule: String {
+        let cadence = locale.planSchedule(goal.cadence.title, weekdays: goal.cadence.type == .weekdays ? goal.cadence.weekdays : [])
+        if goal.source.isManualEntry && store.targetToday(goal) == 1 { return cadence }
+        let amount = goal.source.amountLabel(store.targetToday(goal), metric: goal.metric, locale: locale)
+        return "\(amount) · \(cadence)"
     }
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    preview
-                    fieldGroup
-                    cadenceGroup
-                    sourceGroup
-                    amountGroup
-                    if source == .prayer {
-                        prayerPickerGroup
-                    }
-                    colorGroup
-                }
-                .padding(.horizontal, KSpace.gutter)
-                .padding(.top, KSpace.lg)
-                .padding(.bottom, KSpace.xxl)
-            }
-            .background(streakBackground.ignoresSafeArea())
-            .navigationTitle("New goal")
-            .navigationBarTitleDisplayMode(.inline)
-            .task { await prayerStore.load() }
-            .onChange(of: source) { _, newValue in
-                if !newValue.supportsMinutes { metric = .count }
-                if newValue != .prayer { selectedPrayerIDs = [] }
-            }
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button("Cancel") { dismiss() }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Add") {
-                        store.addGoal(
-                            title: title,
-                            subtitle: subtitle,
-                            cadence: resolvedCadence,
-                            source: source,
-                            icon: source.icon,
-                            tintIndex: tintIndex,
-                            targetPerDay: targetPerDay,
-                            metric: metric,
-                            allowedItemIDs: source == .prayer ? selectedPrayerIDs : []
-                        )
-                        dismiss()
-                    }
-                    .fontWeight(.black)
-                    .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                }
-            }
-        }
-    }
-
-    private var preview: some View {
-        HStack(spacing: 14) {
-            Image(systemName: source.icon)
-                .font(.system(size: 24, weight: .black))
-                .foregroundStyle(GoalPalette.color(tintIndex))
-                .frame(width: 58, height: 58)
-                .background(GoalPalette.color(tintIndex).opacity(0.14), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-            VStack(alignment: .leading, spacing: 5) {
-                Text(title.isEmpty ? "Your goal" : title)
-                    .font(.system(size: 24, weight: .black, design: .rounded))
-                    .foregroundStyle(Paper.ink)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.76)
-                Text("\(resolvedCadence.title) · \(source.title)")
-                    .font(.system(size: 13, weight: .heavy))
-                    .foregroundStyle(Paper.inkMute)
-            }
-            Spacer()
-        }
-        .padding(18)
-        .streakGlass(cornerRadius: 26, active: false)
-    }
-
-    private var fieldGroup: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Name")
-                .font(.system(size: 11, weight: .black))
-                .tracking(1.5)
-                .foregroundStyle(streakOrange)
-            TextField("e.g. Read three stories", text: $title)
-                .font(.system(size: 17, weight: .semibold))
-                .textInputAutocapitalization(.sentences)
-                .padding(14)
-                .background(Paper.card.opacity(0.72), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            TextField("Optional note", text: $subtitle)
-                .font(.system(size: 15, weight: .semibold))
-                .textInputAutocapitalization(.sentences)
-                .padding(14)
-                .background(Paper.card.opacity(0.72), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        }
-    }
-
-    private var cadenceGroup: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Tracking rhythm")
-                .font(.system(size: 11, weight: .black))
-                .tracking(1.5)
-                .foregroundStyle(streakOrange)
-            Picker("Rhythm", selection: $cadenceType) {
-                ForEach(GoalCadenceType.allCases) { cadence in
-                    Text(cadence.title).tag(cadence)
-                }
-            }
-            .pickerStyle(.segmented)
-
-            if cadenceType == .weekdays {
-                HStack(spacing: 7) {
-                    ForEach(GoalCadence.weekdayOptions, id: \.value) { day in
-                        Button {
-                            if weekdays.contains(day.value) {
-                                weekdays.remove(day.value)
-                            } else {
-                                weekdays.insert(day.value)
-                            }
-                        } label: {
-                            Text(String(day.label.prefix(1)))
-                                .font(.system(size: 12, weight: .black, design: .rounded))
-                                .foregroundStyle(weekdays.contains(day.value) ? Color(red: 0.10, green: 0.11, blue: 0.13) : Paper.inkMute)
-                                .frame(width: 34, height: 34)
-                                .background(weekdays.contains(day.value) ? AnyShapeStyle(streakNumberGradient) : AnyShapeStyle(Paper.ink.opacity(0.08)), in: Circle())
+        let samples = store.profilePeriods(for: goal, through: today)
+        let count = samples.filter(\.completed).count
+        let tint = Gild.accentForeground
+        return VStack(alignment: .leading, spacing: 14) {
+            NavigationLink {
+                GoalStatisticsCalendar(store: store, goalID: goal.id, initial: today)
+            } label: {
+                VStack(alignment: .leading, spacing: 14) {
+                    HStack(spacing: 12) {
+                        if !typeSize.isAccessibilitySize {
+                            Image(systemName: goal.icon)
+                                .font(.system(size: 19, weight: .medium))
+                                .foregroundStyle(tint)
+                                .frame(width: 42, height: 42)
+                                .background(tint.opacity(0.09), in: Circle())
+                                .accessibilityHidden(true)
                         }
-                        .buttonStyle(.plain)
-                    }
-                }
-            }
-        }
-        .padding(16)
-        .streakGlass(cornerRadius: 22, active: false)
-    }
-
-    private var sourceGroup: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("How it counts")
-                .font(.system(size: 11, weight: .black))
-                .tracking(1.5)
-                .foregroundStyle(streakOrange)
-            VStack(spacing: 8) {
-                ForEach(GoalSource.allCases) { item in
-                    Button {
-                        source = item
-                    } label: {
-                        HStack(spacing: 11) {
-                            Image(systemName: item.icon)
-                                .font(.system(size: 14, weight: .bold))
-                                .foregroundStyle(item == source ? GoalPalette.color(tintIndex) : Paper.inkMute)
-                                .frame(width: 32, height: 32)
-                                .background((item == source ? GoalPalette.color(tintIndex) : Paper.inkMute).opacity(0.10), in: Circle())
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(item.title)
-                                    .font(.system(size: 14, weight: .black, design: .rounded))
-                                    .foregroundStyle(Paper.ink)
-                                Text(item.subtitle)
-                                    .font(.system(size: 11, weight: .semibold))
-                                    .foregroundStyle(Paper.inkMute)
-                                    .lineLimit(1)
-                            }
-                            Spacer()
-                            Image(systemName: item == source ? "checkmark.circle.fill" : "circle")
-                                .foregroundStyle(item == source ? Color(red: 0.32, green: 0.88, blue: 0.55) : Paper.inkMute.opacity(0.38))
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(goal.title).font(.body.weight(.semibold)).foregroundStyle(Paper.ink)
+                            Text(schedule).font(.subheadline).foregroundStyle(Paper.inkSoft)
                         }
-                        .padding(10)
-                        .background(Paper.ink.opacity(item == source ? 0.055 : 0.025), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .fixedSize(horizontal: false, vertical: true)
                     }
-                    .buttonStyle(.plain)
-                }
-            }
-        }
-        .padding(16)
-        .streakGlass(cornerRadius: 22, active: false)
-    }
-
-    private var countLabel: String {
-        let n = targetPerDay
-        if source.supportsMinutes {
-            return n == 1 ? "1 homily per day" : "\(n) homilies per day"
-        }
-        return n == 1 ? "1 time per day" : "\(n) times per day"
-    }
-
-    private var amountHint: String {
-        if minutesMode { return "Counts your listening across homilies and AthosTV." }
-        switch source {
-        case .prayer: return selectedPrayerIDs.isEmpty ? "Any prayer you mark counts toward this." : "Only the prayers you pick below count."
-        case .scripture: return "Distinct chapters you actually read."
-        case .stories: return "Distinct stories you actually read."
-        case .didaches: return "Distinct homilies you finish."
-        case .games: return "Distinct lessons you complete."
-        default: return "Each check in advances the day."
-        }
-    }
-
-    private var amountGroup: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("How much per day")
-                .font(.system(size: 11, weight: .black))
-                .tracking(1.5)
-                .foregroundStyle(streakOrange)
-
-            if source.supportsMinutes {
-                Picker("Measure", selection: $metric) {
-                    Text("Homilies").tag(GoalMetric.count)
-                    Text("Minutes").tag(GoalMetric.minutes)
-                }
-                .pickerStyle(.segmented)
-                .onChange(of: metric) { _, newValue in
-                    if newValue == .minutes {
-                        targetPerDay = max(5, (targetPerDay / 5) * 5)
-                    } else {
-                        targetPerDay = min(20, max(1, targetPerDay))
+                    .frame(minHeight: 44)
+                    .padding(.trailing, 52)
+                    if !samples.isEmpty {
+                        HStack(spacing: 0) {
+                            // Keep the latest result on the right. Dots before the
+                            // first scheduled period never enter the statistics.
+                            ForEach(0..<(StreakStore.profilePeriodLimit - samples.count), id: \.self) { _ in
+                                Circle().fill(Paper.inkSoft.opacity(0.28))
+                                    .frame(width: 7, height: 7)
+                                    .frame(maxWidth: .infinity)
+                            }
+                            ForEach(samples, id: \.date) { sample in
+                                dayCircle(sample)
+                            }
+                        }
+                        .accessibilityHidden(true)
                     }
+                    HStack(spacing: 8) {
+                        if let start = goal.firstScheduledDay,
+                           Calendar.current.compare(start, to: today, toGranularity: .day) == .orderedDescending {
+                            Text(String(format: locale.orthodox("Από %@"), start.formatted(.dateTime.day().month(.wide).year().locale(locale))))
+                        } else {
+                            Text(periodSummary(samples, completed: count))
+                        }
+                        Spacer(minLength: 4)
+                        let streak = store.currentStreak(for: goal, date: today)
+                        if streak > 0 {
+                            Label(goal.cadence.type == .weekly
+                                  ? (streak == 1 ? "1 εβδομάδα" : "\(streak) εβδομάδες")
+                                  : (streak == 1 ? "1 ημέρα" : "\(streak) ημέρες"), systemImage: "flame.fill")
+                        }
+                        Image(systemName: "chevron.right").font(.caption.weight(.bold))
+                    }
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(Paper.inkSoft).monospacedDigit()
+                    .fixedSize(horizontal: false, vertical: true)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .multilineTextAlignment(.leading).contentShape(Rectangle())
             }
-
-            if minutesMode {
-                Stepper(value: $targetPerDay, in: 5...120, step: 5) {
-                    Text("\(targetPerDay) minutes per day")
-                        .font(.system(size: 15, weight: .heavy))
-                        .foregroundStyle(Paper.ink)
-                }
-            } else {
-                Stepper(value: $targetPerDay, in: 1...20) {
-                    Text(countLabel)
-                        .font(.system(size: 15, weight: .heavy))
-                        .foregroundStyle(Paper.ink)
-                }
-            }
-
-            Text(amountHint)
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(Paper.inkMute)
+            .accessibilityHint("Προβολή προόδου ανά μήνα")
+            .accessibilityIdentifier("goal.details.\(goal.id)")
         }
-        .padding(16)
-        .streakGlass(cornerRadius: 22, active: false)
+        .overlay(alignment: .topTrailing) {
+            Button { editing = true } label: {
+                Image(systemName: "pencil")
+                    .font(.body.weight(.medium)).foregroundStyle(tint)
+                    .frame(width: 38, height: 38)
+                    .glassCircleFallback(shape: Circle())
+                    .frame(width: 44, height: 44).contentShape(Rectangle())
+            }
+            .accessibilityLabel("Επεξεργασία στόχου, \(goal.title)")
+            .accessibilityIdentifier("goal.manage.\(goal.id)")
+        }
+        .buttonStyle(.plain)
+        .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+        .glassCircleFallback(shape: RoundedRectangle(cornerRadius: 23, style: .continuous), interactive: false)
+        .sheet(isPresented: $editing) { GoalComposerView(store: store, goal: goal) }
+        .contextMenu {
+            Button { editing = true } label: { Label("Επεξεργασία στόχου", systemImage: "pencil") }
+            StopGoalButton(goal: goal, store: store)
+        }
     }
 
-    private func togglePrayer(_ id: String) {
-        if selectedPrayerIDs.contains(id) {
-            selectedPrayerIDs.remove(id)
+    private func periodSummary(_ periods: [StreakStore.GoalDay], completed: Int) -> String {
+        guard let first = periods.first else { return "Χωρίς καταγραφές" }
+        let unit: String
+        if periods.contains(where: { $0.weekly != first.weekly }) {
+            unit = "φορές"
+        } else if first.weekly {
+            unit = periods.count == 1 ? "εβδομάδα" : "εβδομάδες"
         } else {
-            selectedPrayerIDs.insert(id)
+            unit = periods.count == 1 ? "ημέρα" : "ημέρες"
         }
-        targetPerDay = selectedPrayerIDs.isEmpty ? 1 : min(20, max(1, selectedPrayerIDs.count))
+        return "\(completed) από \(periods.count) \(unit)"
     }
 
-    private var prayerPickerGroup: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Specific prayers (optional)")
-                .font(.system(size: 11, weight: .black))
-                .tracking(1.5)
-                .foregroundStyle(streakOrange)
-
-            Text(selectedPrayerIDs.isEmpty
-                 ? "Leave empty to count any prayer, or pick the exact prayers this goal needs."
-                 : "\(selectedPrayerIDs.count) selected. The daily target follows your selection.")
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(Paper.inkMute)
-
-            if prayerStore.categories.isEmpty {
-                Text("Loading prayers...")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Paper.inkMute)
+    private func dayCircle(_ sample: StreakStore.GoalDay) -> some View {
+        let green = Color(red: 0, green: 0.48, blue: 0.27)
+        return ZStack {
+            if sample.completed {
+                Circle().fill(green)
+                Image(systemName: "checkmark")
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundStyle(.white)
             } else {
-                ForEach(prayerStore.categories) { category in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(category.titleEnglish ?? category.titleGreek)
-                            .font(.system(size: 13, weight: .black, design: .rounded))
-                            .foregroundStyle(Paper.ink)
-                            .padding(.top, 6)
-                        ForEach(category.prayers) { prayer in
-                            Button {
-                                togglePrayer(prayer.id)
-                            } label: {
-                                HStack(spacing: 10) {
-                                    Image(systemName: selectedPrayerIDs.contains(prayer.id) ? "checkmark.circle.fill" : "circle")
-                                        .font(.system(size: 16, weight: .bold))
-                                        .foregroundStyle(selectedPrayerIDs.contains(prayer.id) ? Color(red: 0.32, green: 0.88, blue: 0.55) : Paper.inkMute.opacity(0.4))
-                                    Text(prayer.titleEnglish ?? prayer.titleGreek)
-                                        .font(.system(size: 14, weight: .semibold))
-                                        .foregroundStyle(Paper.ink)
-                                        .lineLimit(2)
-                                        .multilineTextAlignment(.leading)
-                                    Spacer(minLength: 0)
-                                }
-                                .padding(.vertical, 5)
-                            }
-                            .buttonStyle(.plain)
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                Circle().strokeBorder(Paper.inkSoft.opacity(0.44), lineWidth: 2)
+                if let progress = sample.calendarProgress, progress > 0 {
+                    Circle().inset(by: 1.5)
+                        .trim(from: 0, to: CGFloat(progress))
+                        .stroke(green, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                        .rotationEffect(.degrees(-90))
                 }
             }
         }
-        .padding(16)
-        .streakGlass(cornerRadius: 22, active: false)
-    }
-
-    private var colorGroup: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Color")
-                .font(.system(size: 11, weight: .black))
-                .tracking(1.5)
-                .foregroundStyle(streakOrange)
-            HStack(spacing: 12) {
-                ForEach(Array(GoalPalette.colors.enumerated()), id: \.offset) { index, color in
-                    Button {
-                        tintIndex = index
-                    } label: {
-                        Circle()
-                            .fill(color)
-                            .frame(width: 34, height: 34)
-                            .overlay(
-                                Circle()
-                                    .stroke(tintIndex == index ? Paper.ink : .white.opacity(0.56), lineWidth: tintIndex == index ? 3 : 1)
-                            )
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-        }
-        .padding(16)
-        .streakGlass(cornerRadius: 22, active: false)
+        .frame(maxWidth: 28).aspectRatio(1, contentMode: .fit)
+        .frame(maxWidth: .infinity)
     }
 }
 
-private struct StreakMonthGrid: View {
-    @ObservedObject var store: StreakStore
-    @State private var selectedDate = Date()
-
-    private var monthDays: [Date] {
-        let calendar = Calendar.current
-        let now = Date()
-        guard let interval = calendar.dateInterval(of: .month, for: now),
-              let range = calendar.range(of: .day, in: .month, for: now) else { return [] }
-        return range.compactMap { day in
-            calendar.date(byAdding: .day, value: day - 1, to: interval.start)
+extension GoalSource {
+    func amountLabel(_ count: Int, metric: GoalMetric) -> String {
+        if metric == .minutes { return count == 1 ? "1 λεπτό" : "\(count) λεπτά" }
+        let unit: (String, String)
+        switch self {
+        case .prayer: unit = ("προσευχή", "προσευχές")
+        case .stories: unit = ("ιστορία", "ιστορίες")
+        case .scripture: unit = ("κεφάλαιο", "κεφάλαια")
+        case .games: unit = ("μάθημα", "μαθήματα")
+        case .didaches: unit = ("επεισόδιο", "επεισόδια")
+        case .sayings: unit = ("λόγος", "λόγοι")
+        case .saints: unit = ("βίος", "βίοι")
+        case .prayerRope: unit = ("κύκλος", "κύκλοι")
+        case .psalter: unit = ("Κάθισμα", "Καθίσματα")
+        case .services: unit = ("ακολουθία", "ακολουθίες")
+        case .manual, .church: unit = ("φορά", "φορές")
         }
-    }
-
-    private var selectedStatuses: [(goal: StreakGoal, isDone: Bool)] {
-        store.goalStatuses(on: selectedDate)
-    }
-
-    private var selectedDoneCount: Int {
-        selectedStatuses.filter { $0.isDone }.count
-    }
-
-    private func doneCount(on date: Date) -> Int {
-        store.goalStatuses(on: date).filter { $0.isDone }.count
-    }
-
-    var body: some View {
-        let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 7)
-        VStack(spacing: 12) {
-            HStack {
-                Text(Date().formatted(.dateTime.month(.wide).year()))
-                    .font(.system(size: 18, weight: .black, design: .rounded))
-                    .foregroundStyle(Paper.ink)
-                Spacer()
-                Image(systemName: "flame.fill")
-                    .foregroundStyle(streakOrange)
-            }
-
-            LazyVGrid(columns: columns, spacing: 8) {
-                ForEach(monthDays, id: \.self) { date in
-                    let active = store.didAnyActivity(on: date)
-                    let selected = Calendar.current.isDate(date, inSameDayAs: selectedDate)
-                    Button {
-                        withAnimation(.spring(response: 0.28, dampingFraction: 0.84)) {
-                            selectedDate = date
-                        }
-                    } label: {
-                        Text("\(Calendar.current.component(.day, from: date))")
-                            .font(.system(size: 12, weight: .black, design: .rounded))
-                            .foregroundStyle(active ? Color(red: 0.12, green: 0.12, blue: 0.12) : Paper.inkMute.opacity(selected ? 0.92 : 0.56))
-                            .frame(height: 30)
-                            .frame(maxWidth: .infinity)
-                            .background(
-                                Capsule()
-                                    .fill(active ? AnyShapeStyle(streakNumberGradient) : AnyShapeStyle(Paper.ink.opacity(selected ? 0.10 : 0.055)))
-                            )
-                            .overlay(
-                                Capsule()
-                                    .stroke(selected ? streakOrange.opacity(0.82) : .clear, lineWidth: 2)
-                            )
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("\(date.formatted(.dateTime.day().month())), \(doneCount(on: date)) goals completed")
-                }
-            }
-
-            selectedDayDetails
-                .padding(.top, 6)
-        }
-        .padding(16)
-        .streakGlass(cornerRadius: 24, active: false)
-    }
-
-    private var selectedDayDetails: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(selectedDate.formatted(.dateTime.weekday(.wide).day().month(.wide)))
-                        .font(.system(size: 15, weight: .black, design: .rounded))
-                        .foregroundStyle(Paper.ink)
-                    Text("\(selectedDoneCount) of \(store.goals.count) goals completed")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(Paper.inkMute)
-                }
-                Spacer()
-                Image(systemName: selectedDoneCount > 0 ? "flame.fill" : "circle")
-                    .font(.system(size: 18, weight: .bold))
-                    .foregroundStyle(selectedDoneCount > 0 ? streakOrange : Paper.inkMute.opacity(0.42))
-            }
-
-            if selectedStatuses.isEmpty {
-                Text("No goals yet. Add one above and this day will show exactly what counted.")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(Paper.inkMute)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            } else {
-                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
-                    ForEach(selectedStatuses, id: \.goal.id) { item in
-                        HStack(spacing: 7) {
-                            Image(systemName: item.goal.icon)
-                                .font(.system(size: 11, weight: .bold))
-                                .foregroundStyle(item.isDone ? item.goal.tint : Paper.inkMute.opacity(0.46))
-                                .frame(width: 24, height: 24)
-                                .background(item.goal.tint.opacity(item.isDone ? 0.13 : 0.04), in: Circle())
-                            Text(item.goal.title)
-                                .font(.system(size: 11, weight: .heavy, design: .rounded))
-                                .foregroundStyle(item.isDone ? Paper.ink : Paper.inkMute.opacity(0.55))
-                                .lineLimit(1)
-                            Spacer(minLength: 0)
-                            Image(systemName: item.isDone ? "checkmark.circle.fill" : "circle")
-                                .font(.system(size: 12, weight: .bold))
-                                .foregroundStyle(item.isDone ? Color(red: 0.32, green: 0.88, blue: 0.55) : Paper.inkMute.opacity(0.34))
-                        }
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 8)
-                        .background(Paper.ink.opacity(item.isDone ? 0.045 : 0.025), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
-                    }
-                }
-            }
-        }
-        .padding(12)
-        .background(Paper.card.opacity(0.62), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .stroke(Paper.hairline.opacity(0.55), lineWidth: 1)
-        )
+        return "\(count) \(count == 1 ? unit.0 : unit.1)"
     }
 }
 
-private struct StreakWeekRail: View {
-    let days: [(date: Date, isActive: Bool, isToday: Bool)]
-    let compact: Bool
+struct PlannerSettingRow: View {
+    let symbol: String
+    let title: String
+    let value: String
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: symbol).font(.system(size: 17, weight: .regular)).frame(width: 25).foregroundStyle(Paper.inkMute)
+            Text(title).font(.system(size: 14)).foregroundStyle(Paper.ink)
+            Spacer(minLength: 8)
+            Text(value).font(.system(size: 13, weight: .medium)).foregroundStyle(Paper.inkMute)
+                .lineLimit(2).multilineTextAlignment(.trailing)
+            Image(systemName: "chevron.right").font(.system(size: 9, weight: .semibold)).foregroundStyle(Paper.inkMute.opacity(0.6))
+        }.frame(minHeight: 54).contentShape(Rectangle())
+    }
+}
+
+struct PlannerAmountControl: View {
+    @Binding var value: Int
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        VStack(spacing: compact ? 5 : 9) {
-            HStack(spacing: compact ? 6 : 8) {
-                ForEach(days, id: \.date) { day in
-                    VStack(spacing: compact ? 3 : 5) {
-                        Text(weekday(day.date))
-                            .font(.system(size: compact ? 8 : 11, weight: .black, design: .rounded))
-                            .foregroundStyle(day.isToday ? streakOrange : Paper.inkMute)
-                        ZStack {
-                            Circle()
-                                .fill(day.isActive ? AnyShapeStyle(streakNumberGradient) : AnyShapeStyle(Paper.ink.opacity(0.12)))
-                            Image(systemName: day.isActive ? "checkmark" : "")
-                                .font(.system(size: compact ? 9 : 12, weight: .black))
-                                .foregroundStyle(Color(red: 0.09, green: 0.11, blue: 0.13))
-                        }
-                        .frame(width: compact ? 18 : 34, height: compact ? 18 : 34)
+        HStack(spacing: 0) {
+            stepButton(increase: false)
+            Text("\(value)").font(.body.weight(.semibold))
+                .monospacedDigit().frame(minWidth: 32).contentTransition(.numericText())
+                .accessibilityLabel("Ποσότητα").accessibilityValue("\(value)")
+            stepButton(increase: true)
+        }
+        .fixedSize(horizontal: true, vertical: false)
+        .foregroundStyle(Paper.ink)
+        .background(Paper.ink.opacity(0.055), in: Capsule())
+        .animation(reduceMotion ? nil : .snappy(duration: 0.18), value: value)
+    }
+
+    private func stepButton(increase: Bool) -> some View {
+        let atLimit = increase ? value >= 180 : value <= 1
+        return Button {
+            value = increase ? min(180, value + 1) : max(1, value - 1)
+        } label: {
+            Image(systemName: increase ? "plus" : "minus")
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(Gild.accentForeground.opacity(atLimit ? 0.32 : 1))
+                .frame(width: 44, height: 44)
+                // Include all the space above and below the thin minus glyph.
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(atLimit)
+        .accessibilityLabel(increase ? "Περισσότερα" : "Λιγότερα")
+        .accessibilityIdentifier(increase ? "dayComposer.increment" : "dayComposer.decrement")
+    }
+}
+
+struct PlannerSymbolPicker: View {
+    @Binding var symbol: String?
+    let fallbackSymbol: String
+    @Environment(\.dismiss) private var dismiss
+    private let symbols: [(String, String)] = [
+        ("sparkles", "Σπίθα"), ("checkmark", "Ολοκλήρωση"), ("hands.sparkles.fill", "Προσευχή"),
+        ("book.closed.fill", "Βιβλίο"), ("text.quote", "Λόγος"), ("heart", "Αγάπη"),
+        ("sun.max", "Πρωί"), ("moon", "Βράδυ"), ("figure.walk", "Περίπατος"),
+        ("cup.and.saucer", "Διάλειμμα"), ("pencil", "Σημείωση"), ("star", "Αστέρι"),
+        ("circle.dotted", "Κομποσχοίνι"), ("leaf", "Νηστεία"), ("house", "Σπίτι"),
+        ("person.2", "Οικογένεια"), ("phone", "Τηλέφωνο"), ("music.note", "Μουσική"),
+        ("waveform", "Ακρόαση"), ("building.columns", "Ναός")
+    ]
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 28) {
+                HStack(spacing: 14) {
+                    Image(systemName: symbol ?? fallbackSymbol)
+                        .font(.system(size: 30)).frame(width: 76, height: 76)
+                        .background(Paper.ink.opacity(0.05), in: RoundedRectangle(cornerRadius: 24))
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text("Κάν' το δικό σου").font(.system(size: 22, weight: .medium, design: .serif))
+                        Text("Διάλεξε ένα σύμβολο.").font(.subheadline).foregroundStyle(Paper.inkMute)
                     }
-                    .frame(maxWidth: .infinity)
+                }
+                symbolGrid
+            }.padding(24).foregroundStyle(Paper.ink)
+        }
+        .background(Paper.bg.ignoresSafeArea()).navigationTitle("Εικονίδιο").navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Έτοιμο") { dismiss() }.tint(Paper.ink) } }
+    }
+
+    @ViewBuilder private var symbolGrid: some View {
+        let grid = LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 5), spacing: 12) {
+            ForEach(symbols, id: \.0) { value, label in
+                Button { symbol = value } label: {
+                    Image(systemName: value).font(.system(size: 22, weight: .regular))
+                        .frame(maxWidth: .infinity).frame(height: 54)
+                        .background(Paper.ink.opacity((symbol ?? fallbackSymbol) == value ? 0.12 : 0.04), in: RoundedRectangle(cornerRadius: 17))
+                }.buttonStyle(.plain).accessibilityLabel(LocalizedStringKey(label))
+            }
+        }
+        grid.padding(12).glassCircleFallback(shape: RoundedRectangle(cornerRadius: 23, style: .continuous), interactive: false)
+    }
+}
+
+struct StreakWeekRail: View {
+    @Environment(\.locale) private var locale
+    typealias Day = (date: Date, isActive: Bool, isToday: Bool)
+    let days: [Day]
+    var selected: Date?
+    var onSelect: ((Date) -> Void)?
+    private var compact: Bool { onSelect == nil }
+
+    var body: some View {
+        HStack(spacing: compact ? 4 : 0) {
+            ForEach(days, id: \.date) { day in
+                if let onSelect {
+                    let chosen = day.date == selected
+                    Button { onSelect(day.date) } label: {
+                        dayLabel(day, chosen: chosen)
+                            .padding(.vertical, 7)
+                            .background(chosen ? Gild.accentForeground.opacity(0.10) : .clear, in: Capsule())
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(chosen ? .isSelected : [])
+                    .accessibilityHint(chosen ? "Σύμπτυξη ημέρας" : "Προβολή στόχων ημέρας")
+                    .accessibilityIdentifier("goals.week.day.\(StreakStore.dayStamp(day.date))")
+                } else {
+                    // The compact summary is already inside a navigation link.
+                    dayLabel(day, chosen: false)
                 }
             }
         }
     }
 
-    private func weekday(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = compact ? "EEEEE" : "EEE"
-        return formatter.string(from: date)
+    private func dayLabel(_ day: Day, chosen: Bool) -> some View {
+        VStack(spacing: compact ? 3 : 7) {
+            Text(day.date.formatted(.dateTime.weekday(.narrow).locale(locale)))
+                .font(.system(size: compact ? 9 : 12, weight: day.isToday || chosen ? .bold : .medium))
+                .foregroundStyle(day.isToday || chosen ? Gild.accentForeground : Paper.inkSoft)
+            ZStack {
+                Circle().fill(day.isActive ? Paper.gold : Paper.ink.opacity(0.045))
+                if day.isActive {
+                    Image(systemName: "checkmark")
+                        .font(.system(size: compact ? 9 : 12, weight: .bold)).foregroundStyle(Gild.onGold)
+                } else {
+                    Text(day.date.formatted(.dateTime.day().locale(locale)))
+                        .font(.system(size: compact ? 9 : 13, weight: chosen ? .semibold : .regular))
+                        .foregroundStyle(chosen ? Gild.accentForeground : Paper.inkSoft)
+                }
+            }
+            .frame(maxWidth: compact ? 18 : 34).aspectRatio(1, contentMode: .fit)
+            .overlay {
+                if day.isToday {
+                    Circle().strokeBorder(day.isActive ? Gild.onGold : Gild.accentForeground, lineWidth: 1)
+                        .padding(day.isActive ? 2 : 0)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(day.date.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(locale)))
+        .accessibilityValue([day.isToday ? locale.orthodox("Σήμερα") : "", day.isActive ? locale.orthodox("Ολοκληρώθηκε") : ""]
+            .filter { !$0.isEmpty }.joined(separator: ", "))
     }
 }
 
@@ -2054,6 +2777,8 @@ private var streakBackground: Color {
     )
 }
 
+// Keep the optional profile screen separate from the shared progress and streak stores.
+#if PROFILE_KELLI
 struct ProgressionSummaryCard: View {
     @Environment(ScriptureStore.self) private var scripture
     @ObservedObject private var notes = NotebookStore.shared
@@ -2087,14 +2812,13 @@ struct ProgressionSummaryCard: View {
                         .frame(width: 28, height: 28)
                         .background(Paper.gold.opacity(0.13), in: Circle())
                     Text("Το κελλί")
-                        .font(.system(size: 11, weight: .bold))
-                        .tracking(1.6)
+                        .font(.system(size: 21, weight: .semibold, design: .serif))
                     Spacer()
                     Image(systemName: "chevron.right")
                         .font(.system(size: 12, weight: .bold))
                         .foregroundStyle(Paper.inkMute.opacity(0.75))
                 }
-                .foregroundStyle(Paper.gold)
+                .foregroundStyle(Gild.accentForeground)
 
                 Text(remembranceLine)
                     .font(.system(size: 16, weight: .bold, design: .rounded))
@@ -2102,7 +2826,7 @@ struct ProgressionSummaryCard: View {
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
 
-                Text("Μνήμη επιστροφής μέσα στον χρόνο της Εκκλησίας.")
+                Text("Οι αναγνώσεις και οι ακροάσεις σου, για να συνεχίσεις από εκεί που έμεινες.")
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(Paper.inkMute)
                     .lineLimit(2)
@@ -2110,7 +2834,7 @@ struct ProgressionSummaryCard: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 14)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .journeyGlass(cornerRadius: 26, intensity: 0.95)
+            .modifier(YouCardSurface(cornerRadius: 28))
         }
         .buttonStyle(CalmCardStyle())
     }
@@ -2142,7 +2866,7 @@ struct ProgressionView: View {
             .padding(.top, KSpace.lg)
             .padding(.bottom, KSpace.xxl)
         }
-        .background(Paper.bg.ignoresSafeArea())
+        .background(YouAtmosphere().ignoresSafeArea())
         .navigationTitle("Το κελλί")
         .navigationBarTitleDisplayMode(.inline)
         .task { await feastCalendar.loadCalendar() }
@@ -2151,7 +2875,7 @@ struct ProgressionView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Το κελλί")
-                .font(.system(size: 42, weight: .heavy, design: .rounded))
+                .font(.system(size: 34, weight: .semibold, design: .serif))
                 .foregroundStyle(Paper.ink)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -2171,13 +2895,12 @@ struct ProgressionView: View {
             VStack(alignment: .leading, spacing: 13) {
                 HStack {
                     Text("Ο λειτουργικός χρόνος")
-                        .font(.system(size: 11, weight: .black))
-                        .tracking(2.4)
-                        .foregroundStyle(Paper.gold)
+                        .font(.system(.subheadline, design: .serif).weight(.semibold))
+                        .foregroundStyle(Gild.accentForeground)
                     Spacer()
                     Image(systemName: "calendar")
                         .font(.system(size: 14, weight: .bold))
-                        .foregroundStyle(Paper.gold.opacity(0.9))
+                        .foregroundStyle(Gild.accentForeground.opacity(0.9))
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
@@ -2187,7 +2910,7 @@ struct ProgressionView: View {
                 }
             }
             .padding(18)
-            .warmGlassCard(cornerRadius: 24, goldOpacity: 0.055)
+            .modifier(YouCardSurface(cornerRadius: 24))
         }
         .buttonStyle(CalmCardStyle())
     }
@@ -2208,7 +2931,7 @@ struct ProgressionView: View {
                         Text("Για την περίοδο")
                             .font(.system(size: 11, weight: .black))
                             .tracking(2.4)
-                            .foregroundStyle(Paper.gold)
+                            .foregroundStyle(Gild.accentForeground)
                         Text(item.source)
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(Paper.inkMute)
@@ -2235,17 +2958,16 @@ struct ProgressionView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(18)
-            .warmGlassCard(cornerRadius: 26, goldOpacity: 0.04)
+            .modifier(YouCardSurface(cornerRadius: 26))
         }
         .buttonStyle(CalmCardStyle())
     }
 
     private var roadMemoryFlow: some View {
         VStack(alignment: .leading, spacing: 13) {
-            Text("Η ανάμνηση της οδού")
-                .font(.system(size: 11, weight: .black))
-                .tracking(2.2)
-                .foregroundStyle(Paper.gold)
+            Text("Οι τελευταίες σου στιγμές")
+                .font(.system(.title3, design: .serif).weight(.semibold))
+                .foregroundStyle(Gild.accentForeground)
 
             VStack(spacing: 9) {
                 ForEach(memoryItems) { item in
@@ -2259,7 +2981,7 @@ struct ProgressionView: View {
             }
         }
         .padding(18)
-        .warmGlassCard(cornerRadius: 24, goldOpacity: 0.035)
+        .modifier(YouCardSurface(cornerRadius: 24))
     }
 
     private var returnInvitations: some View {
@@ -2268,9 +2990,8 @@ struct ProgressionView: View {
             if !invitations.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Πού να επιστρέψεις")
-                        .font(.system(size: 11, weight: .black))
-                        .tracking(2.2)
-                        .foregroundStyle(Paper.gold)
+                        .font(.system(.title3, design: .serif).weight(.semibold))
+                        .foregroundStyle(Gild.accentForeground)
 
                     ForEach(invitations) { item in
                         NavigationLink {
@@ -2290,11 +3011,11 @@ struct ProgressionView: View {
             HStack(spacing: 9) {
                 Image(systemName: "anchor.fill")
                     .font(.system(size: 14, weight: .bold))
-                    .foregroundStyle(Paper.gold)
+                    .foregroundStyle(Gild.accentForeground)
                 Text("Το αγκυροβόλιο")
                     .font(.system(size: 11, weight: .black))
                     .tracking(2.2)
-                    .foregroundStyle(Paper.gold)
+                    .foregroundStyle(Gild.accentForeground)
             }
 
             Text(anchorText)
@@ -2310,7 +3031,7 @@ struct ProgressionView: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(18)
-        .warmGlassCard(cornerRadius: 24, goldOpacity: 0.075)
+        .modifier(YouCardSurface(cornerRadius: 24))
     }
 
     private var liturgicalPeriodTitle: String {
@@ -2361,6 +3082,7 @@ struct ProgressionView: View {
     private var memoryItems: [CellMemoryItem] {
         var items: [CellMemoryItem] = []
 
+        #if BIBLE_JOURNEY
         if progress.lastPracticeDate != nil {
             items.append(
                 CellMemoryItem(
@@ -2371,6 +3093,7 @@ struct ProgressionView: View {
                 )
             )
         }
+        #endif
 
         if !lastBookID.isEmpty, lastChapter > 0, let book = scripture.book(id: lastBookID) {
             items.append(
@@ -2486,14 +3209,14 @@ private struct CellTimeLine: View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             Image(systemName: icon)
                 .font(.system(size: 12, weight: .bold))
-                .foregroundStyle(Paper.gold)
+                .foregroundStyle(Gild.accentForeground)
                 .frame(width: 18)
             Text(title)
                 .font(.system(size: 11, weight: .bold))
                 .foregroundStyle(Paper.inkMute)
                 .frame(width: 66, alignment: .leading)
             Text(value)
-                .font(.system(size: 15, weight: .bold, design: .rounded))
+                .font(.system(size: 15, weight: .medium))
                 .foregroundStyle(Paper.ink)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -2526,7 +3249,7 @@ private struct CellSeasonRecommendation {
                         source: "Εορτολόγιο",
                         body: "Η μέρα στέκεται πρώτα στη μνήμη που της δίνει η Εκκλησία.",
                         verb: "Δές",
-                        tint: Paper.gold,
+                        tint: Gild.accentForeground,
                         destination: AnyView(OrthodoxFeastCalendarView(service: context.calendar))
                     )
                 }
@@ -2599,7 +3322,7 @@ private struct CellSeasonRule {
 }
 
 private struct CellMemoryItem: Identifiable {
-    let id = UUID()
+    var id: String { icon + ":" + title }
     let icon: String
     let title: String
     let subtitle: String
@@ -2613,13 +3336,13 @@ private struct CellMemoryRow: View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: item.icon)
                 .font(.system(size: 14, weight: .bold))
-                .foregroundStyle(Paper.gold)
+                .foregroundStyle(Gild.accentForeground)
                 .frame(width: 34, height: 34)
                 .background(Paper.gold.opacity(0.12), in: Circle())
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(item.title)
-                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .font(.system(size: 15, weight: .medium))
                     .foregroundStyle(Paper.ink)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(item.subtitle)
@@ -2647,7 +3370,7 @@ private struct CellReturnInvitation: View {
             HStack(spacing: 10) {
                 Image(systemName: item.icon)
                     .font(.system(size: 15, weight: .bold))
-                    .foregroundStyle(Paper.gold)
+                    .foregroundStyle(Gild.accentForeground)
                     .frame(width: 38, height: 38)
                     .background(Paper.gold.opacity(0.12), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 Text(item.title)
@@ -2663,7 +3386,7 @@ private struct CellReturnInvitation: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(16)
-        .warmGlassCard(cornerRadius: 22, goldOpacity: 0.04)
+        .modifier(YouCardSurface(cornerRadius: 22))
     }
 }
 
@@ -2681,6 +3404,8 @@ private struct CellHomilyReturnView: View {
             }
     }
 }
+
+#endif
 
 private struct JourneyMetricCard: View {
     let icon: String

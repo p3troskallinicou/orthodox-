@@ -12,6 +12,8 @@ if (boundary < 0) throw new Error('Category model boundary changed; review this 
 const model = source.slice(0, boundary);
 const tests = String.raw`
 
+enum Paper { static let inkMute = Color.gray }
+
 // The live app supplies UIColor-backed light/dark adaptation in Theme.swift.
 extension Color {
     static func adaptive(_ light: Color, _ dark: Color) -> Color { light }

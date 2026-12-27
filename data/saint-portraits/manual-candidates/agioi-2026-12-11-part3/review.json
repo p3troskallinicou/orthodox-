@@ -1,0 +1,174 @@
+{
+  "entries": [
+    {
+      "id": "andreasdia",
+      "art": "saint-andreasdia",
+      "imagePath": "Klimax/Assets.xcassets/saint-andreasdia.imageset/saint-andreasdia.png",
+      "source": "https://www.saint.gr/1763/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part3-andreasdia.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/04/1763/photos/AgiosAndreasSalos04s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1763/saint.aspx",
+      "referenceSHA256": "c415b3feecfc8ba5302b638d04d99d9ab46877bb2e43d97ad188a0f6cedd0606",
+      "referenceNote": "Andrew the Fool for Christ after his individual Greek icon, in blue and green with silver hair, a slender cross-tipped staff and a tightly rolled scroll.",
+      "publishedChecksum": "d875b29b7953814bf225d4a026f489e85326be6038b4c96c3a53b80db87fbbbc"
+    },
+    {
+      "id": "emmeleia",
+      "art": "saint-emmeleia",
+      "imagePath": "Klimax/Assets.xcassets/saint-emmeleia.imageset/saint-emmeleia.png",
+      "source": "https://www.saint.gr/425/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part3-emmeleia.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/05-May/30MayEng.pdf",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/05-May/30MayEng.pdf",
+      "referenceSHA256": "d4081e502f051ee422ba78979a058596f0306f6b14bf8cf474d2b004673e4678",
+      "referenceNote": "Emmelia, mother of Basil the Great. Identified individual portrait in the May 30 illustrated calendar.",
+      "publishedChecksum": "9be61eda0a9c6b57477f9b71210d66317e43be9b867fb7dad4c1e6aea09dbc8d"
+    },
+    {
+      "id": "ermeias",
+      "art": "saint-ermeias",
+      "imagePath": "Klimax/Assets.xcassets/saint-ermeias.imageset/saint-ermeias.png",
+      "source": "https://www.saint.gr/1484/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part3-ermeias.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0531/AgiosErmias01s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1484/saint.aspx",
+      "referenceSHA256": "ce6079d02c871c2242d328dbdff4cc9b10d5bcbf40ea2b2456dc6b30dab6bdfd",
+      "referenceNote": "The martyr Hermias of Comana after his identified May 31 icon.",
+      "publishedChecksum": "37218423af4617d1edbc9b536576b678f33bc8a152509648b6353806741c4f8d"
+    },
+    {
+      "id": "eysevioscharalampos",
+      "art": "saint-eysevioscharalampos",
+      "imagePath": "Klimax/Assets.xcassets/saint-eysevioscharalampos.imageset/saint-eysevioscharalampos.png",
+      "source": "https://www.saint.gr/1487/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "31 ΜΑΪΟΥ",
+      "displayTitle": "Ευσέβιος\nκαι Χαράλαμπος",
+      "displayText": "Μαρτύρησαν μαζί στη Νικομήδεια\nγια την πίστη τους στον Χριστό.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified.",
+      "publishedChecksum": "07aa43e9393919a3908a82784630a5da9436a0083078766c99dc7ab3db2bf66e",
+      "sourcesChecked": [
+        "https://www.saint.gr/1487/saint.aspx",
+        "https://www.pravenc.ru/text/187386.html",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/05-May/31MayEng.pdf"
+      ]
+    },
+    {
+      "id": "ioystinosapologitis",
+      "art": "saint-ioystinosapologitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-ioystinosapologitis.imageset/saint-ioystinosapologitis.png",
+      "source": "https://www.saint.gr/445/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part3-ioystinosapologitis.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/01/0445/photos/AgiosIoustinos05s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/445/saint.aspx",
+      "referenceSHA256": "17a76eecb7e765b5da82196da319d5d0efece39bd9f300145598998b03c403bf",
+      "referenceNote": "Justin the Philosopher after the individually identified icon with the closed book.",
+      "publishedChecksum": "51b15a8d485f839149e5fb463dc3a707982282450a22374e6ff46c00ea347960"
+    },
+    {
+      "id": "thespesios",
+      "art": "saint-thespesios",
+      "imagePath": "Klimax/Assets.xcassets/saint-thespesios.imageset/saint-thespesios.png",
+      "source": "https://www.saint.gr/439/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "1 ΙΟΥΝΙΟΥ",
+      "displayTitle": "Άγιος Θεσπέσιος",
+      "displayText": "Ομολόγησε τον Χριστό και μαρτύρησε\nστην Καππαδοκία.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified.",
+      "publishedChecksum": "0f5c0954b830e6dbf50ebb2e350eeb2684372d228f26d6eedd6573fcf10c43d6",
+      "sourcesChecked": [
+        "https://www.saint.gr/439/saint.aspx",
+        "https://faneromenihol.gr/index.php/el/vioiagion/agios-thespesios-martyras-1-iouniou",
+        "https://www.johnsanidopoulos.com/2019/06/synaxarion-of-holy-martyr-thespesios-of.html",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/06-June/01JuneEng.pdf"
+      ]
+    },
+    {
+      "id": "ioystinospopovits",
+      "art": "saint-ioystinospopovits",
+      "imagePath": "Klimax/Assets.xcassets/saint-ioystinospopovits.imageset/saint-ioystinospopovits.png",
+      "source": "https://www.saint.gr/4483/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part3-ioystinospopovits.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/09/4483/photos/AgiosIoustinosPopovich07s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/4483/saint.aspx",
+      "referenceSHA256": "11dfd4e44042c0fefaaaa28f270e0fbdf80f1dc3716975a94f3cf7fd67ad51f1",
+      "referenceNote": "Justin Popović of Ćelije after the named icon with a closed Gospel, dark monastic head covering and long white beard.",
+      "publishedChecksum": "b12fcea8e494f16b8b0dc569fde6728cb6fe8f14a1151d5e971ff965f8790734"
+    },
+    {
+      "id": "konstantinosagarinon",
+      "art": "saint-konstantinosagarinon",
+      "imagePath": "Klimax/Assets.xcassets/saint-konstantinosagarinon.imageset/saint-konstantinosagarinon.png",
+      "source": "https://www.saint.gr/451/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part3-konstantinosagarinon.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/01/0451/photos/AgiosKonstantinosAgarinon04s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/451/saint.aspx",
+      "referenceSHA256": "35d3df0b025aaeea49440bf140900ce04dafe45b0e1b9074402daf07d8eaab4d",
+      "referenceNote": "Constantine of Mytilene after the identified June 2 icon with a wrapped headdress, white sleeves and red vest.",
+      "publishedChecksum": "6eae4c9678b40efb0e5fccfe7190771cfbd52f14077f858c0ce823dac27bfe88"
+    },
+    {
+      "id": "loykillianospayli",
+      "art": "saint-loykillianospayli",
+      "imagePath": "Klimax/Assets.xcassets/saint-loykillianospayli.imageset/saint-loykillianospayli.png",
+      "source": "https://www.saint.gr/1751/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "3 ΙΟΥΝΙΟΥ",
+      "displayTitle": "Λουκιλλιανός\nκαι Παύλη",
+      "displayText": "Μαζί τους τιμώνται οι τέσσερις νέοι·\nΚλαύδιος, Υπάτιος, Παύλος και Διονύσιος.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified.",
+      "publishedChecksum": "e4ce71ed622ec2ba0f65ade1aec5858ac36d44a8c0cffce7daff33d5ab0f177a",
+      "sourcesChecked": [
+        "https://www.saint.gr/1751/saint.aspx",
+        "https://apostoliki-diakonia.gr/en/eortologio/june-en/3-june-en/",
+        "https://www.pravenc.ru/text/2110863.html",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/06-June/03JuneEng.pdf"
+      ]
+    },
+    {
+      "id": "marthamaria",
+      "art": "saint-marthamaria",
+      "imagePath": "Klimax/Assets.xcassets/saint-marthamaria.imageset/saint-marthamaria.png",
+      "source": "https://www.saint.gr/1798/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part3-marthamaria.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/06-June/04JuneEng.pdf",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/06-June/04JuneEng.pdf",
+      "referenceSHA256": "1e582cc8e779843d475109161e3666e881303cd84611dd4ba0b5a917e760b730",
+      "referenceNote": "Mary and Martha, sisters of Lazarus, each identified by name in the paired June 4 icon with ointment vessels.",
+      "publishedChecksum": "c6e8099d3a8fb81cf5d0b2f087ab0c96ad3d3d040a4e6123c5e22407665dcfb7"
+    },
+    {
+      "id": "gelasios",
+      "art": "saint-gelasios",
+      "imagePath": "Klimax/Assets.xcassets/saint-gelasios.imageset/saint-gelasios.png",
+      "source": "https://www.saint.gr/488/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part3-gelasios.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/06-June/06JuneEng.pdf",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/06-June/06JuneEng.pdf",
+      "referenceSHA256": "db8f384894931617e4d6b0cc4fc6849bb4f264cad82bc1c54de8b7091c7be4f1",
+      "referenceNote": "Holy Martyr Gelasios, after the named fresco reproduced in the June 6 illustrated calendar, with raised cross and closed Gospel.",
+      "publishedChecksum": "d172a921916111e054593f514f2e41be6bd1444e90b7bda3ebfcc55b8f994a4b"
+    },
+    {
+      "id": "theodotosagkyra",
+      "art": "saint-theodotosagkyra",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodotosagkyra.imageset/saint-theodotosagkyra.png",
+      "source": "https://www.saint.gr/504/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part3-theodotosagkyra.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0607/AgiosTheodotos02.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/504/saint.aspx",
+      "referenceSHA256": "6eb896376ebb234e54ce34c418d4cf6e8e4d5b1295e29e168c0a017d13d4aedf",
+      "referenceNote": "The lay martyr Theodotus of Ancyra after his identified early panel in a red cloak.",
+      "publishedChecksum": "55ee34021e2845463245eb63ee06c2c95016b622e6566579ccc49b4ebb3d8528"
+    }
+  ]
+}

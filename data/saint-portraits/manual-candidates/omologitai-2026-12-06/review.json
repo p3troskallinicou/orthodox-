@@ -1,0 +1,69 @@
+{
+  "entries": [
+    {
+      "id": "maximos-omologitis",
+      "art": "saint-maximos-omologitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-maximos-omologitis.imageset/saint-maximos-omologitis.png",
+      "source": "https://www.saint.gr/967/saint.aspx",
+      "identitySourcePageUrl": "https://www.saint.gr/967/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/omologitai-2026-12-06-maximos-omologitis.jpg",
+      "referenceSHA256": "4027668aa700223430d1f1348a77f80d744338f6a5cb520125142762ca7134eb",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0967/photos/AgiosMaximosOmologitis06.jpg",
+      "referenceNote": "Frontal bust based on the named Greek Synaxarion icon. Balding crown, white beard and clasped dark monastic mantle; face modelled softly.",
+      "publishedChecksum": "978ebf8569d5f16941746345dbdb948ad379c3b8cd9923737404f3248f09cddb"
+    },
+    {
+      "id": "theodoros-stouditis",
+      "art": "saint-theodoros-stouditis",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodoros-stouditis.imageset/saint-theodoros-stouditis.png",
+      "source": "https://www.saint.gr/2983/saint.aspx",
+      "identitySourcePageUrl": "https://www.saint.gr/2983/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/omologitai-2026-12-06-theodoros-stouditis.jpg",
+      "referenceSHA256": "4ca6ffc49ba0b26d860a2d4f4bb10c20043d730124c70e70c15220d87552d829",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1111/OsiosTheodorosStuditis01.jpg",
+      "referenceNote": "Named Greek Synaxarion portrait. Scarlet vestments, gold detailing, right hand blessing, left hand holding a closed Gospel.",
+      "publishedChecksum": "0f0e8cb6dc7fce29d39143a6516c847eb424d69b5630bfb3195d7b81858a7af3"
+    },
+    {
+      "id": "alexios-toth",
+      "art": "saint-alexios-toth",
+      "imagePath": "Klimax/Assets.xcassets/saint-alexios-toth.imageset/saint-alexios-toth.png",
+      "source": "https://www.saint.gr/4014/saint.aspx",
+      "identitySourcePageUrl": "https://www.saint.gr/4014/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/omologitai-2026-12-06-alexios-toth.jpg",
+      "referenceSHA256": "da57e96b084732b07608168123c12ff58f85d20e4029c6b42d6b87ec92ac0112",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0507/AgiosAlexiosToth01.jpg",
+      "referenceNote": "Named Greek Synaxarion full-length reference, adapted at the waist. Receding hair, short silver beard, chalice held by stem and foot.",
+      "publishedChecksum": "c33b5e58b0a169430ac161d5012cf98e3dfb3fb327bb2aa698e25182b1446e9a"
+    },
+    {
+      "id": "dimitrios-staniloae",
+      "art": "saint-dimitrios-staniloae",
+      "imagePath": "Klimax/Assets.xcassets/saint-dimitrios-staniloae.imageset/saint-dimitrios-staniloae.png",
+      "source": "https://basilica.ro/foto-icoanele-noilor-sfinti-canonizati-de-biserica-ortodoxa-romana/",
+      "identitySourcePageUrl": "https://basilica.ro/foto-icoanele-noilor-sfinti-canonizati-de-biserica-ortodoxa-romana/",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/omologitai-2026-12-06-dimitrios-staniloae.jpg",
+      "referenceSHA256": "e4bcc88274c951463684a7d5e0e1179dc9a1093575b245184f41bc761844d699",
+      "identityImageURL": "https://basilica.ro/wp-content/uploads/2024/07/icoana-dumitru-staniloae-bun-589x890.jpeg",
+      "referenceNote": "Holy Synod icon published by Basilica. Side-parted silver hair, tapering white beard, patterned cross vestment, blessing and closed Gospel.",
+      "publishedChecksum": "1e4c79c75aea675d4c41cc00a33b5976eb2db69485ba3f495622b1f3043a7022"
+    },
+    {
+      "id": "ilias-lacatusu",
+      "art": "saint-ilias-lacatusu",
+      "imagePath": "Klimax/Assets.xcassets/saint-ilias-lacatusu.imageset/saint-ilias-lacatusu.png",
+      "source": "https://basilica.ro/foto-icoanele-noilor-sfinti-canonizati-de-biserica-ortodoxa-romana/",
+      "identitySourcePageUrl": "https://basilica.ro/foto-icoanele-noilor-sfinti-canonizati-de-biserica-ortodoxa-romana/",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/omologitai-2026-12-06-ilias-lacatusu.jpg",
+      "referenceSHA256": "894bb9778dbd4e8672608520402fbc51dbe8438e3dd4f7b3961d447acbb74ef7",
+      "identityImageURL": "https://basilica.ro/wp-content/uploads/2024/07/icoana-Sf.-Marturisitor-Ilie-Lacatusu--591x890.jpg",
+      "referenceNote": "Holy Synod icon published by Basilica. Combed-back hair, narrow moustache, blue embroidered vestment, blessing and closed red Gospel.",
+      "publishedChecksum": "1fbf7cbe4957ce46d4825db89f995a99b4d8cd0389a9f39f61197e2f19abd4c6"
+    }
+  ]
+}

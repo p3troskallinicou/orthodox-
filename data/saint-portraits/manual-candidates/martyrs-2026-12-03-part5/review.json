@@ -1,0 +1,139 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/ioannis-theologos.imageset/ioannis-theologos.png",
+  "visualReview": "Compared each individual portrait with its named reference, including the pose, clothing, objects and framing. Single-saint entries use a waist-up composition. Each face was inspected in a separate facial close-up for forehead rings, raised brow arcs and discontinuous skin tones.",
+  "entries": [
+    {
+      "id": "prokopiospoy",
+      "art": "saint-prokopiospoy",
+      "referenceNote": "Young dark-bearded Athonite monk, black cylindrical monastic hat and long dark veil, hands crossed against breast gripping the small cross. Preserve the source gesture.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/06-June/25JuneEng.pdf#page=2",
+      "prompt": "Create an individual 3:4 waist-up Orthodox icon of Prokopios of Smyrna. The first reference is the identity and posture reference; preserve the saint’s individual facial features, hair, age, gaze, robe, hands and objects. Young dark-bearded Athonite monk, black cylindrical monastic hat and long dark veil, hands crossed against breast gripping the small cross. Preserve the source gesture. The second reference only sets the painterly style: warm softly modeled traditional tempera, textured gold. Gentle natural facial structure, consistent skin tone with softly blended shading, one natural eyebrow per eye, smooth forehead from brows to hairline (no circles, colored patches, bright contour arcs or double brows). A complete thin round halo on the gold behind the head. Natural hands. The torso and folds extend through the bottom edge. Tall full-bleed card. Unlettered icon, no captions, no frame. Maintain the original identity, create a fresh clean painting.",
+      "imagePath": "Klimax/Assets.xcassets/saint-prokopiospoy.imageset/saint-prokopiospoy.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part5-prokopiospoy.jpg",
+      "referenceSHA256": "3afd486a3f0dc4f19560830f2838d66ff7f96e89962d8e33fe2c4c6645f9e915",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/06-June/25JuneEng.pdf"
+    },
+    {
+      "id": "kyprianosneos",
+      "art": "saint-kyprianosneos",
+      "referenceNote": "Uncovered dark combed brown hair, reddish long beard, brown mantle tied over gray tunic. Preserve the silver hand cross in his right hand and left hand against chest.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/07-July/05JulyEng.pdf#page=1",
+      "prompt": "Create an individual 3:4 waist-up Orthodox icon of Cyprian the New. The first reference is the identity and posture reference; preserve the saint’s individual facial features, hair, age, gaze, robe, hands and objects. Uncovered dark combed brown hair, reddish long beard, brown mantle tied over gray tunic. Preserve the silver hand cross in his right hand and left hand against chest. The second reference only sets the painterly style: warm softly modeled traditional tempera, textured gold. Gentle natural facial structure, consistent skin tone with softly blended shading, one natural eyebrow per eye, smooth forehead from brows to hairline (no circles, colored patches, bright contour arcs or double brows). A complete thin round halo on the gold behind the head. Natural hands. The torso and folds extend through the bottom edge. Tall full-bleed card. Unlettered icon, no captions, no frame. Maintain the original identity, create a fresh clean painting.",
+      "imagePath": "Klimax/Assets.xcassets/saint-kyprianosneos.imageset/saint-kyprianosneos.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part5-kyprianosneos.jpg",
+      "referenceSHA256": "ab6f127d0193f051dca23e8bca9db0f809962caab539cbdf759d2346f97ef8ba",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/07-July/05JulyEng.pdf"
+    },
+    {
+      "id": "kyriakimegalomartys",
+      "art": "saint-kyriakimegalomartys",
+      "referenceNote": "Young woman, uncovered brown hair visible beneath a gray veil around the shoulders. Deep green tunic, faded red mantle, small slender cross held diagonally across chest, other palm raised outward.",
+      "source": "https://www.saint.gr/691/saint.aspx",
+      "prompt": "Create an individual 3:4 waist-up Orthodox icon of Kyriaki the Great Martyr. The first reference is the identity and posture reference; preserve the saint’s individual facial features, hair, age, gaze, robe, hands and objects. Young woman, uncovered brown hair visible beneath a gray veil around the shoulders. Deep green tunic, faded red mantle, small slender cross held diagonally across chest, other palm raised outward. The second reference only sets the painterly style: warm softly modeled traditional tempera, textured gold. Gentle natural facial structure, consistent skin tone with softly blended shading, one natural eyebrow per eye, smooth forehead from brows to hairline (no circles, colored patches, bright contour arcs or double brows). A complete thin round halo on the gold behind the head. Natural hands. The torso and folds extend through the bottom edge. Tall full-bleed card. Unlettered icon, no captions, no frame. Maintain the original identity, create a fresh clean painting.",
+      "imagePath": "Klimax/Assets.xcassets/saint-kyriakimegalomartys.imageset/saint-kyriakimegalomartys.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part5-kyriakimegalomartys.jpg",
+      "referenceSHA256": "8d86509ef5c3ef352a51e9e9308c55e9747f223bbc96fd23195f9fee1a7243c8",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0691/photos/AgiaKiriaki01.jpg"
+    },
+    {
+      "id": "prokopiosmegalomartys",
+      "art": "saint-prokopiosmegalomartys",
+      "referenceNote": "Portrait crop of the young clean-shaven soldier from the named mounted icon, facing slightly right, brown curly hair, gold-brown cuirass and red cloak and long cross-tipped staff. Frame the upper body closely. Exclude the mount from this bust composition.",
+      "source": "https://www.saint.gr/2046/saint.aspx",
+      "prompt": "Create an individual 3:4 waist-up Orthodox icon of Prokopios the Great Martyr. The first reference is the identity and posture reference; preserve the saint’s individual facial features, hair, age, gaze, robe, hands and objects. Portrait crop of the young clean-shaven soldier from the named mounted icon, facing slightly right, brown curly hair, gold-brown cuirass and red cloak and long cross-tipped staff. Frame the upper body closely. Exclude the mount from this bust composition. The second reference only sets the painterly style: warm softly modeled traditional tempera, textured gold. Gentle natural facial structure, consistent skin tone with softly blended shading, one natural eyebrow per eye, smooth forehead from brows to hairline (no circles, colored patches, bright contour arcs or double brows). A complete thin round halo on the gold behind the head. Natural hands. The torso and folds extend through the bottom edge. Tall full-bleed card. Unlettered icon, no captions, no frame. Maintain the original identity, create a fresh clean painting.",
+      "imagePath": "Klimax/Assets.xcassets/saint-prokopiosmegalomartys.imageset/saint-prokopiosmegalomartys.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part5-prokopiosmegalomartys.jpg",
+      "referenceSHA256": "3af17fdda58436e566aa3c596b7c59a64aebfeaf5eec6ee90d739688e2c9ea50",
+      "identityImageURL": "https://files.saint.gr/filesnew/05/2046/photos/AgiosProkopios02.jpg"
+    },
+    {
+      "id": "nektariosvryoylla",
+      "art": "saint-nektariosvryoylla",
+      "referenceNote": "Frontal young dark-bearded monk with wrapped dark head covering, charcoal monastic mantle and thin upright cross. Follow the actual reference likeness.",
+      "source": "https://www.saint.gr/2126/saint.aspx",
+      "prompt": "Create an individual 3:4 waist-up Orthodox icon of Nektarios of Vryoula. The first reference is the identity and posture reference; preserve the saint’s individual facial features, hair, age, gaze, robe, hands and objects. Frontal young dark-bearded monk with wrapped dark head covering, charcoal monastic mantle and thin upright cross. Follow the actual reference likeness. The second reference only sets the painterly style: warm softly modeled traditional tempera, textured gold. Gentle natural facial structure, consistent skin tone with softly blended shading, one natural eyebrow per eye, smooth forehead from brows to hairline (no circles, colored patches, bright contour arcs or double brows). A complete thin round halo on the gold behind the head. Natural hands. The torso and folds extend through the bottom edge. Tall full-bleed card. Unlettered icon, no captions, no frame. Maintain the original identity, create a fresh clean painting.",
+      "imagePath": "Klimax/Assets.xcassets/saint-nektariosvryoylla.imageset/saint-nektariosvryoylla.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part5-nektariosvryoylla.jpg",
+      "referenceSHA256": "8c09c0c734e18e5544cc36cfd15c17d896dba3351a344ac74ff3301a624219f7",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0711/AgiosNektariosBryoullon01.jpg"
+    },
+    {
+      "id": "markellaparthenomartys",
+      "art": "saint-markellaparthenomartys",
+      "referenceNote": "Dark hair visible under a light green veil, gaze towards viewer right. Teal tunic and gold sash, pink-red drapery, small cross in right hand and green palm in left hand.",
+      "source": "https://www.saint.gr/733/saint.aspx",
+      "prompt": "Create an individual 3:4 waist-up Orthodox icon of Markella of Chios. The first reference is the identity and posture reference; preserve the saint’s individual facial features, hair, age, gaze, robe, hands and objects. Young woman with uncovered dark hair looking to viewer right. Teal tunic and gold sash, pink-red drapery, right hand holds small cross, left holds long green martyr’s palm. The second reference only sets the painterly style: warm softly modeled traditional tempera, textured gold. Gentle natural facial structure, consistent skin tone with softly blended shading, one natural eyebrow per eye, smooth forehead from brows to hairline (no circles, colored patches, bright contour arcs or double brows). A complete thin round halo on the gold behind the head. Natural hands. The torso and folds extend through the bottom edge. Tall full-bleed card. Unlettered icon, no captions, no frame. Maintain the original identity, create a fresh clean painting.",
+      "imagePath": "Klimax/Assets.xcassets/saint-markellaparthenomartys.imageset/saint-markellaparthenomartys.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part5-markellaparthenomartys.jpg",
+      "referenceSHA256": "5107759f6c14d6206d1eaee7033481d3163494e92a78c6711b1bf8b87e8da6e7",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0733/photos/AgiaMarkella08.jpg"
+    },
+    {
+      "id": "christinamegalomartys",
+      "art": "saint-christinamegalomartys",
+      "referenceNote": "Frontal woman in vivid scarlet veil and draped cloak, deep green dress with jeweled gold neckline, holding a thin martyr cross upright in left hand, other open hand across waist.",
+      "source": "https://www.saint.gr/2064/saint.aspx",
+      "prompt": "Create an individual 3:4 waist-up Orthodox icon of Christina the Great Martyr. The first reference is the identity and posture reference; preserve the saint’s individual facial features, hair, age, gaze, robe, hands and objects. Frontal woman in vivid scarlet veil and draped cloak, deep green dress with jeweled gold neckline, holding a thin martyr cross upright in left hand, other open hand across waist. The second reference only sets the painterly style: warm softly modeled traditional tempera, textured gold. Gentle natural facial structure, consistent skin tone with softly blended shading, one natural eyebrow per eye, smooth forehead from brows to hairline (no circles, colored patches, bright contour arcs or double brows). A complete thin round halo on the gold behind the head. Natural hands. The torso and folds extend through the bottom edge. Tall full-bleed card. Unlettered icon, no captions, no frame. Maintain the original identity, create a fresh clean painting.",
+      "imagePath": "Klimax/Assets.xcassets/saint-christinamegalomartys.imageset/saint-christinamegalomartys.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part5-christinamegalomartys.jpg",
+      "referenceSHA256": "27c3332fd2ef8ffc29bcf22133b51ceb8a57da67dea6e47637f7c9bf0c78859c",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0724/AgiaChristina03.jpg"
+    },
+    {
+      "id": "elesaosiomartys",
+      "art": "saint-elesaosiomartys",
+      "referenceNote": "Front-facing youthful woman in soft white veil edged in red and scarlet mantle. Thin cross raised in her right hand. Left hand beneath the red folds.",
+      "source": "https://www.saint.gr/2188/saint.aspx",
+      "prompt": "Create an individual 3:4 waist-up Orthodox icon of Elesa of Kythera. The first reference is the identity and posture reference; preserve the saint’s individual facial features, hair, age, gaze, robe, hands and objects. Front-facing youthful woman in soft white veil edged in red and scarlet mantle. Thin cross raised in her right hand. Left hand beneath the red folds. The second reference only sets the painterly style: warm softly modeled traditional tempera, textured gold. Gentle natural facial structure, consistent skin tone with softly blended shading, one natural eyebrow per eye, smooth forehead from brows to hairline (no circles, colored patches, bright contour arcs or double brows). A complete thin round halo on the gold behind the head. Natural hands. The torso and folds extend through the bottom edge. Tall full-bleed card. Unlettered icon, no captions, no frame. Maintain the original identity, create a fresh clean painting.",
+      "imagePath": "Klimax/Assets.xcassets/saint-elesaosiomartys.imageset/saint-elesaosiomartys.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part5-elesaosiomartys.jpg",
+      "referenceSHA256": "0d8f532a4a080d2c93a439df2346fa7ea9f7a39759202015a617afc2f2c4ec24",
+      "identityImageURL": "https://files.saint.gr/filesnew/05/2188/photos/AgiaElesa02.jpg"
+    },
+    {
+      "id": "eyplosdiakonos",
+      "art": "saint-eyplosdiakonos",
+      "referenceNote": "Follow the Catania deacon's three-quarter gaze to viewer right, short dark beard and hair. Red deacon's sticharion, narrow pale orarion marked with crosses, right hand holding the censer chains. Preserve the deacon’s vestments and source's gesture.",
+      "source": "https://www.oca.org/saints/lives/2026/08/11/102264-martyr-and-archdeacon-euplus-of-catania",
+      "prompt": "Create an individual 3:4 waist-up Orthodox icon of Euplus of Catania. The first reference is the identity and posture reference; preserve the saint’s individual facial features, hair, age, gaze, robe, hands and objects. Follow the Catania deacon's three-quarter gaze to viewer right, short dark beard and hair. Red deacon's sticharion, narrow pale orarion marked with crosses, right hand holding the censer chains. Preserve the deacon’s vestments and source's gesture. The second reference only sets the painterly style: warm softly modeled traditional tempera, textured gold. Gentle natural facial structure, consistent skin tone with softly blended shading, one natural eyebrow per eye, smooth forehead from brows to hairline (no circles, colored patches, bright contour arcs or double brows). A complete thin round halo on the gold behind the head. Natural hands. The torso and folds extend through the bottom edge. Tall full-bleed card. Unlettered icon, no captions, no frame. Maintain the original identity, create a fresh clean painting.",
+      "imagePath": "Klimax/Assets.xcassets/saint-eyplosdiakonos.imageset/saint-eyplosdiakonos.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part5-eyplosdiakonos.jpg",
+      "referenceSHA256": "58f7270f6d57e41bcc10965c4185c05d08c4abf0253aae1e7c0a72f31796b696",
+      "identityImageURL": "https://images.oca.org/icons/lg/august/0811euplus.jpg"
+    },
+    {
+      "id": "markellosieromartyras",
+      "art": "saint-markellosieromartyras",
+      "referenceNote": "Three-quarter gaze towards viewer right, grizzled hair, short gray beard; green tunic, red mantle with white cross-marked omophorion, left hand holds closed gold Gospel and other hand across chest as shown.",
+      "source": "https://www.oca.org/saints/lives/2026/08/14/102299-hieromartyr-marcellus-bishop-of-apamea",
+      "prompt": "Create an individual 3:4 waist-up Orthodox icon of Marcellus of Apamea. The first reference is the identity and posture reference; preserve the saint’s individual facial features, hair, age, gaze, robe, hands and objects. Three-quarter gaze towards viewer right, grizzled hair, short gray beard; green tunic, red mantle with white cross-marked omophorion, left hand holds closed gold Gospel and other hand across chest as shown. The second reference only sets the painterly style: warm softly modeled traditional tempera, textured gold. Gentle natural facial structure, consistent skin tone with softly blended shading, one natural eyebrow per eye, smooth forehead from brows to hairline (no circles, colored patches, bright contour arcs or double brows). A complete thin round halo on the gold behind the head. Natural hands. The torso and folds extend through the bottom edge. Tall full-bleed card. Unlettered icon, no captions, no frame. Maintain the original identity, create a fresh clean painting.",
+      "imagePath": "Klimax/Assets.xcassets/saint-markellosieromartyras.imageset/saint-markellosieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part5-markellosieromartyras.jpg",
+      "referenceSHA256": "b423c69bf710414e738ca5cb04b98b3f4040bddbbeacde5c665e5fb408d5266e",
+      "identityImageURL": "https://images.oca.org/icons/lg/august/0814.marcellus-apamea.jpg"
+    },
+    {
+      "id": "pagkratiosieromartyras",
+      "art": "saint-pagkratiosieromartyras",
+      "referenceNote": "Preserve the straight compact dark-gray hair, split greying beard, bishop’s checkered vestment with white cross-marked omophorion, red book held closed, blessing hand in the position from the reference.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/07-July/09JulyEng.pdf#page=2",
+      "prompt": "Create an individual 3:4 waist-up Orthodox icon of Pancratius of Taormina. The first reference is the identity and posture reference; preserve the saint’s individual facial features, hair, age, gaze, robe, hands and objects. Preserve the straight compact dark-gray hair, split greying beard, bishop’s checkered vestment with white cross-marked omophorion, red book held closed, blessing hand in the position from the reference. The second reference only sets the painterly style: warm softly modeled traditional tempera, textured gold. Gentle natural facial structure, consistent skin tone with softly blended shading, one natural eyebrow per eye, smooth forehead from brows to hairline (no circles, colored patches, bright contour arcs or double brows). A complete thin round halo on the gold behind the head. Natural hands. The torso and folds extend through the bottom edge. Tall full-bleed card. Unlettered icon, no captions, no frame. Maintain the original identity, create a fresh clean painting.",
+      "imagePath": "Klimax/Assets.xcassets/saint-pagkratiosieromartyras.imageset/saint-pagkratiosieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part5-pagkratiosieromartyras.jpg",
+      "referenceSHA256": "8061c79c35a0371db66f77cb08467c5a7b5ef98da00b4f3427d4cadbd5b5ef7e",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/07-July/09JulyEng.pdf"
+    },
+    {
+      "id": "fanoyriosneofanis",
+      "art": "saint-fanoyriosneofanis",
+      "referenceNote": "Historical warrior portrait. Reproduce his individual stance cropped to waist, head turned towards viewer right in three-quarter view, brown short curling hair, beardless, dark metallic scale cuirass, red-orange cape, right hand at waist, tall fine cross in left hand. Omit the rocks and surface damage.",
+      "source": "https://www.saint.gr/908/saint.aspx",
+      "prompt": "Create an individual 3:4 waist-up Orthodox icon of Phanourios. The first reference is the identity and posture reference; preserve the saint’s individual facial features, hair, age, gaze, robe, hands and objects. Historical warrior portrait. Reproduce his individual stance cropped to waist, head turned towards viewer right in three-quarter view, brown short curling hair, beardless, dark metallic scale cuirass, red-orange cape, right hand at waist, tall fine cross in left hand. Omit the rocks and surface damage. The second reference only sets the painterly style: warm softly modeled traditional tempera, textured gold. Gentle natural facial structure, consistent skin tone with softly blended shading, one natural eyebrow per eye, smooth forehead from brows to hairline (no circles, colored patches, bright contour arcs or double brows). A complete thin round halo on the gold behind the head. Natural hands. The torso and folds extend through the bottom edge. Tall full-bleed card. Unlettered icon, no captions, no frame. Maintain the original identity, create a fresh clean painting.",
+      "imagePath": "Klimax/Assets.xcassets/saint-fanoyriosneofanis.imageset/saint-fanoyriosneofanis.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part5-fanoyriosneofanis.jpg",
+      "referenceSHA256": "1c4fba12eeb7f7b241f11c548ff5bd333a8e237bc7e20d15612e986f932ddf5c",
+      "identityImageURL": "https://1.bp.blogspot.com/_L_n3vJLPuZQ/TTNIEz94auI/AAAAAAAAIGE/pDKZ1cCVqBo/s1600/agios%2Bfanourios133.jpg"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+#if CHURCH_MAP
 //
 //  ChurchSearchService.swift
 //  Klimax
@@ -655,3 +656,4 @@ final class ChurchSearchService {
         "mormon", "adventist", "jehovah", "calvin", "quaker", "προτεσταντ",
     ]
 }
+#endif

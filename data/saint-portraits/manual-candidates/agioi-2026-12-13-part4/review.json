@@ -1,0 +1,171 @@
+{
+  "entries": [
+    {
+      "id": "loyppos",
+      "art": "saint-loyppos",
+      "imagePath": "Klimax/Assets.xcassets/saint-loyppos.imageset/saint-loyppos.png",
+      "source": "https://www.saint.gr/856/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part4-loyppos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0823/AgiosLouppos02.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/856/saint.aspx",
+      "referenceSHA256": "b57f04aad7a421b3314e990c620ee9c91cfcc69d114994f444ccdaac4d756bfc",
+      "referenceNote": "Luppus, August 23. The first named image shows a beardless martyr in military dress with inclined head and red sash.",
+      "publishedChecksum": "1f6c655c5211b921f77eed4397f89c547d4db4337d6fd5f19883a34dbaf13c90"
+    },
+    {
+      "id": "ioanniskarpathios",
+      "art": "saint-ioanniskarpathios",
+      "imagePath": "Klimax/Assets.xcassets/saint-ioanniskarpathios.imageset/saint-ioanniskarpathios.png",
+      "source": "https://www.saint.gr/2648/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part4-ioanniskarpathios.jpg",
+      "identityImageURL": "https://vatopaidi.files.wordpress.com/2012/01/0001_11.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2648/saint.aspx",
+      "referenceSHA256": "d046d3ee9d8299f462aab0edbc70ee97d43c195529c8c190d4f759a123c09645",
+      "referenceNote": "John of Karpathos, based on the named drawing linked from the Greek entry, showing parted hair, long white beard and mantle clasped at the chest. The closed volume requires no inscription.",
+      "publishedChecksum": "308a3bf0e8fa8257404c949082f75256da1aeb8eccf422a5f71d68b0ee32f816"
+    },
+    {
+      "id": "adrianosnatalia",
+      "art": "saint-adrianosnatalia",
+      "imagePath": "Klimax/Assets.xcassets/saint-adrianosnatalia.imageset/saint-adrianosnatalia.png",
+      "source": "https://www.saint.gr/905/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part4-adrianosnatalia.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0905/photos/AgioiAdrianosNatalia01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/905/saint.aspx",
+      "referenceSHA256": "038946cc3a90df56b03ad5a23b47ffcb0d7fc7cbfc100078a47c8f623b862a6e",
+      "referenceNote": "Adrian and Natalia of Nicomedia. First joint image, Adrian on the left, Natalia in checked white head covering on the right.",
+      "publishedChecksum": "fd775cc89371a50ce30badd67b02fdfda12253d4389ab23b0a26db59c2c7c743"
+    },
+    {
+      "id": "anthoysanea",
+      "art": "saint-anthoysanea",
+      "imagePath": "Klimax/Assets.xcassets/saint-anthoysanea.imageset/saint-anthoysanea.png",
+      "source": "https://www.saint.gr/909/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part4-anthoysanea.jpg",
+      "identityImageURL": "https://azbyka.ru/days/storage/images/icons-of-saints/5739/p1dv9g5vns1cb3shthhl52s5733.jpg",
+      "identitySourcePageUrl": "https://azbyka.ru/days/sv-anfisa-anfusa-novaja",
+      "referenceSHA256": "2766ebe25924d654991623902891d570eead18e8fafb81954da92f8d79f8e024",
+      "referenceNote": "Anthusa the New, August 27. Named icon in the Russian calendar also reproduced on the Greek-language saint.ge entry. Scarlet veil, blue inner band, open right palm and rolled parchment.",
+      "publishedChecksum": "181bd0690258dfced8a1720665a35ce47f74b13adaeedcb755b364572a073106"
+    },
+    {
+      "id": "diomidislayrentios",
+      "art": "saint-diomidislayrentios",
+      "imagePath": "Klimax/Assets.xcassets/saint-diomidislayrentios.imageset/saint-diomidislayrentios.png",
+      "source": "https://www.saint.gr/2209/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "28 ΑΥΓΟΥΣΤΟΥ",
+      "displayTitle": "Διομήδης\nκαι Λαυρέντιος",
+      "displayText": "Οι δύο άγιοι μαρτύρησαν μαζί,\nδεμένοι σε έναν πλάτανο.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified. Neither member could be identified from a joint portrait dated August 28. The August 16 physician was excluded.",
+      "publishedChecksum": "b45de05836eeb03971d8000f9a51be3cf9ddf4155b58eac83d2cf63e04c1a7dd",
+      "sourcesChecked": [
+        "https://www.saint.gr/2209/saint.aspx",
+        "https://www.agioskosmas.gr/calendar.asp?cal_id=2262",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/08-August/28AugEng.pdf",
+        "https://www.saint.ge/ru/saints/diomedes-and-lavrentios",
+        "https://www.oca.org/saints/all-lives/2026/08/28"
+      ]
+    },
+    {
+      "id": "apotomitimias",
+      "art": "saint-apotomitimias",
+      "imagePath": "Klimax/Assets.xcassets/saint-apotomitimias.imageset/saint-apotomitimias.png",
+      "source": "https://www.saint.gr/2322/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part4-apotomitimias.jpg",
+      "identityImageURL": "https://images.oca.org/icons/lg/august/0829beheadingofjohn.jpg",
+      "identitySourcePageUrl": "https://www.oca.org/saints/lives/2026/08/29/102419-the-beheading-of-the-holy-glorious-prophet-forerunner-and-baptis",
+      "referenceSHA256": "c250d1ae2e56337f02f1f533d93451cf67cdc2cd00aeeb14d0bbb32ff554b162",
+      "referenceNote": "August 29 feast of the Beheading of John. The Orthodox Church in America feast icon, showing John kneeling before his martyrdom.",
+      "publishedChecksum": "244c78e8f6d160cfb4b783a3c1a28b45bb2d2dc894afa5d3f5c2a8d259194259"
+    },
+    {
+      "id": "mamas",
+      "art": "saint-mamas",
+      "imagePath": "Klimax/Assets.xcassets/saint-mamas.imageset/saint-mamas.png",
+      "source": "https://www.saint.gr/927/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part4-mamas.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0902/AgiosMamas01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/927/saint.aspx",
+      "referenceSHA256": "7cd03ef9120c7db9e7488fe28acfd6d5df88089f651e741b8cf3287a02494481",
+      "referenceNote": "Mamas, September 2. Half-length detail of the first mounted icon, with a crook, young deer and lion.",
+      "publishedChecksum": "85f7a9c4d70892cd31072439e61628698d83492c1694276e5315a70e708fbc4b"
+    },
+    {
+      "id": "diomidis_2",
+      "art": "saint-diomidis_2",
+      "imagePath": "Klimax/Assets.xcassets/saint-diomidis_2.imageset/saint-diomidis_2.png",
+      "source": "https://www.saint.gr/925/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "2 ΣΕΠΤΕΜΒΡΙΟΥ",
+      "displayTitle": "Άγιος Διομήδης",
+      "displayText": "Ο άγιος μαρτύρησε διά ξίφους.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified. The September 2 martyr has no identified portrait in the sources checked. The August 16 physician and the August 28 pair were excluded.",
+      "publishedChecksum": "6d5b0cdc793b093cfc4003d5d9f66883baa025a56b57a227e99cbb3d3f3089b0",
+      "sourcesChecked": [
+        "https://www.saint.gr/925/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/02SeptEng.pdf",
+        "https://www.oca.org/saints/all-lives/2026/09/02",
+        "https://digitalchantstand.goarch.org/goa/dcs/p/s/2026/09/02/ma/gr-en/se.m09.d02.ma.pdf"
+      ]
+    },
+    {
+      "id": "kalodoti",
+      "art": "saint-kalodoti",
+      "imagePath": "Klimax/Assets.xcassets/saint-kalodoti.imageset/saint-kalodoti.png",
+      "source": "https://www.saint.gr/2359/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part4-kalodoti.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/05/2359/photos/AgiaKalodoti01s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2359/saint.aspx",
+      "referenceSHA256": "c3a15c8238a1721d28c2cc3feeb867e896feeace250242fde5027b4d79c7b5ea",
+      "referenceNote": "Kalodoti of Alexandria. White veil and deep green garment, hand on chest, following the named portrait.",
+      "publishedChecksum": "f638aaad33853eddad06467eb3dcf4269211a20770009ef2cbe3373975d54ff1"
+    },
+    {
+      "id": "sozon",
+      "art": "saint-sozon",
+      "imagePath": "Klimax/Assets.xcassets/saint-sozon.imageset/saint-sozon.png",
+      "source": "https://www.saint.gr/947/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part4-sozon.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0907/AgiosSozon01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/947/saint.aspx",
+      "referenceSHA256": "ddb46ddde4371611192914480f4452a2fabe0351d1792519ee25899e6d07aba3",
+      "referenceNote": "Sozon of Lycaonia with gold cross and open hand, after the second named icon for September 7.",
+      "publishedChecksum": "3c9dec09174d3a4aeeaa0a57550d064c3725a2c7c98a3798ba901bc637ae3a09"
+    },
+    {
+      "id": "minodoramitrodora",
+      "art": "saint-minodoramitrodora",
+      "imagePath": "Klimax/Assets.xcassets/saint-minodoramitrodora.imageset/saint-minodoramitrodora.png",
+      "source": "https://www.saint.gr/2369/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part4-minodoramitrodora.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/05/2369/photos/AgiesMinodoraMitrodoraNymfodora01s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2369/saint.aspx",
+      "referenceSHA256": "5c59a045d363997fcb84efff496ec2fa396faac79ef2cda1d03ef350a09d487b",
+      "referenceNote": "The three sisters of Bithynia. White veils and the two outer figures inclined inward, after the second joint icon.",
+      "publishedChecksum": "65861b460b01fe122fb4a6d9ffdd61d81570420ddd6b0672e345ecadc0abe3fd"
+    },
+    {
+      "id": "eyfrosynosmageiras",
+      "art": "saint-eyfrosynosmageiras",
+      "imagePath": "Klimax/Assets.xcassets/saint-eyfrosynosmageiras.imageset/saint-eyfrosynosmageiras.png",
+      "source": "https://www.saint.gr/1000/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part4-eyfrosynosmageiras.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/1000/photos/AgiosEyfrosinos03s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1000/saint.aspx",
+      "referenceSHA256": "5096bf5356bf12bd54db39f7357d0952a1baaba0dbc37af482ac030b11bde871",
+      "referenceNote": "Euphrosynos the Cook with a branch bearing the three apples, a blue scarf and dark mantle after the second named portrait.",
+      "publishedChecksum": "f215157f71984d327bcacee87b4dca7aea69f8b5fc6d0a320de5ecbe0b582f5e"
+    }
+  ]
+}

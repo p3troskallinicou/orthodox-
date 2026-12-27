@@ -1,0 +1,37 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/saint-markellos-sikelias.imageset/saint-markellos-sikelias.png",
+  "visualReview": "Compared with the named source artwork for the sitter, vestments, gestures and framing. Each face was inspected at native resolution for forehead rings, raised brow arcs and discontinuous skin tones.",
+  "entries": [
+    {
+      "id": "nikitasomologitis",
+      "art": "saint-nikitasomologitis",
+      "source": "https://antique-center.ru/p10010013750/ikona-v-oklade-svyatitel-nikita-apolloniadskiy-tempera-latun-kon-xix-v-30-8x25-3-sm",
+      "prompt": "Create a single 3:4 upright Orthodox icon of St Niketas of Apollonias from reference 1 for identity, face, vestments and pose. His warm brown complexion, short grizzled beard, receding close cropped hair, frontal gaze, uncrowned head. Both arms extended to sides away from torso, his right hand raised to bless, left holding upright a closed Gospel with simple cross towards viewer. Translate metal-covered bishop's garments into softly painted ivory and muted ochre vestments, pale omophorion with small crosses. Waist-up, torso and robes continue off bottom, two hands and Gospel entirely visible. Reference 2 for the series' warm gold-leaf background and simple narrow ring halo behind head. Man's face calm and kind. Soft continuous local flesh color, very gentle modelling, absolutely smooth forehead between brows and hairline, absolutely no concentric lines, circular arcs, hot spots, bright patch, double brows or incised marks on forehead. Handpainted traditional tempera, no frame, no lettering, no second figure, no metal cover.",
+      "imagePath": "Klimax/Assets.xcassets/saint-nikitasomologitis.imageset/saint-nikitasomologitis.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part5-nikitasomologitis.jpg",
+      "referenceSHA256": "9c5b554d0570be83f8e508c933229bfa14ff133365d3c287dc5d3e38bb97452a",
+      "identityImageURL": "https://antique-center.ru/fls/product/13750/fc8c1c60b92c4eda111bb2e4432a3885.jpg"
+    },
+    {
+      "id": "ioannisepiskopos",
+      "art": "saint-ioannisepiskopos",
+      "source": "https://www.uncutmountainsupply.com/icons/of-saints/by-name/j/icon-of-st-john-of-gothia-1jg10/",
+      "prompt": "Paint Saint John of Gothia based precisely on the first named icon. Same serene individual, frontal, elderly with very high bald head and sparse grey at sides, long narrow tapering silver beard, right hand blessing with elbow lifted, left hand holds upright closed burgundy bejewelled Gospel. Distinctive dark plum bishop's vestment and pale omophorion with charcoal crosses, burgundy-gold collar, hands apart. Convert source's full-length pose to a large WAIST-UP single in vertical 3:4 with both hands, full halo and robes all the way to bottom. Simple flat warm gold ground, single narrow circular halo, Orthodox painted icon family finish from second reference. Face must have level continuous muted warm color and naturally soft shading from temple through forehead; keep forehead quietly smooth and bare, one real eyebrow per eye, absolutely no curves or circles on the forehead, no drawn wrinkles, no second arches, no orange spots. No writing, no landscape or arch, no border. Do not change his face into the style sample sitter.",
+      "imagePath": "Klimax/Assets.xcassets/saint-ioannisepiskopos.imageset/saint-ioannisepiskopos.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part5-ioannisepiskopos.webp",
+      "referenceSHA256": "699ecd49c2105390dbd814e7cde8063399a60919b9c941777dcc7c730a7cfc62",
+      "identityImageURL": "https://cdn11.bigcommerce.com/s-30c33/images/stencil/500x659/products/4007/6608/SaintJohnofGothiaSmall__71087.1705512364.jpg?c=2"
+    },
+    {
+      "id": "theodorosepiskopos",
+      "art": "saint-theodorosepiskopos",
+      "source": "https://www.pravmir.ru/pravoslavnyj-kalendar/svyat1/jul04-feodor.html",
+      "prompt": "Create a vertical 3:4 waist-up Orthodox icon of hieromartyr Theodore of Cyrene in Libya. FIRST reference, a named Stroganov iconographer's drawing, establishes the sitter and his distinct gesture: bishop seen straight on, rounded head with short medium brown curled hair and small short beard, both his hands holding a closed book DIAGONALLY against the chest, a fold of vestment draped over his right hand at viewer left. Broad simple ivory omophorion; quiet muted earthy green phelonion. Second reference for painted icon family's gold ground, thin circular halo, modelling and format only. Flesh smoothly and softly shaded from hairline to brows, keep the forehead simple and evenly toned; no concentric lines, raised brow shapes, spots, chalk streaks or abrupt color changes. Easy, kind gaze. Robes fill the entire lower edge, show both hands and book; no border, no lettering, no open pages or extra objects.",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodorosepiskopos.imageset/saint-theodorosepiskopos.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part5-theodorosepiskopos.jpg",
+      "referenceSHA256": "1790fdbf9b953f44eed906b9c7f9751ee5ce47203f84f542b1cb6def044c50a1",
+      "identityImageURL": "https://www.pravmir.ru/pravoslavnyj-kalendar/icons-MDA/%7BPI14561-6QTS3S456IHN0-9DMRS60%7D/IMG_02.jpg"
+    }
+  ]
+}

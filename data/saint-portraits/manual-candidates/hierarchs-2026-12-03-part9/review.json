@@ -1,0 +1,29 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/ioannis-theologos.imageset/ioannis-theologos.png",
+  "visualReview": "Compared each individual portrait with its named reference, including the pose, clothing, objects and waist-up framing. Each face was inspected at native resolution for forehead rings, raised brow arcs and discontinuous skin tones.",
+  "entries": [
+    {
+      "id": "thomaspatriarchis",
+      "art": "saint-thomaspatriarchis",
+      "referenceNote": "The workshop identifies Thomas of Constantinople. The named modern depiction shows a beardless hierarch holding a church model and closed Gospel. The model and blessing gesture follow that reference; the artwork is a devotional interpretation.",
+      "source": "https://pravoslavie.pro/ikony/svyatitel-foma-patriarh-konstantinopolskiy/",
+      "prompt": "Paint a single devotional Orthodox app icon: Saint Thomas I, Patriarch of Constantinople, following the named workshop portrait in the FIRST reference specifically. Match Thomas's youthful beardless face, short dark tightly curled hair, natural eyebrows, oval face and soft steady eyes, front-facing upright stance. Keep the bishop's burgundy phelonion and deep green visible undergarment, ivory omophorion bearing dark crosses, gold trims, blessing right hand at shoulder level, left forearm supporting a small domed church model before him with his closed jeweled Gospel tucked upright behind it as pictured. Keep the church and book legible as two distinct objects. Second reference is the approved Orthodox+ icon of John, for warm textured gold, fine brown circular halo outline, restrained tempera finish and crop ONLY. Use a single waist-up (not full figure) portrait filling the whole 3:4 card; generous enough framing to keep complete halo, fingers, book and church intact, with vestments continuing beyond the bottom edge and absolutely no gold margin beneath the torso. Model the face delicately, soft naturally warm continuous matte flesh tones; keep the forehead perfectly simple, no ridges, loops, doubled brows, circular brush marks, or isolated patches of color. No open inscription, no captions, no black frame, no distressed edges.",
+      "imagePath": "Klimax/Assets.xcassets/saint-thomaspatriarchis.imageset/saint-thomaspatriarchis.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part9-thomaspatriarchis.webp",
+      "referenceSHA256": "237dc72e2b5949f0a5eeea172cbc450f2f90708b371217a0c236a9f00e391728",
+      "identityImageURL": "https://pravoslavie.pro/assets/img/products/n1115-01.webp"
+    },
+    {
+      "id": "eystathiospatriarchis",
+      "art": "saint-eystathiospatriarchis",
+      "referenceNote": "The workshop identifies Eustathius I of Constantinople. The source panel carries his name and shows frontal blessing, receding grey hair, a divided beard, dark crosses on the omophorion and a closed Gospel. The artwork follows this workshop depiction.",
+      "source": "https://pravoslavie.pro/ikony/svyatitel-evstafiy-i-konstantinopolskiy/",
+      "prompt": "Create a single icon for the Orthodox+ collection, the named bishop Eustathius I of Constantinople. First image is his own named workshop icon: faithfully follow his frontal, upright pose, steady expression, receding fine gray hair with small forelock, compact gray beard parting softly in two, face proportions, right hand blessing at chest, and left hand against his chest holding a CLOSED gold cross-decorated Gospel with a reddish binding. Ivory omophorion with dark crosses over a burgundy and ivory cross patterned phelonion, ochre cuffs. The second image supplies the collection style and waist-up crop only: a warm textured gold field and fine simple round halo, graceful painted natural human face. Paint his forehead with gently continuous skin tones and soft planes and make the brows natural, one brow on each side; no circular, curved or looped bands across the forehead, no pale lines on it, no protuberances, no isolated spots, and no double eyebrows. Show him waist-up with complete halo and hands and well composed closed Gospel, his robe reaching past the bottom edge of the 3:4 vertical artwork. No margin below the figure, lettering, old frame, or border. Match the first image's identity and expression and do not copy John's beard, gaze, clothing or pose.",
+      "imagePath": "Klimax/Assets.xcassets/saint-eystathiospatriarchis.imageset/saint-eystathiospatriarchis.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part9-eystathiospatriarchis.webp",
+      "referenceSHA256": "102b3c325ca3f5f2953c30535a19fffdc1a0b0150bb77f9dc2f2630fbdefeb69",
+      "identityImageURL": "https://pravoslavie.pro/assets/img/products/n1103-01.webp"
+    }
+  ]
+}

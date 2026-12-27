@@ -97,9 +97,6 @@ private struct FeaturedCard: View {
                     .foregroundStyle(Paper.inkMute)
                     .lineLimit(2)
                 Spacer(minLength: 0)
-                Text(teaching.source)
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(Paper.inkMute.opacity(0.8))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(16)

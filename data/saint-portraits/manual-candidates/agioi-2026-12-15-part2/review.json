@@ -1,0 +1,180 @@
+{
+  "entries": [
+    {
+      "id": "onisiforosporfyrios",
+      "art": "saint-onisiforosporfyrios",
+      "imagePath": "Klimax/Assets.xcassets/saint-onisiforosporfyrios.imageset/saint-onisiforosporfyrios.png",
+      "source": "https://www.saint.gr/2949/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part2-onisiforosporfyrios.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/09novEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/09novEng.pdf",
+      "referenceSHA256": "15ae45c01a6a2165cbcb07d3c1cafc0251279bf7816d935dbf513aa1834a86a1",
+      "referenceNote": "Onesiphoros and Porphyrios, November 9. Two individually labelled portraits from the same calendar page, extended to standing length. Silver-bearded elder in teal at left, younger man in mint and pink with a small cross at right.",
+      "publishedChecksum": "3ff9c2d2e90400fda3171f18d7f74f58716ef7acb6551c200a02d1e09dd415cd",
+      "additionalIdentityReferences": [
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part2-onisiforosporfyrios-ref2.jpg",
+          "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/09novEng.pdf#page=1",
+          "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/09novEng.pdf",
+          "referenceSHA256": "4661b41c0f5d94565ec54e5da328db2ffaeae83b99b7fe06dc0f1ea23ab256ad"
+        }
+      ]
+    },
+    {
+      "id": "orestis",
+      "art": "saint-orestis",
+      "imagePath": "Klimax/Assets.xcassets/saint-orestis.imageset/saint-orestis.png",
+      "source": "https://www.saint.gr/2964/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part2-orestis.jpg",
+      "identityImageURL": "https://tempera.gr/include/photos/O-Agios-Oresths.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2964/saint.aspx",
+      "referenceSHA256": "2a9c9dbaa2cd92e11347efd7c34206dcab297adca6c0bb3e9897a946af3a3c9b",
+      "referenceNote": "Orestes of Tyana, November 10. Second image in the Greek entry, with medicine box, cross, red robe and pale green mantle.",
+      "publishedChecksum": "8d70847201ad76284222111498037ef824b7650d3cf0977a3cb42262f9d3ba4b"
+    },
+    {
+      "id": "goyriassamonas",
+      "art": "saint-goyriassamonas",
+      "imagePath": "Klimax/Assets.xcassets/saint-goyriassamonas.imageset/saint-goyriassamonas.png",
+      "source": "https://www.saint.gr/2914/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part2-goyriassamonas.jpg",
+      "identityImageURL": "https://images.oca.org/icons/sm/november/1115guriassamonasabibus.jpg",
+      "identitySourcePageUrl": "https://www.oca.org/saints/all-lives/2026/11/15",
+      "referenceSHA256": "6d11f5871b60837182f79bf10d7ecb4d1559fae75a30ea04878e934a604d65c0",
+      "referenceNote": "Gurias, Samonas and Habib of Edessa, November 15. The three standing figures in the OCA miniature, also shown in the Greek Synaxarion. Palm, cross and censer from left to right. Omitted the separate small image above.",
+      "publishedChecksum": "c9905765411eea674da3add3082d05d833efba05696f25ec6630d13a2ec6c439"
+    },
+    {
+      "id": "elpidiosmarkellos",
+      "art": "saint-elpidiosmarkellos",
+      "imagePath": "Klimax/Assets.xcassets/saint-elpidiosmarkellos.imageset/saint-elpidiosmarkellos.png",
+      "source": "https://www.saint.gr/2917/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "15 ΝΟΕΜΒΡΙΟΥ",
+      "displayTitle": "Άγιοι Ελπίδιος,\nΜάρκελλος και Ευστόχιος",
+      "displayText": "Οι τρεις φίλοι μαρτύρησαν μαζί\nστα χρόνια του Ιουλιανού.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The November 15 calendar depicts Elpidios alone. No joint model identifying Marcellus and Eustochius was established.",
+      "publishedChecksum": "8e585e809ac47930b2100ae8ffbfe26ee9ff3c52e15c83e8cd0e162d4f8c1be1",
+      "sourcesChecked": [
+        "https://www.saint.gr/2917/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/15novEng.pdf",
+        "https://azbyka.ru/days/sv-sobor-elpidij-markell-drugoj-evstohij",
+        "https://www.oca.org/saints/lives/2026/11/15/103307-martyrs-elpidius-marcellus-and-eustochius-who-suffered-under",
+        "https://www.saint.ge/en/saints/elpidius-marcellus-and-eustochius"
+      ]
+    },
+    {
+      "id": "grigoriosneokaisareias",
+      "art": "saint-grigoriosneokaisareias",
+      "imagePath": "Klimax/Assets.xcassets/saint-grigoriosneokaisareias.imageset/saint-grigoriosneokaisareias.png",
+      "source": "https://www.saint.gr/3024/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part2-grigoriosneokaisareias.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1117/AgiosGrigoriosNeokesarias01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3024/saint.aspx",
+      "referenceSHA256": "7a089a9477d6397282b2c4bc3b59b2830620b25f689594d584981c0be8bf45ff",
+      "referenceNote": "Gregory the Wonderworker of Neocaesarea, November 17. Second image in the Greek entry. Grey beard, patterned vestments, right hand blessing and closed Gospel supported on cloth.",
+      "publishedChecksum": "f224785da1dd492e9a606f94a45bf251532202448c3e607890f7d4be368fb995"
+    },
+    {
+      "id": "platonas",
+      "art": "saint-platonas",
+      "imagePath": "Klimax/Assets.xcassets/saint-platonas.imageset/saint-platonas.png",
+      "source": "https://www.saint.gr/3035/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part2-platonas.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/18novEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/18novEng.pdf",
+      "referenceSHA256": "bda3c1baafe594f04bc202ece82c567bb470c2e62f91d0f183a7fb7626c70d4f",
+      "referenceNote": "Plato of Ancyra, November 18. First calendar page. Dark parted hair, short beard, red and green garments and a cross in the left hand.",
+      "publishedChecksum": "79ab498e12bd07254c573e5906a704d0f4c98101950f85602e16a118ca0d0867"
+    },
+    {
+      "id": "romanos",
+      "art": "saint-romanos",
+      "imagePath": "Klimax/Assets.xcassets/saint-romanos.imageset/saint-romanos.png",
+      "source": "https://www.saint.gr/3036/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part2-romanos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1118/AgiosRomanos01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3036/saint.aspx",
+      "referenceSHA256": "2d9cf5c548d600062a3a1db1459dc3b5f65d7ad2d89ce6784e2032f9fcb00d91",
+      "referenceNote": "Romanos of Antioch, November 18. The young martyr in the Greek entry with a blue clasp, golden tunic and cross at his chest. Neighbouring figures omitted.",
+      "publishedChecksum": "f74e5abb2e57acb4081098444d03348df168332ef575a2087051faa155463613"
+    },
+    {
+      "id": "varlaam",
+      "art": "saint-varlaam",
+      "imagePath": "Klimax/Assets.xcassets/saint-varlaam.imageset/saint-varlaam.png",
+      "source": "https://www.saint.gr/2903/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part2-varlaam.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1119/AgiosVarlaam01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2903/saint.aspx",
+      "referenceSHA256": "d26355b537436524b1ccbb53e401751f01268eb756ce48ffa3f1faf0ace5ce1d",
+      "referenceNote": "Barlaam the martyr, November 19. Greek portrait with grey hair, white tunic and coral cloak, coals resting in his outstretched right palm.",
+      "publishedChecksum": "27da0c396293fab857df98d75deef8ccf1d0814657e12c44f2a96164be2ff7bf"
+    },
+    {
+      "id": "agapios",
+      "art": "saint-agapios",
+      "imagePath": "Klimax/Assets.xcassets/saint-agapios.imageset/saint-agapios.png",
+      "source": "https://www.saint.gr/2908/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part2-agapios.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/19novEng.pdf#page=2",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/19novEng.pdf",
+      "referenceSHA256": "9f6232de7a59f4ae12f54d4fc03ea662521a3ed04d9392c43d198dbc73da537a",
+      "referenceNote": "Agapios, November 19. The calendar identifies this portrait as Agapios of Gaza. The Greek entry calls him Agapios of Caesarea. The Nov 19 and Aug 19 accounts describe the same arena and death at sea. See https://www.johnsanidopoulos.com/2018/11/holy-martyr-agapios-of-caesarea.html and https://www.johnsanidopoulos.com/2015/08/saints-timothy-agapios-and-thekla-of.html. Turquoise wrap and hand across the chest.",
+      "publishedChecksum": "2618cb3495b898bff2799bade1688defc82354a516ca631d37adc8e0f7b6bcb8"
+    },
+    {
+      "id": "iliodorosmagido",
+      "art": "saint-iliodorosmagido",
+      "imagePath": "Klimax/Assets.xcassets/saint-iliodorosmagido.imageset/saint-iliodorosmagido.png",
+      "source": "https://www.saint.gr/2909/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part2-iliodorosmagido.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/19novEng.pdf#page=2",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/19novEng.pdf",
+      "referenceSHA256": "5f8c1cd6d352b2906b4ccc4a23ec308cedb89ca7581d5291c713fa9ef8f7eb26",
+      "referenceNote": "Heliodoros of Magydos in Pamphylia, November 19. Page two, upper right. Dark beard, red and green with a jewelled gold collar, silver cross and raised palm.",
+      "publishedChecksum": "4a561e79a1e3ffcf0dc3c4a994394b1359122fae686c6b627a6a6e7f6edd8f39"
+    },
+    {
+      "id": "kikiliavalerianos",
+      "art": "saint-kikiliavalerianos",
+      "imagePath": "Klimax/Assets.xcassets/saint-kikiliavalerianos.imageset/saint-kikiliavalerianos.png",
+      "source": "https://www.saint.gr/3059/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part2-kikiliavalerianos.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/22novEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/22novEng.pdf",
+      "referenceSHA256": "a91ad675285aa3de74f63472b085bd349c3bc8242812755277f4ad7bc87a5df5",
+      "referenceNote": "Cecilia, Valerian and Tiburtius, November 22. Page one, upper right. The central figure in white veil and both labelled side portraits, Valerian at left and Tiburtius at right, extended into one standing group.",
+      "publishedChecksum": "ef03dbfb0197638dadd5bd16a14c916d97e6b08830b0338ee8cbfa2e3b582339"
+    },
+    {
+      "id": "eirinarchosepta",
+      "art": "saint-eirinarchosepta",
+      "imagePath": "Klimax/Assets.xcassets/saint-eirinarchosepta.imageset/saint-eirinarchosepta.png",
+      "source": "https://www.saint.gr/3103/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "28 ΝΟΕΜΒΡΙΟΥ",
+      "displayTitle": "Άγιος Ειρήναρχος\nκαι οι Επτά Άγιες Γυναίκες",
+      "displayText": "Το θάρρος των επτά γυναικών\nενέπνευσε τον Ειρήναρχο\nνα ομολογήσει τον Χριστό.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The Greek and OCA images show Irenarchos alone. No verified model for the seven women of Sebaste was found.",
+      "publishedChecksum": "3d1a49e1ef8b4c0c989134c5239ff4c0d8692e2b00f9e94c1d557adc053e96ad",
+      "sourcesChecked": [
+        "https://www.saint.gr/3103/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/28novEng.pdf",
+        "https://www.pravenc.ru/text/673981.html",
+        "https://www.diakonima.gr/2026/11/29/o-agios-irinarchos-ke-i-sin-afto/",
+        "https://www.oca.org/saints/lives/2026/11/28/103422-martyr-irenarchus-and-seven-women-martyrs-at-sebaste"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/ioannis-theologos.imageset/ioannis-theologos.png",
+  "visualReview": "Individual half-length portraits reviewed against the named references for facial type, posture, gestures, episcopal vestments and objects. Neighbouring figures in reference paintings are excluded.",
+  "entries": [
+    {
+      "id": "grigorios-palamas",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. Gregory Palamas, single dark-haired, dark rounded-bearded hierarch, facing forward, right hand blessing near chest, decorated closed Gospel held vertically in left; rich maroon vestments as source. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-grigorios-palamas",
+      "source": "https://www.saint.gr/167/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1114/AgiosGrigoriosPalamas06s.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-grigorios-palamas.jpg",
+      "referenceSHA256": "b4ddc82754b76feea505a1826218ea298d7ff2eae68e6d7beec506aa6ebfa27b",
+      "imagePath": "Klimax/Assets.xcassets/saint-grigorios-palamas.imageset/saint-grigorios-palamas.png"
+    },
+    {
+      "id": "voykolosepiskopos",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. Bucolus of Smyrna is the foreground WHITE-haired bishop with long divided beard, hands held near chest and book. Omit the cropped man behind him. Preserve his slightly bowed head and cross-covered vestments. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-voykolosepiskopos",
+      "source": "https://www.saint.gr/3611/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0206/OsiosVoukolos01.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-voykolosepiskopos.jpg",
+      "referenceSHA256": "650dd159bb0d91a630b2b6e02e9451d79ebf308e89adfee3690e8d59fd6fc7e3",
+      "imagePath": "Klimax/Assets.xcassets/saint-voykolosepiskopos.imageset/saint-voykolosepiskopos.png"
+    },
+    {
+      "id": "fotiosmegas",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. Photius the Great: swept short white hair, short pointed white beard, frontal pose, right hand extended in blessing horizontally at chest, Gospel upright at left, black-and-white cross vestments and rose omophorion. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-fotiosmegas",
+      "source": "https://www.saint.gr/3608/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0206/AgiosPhotios01s.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-fotiosmegas.jpg",
+      "referenceSHA256": "2148c0efacfd70bf77352202f3431937e8af3166982da735243bc074d7c64fdc",
+      "imagePath": "Klimax/Assets.xcassets/saint-fotiosmegas.imageset/saint-fotiosmegas.png"
+    },
+    {
+      "id": "partheniosepiskopos",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. Parthenius of Lampsacus: white swept hair, forked white beard, ochre robes with crossed pale omophorion; frontal with book against chest and right hand blessing. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-partheniosepiskopos",
+      "source": "https://www.saint.gr/3625/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/filesnew/08/3625/photos/OsiosParthenios03s.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-partheniosepiskopos.jpg",
+      "referenceSHA256": "78b3d9a6e1b31acb3393b24b9a28e1e6715af1de7bec63f6003b2e1eee2b5245",
+      "imagePath": "Klimax/Assets.xcassets/saint-partheniosepiskopos.imageset/saint-partheniosepiskopos.png"
+    },
+    {
+      "id": "vlasiosepiskopos",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. Blaise of Sebaste: elder with white hair and long white pointed beard, high forehead, pale cross-covered bishop robes, right hand blessing, closed Gospel in left. The border of source is excluded. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-vlasiosepiskopos",
+      "source": "https://www.saint.gr/3635/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0211/AgiosVlasios03s.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-vlasiosepiskopos.jpg",
+      "referenceSHA256": "bb883a78ede5b82133603e5b2db33e805d05783d7e05f1f30d68a529096cf043",
+      "imagePath": "Klimax/Assets.xcassets/saint-vlasiosepiskopos.imageset/saint-vlasiosepiskopos.png"
+    },
+    {
+      "id": "meletiosarchiepiskopos",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. Meletius of Antioch: grey-white beard, preserve the source's bishop robes, blessing hand and closed Gospel, slight three-quarter angle. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-meletiosarchiepiskopos",
+      "source": "https://www.saint.gr/1227/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/filesnew/03/1227/photos/AgiosMeletios04s.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-meletiosarchiepiskopos.jpg",
+      "referenceSHA256": "c4e17850dcf5e88fe0f92baa16482d3549f9568ec79df93f96581f6f410a819e",
+      "imagePath": "Klimax/Assets.xcassets/saint-meletiosarchiepiskopos.imageset/saint-meletiosarchiepiskopos.png"
+    },
+    {
+      "id": "eylogiosarchiepiskopos",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. Eulogius of Alexandria is the foreground elder with white hair and a narrow long divided beard. Preserve his right-hand blessing close to chest and left hand carrying Gospel at an angle, burgundy-crossed white vestment. Exclude neighbouring people. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-eylogiosarchiepiskopos",
+      "source": "https://www.saint.gr/713/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0213/AgiosEulogios01.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-eylogiosarchiepiskopos.jpg",
+      "referenceSHA256": "879707192e2c0634848b16fbcad660cc30d04ab896b3be7ab78dbff9648371a4",
+      "imagePath": "Klimax/Assets.xcassets/saint-eylogiosarchiepiskopos.imageset/saint-eylogiosarchiepiskopos.png"
+    },
+    {
+      "id": "flavianospatriarchis",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. Flavian of Constantinople: receding hairline and short grey beard, raised right blessing hand beside shoulder, Gospel under left hand, rose mantle over pale blue tunic and white omophorion. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-flavianospatriarchis",
+      "source": "https://www.saint.gr/3726/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/filesnew/08/3726/photos/AgiosFlabianos01.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-flavianospatriarchis.jpg",
+      "referenceSHA256": "eef441b45702ac239d1ba4eea4aa5d65b334842714463da334334faf90577d8c",
+      "imagePath": "Klimax/Assets.xcassets/saint-flavianospatriarchis.imageset/saint-flavianospatriarchis.png"
+    },
+    {
+      "id": "leonpapas",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. Leo of Rome: foreground grey-haired grey-bearded bishop in rose and cross-patterned vestments, raised right open blessing hand as reference, left hand holds Gospel. Exclude neighbouring person. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-leonpapas",
+      "source": "https://www.saint.gr/3734/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0218/AgiosLeon01.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-leonpapas.jpg",
+      "referenceSHA256": "7a99535608cdf21c3f68ab2ea0fce918c573137b081f3427449832c1f7ff5b13",
+      "imagePath": "Klimax/Assets.xcassets/saint-leonpapas.imageset/saint-leonpapas.png"
+    },
+    {
+      "id": "agapitosomologitis",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. Agapitus of Synnada: foreground grey-bearded elder wearing black monastic hood and cross-patterned episcopal mantle over reddish robes, blessing with raised right hand beside his face and Gospel in left. Exclude cropped adjacent figure. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-agapitosomologitis",
+      "source": "https://www.saint.gr/3736/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0218/OsiosAgapitos01.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-agapitosomologitis.jpg",
+      "referenceSHA256": "2e37571be4473bc79590f0b7b3a99591b4470d4fb576ebfa887d2dd937083872",
+      "imagePath": "Klimax/Assets.xcassets/saint-agapitosomologitis.imageset/saint-agapitosomologitis.png"
+    },
+    {
+      "id": "leonthaymatoyrgos",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. Leo of Catania: short grey hair and long pointed divided white beard, slight head turn, blue-white crossed omophorion over burgundy cross-patterned robes, right blessing hand close to torso and left holding tilted Gospel. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-leonthaymatoyrgos",
+      "source": "https://www.saint.gr/3760/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0220/AgiosLeonKatanis01s.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-leonthaymatoyrgos.jpg",
+      "referenceSHA256": "6f225fbad394a02b28fed1cb45c133d49526b0c41982f8c7a48ee3b50a046319",
+      "imagePath": "Klimax/Assets.xcassets/saint-leonthaymatoyrgos.imageset/saint-leonthaymatoyrgos.png"
+    },
+    {
+      "id": "eystathiosarchiepiskopos",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. Eustathius of Antioch: short receding grey hair, long grey divided beard, frontal torso with slight head turn, pale yellow crossed omophorion and maroon cross-patterned robe. Right blessing hand lifted beside shoulder, closed Gospel in left. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-eystathiosarchiepiskopos",
+      "source": "https://www.saint.gr/3743/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0221/AgiosEustathios01.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-eystathiosarchiepiskopos.jpg",
+      "referenceSHA256": "b8ec11e093aedb7274fe738939231dd8781a5fb1f0709f053c5d526f00d9b13f",
+      "imagePath": "Klimax/Assets.xcassets/saint-eystathiosarchiepiskopos.imageset/saint-eystathiosarchiepiskopos.png"
+    },
+    {
+      "id": "tarasiosarchiepiskopos",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. Tarasius of Constantinople: white-haired elder with pointed white beard, preserve the source's cross-covered episcopal phelonion, pink-gold epitrachelion, right hand blessing and closed book in left; half-length crop. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-tarasiosarchiepiskopos",
+      "source": "https://www.saint.gr/3671/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0225/AgiosTarasios01s.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-tarasiosarchiepiskopos.jpg",
+      "referenceSHA256": "21d9d3c46f9c629219888d7b47dddd275f7b9e9532c64165ab0aaa2d7be51ace",
+      "imagePath": "Klimax/Assets.xcassets/saint-tarasiosarchiepiskopos.imageset/saint-tarasiosarchiepiskopos.png"
+    },
+    {
+      "id": "porfyriosepiskopos",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. Porphyry of Gaza is foreground bishop, grey swept hair and pointed grey beard, his head and torso turning slightly to viewer's right, cross-covered robe over green garment. Preserve diagonal blessing hand and Gospel held near his left shoulder. Exclude man behind. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-porfyriosepiskopos",
+      "source": "https://www.saint.gr/3661/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0226/AgiosPorfyrios01.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-porfyriosepiskopos.jpg",
+      "referenceSHA256": "dd977d23a6abac385f5e5652d8f01c6980c9c9b8e67d539d73109bc8974b3910",
+      "imagePath": "Klimax/Assets.xcassets/saint-porfyriosepiskopos.imageset/saint-porfyriosepiskopos.png"
+    },
+    {
+      "id": "theofylaktosepiskopos",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. Theophylact of Nicomedia: short grey hair, narrow long divided beard, blue crossed omophorion and cross-patterned robe. Right hand blessing across chest and left holding decorated Gospel upright. Preserve slight head turn. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-theofylaktosepiskopos",
+      "source": "https://www.saint.gr/1244/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0308/OsiosTheofylaktos01s.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-theofylaktosepiskopos.jpg",
+      "referenceSHA256": "dc132d382bb95591c2428975a98cf5bf8a530995a5c9e3f9a151743f508d1fb1",
+      "imagePath": "Klimax/Assets.xcassets/saint-theofylaktosepiskopos.imageset/saint-theofylaktosepiskopos.png"
+    },
+    {
+      "id": "sofroniospatriarchis",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. Sophronius of Jerusalem: grey-haired elder with long beard, frontal with slight gaze turn, blue crossed omophorion over cross-covered robe, right hand blessing across his chest and left holding closed Gospel. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-sofroniospatriarchis",
+      "source": "https://www.saint.gr/3810/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0311/AgiosSofroniosIerosolymon01s.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-sofroniospatriarchis.jpg",
+      "referenceSHA256": "d536c64cdb179b2be17f8742aac1b5a20a5cbeccd5198ddee46f9e7cc77d5249",
+      "imagePath": "Klimax/Assets.xcassets/saint-sofroniospatriarchis.imageset/saint-sofroniospatriarchis.png"
+    },
+    {
+      "id": "grigoriosa",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. Gregory the Dialogist of Rome: match the labelled SAINT GREGORY THE GREAT source. Brown hair with receding hairline and rounded dark beard, blue garments, cream crossed omophorion, right hand blessing beside book and left supporting the upright decorated Gospel. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-grigoriosa",
+      "source": "https://www.saint.gr/3826/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/filesnew/08/3826/photos/OsiosGrigorios03.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-grigoriosa.jpg",
+      "referenceSHA256": "2f6f219b4fa3a0cf5223d37fde3d244594383779571d1db304050cf9cbbf08c3",
+      "imagePath": "Klimax/Assets.xcassets/saint-grigoriosa.imageset/saint-grigoriosa.png"
+    },
+    {
+      "id": "kyrillosarchiepiskopos",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. Cyril of Jerusalem: grey hair and pointed grey beard, slightly angled head and torso, rose crossed omophorion and muted blue-purple mantle, right blessing hand near chest, left hand supports angled Gospel near shoulder. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-kyrillosarchiepiskopos",
+      "source": "https://www.saint.gr/2946/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0318/AgiosKyrillos01.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-kyrillosarchiepiskopos.jpg",
+      "referenceSHA256": "f05ea02f61a293c5e134966cead362af9f8fcd33090ce6a9c7b2b9af9769b06b",
+      "imagePath": "Klimax/Assets.xcassets/saint-kyrillosarchiepiskopos.imageset/saint-kyrillosarchiepiskopos.png"
+    },
+    {
+      "id": "iakovosomologitis",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. James the Confessor bishop: grey hair and long grey tapered beard, head turned slightly toward viewer's left, dark crosses on white episcopal robe and rose epitrachelion, right hand blessing against chest and left carrying Gospel. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-iakovosomologitis",
+      "source": "https://www.saint.gr/3332/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0321/AgiosIakovos01.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-iakovosomologitis.jpg",
+      "referenceSHA256": "2f2ed3b9ef9ab6c7e39e8b9862e2d0c6ebb123ea10b7e010a20b8725fdd3d8e8",
+      "imagePath": "Klimax/Assets.xcassets/saint-iakovosomologitis.imageset/saint-iakovosomologitis.png"
+    },
+    {
+      "id": "partheniosg",
+      "prompt": "Create new Orthodox+ half-length saint icon. Reference 1 is John, supplies ONLY close waist-up framing, figure scale, aged ochre golden background with fine tempera texture, thin brown halo, refined Byzantine modelling and restrained colours. Reference 2 supplies the saint's identity and specific posture. Parthenius III of Constantinople: preserve source's deeply modelled high forehead with a forelock and grey hair, long sharply divided grey beard, slight downward head angle, raised blessing hand at chest, closed book. Preserve white crossed omophorion, restrained maroon undergarment. Match reference 2's head tilt, gaze, torso angle, hand gestures, garment pattern and way of holding objects. Keep these personal to this saint. One person only, full circular halo with 5 percent top breathing room, head approximately 25 percent of canvas height, torso fills most of width, both hands and book visible, robes extending below lower edge. Portrait 3:4. No legs, feet, inscriptions, border, other saints or invented attributes. Blank pages if open. Traditional identity must not borrow John's face.",
+      "art": "saint-partheniosg",
+      "source": "https://www.saint.gr/89/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0324/AgiosParthenios01s.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-01-partheniosg.jpg",
+      "referenceSHA256": "8a6f6046d28b6317dc51089199728d13b6d540f597cb954c97972974d9ac9c5b",
+      "imagePath": "Klimax/Assets.xcassets/saint-partheniosg.imageset/saint-partheniosg.png"
+    }
+  ]
+}

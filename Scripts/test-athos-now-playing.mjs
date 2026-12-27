@@ -26,7 +26,7 @@ assert.match(artwork, /format\.scale = 1/);
 assert.match(artwork, /let scale = max\(size\.width \/ source\.size\.width, size\.height \/ source\.size\.height\)/);
 assert.match(artwork, /MPMediaItemArtwork\(boundsSize: image\.size\)/);
 assert.doesNotMatch(artwork, /URLSession|Data\(contentsOf:/, 'Lock Screen covers must work offline.');
-assert.match(player, /AthosPodcastCover\(title: shownContext, fadesTop: true, artworkSubject: shown\.subject\)/,
+assert.match(player, /AthosPodcastCover\(title: shown\.subject, showsTitle: false, fades: false\)/,
   'The in-app player and Lock Screen must use the same subject artwork.');
 
 const covers = [...new Set(library.match(/AthosAudioCover[A-Za-z]+/g))];
@@ -44,5 +44,9 @@ for (const cover of covers) {
 // Do not accidentally implement hidden/background YouTube playback while
 // improving native audio metadata. TV currently has no direct audio sources.
 const tv = read('AthosTVView');
-assert.match(tv, /\.onChange\(of: scenePhase\) \{ _, phase in\s*guard phase != \.active else \{ return \}\s*pause\(\)/);
+assert.match(tv, /\.onChange\(of: scenePhase\) \{ _, phase in\s*if phase == \.active \{ requestAutomaticPlayback\(\) \}\s*else \{ pause\(\) \}/);
+assert.match(tv, /guard !isDismissing, scenePhase == \.active else \{ return \}\s*do \{\s*try await player\.play\(\)/);
+assert.match(tv, /url: videoAllowed \? URL\(string: video\.thumbnail\) : nil/);
+assert.match(tv, /if videoAllowed \{\s*player\s*\} else \{\s*AthosVideoAccess/);
+assert.match(tv, /allowsInlineMediaPlayback: false,\s*useNonPersistentWebsiteDataStore: true/);
 console.log('PASS: 18 bundled covers, matching player/Lock Screen artwork, bounded cache, transport metadata and YouTube foreground policy');

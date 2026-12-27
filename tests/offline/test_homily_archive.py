@@ -72,19 +72,49 @@ class HomilyArchiveTests(unittest.TestCase):
             any("Γεώργιος Μαντζαρίδης" in item["speakers"] for item in collaborations)
         )
 
-    def test_manifest_is_an_application_resource(self):
+    def test_user_downloads_are_available_without_bundling_recordings(self):
         project = PROJECT_PATH.read_text(encoding="utf-8")
-        self.assertIn("homily-archive.json in Resources", project)
+        self.assertNotIn("Athos6191.mp3 in Resources", project)
+        for name in ("homily-archive.json", "athos-audio.json"):
+            self.assertIn(f"{name} in Resources", project)
+            self.assertGreater((ARCHIVE_PATH.parent / name).stat().st_size, 0)
+        screens = {
+            "AthosTVView": '"Λήψεις"',
+            "AthosAudioView": "AthosDownloadsShelf()",
+            "HomilyMiniPlayer": "struct HomilyDownloadButton",
+            "LogosDidaches": "downloads.localURL(id: homily.id",
+            "WelcomeView": "Ακρόαση χωρίς σύνδεση",
+        }
+        for screen, feature in screens.items():
+            with self.subTest(screen=screen):
+                source = (ARCHIVE_PATH.parent / f"{screen}.swift").read_text(encoding="utf-8")
+                self.assertNotIn("ATHOS_OFFLINE_AUDIO", source)
+                self.assertIn(feature, source)
+
+    def test_first_launch_has_a_feed_and_daily_recommendations_without_a_refresh(self):
+        feed = json.loads((ARCHIVE_PATH.parent / "athos-audio.json").read_text(encoding="utf-8"))
+        ids = {episode["_id"] for episode in feed}
+        self.assertEqual(len(ids), len(feed))
+        self.assertGreaterEqual(len(ids), 225)
+        self.assertIn("homily.PAML1022-004", ids)
+        self.assertTrue(any(
+            episode.get("isShort") and episode.get("audioUrl", "").startswith("https://")
+            for episode in feed
+        ))
 
     def test_speaker_profile_interface_is_in_the_app_target(self):
         project = PROJECT_PATH.read_text(encoding="utf-8")
         self.assertTrue(SPEAKER_VIEW_PATH.exists())
         self.assertIn("AthosAudioSpeakers.swift in Sources", project)
 
-    def test_speaker_profile_has_blurred_header_and_no_random_video_action(self):
+    def test_speaker_profile_reveals_navigation_on_scroll_and_plays_in_order(self):
         source = SPEAKER_VIEW_PATH.read_text(encoding="utf-8")
-        self.assertIn(".toolbarBackground(.ultraThinMaterial", source)
-        self.assertNotIn('heroButton("Βίντεο"', source)
+        profile = source.split("struct AthosAudioSpeakerProfileView: View {", 1)[1]
+        self.assertIn(".navigationTitle(showsTitle ?", profile)
+        self.assertIn(".toolbarBackground(showsTitle ? .visible : .hidden, for: .navigationBar)", profile)
+        self.assertIn("selectedVideo = speaker.videos.first", profile)
+        self.assertIn(r"speaker.episodes.first(where: \.isAudioAvailable)", profile)
+        self.assertNotIn('heroButton("Βίντεο"', profile)
 
     def test_athos_tv_uses_canonical_speaker_identity(self):
         audio_speakers = {

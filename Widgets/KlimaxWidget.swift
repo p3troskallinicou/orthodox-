@@ -409,28 +409,26 @@ struct KlimaxSaintIconWidget: Widget {
 @main
 struct KlimaxWidgetBundle: WidgetBundle {
     var body: some Widget {
-        // Τὰ 10 widgets τῆς σελίδας «Σήμερα».
-        TodaySundayLiturgyWidget()
+        // Widgets της σελίδας «Σήμερα».
         TodayDidachesWidget()
         TodayStoriesWidget()
+        TodaySaintSayingsWidget()
         TodayContinueReadingWidget()
-        TodayVerseWidget()
         TodayFastingPhoneWidget()
         TodayFeastCalendarWidget()
-        TodaySaintsWidget()
         TodayStreaksWidget()
+        TodayConsistencyWidget()
+        #if CHURCH_MAP
         TodayNearbyWidget()
+        #endif
+
+        #if BIBLE_JOURNEY
 
         // Βιβλικὴ Πορεία: μία επιλογή θέματος με όλα τα Home/Lock sizes.
         ScriptureJourneyWidget()
 
         // Ζωντανὴ πρόοδος μαθήματος στὸ Lock Screen καὶ Dynamic Island.
         ScriptureLearningLiveActivity()
-
-        // Τὸ προσωπικὸ εἰκονοστάσι.
-        KlimaxIconostasisWidget()
-
-        // Κάθε θέμα δηλώνεται ἀκριβῶς μία φορά. Τὸ iOS δείχνει ἔπειτα μέσα
-        // στὴν ἴδια επιλογὴ τὰ διαθέσιμα μεγέθη, ὄχι διπλὲς καταχωρίσεις.
+        #endif
     }
 }

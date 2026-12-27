@@ -1,0 +1,103 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/saint-kyrosarchiepiskopos.imageset/saint-kyrosarchiepiskopos.png",
+  "visualReview": "Checked gestures, vestments, facial modelling and placement against named sources. Individuals are waist-up; groups share a single full-length composition.",
+  "entries": [
+    {
+      "id": "pateres-protis-oikoumenikis",
+      "art": "saint-pateres-protis-oikoumenikis",
+      "source": "https://www.saint.gr/518/saint.aspx",
+      "prompt": "Paint a single traditional Orthodox+ Byzantine icon for a 3:4 portrait card. Image 1 is the APPROVED style benchmark. Use its very smooth restrained matte skin with the continuous colour of the corrected forehead and cheeks and just one ordinary brow per eye. Avoid intricate facial engraving, bright arcs on scalps, dashes on foreheads, extra brow ridges, circular or swirling skin markings and harsh changing patches of colour. Subsequent images are specifically named identity references and determine appearance, individual pose, hair, vestments and objects. Ochre-gold field, delicately outlined complete circular halo for each, clear margins above halos. Single saints' robes run out the bottom edge. No frame, no captions, no watermark, no decorative scenery. First Council of Nicaea, after Mitrophanes at Protaton 1770. Depict the SAME unified synodal group as the reference, full length, all foreground feet visible: crowned youthful dark-haired Constantine with red imperial robe holding cross in the center, elderly hierarchs with distinct beards and episcopal vestments flank him, rows recede naturally behind them. Preserve the extended cream horizontal creed banner in the lower foreground with a broad FLAT EMPTY CENTER for separately typeset authentic lettering; do not generate letters. Draw figures behind banner as appropriate, no floating heads without bodies. No tile layout.",
+      "imagePath": "Klimax/Assets.xcassets/saint-pateres-protis-oikoumenikis.imageset/saint-pateres-protis-oikoumenikis.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part2-pateres-protis-oikoumenikis.jpg",
+      "referenceSHA256": "b17c6012cb67b4dbf5c82ed59ca5b6b68bbdc8324269fc29515bcba936533e55",
+      "identityImageURL": "https://files.saint.gr/photos/Easter/Agion318Pateron10.jpg",
+      "referenceNote": "Based on the 1770 Protaton icon by Mitrophanes. The visible passage on the banner was separately typeset in Greek, with contractions expanded, through ΙΗΣΟΥΝ ΧΡΙΣΤΟΝ."
+    },
+    {
+      "id": "theodosiosigoymenos",
+      "art": "saint-theodosiosigoymenos",
+      "source": "https://www.diakonima.gr/2014/01/11/%ce%ac%ce%b3%ce%b9%ce%bf%cf%82-%ce%b8%ce%b5%ce%bf%ce%b4%cf%8c%cf%83%ce%b9%ce%bf%cf%82-%ce%bc%ce%b7%cf%84%cf%81%ce%bf%cf%80%ce%bf%ce%bb%ce%af%cf%84%ce%b7%cf%82-%cf%84%cf%81%ce%b1%cf%80%ce%b5%ce%b6/",
+      "prompt": "Paint a single traditional Orthodox+ Byzantine icon for a 3:4 portrait card. Image 1 is the APPROVED style benchmark. Use its very smooth restrained matte skin with the continuous colour of the corrected forehead and cheeks and just one ordinary brow per eye. Avoid intricate facial engraving, bright arcs on scalps, dashes on foreheads, extra brow ridges, circular or swirling skin markings and harsh changing patches of colour. Subsequent images are specifically named identity references and determine appearance, individual pose, hair, vestments and objects. Ochre-gold field, delicately outlined complete circular halo for each, clear margins above halos. Single saints' robes run out the bottom edge. No frame, no captions, no watermark, no decorative scenery. Saint Theodosios metropolitan of Trebizond and abbot of Philotheou. Use the inscribed Philotheou fresco: front-facing, calm long narrow face, high forehead and short cap of grey-white hair around crown, thin straight nose, very long white beard falling in separate tapering locks, white episcopal vesture and omophorion with narrow cross, dark-edged closed Gospel in left hand. A half-length close waist-up portrait.",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodosiosigoymenos.imageset/saint-theodosiosigoymenos.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part2-theodosiosigoymenos.jpg",
+      "referenceSHA256": "d6516a65df23a7675715e9964a477cca47870ce91d1846debb38d0cf9ef0a0c2",
+      "identityImageURL": "https://www.diakonima.gr/wp-content/uploads/2014/01/370231-0018.jpg"
+    },
+    {
+      "id": "arseniosarchiepiskopos",
+      "art": "saint-arseniosarchiepiskopos",
+      "source": "https://www.saint.gr/1137/saint.aspx",
+      "prompt": "Paint a single traditional Orthodox+ Byzantine icon for a 3:4 portrait card. Image 1 is the APPROVED style benchmark. Use its very smooth restrained matte skin with the continuous colour of the corrected forehead and cheeks and just one ordinary brow per eye. Avoid intricate facial engraving, bright arcs on scalps, dashes on foreheads, extra brow ridges, circular or swirling skin markings and harsh changing patches of colour. Subsequent images are specifically named identity references and determine appearance, individual pose, hair, vestments and objects. Ochre-gold field, delicately outlined complete circular halo for each, clear margins above halos. Single saints' robes run out the bottom edge. No frame, no captions, no watermark, no decorative scenery. Saint Arsenios archbishop of Corfu. Follow the identified single figure: dark episcopal mitre with gold ornament, mature long grey-brown beard, frontal face, ornate dark-cross episcopal vestments over lighter fabric, closed large red Gospel upright in left arm, blessing with right hand. Half-length close waist-up.",
+      "imagePath": "Klimax/Assets.xcassets/saint-arseniosarchiepiskopos.imageset/saint-arseniosarchiepiskopos.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part2-arseniosarchiepiskopos.jpg",
+      "referenceSHA256": "9de3aa1ac6dc7a09ed5bb37711e433734c00367094a02e285c32185bc690bbed",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0119/AgiosArsenios01s.jpg"
+    },
+    {
+      "id": "klimisepiskopos",
+      "art": "saint-klimisepiskopos",
+      "source": "https://www.saint.gr/3377/saint.aspx",
+      "prompt": "Paint a single traditional Orthodox+ Byzantine icon for a 3:4 portrait card. Image 1 is the APPROVED style benchmark. Use its very smooth restrained matte skin with the continuous colour of the corrected forehead and cheeks and just one ordinary brow per eye. Avoid intricate facial engraving, bright arcs on scalps, dashes on foreheads, extra brow ridges, circular or swirling skin markings and harsh changing patches of colour. Subsequent images are specifically named identity references and determine appearance, individual pose, hair, vestments and objects. Ochre-gold field, delicately outlined complete circular halo for each, clear margins above halos. Single saints' robes run out the bottom edge. No frame, no captions, no watermark, no decorative scenery. Two saints exactly, one shared gold field, both full length and both pairs of feet clearly visible at the bottom. Match the two adjoining halves of the same traditional icon. Viewer LEFT Saint Clement bishop of Ancyra, elderly almost bald, short white beard, vestments white with crosses and warm ochre cloak, gives blessing and holds Gospel. Viewer RIGHT Saint Agathangelus, young brown-haired short-bearded martyr, simple small hand cross held at chest, pale blue tunic and reddish-brown drapery, gold detail at neck. Stand naturally together side by side at the same scale.",
+      "imagePath": "Klimax/Assets.xcassets/saint-klimisepiskopos.imageset/saint-klimisepiskopos.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part2-klimisepiskopos.jpg",
+      "referenceSHA256": "901a5a2e380b33d07a346336d81b62524f43beef5bbceb49b9917f63ee730628",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0123/AgiosKlimis01.jpg",
+      "additionalIdentityReference": {
+        "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part2-klimisepiskopos-agathangelus.jpg",
+        "referenceSHA256": "08ac52f540d795d4878a6ee3fb4178a22e36c9abc805c517a7f4d558da4edf0d",
+        "identityImageURL": "https://files.saint.gr/photos/standard/0123/AgiosAgathaggelos01.jpg"
+      }
+    },
+    {
+      "id": "filonthaymatoyrgos",
+      "art": "saint-filonthaymatoyrgos",
+      "source": "https://www.saint.gr/3520/saint.aspx",
+      "prompt": "Paint a single traditional Orthodox+ Byzantine icon for a 3:4 portrait card. Image 1 is the APPROVED style benchmark. Use its very smooth restrained matte skin with the continuous colour of the corrected forehead and cheeks and just one ordinary brow per eye. Avoid intricate facial engraving, bright arcs on scalps, dashes on foreheads, extra brow ridges, circular or swirling skin markings and harsh changing patches of colour. Subsequent images are specifically named identity references and determine appearance, individual pose, hair, vestments and objects. Ochre-gold field, delicately outlined complete circular halo for each, clear margins above halos. Single saints' robes run out the bottom edge. No frame, no captions, no watermark, no decorative scenery. Saint Philon bishop of Karpasia, Cyprus. Follow reference: high bald crown with sparse halo of white hair, very long white forked beard, dark soulful eyes, frontal, white vestments with strong rust-red crosses on omophorion, right palm raised facing out, left carries closed patterned gold Gospel. Simplify the stark stripes in old reference to smooth flesh as in approved image 1. Close waist-up.",
+      "imagePath": "Klimax/Assets.xcassets/saint-filonthaymatoyrgos.imageset/saint-filonthaymatoyrgos.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part2-filonthaymatoyrgos.jpg",
+      "referenceSHA256": "a9d14d74cd874e05f84ab1da7fc1436daa4b9888a21bb3f28c1ed1845ff2d814",
+      "identityImageURL": "https://www.pigizois.gr/kiprioi_agioi/filon.jpg"
+    },
+    {
+      "id": "treisierarches",
+      "art": "saint-treisierarches",
+      "source": "https://www.saint.gr/3569/saint.aspx",
+      "prompt": "Paint a single traditional Orthodox+ Byzantine icon for a 3:4 portrait card. Image 1 is the APPROVED style benchmark. Use its very smooth restrained matte skin with the continuous colour of the corrected forehead and cheeks and just one ordinary brow per eye. Avoid intricate facial engraving, bright arcs on scalps, dashes on foreheads, extra brow ridges, circular or swirling skin markings and harsh changing patches of colour. Subsequent images are specifically named identity references and determine appearance, individual pose, hair, vestments and objects. Ochre-gold field, delicately outlined complete circular halo for each, clear margins above halos. Single saints' robes run out the bottom edge. No frame, no captions, no watermark, no decorative scenery. Three Holy Hierarchs, standing side by side on the same ground line, entire figures including feet, no tiers. Match the specific named icon. Left Basil the Great with long narrow dark beard, blessing and carrying book. Center John Chrysostom with closely cropped dark receding hair and short beard, ornate closed Gospel tilted at waist. Right Gregory the Theologian elderly with white broader beard, blessing and holding closed Gospel. All in their individually patterned cross vestments. Preserve the three different faces, natural proportions and posture.",
+      "imagePath": "Klimax/Assets.xcassets/saint-treisierarches.imageset/saint-treisierarches.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part2-treisierarches.jpg",
+      "referenceSHA256": "f2144e3155c9aec6bc627b8936187aea91eb2e1d7b267f3adf3a7e47b20b0c68",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0130/AgioiTreisIerarxes03.jpg"
+    },
+    {
+      "id": "aristovoylosepiskopos",
+      "art": "saint-aristovoylosepiskopos",
+      "source": "https://www.saint.gr/63/saint.aspx",
+      "prompt": "Paint a single traditional Orthodox+ Byzantine icon for a 3:4 portrait card. Image 1 is the APPROVED style benchmark. Use its very smooth restrained matte skin with the continuous colour of the corrected forehead and cheeks and just one ordinary brow per eye. Avoid intricate facial engraving, bright arcs on scalps, dashes on foreheads, extra brow ridges, circular or swirling skin markings and harsh changing patches of colour. Subsequent images are specifically named identity references and determine appearance, individual pose, hair, vestments and objects. Ochre-gold field, delicately outlined complete circular halo for each, clear margins above halos. Single saints' robes run out the bottom edge. No frame, no captions, no watermark, no decorative scenery. Aristobulus, apostle of the Seventy and bishop of Britain. Follow this specific traditional portrait of him in apostolic dress, high bare crown with white side hair, parted white beard, large right palm outward at chest, small tightly closed white scroll in the left, red tunic and deeply folded ochre mantle shaded brown. Face forward; intimate waist-up.",
+      "imagePath": "Klimax/Assets.xcassets/saint-aristovoylosepiskopos.imageset/saint-aristovoylosepiskopos.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part2-aristovoylosepiskopos.jpg",
+      "referenceSHA256": "de0bb1f242a2b65204f7e9e437c23c39604e2b6882bac37a15789e36ea8697bc",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0315/agiosaristovoulos01.jpg"
+    },
+    {
+      "id": "dionysiosneos",
+      "art": "saint-dionysiosneos",
+      "source": "https://www.saint.gr/3287/saint.aspx",
+      "prompt": "Paint a single traditional Orthodox+ Byzantine icon for a 3:4 portrait card. Image 1 is the APPROVED style benchmark. Use its very smooth restrained matte skin with the continuous colour of the corrected forehead and cheeks and just one ordinary brow per eye. Avoid intricate facial engraving, bright arcs on scalps, dashes on foreheads, extra brow ridges, circular or swirling skin markings and harsh changing patches of colour. Subsequent images are specifically named identity references and determine appearance, individual pose, hair, vestments and objects. Ochre-gold field, delicately outlined complete circular halo for each, clear margins above halos. Single saints' robes run out the bottom edge. No frame, no captions, no watermark, no decorative scenery. Dionysios of Zakynthos, bishop of Aegina. Follow the black straight-sided monastic head covering and veil, elderly long grey flowing beard, wide pale omophorion with dark crosses, grey-white checkered episcopal vestment, his hand blessing at chest, closed reddish Gospel carried upright. Front-facing and serene; close waist-up.",
+      "imagePath": "Klimax/Assets.xcassets/saint-dionysiosneos.imageset/saint-dionysiosneos.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part2-dionysiosneos.jpg",
+      "referenceSHA256": "1b871a8f63cb24fc01f3b1990cf07e8390a4ba88d909e46835ba4cae6c4070c2",
+      "identityImageURL": "https://www.pigizois.gr/sinaxaristis/12/17b.jpg"
+    },
+    {
+      "id": "eythymiosomologitis",
+      "art": "saint-eythymiosomologitis",
+      "source": "https://www.saint.gr/2795/saint.aspx",
+      "prompt": "Paint a single traditional Orthodox+ Byzantine icon for a 3:4 portrait card. Image 1 is the APPROVED style benchmark. Use its very smooth restrained matte skin with the continuous colour of the corrected forehead and cheeks and just one ordinary brow per eye. Avoid intricate facial engraving, bright arcs on scalps, dashes on foreheads, extra brow ridges, circular or swirling skin markings and harsh changing patches of colour. Subsequent images are specifically named identity references and determine appearance, individual pose, hair, vestments and objects. Ochre-gold field, delicately outlined complete circular halo for each, clear margins above halos. Single saints' robes run out the bottom edge. No frame, no captions, no watermark, no decorative scenery. Euthymios the Confessor, bishop of Sardis. Follow the named historic icon: mature dark-grey long beard split below, elaborate red-gold episcopal mitre, bold dark-and-gold checked polystavrion and ivory omophorion with black crosses. Arms extended outward with right hand blessing and left presenting closed bejewelled Gospel. Make faithful half-length portrait, show actual hand positions with enough space on both sides.",
+      "imagePath": "Klimax/Assets.xcassets/saint-eythymiosomologitis.imageset/saint-eythymiosomologitis.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part2-eythymiosomologitis.png",
+      "referenceSHA256": "842f1af33d5e2c0f2e9d51b75df10cd22a1c7f8416b166d35ee2d0ed1817cae3",
+      "identityImageURL": "https://1.bp.blogspot.com/_Ir0BxevvGe4/TSjHInisd8I/AAAAAAAABEI/TmyRZhvI5D0/s1200/ag-Eythymios-Sardeon.png"
+    }
+  ]
+}

@@ -21,11 +21,22 @@ for entry in o['entries']:
   assert all(isinstance(i,int) and 0<=i<N for i in body)
   cnt+=len(body)
 checks['daily_offices_2026']=f'365 dates; 730 service bodies; {cnt} valid referenced snippets in {N} strings'
+pascha=next(r for r in o['entries'] if r['date']=='2026-04-12')
+paschal_matins=[o['strings'][i] for i in pascha['orthros']['body']]
+assert any('Δεῦτε λάβετε φῶς' in line for line in paschal_matins[:10])
+assert not any('Ἀρχὴ τοῦ Ὄρθρου' in line or 'Ἑξαψάλμου' in line for line in paschal_matins[:130])
+assert any('Μάρκ. 16:1' in line for line in paschal_matins)
+assert any('Χριστὸς ἀνέστη' in line for line in paschal_matins)
+assert any('Χριστὸς ἀνέστη' in o['strings'][i] for i in pascha['vespers']['body'][:10])
+for key in ['2026-04-09','2026-04-11']:
+ row=next(r for r in o['entries'] if r['date']==key)
+ assert row['vespers']['code'].startswith('vl') and row['vespers']['source_date']==key
+checks['paschal_order']='Pascha retains its own opening; no ordinary Matins prefix; dated Vesperal Liturgies preserved'
 t=data('LiturgicalData/typikon-services-2026.json')
 assert t['jurisdiction']=='Ἐκκλησία τῆς Κύπρου' and 'requires_greek_church_comparison' in t['status']
-assert len(t['entries'])==94 and len(set(x['date'] for x in t['entries']))==94
+assert len(t['entries'])==111 and len(set(x['date'] for x in t['entries']))==111
 assert set(x['date'] for x in t['entries'])<=set(all_dates)
-checks['typikon_2026']='94 event dates; unchanged Cyprus jurisdiction; review flag active'
+checks['typikon_2026']='111 event dates; unchanged Cyprus jurisdiction; review flag active'
 p=data('prayers.json');items=[z for cat in p['categories'] for z in cat['prayers']]
 assert len(items)==64 and len({z['id'] for z in items})==64
 assert all(z['body'] for z in items)

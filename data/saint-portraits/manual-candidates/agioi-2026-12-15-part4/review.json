@@ -1,0 +1,359 @@
+{
+  "entries": [
+    {
+      "id": "thyrsosleykios",
+      "art": "saint-thyrsosleykios",
+      "imagePath": "Klimax/Assets.xcassets/saint-thyrsosleykios.imageset/saint-thyrsosleykios.png",
+      "source": "https://www.saint.gr/3262/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "14 ΔΕΚΕΜΒΡΙΟΥ",
+      "displayTitle": "Άγιοι Θύρσος, Λεύκιος\nκαι Καλλίνικος",
+      "displayText": "Οι τρεις μάρτυρες της Βιθυνίας\nήταν γνωστοί για την ελεημοσύνη τους.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The published trio is inscribed Thyrsos, Apollonios and Arrianos. A model of Kallinikos of Bithynia could not be confirmed.",
+      "publishedChecksum": "e25c1a517a5aa9a9ac65d25e1c432be9b61fec15c30300ee5b92ef204b8968fd",
+      "sourcesChecked": [
+        "https://www.saint.gr/3262/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/14decEng.pdf",
+        "https://azbyka.ru/days/svv-firs-kesarijskij-vifinskij-levkij-kesarijskij-vifinskij-kallinik-kesarijskij-vifinskij",
+        "https://obitel-minsk.org/en/martyrs-thyrsos-leukios-and-kallinikos-acclaimed-trophy-bearers-of-christ"
+      ]
+    },
+    {
+      "id": "filimonapollonios",
+      "art": "saint-filimonapollonios",
+      "imagePath": "Klimax/Assets.xcassets/saint-filimonapollonios.imageset/saint-filimonapollonios.png",
+      "source": "https://www.saint.gr/3261/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "14 ΔΕΚΕΜΒΡΙΟΥ",
+      "displayTitle": "Φιλήμων, Απολλώνιος,\nΑρριανός και οι τέσσερις\nΠροτεκτοράτοι",
+      "displayText": "Οι επτά μάρτυρες της Αιγύπτου\nομολόγησαν τον Χριστό στα χρόνια\nτου Διοκλητιανού.",
+      "referenceNote": "Gold Orthodox-cross commemoration. No individual visual references for all four protectores alongside Philemon, Apollonios and Arrianos.",
+      "publishedChecksum": "d00140cc36ed40dc88dddc09f9ec1ec3a07c153cf1120a35af88fcc2a60f71ba",
+      "sourcesChecked": [
+        "https://www.saint.gr/3261/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/14decEng.pdf",
+        "https://www.monasticrepublic.com/en/orthodox-synaxarion/december/saints-thyrsus-leucius-callinicus-apollonius-arrianus-and-four-protectors-bodyguards",
+        "https://www.pravoslavie.ru/58379.html"
+      ]
+    },
+    {
+      "id": "anthia",
+      "art": "saint-anthia",
+      "imagePath": "Klimax/Assets.xcassets/saint-anthia.imageset/saint-anthia.png",
+      "source": "https://www.saint.gr/3271/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part4-anthia.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1215/AgiaAnthia03.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3271/saint.aspx",
+      "referenceSHA256": "e4a46ae832c652244b1f909f4a6f53a33e5f7a868463f949372316a26ea9d3d9",
+      "referenceNote": "Anthia, mother of Eleutherios. Deep blue veil, crimson wrap, cross and open palm.",
+      "publishedChecksum": "595904f0d9ddf51083fd4ea451264fc65c15a611126508000322f50ebdaeff1a"
+    },
+    {
+      "id": "theofanothaymatoyrgi",
+      "art": "saint-theofanothaymatoyrgi",
+      "imagePath": "Klimax/Assets.xcassets/saint-theofanothaymatoyrgi.imageset/saint-theofanothaymatoyrgi.png",
+      "source": "https://www.saint.gr/3274/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part4-theofanothaymatoyrgi.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1216/AgiaTheofano02.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3274/saint.aspx",
+      "referenceSHA256": "544d4124ca335f8645bb1d80c8bcef30f93a71dd32967a34c289aaf8825fe683",
+      "referenceNote": "Empress Theophano, crowned female figure from the second Greek image with a jeweled loros and small cross.",
+      "publishedChecksum": "d8d73b90611c654320c6db4bb9a640d02fd9b2b709d8bb5c7c2644e76d33db4e"
+    },
+    {
+      "id": "sevastianos",
+      "art": "saint-sevastianos",
+      "imagePath": "Klimax/Assets.xcassets/saint-sevastianos.imageset/saint-sevastianos.png",
+      "source": "https://www.saint.gr/3288/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part4-sevastianos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1218/AgiosSebastianos03.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3288/saint.aspx",
+      "referenceSHA256": "3ae1412c4380a9594b3e60b4e152ae525373cf65f1d6f185546b0b32a25694b9",
+      "referenceNote": "Sebastian of Milan. First Greek model in scale tunic with head inclined toward the raised cross.",
+      "publishedChecksum": "f4f7edaf37b3854420116188d07e6c1aa92e09278f66afb8289275012a463f47"
+    },
+    {
+      "id": "nikostratoszoi",
+      "art": "saint-nikostratoszoi",
+      "imagePath": "Klimax/Assets.xcassets/saint-nikostratoszoi.imageset/saint-nikostratoszoi.png",
+      "source": "https://www.saint.gr/3289/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "18 ΔΕΚΕΜΒΡΙΟΥ",
+      "displayTitle": "Νικόστρατος, Ζωή\nκαι οι συν αυτώ",
+      "displayText": "Οι δέκα άγιοι μαρτύρησαν μαζί\nμε τον Άγιο Σεβαστιανό στον διωγμό\nτου Διοκλητιανού.",
+      "referenceNote": "Gold Orthodox-cross commemoration. Zoe and Sebastian are identified, but a full named model of these ten companions was not established.",
+      "publishedChecksum": "59a3b77ca43c638e0752c0c33e546bfb19c05871ee2494452ee6556d959c041c",
+      "sourcesChecked": [
+        "https://www.saint.gr/3289/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/18decEng.pdf"
+      ]
+    },
+    {
+      "id": "vonifatiosaglaia",
+      "art": "saint-vonifatiosaglaia",
+      "imagePath": "Klimax/Assets.xcassets/saint-vonifatiosaglaia.imageset/saint-vonifatiosaglaia.png",
+      "source": "https://www.saint.gr/3306/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part4-vonifatiosaglaia.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/19decEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/19decEng.pdf",
+      "referenceSHA256": "9e61037e458cb04b0da98436cb2f1f200f341740c479220c9e6e3dfdf16699c4",
+      "referenceNote": "Boniface and Aglaia of Rome, December 19. The pair face one another and support a small icon of Christ between them.",
+      "publishedChecksum": "cb8edf2753d83542a2c3d8d578c2a9a2a487c7f083754dcc3883417091b1ad41"
+    },
+    {
+      "id": "iliasprovos",
+      "art": "saint-iliasprovos",
+      "imagePath": "Klimax/Assets.xcassets/saint-iliasprovos.imageset/saint-iliasprovos.png",
+      "source": "https://www.saint.gr/3305/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part4-iliasprovos.jpg",
+      "identityImageURL": "https://www.pigizois.gr/sinaxaristis/12/19_provos_ilias_aris.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3305/saint.aspx",
+      "referenceSHA256": "202b6bbac93cffd0a769e740ff2aa1caff1694dffe218f76f5327153c2fd91b1",
+      "referenceNote": "The labelled figures Probus (elder), Elias (upper centre) and Ares (youth) from the Greek synaxis. A second individual model identifies the clothes and posture of Ares.",
+      "publishedChecksum": "bb551ec212a2d1e64b97b8a40c1314030b81f42aabf5c496d605a5e34690a29f",
+      "additionalIdentityReferences": [
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part4-iliasprovos-ref2.jpg",
+          "identityImageURL": "https://files.saint.gr/filesnew/07/3305/photos/AgiosAris01.jpg",
+          "identitySourcePageUrl": "https://www.saint.gr/3305/saint.aspx",
+          "referenceSHA256": "c097950e894ec8944a77ef47d5ea4b4cae952fed73e49adf7236fe31b4260f14"
+        }
+      ]
+    },
+    {
+      "id": "ioanniskronstandis",
+      "art": "saint-ioanniskronstandis",
+      "imagePath": "Klimax/Assets.xcassets/saint-ioanniskronstandis.imageset/saint-ioanniskronstandis.png",
+      "source": "https://www.saint.gr/3178/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part4-ioanniskronstandis.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/07/3178/photos/AgiosIoannisKrostandi04.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3178/saint.aspx",
+      "referenceSHA256": "6b164821bd50cb627919302865dd6eb4911440eb6c9c84699191f00ab97c276b",
+      "referenceNote": "John of Kronstadt in blue priestly vestments with vine embroidery, blessing and holding a closed Gospel.",
+      "publishedChecksum": "d1a4f383b714e392363c614dd9c98625fac77e9c4848a79dc594c78322fba778"
+    },
+    {
+      "id": "ioyliani",
+      "art": "saint-ioyliani",
+      "imagePath": "Klimax/Assets.xcassets/saint-ioyliani.imageset/saint-ioyliani.png",
+      "source": "https://www.saint.gr/2816/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part4-ioyliani.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1221/AgiaIouliani01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2816/saint.aspx",
+      "referenceSHA256": "f56d10554938e00a159d0e3b15f20cbbadf1f232cea6ce55843de391a38cc0f5",
+      "referenceNote": "Juliana of Nicomedia, December 21. Second Greek image with tilted head, rose hood, cross and open palm.",
+      "publishedChecksum": "c963373b039dad3fd51ffafeef40eba0e457978bdea64b875d26974968859422"
+    },
+    {
+      "id": "themistoklis",
+      "art": "saint-themistoklis",
+      "imagePath": "Klimax/Assets.xcassets/saint-themistoklis.imageset/saint-themistoklis.png",
+      "source": "https://www.saint.gr/2819/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part4-themistoklis.jpg",
+      "identityImageURL": "https://www.pigizois.gr/sinaxaristis/12/21_themistoklis.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2819/saint.aspx",
+      "referenceSHA256": "77976ac1f6fd65f758acf73a89cb63519491d72ddca2c8a97fd646c1a532b4f6",
+      "referenceNote": "Themistocles, shepherd of Myra. The second model shows his lamb, staff and martyr cross.",
+      "publishedChecksum": "8fee053353affc2cdb855e8dafbf509af701494df27191f0e9600fccafc84255"
+    },
+    {
+      "id": "chrysogonos",
+      "art": "saint-chrysogonos",
+      "imagePath": "Klimax/Assets.xcassets/saint-chrysogonos.imageset/saint-chrysogonos.png",
+      "source": "https://www.saint.gr/3238/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part4-chrysogonos.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/22decEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/22decEng.pdf",
+      "referenceSHA256": "472248bb1c9132602aa9387e543956cb28258a64919418fe621c2affc40442f8",
+      "referenceNote": "Chrysogonos, teacher of Anastasia. Named December 22 mosaic detail with curls, slim cross, gold bands and dark cloak.",
+      "publishedChecksum": "98096956173177ae8347cdfb336b6101a4534ff68fb4ef84d86582b976eac5c4"
+    },
+    {
+      "id": "theodotitria_2",
+      "art": "saint-theodotitria_2",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodotitria_2.imageset/saint-theodotitria_2.png",
+      "source": "https://www.saint.gr/3237/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "22 ΔΕΚΕΜΒΡΙΟΥ",
+      "displayTitle": "Αγία Θεοδότη\nκαι τα τρία παιδιά της",
+      "displayText": "Η μητέρα και τα παιδιά της\nμαρτύρησαν μαζί στη Βιθυνία.",
+      "referenceNote": "Gold Orthodox-cross commemoration. December illustration shows two children only. Same family as the July 29 entry, commemorated here on December 22.",
+      "publishedChecksum": "dffd47f13870c1db0e665158bf1dd2de0f67fc10acb102ccef5df0cbe986c50c",
+      "sourcesChecked": [
+        "https://www.saint.gr/3237/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/22decEng.pdf",
+        "https://tulaeparhia.ru/kalendar/dbtext910509/",
+        "https://tatmitropolia.ru/mesyceslov/days/?id=61297",
+        "https://www.oca.org/saints/lives/2024/07/29/102127-martyr-theodota-and-her-three-sons-in-bithynia",
+        "https://www.saint.gr/743/saint.aspx"
+      ]
+    },
+    {
+      "id": "naoymtheoforos",
+      "art": "saint-naoymtheoforos",
+      "imagePath": "Klimax/Assets.xcassets/saint-naoymtheoforos.imageset/saint-naoymtheoforos.png",
+      "source": "https://www.saint.gr/3311/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part4-naoymtheoforos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1223/AgiosNaum01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3311/saint.aspx",
+      "referenceSHA256": "8f95f7422366ad3de791f70c304245400f0b4522a9cb0efb37a7fad1d115fee2",
+      "referenceNote": "Naum of Ohrid. Brown monastic habit, folded blue hood and rolled scroll as in the Greek entry.",
+      "publishedChecksum": "43144614b7ff32932df4a45f29d5f6217fb6150cc20323e742433c15ed296439"
+    },
+    {
+      "id": "filippos-1224",
+      "art": "saint-filippos-1224",
+      "imagePath": "Klimax/Assets.xcassets/saint-filippos-1224.imageset/saint-filippos-1224.png",
+      "source": "https://www.saint.gr/3224/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "24 ΔΕΚΕΜΒΡΙΟΥ",
+      "displayTitle": "Άγιος Φίλιππος",
+      "displayText": "Ο πατέρας της Αγίας Ευγενίας\nμαρτύρησε διά ξίφους.",
+      "referenceNote": "Gold Orthodox-cross commemoration. No securely identified image of Eugenia’s father. Images of the apostle and of the deacon of the same name were excluded.",
+      "publishedChecksum": "dfa18a474258707306e8ca8b4d152b2b88fc2499b2b489d1d758cc4cd08ec837",
+      "sourcesChecked": [
+        "https://www.saint.gr/3224/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/24decEng.pdf",
+        "https://www.oca.org/saints/all-lives/2006/12/24",
+        "https://www.goarch.org/chapel/saints?contentid=351"
+      ]
+    },
+    {
+      "id": "theodorosgraptos",
+      "art": "saint-theodorosgraptos",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodorosgraptos.imageset/saint-theodorosgraptos.png",
+      "source": "https://www.saint.gr/3152/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part4-theodorosgraptos.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/27decEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/27decEng.pdf",
+      "referenceSHA256": "cfcfcd23a645540cbf213073be8b3188cb45b27749190d605aadb3f2e24c2883",
+      "referenceNote": "Theodore the Branded. Followed the labelled December 27 bust with grey beard, rose mantle and pectoral cross.",
+      "publishedChecksum": "f18dc5496c25d74883d0598b7132a5e910f59790b9290d66df9219428cc0aee6"
+    },
+    {
+      "id": "indisgorgonios",
+      "art": "saint-indisgorgonios",
+      "imagePath": "Klimax/Assets.xcassets/saint-indisgorgonios.imageset/saint-indisgorgonios.png",
+      "source": "https://www.saint.gr/552/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "28 ΔΕΚΕΜΒΡΙΟΥ",
+      "displayTitle": "Ίνδης, Γοργόνιος\nκαι οι συν αυτώ",
+      "displayText": "Οι εννέα μάρτυρες της Νικομήδειας\nσυνελήφθησαν έξω από τον ναό\nστα χρόνια του Μαξιμιανού.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The collective scene inside the church is distinct from the nine martyrs named in this entry. Only partial individual references.",
+      "publishedChecksum": "85a4f25ff6cf004876a8521af4b3a46d9982a5b3425c3b07166c6491b4be8620",
+      "sourcesChecked": [
+        "https://www.saint.gr/552/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/28decEng.pdf",
+        "https://russianicons.wordpress.com/tag/20000-martyrs-burned-at-nicomedia/"
+      ]
+    },
+    {
+      "id": "domna",
+      "art": "saint-domna",
+      "imagePath": "Klimax/Assets.xcassets/saint-domna.imageset/saint-domna.png",
+      "source": "https://www.saint.gr/551/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part4-domna.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0551/photos/AgiaDomna01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/551/saint.aspx",
+      "referenceSHA256": "806fc35a1e35ff4432859be88cc84d40ea9d3b17ead331dbae1e072a70b061a1",
+      "referenceNote": "Domna of Nicomedia, December 28. Dark veil with gold edging, fine cross and open left palm.",
+      "publishedChecksum": "7a79a329da854f1be7b0c6905992fb722dad553d0c64515d8eb178886eaab74d"
+    },
+    {
+      "id": "sekoyndos",
+      "art": "saint-sekoyndos",
+      "imagePath": "Klimax/Assets.xcassets/saint-sekoyndos.imageset/saint-sekoyndos.png",
+      "source": "https://www.saint.gr/550/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "28 ΔΕΚΕΜΒΡΙΟΥ",
+      "displayTitle": "Άγιος Σεκούνδος",
+      "displayText": "Κατά την παράδοση, οι Απόστολοι\nτον έστειλαν στην Ισπανία για να\nκηρύξει το Ευαγγέλιο.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The identification of the December martyr with the May depiction of San Segundo of Ávila could not be securely established.",
+      "publishedChecksum": "90b2e9b4212a1087892e7279ca172e401bdb7c152d6eed34364ab5da5c160f40",
+      "sourcesChecked": [
+        "https://www.saint.gr/550/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/28decEng.pdf",
+        "https://www.diocesisdeavila.com/2025/05/01/asi-se-desarrollara-la-fiesta-de-san-segundo-patron-de-avila/",
+        "https://www.saint.ge/en/saints/secundus?day=2026-12-28"
+      ]
+    },
+    {
+      "id": "nipiapoy",
+      "art": "saint-nipiapoy",
+      "imagePath": "Klimax/Assets.xcassets/saint-nipiapoy.imageset/saint-nipiapoy.png",
+      "source": "https://www.saint.gr/1068/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "29 ΔΕΚΕΜΒΡΙΟΥ",
+      "displayTitle": "Άγια Νήπια\nτης Βηθλεέμ",
+      "displayText": "Η Εκκλησία τιμά τη μνήμη των νηπίων\nπου θανατώθηκαν με διαταγή\nτου Ηρώδη.",
+      "referenceNote": "Gold Orthodox-cross commemoration. Collective commemoration of the Holy Innocents of Bethlehem. A symbolic cross avoids a violent scene or fictitious individual portraits.",
+      "publishedChecksum": "d77f7216b798c112b0ef05f8ec8dad840a244b294756c48e77bb361d7dddb5a3",
+      "sourcesChecked": [
+        "https://www.saint.gr/1068/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/29decEng.pdf"
+      ]
+    },
+    {
+      "id": "filetairos",
+      "art": "saint-filetairos",
+      "imagePath": "Klimax/Assets.xcassets/saint-filetairos.imageset/saint-filetairos.png",
+      "source": "https://www.saint.gr/1073/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "30 ΔΕΚΕΜΒΡΙΟΥ",
+      "displayTitle": "Άγιος Φιλέταιρος",
+      "displayText": "Ο μάρτυρας από τη Νικομήδεια\nθεωρούσε την ομορφιά της ψυχής\nπολυτιμότερη από την εξωτερική.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The martyr of Nicomedia is documented, but no specific named portrait was confirmed.",
+      "publishedChecksum": "1723e85395f98c979b70f6d0ea1f7302a2b4ccbb916e9f4f355ecf412cde22e5",
+      "sourcesChecked": [
+        "https://www.saint.gr/1073/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/30decEng.pdf",
+        "https://omsk-eparhiya.ru/orthodoxbasics/Jitiya/12/30Fileter.htm",
+        "https://days.pravoslavie.ru/name/2285.htm",
+        "https://www.oca.org/saints/all-lives/2001/12/30",
+        "https://www.goarch.org/chapel/saints?contentid=643&language=en"
+      ]
+    },
+    {
+      "id": "zotikosorfanotrofos",
+      "art": "saint-zotikosorfanotrofos",
+      "imagePath": "Klimax/Assets.xcassets/saint-zotikosorfanotrofos.imageset/saint-zotikosorfanotrofos.png",
+      "source": "https://www.saint.gr/1505/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part4-zotikosorfanotrofos.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/31decEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/31decEng.pdf",
+      "referenceSHA256": "e96d9fdfc3640404ee0a59aa9d5ff82c541d43768ae6be9b1ce3a195e1358232",
+      "referenceNote": "Zotikos, guardian of orphans, December 31. Red tunic, blue cloak, cross and scroll. Matthew 5:7 on the scroll, normalized against Klimax/scripture.json and typeset in capitals: ΜΑΚΑΡΙΟΙ ΟΙ ΕΛΕΗΜΟΝΕΣ ΟΤΙ ΑΥΤΟΙ ΕΛΕΗΘΗΣΟΝΤΑΙ.",
+      "publishedChecksum": "1e1109b707026cd92937e0acd7166c914b1a8c6d1c2a0cb53aa682ed772bff42"
+    },
+    {
+      "id": "dekaparthenes",
+      "art": "saint-dekaparthenes",
+      "imagePath": "Klimax/Assets.xcassets/saint-dekaparthenes.imageset/saint-dekaparthenes.png",
+      "source": "https://www.saint.gr/1508/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "31 ΔΕΚΕΜΒΡΙΟΥ",
+      "displayTitle": "Άγιες Δέκα Παρθένες",
+      "displayText": "Οι δέκα παρθένες μαρτύρησαν\nστη Νικομήδεια για την πίστη τους\nστον Χριστό.",
+      "referenceNote": "Gold Orthodox-cross commemoration. No complete model of the ten women martyred in Nicomedia. Distinct from the Gospel parable and the wider synaxis of Nicomedia.",
+      "publishedChecksum": "c21ba58e4aa97f9967d453b654f6734e568c6f961ed3451c977167fd68bc14ba",
+      "sourcesChecked": [
+        "https://www.saint.gr/1508/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/31decEng.pdf",
+        "https://digitalchantstand.goarch.org/goa/dcs/p/s/2026/12/31/ma/gr-en/se.m12.d31.ma.pdf"
+      ]
+    }
+  ]
+}

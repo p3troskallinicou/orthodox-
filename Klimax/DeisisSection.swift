@@ -19,12 +19,11 @@ struct DeisisDocument: Codable {
     let placements: [DeisisPlacement]
     let blocks: [DeisisBlock]
     let nameFormulas: [String: DeisisNameFormula]
-    let parameters: DeisisParameters
 
     enum CodingKeys: String, CodingKey {
         case id = "_id"
         case type = "_type"
-        case slug, title, subtitle, language, source, placements, blocks, parameters
+        case slug, title, subtitle, language, source, placements, blocks
         case noteInternal = "note_internal"
         case nameFormulas = "name_formulas"
     }
@@ -95,21 +94,6 @@ struct DeisisNameFormula: Codable {
     }
 }
 
-struct DeisisParameters: Codable {
-    let hierarch: DeisisHierarchParameter
-}
-
-struct DeisisHierarchParameter: Codable {
-    let `default`: String
-    let options: [DeisisHierarchOption]
-    let note: String?
-}
-
-struct DeisisHierarchOption: Codable {
-    let region: String
-    let value: String
-}
-
 struct DeisisInsertion {
     let placement: DeisisPlacement
     let index: Int
@@ -143,83 +127,147 @@ enum DeisisCatalog {
 struct DeisisSection: View {
     let document: DeisisDocument
     let placement: DeisisPlacement
+    let typography: LiturgicalTypography
+    let namesOnly: Bool
 
     @Environment(DiptychaStore.self) private var diptycha
+    @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var isExpanded = true
+    @State private var editingNames = false
     @State private var includesNames: Bool
 
-    init(document: DeisisDocument, placement: DeisisPlacement) {
+    init(document: DeisisDocument, placement: DeisisPlacement, typography: LiturgicalTypography, namesOnly: Bool = false) {
         self.document = document
         self.placement = placement
+        self.typography = typography
+        self.namesOnly = namesOnly
         _includesNames = State(initialValue: UserDefaults.standard.bool(forKey: Self.preferenceKey(placement)))
     }
 
     var body: some View {
+        let shape = RoundedRectangle(cornerRadius: isExpanded ? 24 : 18, style: .continuous)
         VStack(alignment: .leading, spacing: 20) {
             header
-            controls
+            if isExpanded {
+                controls
 
-            ForEach(document.blocks) { block in
-                blockView(block)
+                if namesOnly {
+                    if includesNames { commemorations }
+                } else {
+                    ForEach(document.blocks) { block in
+                        blockView(block)
+                    }
+
+                    Text(locale.orthodox(document.source))
+                        .font(.custom("GentiumBookPlus-Italic", size: 12))
+                        .foregroundStyle(Paper.inkMute.opacity(0.72))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
-
-            Text(document.source)
-                .font(.custom("GentiumBookPlus-Italic", size: 12))
-                .foregroundStyle(Paper.inkMute.opacity(0.72))
-                .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(.vertical, 24)
+        .padding(.vertical, isExpanded ? 20 : 6)
         .padding(.horizontal, 18)
-        .background(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(Paper.card)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .stroke(Paper.gold.opacity(0.24), lineWidth: 1)
-                )
-        )
+        .background(Paper.card)
+        .clipShape(shape)
+        .overlay(shape.strokeBorder(Paper.gold.opacity(0.24), lineWidth: 1))
+        // The prayer invitation presents its reader outside a navigation stack.
+        .sheet(isPresented: $editingNames) {
+            NavigationStack {
+                DiptychaView(document: document)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarLeading) {
+                            Button("Τέλος") { editingNames = false }
+                        }
+                    }
+            }
+        }
         .onChange(of: includesNames) { _, newValue in
             UserDefaults.standard.set(newValue, forKey: Self.preferenceKey(placement))
         }
     }
 
-    private var header: some View {
-        HStack(alignment: .top, spacing: 14) {
-            VStack(alignment: .leading, spacing: 5) {
-                Text(document.title)
-                    .font(.custom("GFSDidot-Regular", size: 28))
-                    .foregroundStyle(Paper.ink)
-                Text(document.subtitle)
-                    .font(.custom("GentiumBookPlus-Italic", size: 14))
-                    .foregroundStyle(Paper.inkMute)
+    // The English office supplies its own intercessions. Keep the saved
+    // names as the user entered them, without importing a second office.
+    private var commemorations: some View {
+        ForEach(DiptychaCategory.allCases) { category in
+            let names = diptycha.entries(in: category).map(\.name)
+            if !names.isEmpty, let group = document.nameFormulas[category.rawValue] {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(locale.orthodox(group.label))
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Paper.gold)
+                    Text(verbatim: names.joined(separator: ", "))
+                        .font(.system(size: typography.size(19), design: .serif))
+                        .foregroundStyle(Paper.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
+        }
+    }
 
-            Spacer(minLength: 10)
+    private var header: some View {
+        Button {
+            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.22)) {
+                isExpanded.toggle()
+            }
+        } label: {
+            HStack(spacing: 10) {
+                if isExpanded && !namesOnly {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(locale.orthodox(document.title))
+                            .font(.custom("GFSDidot-Regular", size: 28))
+                            .foregroundStyle(Paper.ink)
+                        Text(locale.orthodox(document.subtitle))
+                            .font(.custom("GentiumBookPlus-Italic", size: 14))
+                            .foregroundStyle(Paper.inkMute)
+                    }
+                } else {
+                    Text("Δίπτυχα")
+                        .font(.headline)
+                        .foregroundStyle(Paper.ink)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.down")
+                    .font(.body.bold())
+                    .foregroundStyle(Paper.gold)
+                    .rotationEffect(.degrees(isExpanded ? 180 : 0))
+                    .frame(width: 44, height: 44)
+                    .background(Paper.gold.opacity(0.09), in: Circle())
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Δίπτυχα")
+        .accessibilityValue(LocalizedStringKey(isExpanded ? "Ανοιχτά" : "Κλειστά"))
+        .accessibilityIdentifier("prayer.diptycha.disclosure")
+    }
 
-            NavigationLink {
-                DiptychaView(document: document)
-            } label: {
+    private var controls: some View {
+        HStack(spacing: 10) {
+            Toggle(isOn: $includesNames) {
+                Text("Ένωσε τα δίπτυχά σου")
+                    .font(.system(size: 14, weight: .heavy))
+                    .foregroundStyle(Paper.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .tint(Paper.gold)
+            .padding(.horizontal, 14)
+            .frame(minHeight: 48)
+            .glassChrome(in: RoundedRectangle(cornerRadius: 17, style: .continuous))
+
+            Button { editingNames = true } label: {
                 Image(systemName: "person.2.badge.plus")
                     .font(.system(size: 16, weight: .heavy))
                     .foregroundStyle(Paper.gold)
-                    .frame(width: 42, height: 42)
+                    .frame(width: 48, height: 48)
                     .contentShape(Circle())
                     .glassChrome(in: Circle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Δίπτυχα")
+            .accessibilityLabel("Επεξεργασία ονομάτων")
+            .accessibilityIdentifier("prayer.diptycha.edit")
         }
-    }
-
-    private var controls: some View {
-        Toggle(isOn: $includesNames) {
-            Text("Ένωσε τα δίπτυχά σου")
-                .font(.system(size: 14, weight: .heavy))
-                .foregroundStyle(Paper.ink)
-        }
-        .tint(Paper.gold)
-        .padding(.horizontal, 14)
-        .frame(minHeight: 48)
-        .glassChrome(in: RoundedRectangle(cornerRadius: 17, style: .continuous))
     }
 
     @ViewBuilder
@@ -227,7 +275,7 @@ struct DeisisSection: View {
         switch block.type {
         case .rubric:
             if let text = block.text {
-                sacredText(resolving: text, size: 14, italic: true)
+                sacredText(text, size: 14, italic: true)
                     .foregroundStyle(Paper.inkMute.opacity(0.78))
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
@@ -237,13 +285,13 @@ struct DeisisSection: View {
             VStack(alignment: .leading, spacing: 13) {
                 ForEach(block.items ?? []) { item in
                     VStack(alignment: .leading, spacing: 5) {
-                        sacredText(resolving: item.text)
+                        sacredText(item.text)
                         insertedNames(for: item.namesSlot)
                     }
                 }
 
                 if let response = block.response {
-                    sacredText(resolving: response, size: 19, italic: true)
+                    sacredText(response, italic: true)
                         .padding(.top, 2)
                 }
             }
@@ -251,28 +299,28 @@ struct DeisisSection: View {
         case .prayer:
             VStack(alignment: .leading, spacing: 12) {
                 if let heading = block.heading {
-                    Text(heading)
-                        .font(.custom("GFSDidot-Regular", size: 22))
+                    Text(locale.orthodox(heading))
+                        .font(.custom("GFSDidot-Regular", size: typography.size(22)))
                         .foregroundStyle(Paper.ink)
                 }
 
                 if let source = block.source {
-                    Text(source)
+                    Text(locale.orthodox(source))
                         .font(.custom("GentiumBookPlus-Italic", size: 12))
                         .foregroundStyle(Paper.inkMute.opacity(0.78))
                 }
 
                 if let text = block.text {
-                    sacredText(resolving: text)
+                    sacredText(text)
                 } else {
                     ForEach(block.items ?? []) { item in
                         VStack(alignment: .leading, spacing: 5) {
                             if let tone = item.tone {
-                                Text(tone)
-                                    .font(.custom("GentiumBookPlus-Italic", size: 13))
+                                Text(locale.orthodox(tone))
+                                    .font(.custom("GentiumBookPlus-Italic", size: typography.size(13)))
                                     .foregroundStyle(Paper.gold.opacity(0.84))
                             }
-                            sacredText(resolving: item.text)
+                            sacredText(item.text)
                             insertedNames(for: item.namesSlot)
                         }
                     }
@@ -283,9 +331,9 @@ struct DeisisSection: View {
         }
     }
 
-    private func sacredText(resolving text: String, size: CGFloat = 18, italic: Bool = false) -> some View {
-        Text(resolved(text))
-            .font(.custom(italic ? "GentiumBookPlus-Italic" : "Gentium Book Plus", size: size))
+    private func sacredText(_ text: String, size: CGFloat = 21, italic: Bool = false) -> some View {
+        typography.text(text)
+            .font(.custom(italic ? "GentiumBookPlus-Italic" : "Gentium Book Plus", size: typography.size(size)))
             .foregroundStyle(Paper.ink)
             .lineSpacing(7)
             .fixedSize(horizontal: false, vertical: true)
@@ -296,7 +344,7 @@ struct DeisisSection: View {
     private func insertedNames(for slot: String?) -> some View {
         if includesNames, let line = namesLine(for: slot) {
             Text(line)
-                .font(.custom("Gentium Book Plus", size: 17))
+                .font(.custom("Gentium Book Plus", size: typography.size(19)))
                 .foregroundStyle(Paper.gold)
                 .lineSpacing(6)
                 .fixedSize(horizontal: false, vertical: true)
@@ -330,18 +378,6 @@ struct DeisisSection: View {
             return formula.singularPrefix + names[0] + (formula.singularSuffix ?? "")
         }
         return formula.prefix + names.joined(separator: "· ") + (formula.suffix ?? "")
-    }
-
-    private func resolved(_ text: String) -> String {
-        text.replacingOccurrences(of: "{hierarch}", with: hierarchValue)
-    }
-
-    private var hierarchValue: String {
-        let savedRegion = UserDefaults.standard.string(forKey: "liturgical.region")
-        let currentRegion = Locale.current.region?.identifier
-        let region = savedRegion ?? currentRegion
-        return document.parameters.hierarch.options.first { $0.region == region }?.value
-            ?? document.parameters.hierarch.default
     }
 
     private static func preferenceKey(_ placement: DeisisPlacement) -> String {

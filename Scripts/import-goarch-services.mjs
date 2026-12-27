@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { proofreadLine } from "./liturgical/proofread-greek.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -287,7 +288,7 @@ async function fetchText(url) {
 const imported = [];
 async function importService(service, framework = []) {
   const html = await fetchText(service.sourceUrl);
-  const extracted = parseGreekColumn(html, service);
+  const extracted = parseGreekColumn(html, service).map(proofreadLine);
   const body = framework.length ? [
       "@h:Σταθερὸ μέρος — Ἀρχὴ τῆς ἀκολουθίας",
       "@r:Τὰ σταθερὰ λειτουργικὰ κείμενα παρατίθενται κανονικά. Τὰ σημεῖα ποὺ ἀλλάζουν ἀνάλογα μὲ τὴν ἡμέρα, τὸν ἦχο καὶ τὴν περίοδο σημειώνονται ρητὰ ὡς μεταβαλλόμενα.",

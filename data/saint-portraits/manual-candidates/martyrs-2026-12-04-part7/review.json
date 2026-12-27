@@ -1,0 +1,76 @@
+{
+  "entries": [
+    {
+      "id": "poypliosieromartyras",
+      "art": "saint-poypliosieromartyras",
+      "imagePath": "Klimax/Assets.xcassets/saint-poypliosieromartyras.imageset/saint-poypliosieromartyras.png",
+      "source": "https://www.saint.gr/35/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "13 ΜΑΡΤΙΟΥ",
+      "displayTitle": "Άγιος Πούπλιος",
+      "displayText": "Επίσκοπος Αθηνών τον 2ο αιώνα,\nμαρτύρησε για την πίστη του.",
+      "referenceNote": "Typeset commemoration on gold with an Orthodox cross. The text is drawn from the linked Synaxarion. No likeness is asserted.",
+      "publishedChecksum": "c302d6bb9c14946c4f2a7237c3f8cab849b4b34e31fa1329a34b107d1cdd8cbc"
+    },
+    {
+      "id": "kodratostheodosios",
+      "art": "saint-kodratostheodosios",
+      "imagePath": "Klimax/Assets.xcassets/saint-kodratostheodosios.imageset/saint-kodratostheodosios.png",
+      "source": "https://www.saint.gr/3861/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "26 ΜΑΡΤΙΟΥ",
+      "displayTitle": "Άγιοι Κοδράτος,\nΘεοδόσιος και Μανουήλ",
+      "displayText": "Μαζί με σαράντα ακόμη μάρτυρες\nτης Ανατολής, ομολόγησαν\nτην πίστη τους στον Χριστό.",
+      "referenceNote": "Typeset commemoration on gold with an Orthodox cross. The text is drawn from the linked Synaxarion. No likeness is asserted.",
+      "publishedChecksum": "368ebca8a94d691d50310e1e1136141f822bf807f69fd633173381dc555e91d5"
+    },
+    {
+      "id": "theofilosmartyras",
+      "art": "saint-theofilosmartyras",
+      "imagePath": "Klimax/Assets.xcassets/saint-theofilosmartyras.imageset/saint-theofilosmartyras.png",
+      "source": "https://www.saint.gr/148/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "31 ΜΑΡΤΙΟΥ",
+      "displayTitle": "Άγιος Θεόφιλος\nκαι η οικογένειά του",
+      "displayText": "Ο Θεόφιλος μαρτύρησε στην Κρήτη\nμαζί με τη σύζυγο και τα παιδιά του.",
+      "referenceNote": "Typeset commemoration on gold with an Orthodox cross. The text is drawn from the linked Synaxarion. No likeness is asserted.",
+      "publishedChecksum": "c1262c53b7134b830647fbd6de53084920296130ba600fcaed1a9f4c5ba32375"
+    },
+    {
+      "id": "nataliosmartyras",
+      "art": "saint-nataliosmartyras",
+      "imagePath": "Klimax/Assets.xcassets/saint-nataliosmartyras.imageset/saint-nataliosmartyras.png",
+      "source": "https://www.saint.gr/430/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "30 ΜΑΪΟΥ",
+      "displayTitle": "Άγιος Νατάλιος",
+      "displayText": "Ο Συναξαριστής αναφέρει ότι\nο άγιος μαρτύρησε με ξίφος.",
+      "referenceNote": "Typeset commemoration on gold with an Orthodox cross. The text is drawn from the linked Synaxarion. No likeness is asserted.",
+      "publishedChecksum": "5b6dd85757a4be2d59998871193bfa7622b0f9fe5d37feb715773a1c6651bfba"
+    },
+    {
+      "id": "polychroniosieromartyras",
+      "art": "saint-polychroniosieromartyras",
+      "imagePath": "Klimax/Assets.xcassets/saint-polychroniosieromartyras.imageset/saint-polychroniosieromartyras.png",
+      "source": "https://www.saint.gr/2697/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "7 ΟΚΤΩΒΡΙΟΥ",
+      "displayTitle": "Άγιος Πολυχρόνιος",
+      "displayText": "Πρεσβύτερος στην Κωνσταντινούπολη,\nμαρτύρησε την ώρα που τελούσε\nτη Θεία Λειτουργία.",
+      "referenceNote": "Typeset commemoration on gold with an Orthodox cross. The text is drawn from the linked Synaxarion. No likeness is asserted.",
+      "publishedChecksum": "8fe336138c52356cdf31924223716226343a346053d20f22e958501dc7b94708"
+    },
+    {
+      "id": "makariosneos",
+      "art": "saint-makariosneos",
+      "imagePath": "Klimax/Assets.xcassets/saint-makariosneos.imageset/saint-makariosneos.png",
+      "source": "https://www.orthodoxtimes.gr/nea-kios-me-archieratiki-theia-leitourgia-eortastike-i-synaxi-ton-en-kio-agion/",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part7-makariosneos.jpg",
+      "referenceSHA256": "943076db78bd07a86213655b6bd01718c78cf38e524e6652c5d4a3e8db01cd81",
+      "identityImageURL": "https://www.orthodoxtimes.gr/wp-content/uploads/2026/10/argolidos_2026-12.jpg",
+      "referenceNote": "Upper left figure labelled Makarios in the Saint Irene parish icon, Nea Kios. Adapted from a photograph credited to Studio B&G. Scroll carries the legible opening of Romans 8:35, with new line breaks. Reviewed face, gesture, and individual letters.",
+      "publishedChecksum": "71c03ad70c22e24dc696ec2741814cbf9263355a2f0b7195217edff655f74acb"
+    }
+  ]
+}

@@ -2,13 +2,7 @@
 //  ChapterReadingView.swift
 //  Klimax
 //
-//  The reading surface — the most important screen in the app. A calm serif
-//  column with a gilt versal numeral, quiet gold verse numbers, and a three-way
-//  toggle: the original Greek (Ἀρχαῖα), the modern rendering (Νέα), or both at
-//  once (Παράλληλα), with the modern line set beneath each verse for minimal
-//  eye travel. Tap a verse to copy or share it. A bottom bar moves between
-//  chapters or opens a jump grid. When a chapter has no modern text yet, the
-//  toggle steps aside for a gentle note rather than a dead button.
+//  The original Greek is the sole source for reading, searching and sharing.
 //
 
 import SwiftUI
@@ -18,6 +12,72 @@ private struct ScriptureScrollMetrics: Equatable {
     var offsetY: CGFloat
     var contentHeight: CGFloat
     var containerHeight: CGFloat
+}
+
+// The first scroller on a chapter with commentary is the horizontal pager.
+// Point the system tab bar at the visible page's vertical scroll view instead.
+@available(iOS 26.0, *)
+struct ChapterScrollSource: UIViewRepresentable {
+    let active: Bool
+
+    func makeUIView(context: Context) -> Marker {
+        let marker = Marker()
+        marker.isUserInteractionEnabled = false
+        return marker
+    }
+
+    func updateUIView(_ view: Marker, context: Context) {
+        guard view.active != active else { return }
+        view.active = active
+        view.updateSource()
+    }
+
+    static func dismantleUIView(_ view: Marker, coordinator: ()) {
+        view.active = false
+        view.disconnect()
+    }
+
+    final class Marker: UIView {
+        var active = false
+        private weak var owner: UIViewController?
+        private weak var source: UIScrollView?
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            updateSource()
+        }
+
+        func updateSource() {
+            guard active, window != nil else { disconnect(); return }
+            // Wait for both new pages to be installed. Otherwise the second
+            // scroll view can replace the selection when changing chapters.
+            DispatchQueue.main.async { [weak self] in self?.connect() }
+        }
+
+        private func connect() {
+            guard active, window != nil else { return }
+            var responder = next
+            var vertical: UIScrollView?
+            while let current = responder {
+                if vertical == nil { vertical = current as? UIScrollView }
+                if let controller = current as? UIViewController, let vertical {
+                    controller.setContentScrollView(vertical, for: .bottom)
+                    owner = controller
+                    source = vertical
+                    return
+                }
+                responder = current.next
+            }
+        }
+
+        func disconnect() {
+            if let owner, let source, owner.contentScrollView(for: .bottom) === source {
+                owner.setContentScrollView(nil, for: .bottom)
+            }
+            owner = nil
+            source = nil
+        }
+    }
 }
 
 private func chapterSearchKey(_ text: String) -> String {
@@ -40,58 +100,188 @@ private func chapterSearchKey(_ text: String) -> String {
     return out.trimmingCharacters(in: .whitespacesAndNewlines)
 }
 
-struct ChapterReadingView: View {
-    @State private var route: ChapterRoute
-    init(route: ChapterRoute) { _route = State(initialValue: route) }
+// The reader owns its position even when the controls move into the tab bar.
+@Observable final class ScriptureChapterNavigation {
+    var route: ChapterRoute
+    var showChapters = false
 
+    init(_ route: ChapterRoute) { self.route = route }
+}
+
+extension EnvironmentValues {
+    @Entry var chapterDock: Binding<ScriptureChapterNavigation?>? = nil
+    @Entry var chapterDockAvailable = false
+}
+
+struct ScriptureChapterBar: View {
+    @Environment(\.locale) private var locale
+    let navigation: ScriptureChapterNavigation
     @Environment(ScriptureStore.self) private var store
 
-    @AppStorage("scriptureReadModeRaw") private var modeRaw = ReadMode.ancient.rawValue
-    @AppStorage("scriptureFontSize")    private var fontSize: Double = 21
+    var body: some View {
+        let route = navigation.route
+        let number = route.chapterNumber
+        let count = store.book(id: route.bookID)?.chapters.count ?? 0
+        HStack(spacing: 0) {
+            arrow("chevron.left", label: "Προηγούμενο κεφάλαιο", enabled: number > 1) {
+                navigation.route.chapterNumber -= 1
+            }
+            Button {
+                navigation.showChapters = true
+            } label: {
+                HStack(spacing: 7) {
+                    Image(systemName: "square.grid.2x2").font(.system(size: 13))
+                    Text("Κεφάλαιο \(number)")
+                        .font(.system(size: 15, design: .serif))
+                        .lineLimit(1).minimumScaleFactor(0.8)
+                }
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .accessibilityLabel("Κεφάλαιο \(number)")
+            .accessibilityHint("Επιλογή κεφαλαίου")
+            arrow("chevron.right", label: "Επόμενο κεφάλαιο", enabled: number < count) {
+                navigation.route.chapterNumber += 1
+            }
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(Paper.ink)
+        .padding(.horizontal, 8).frame(height: 50)
+    }
 
-    @State private var mode: ReadMode = .ancient
+    private func arrow(_ icon: String, label: String, enabled: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: icon)
+                .font(.system(size: 16, weight: .semibold))
+                .frame(width: 44, height: 44)
+                .contentShape(Circle())
+        }
+        .accessibilityLabel(locale.orthodox(label))
+        .opacity(enabled ? 1 : 0.24)
+        .disabled(!enabled)
+    }
+}
+
+struct ChapterReadButton: View {
+    let marked: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Label("Το διάβασα", systemImage: marked ? "checkmark.circle.fill" : "circle")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(marked ? Color.white : Gild.accentForeground)
+                .padding(.horizontal, 22)
+                .frame(minHeight: 46)
+                .background(marked ? Gild.gold : Gild.accentForeground.opacity(0.09), in: Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("scripture.markRead")
+        .accessibilityAddTraits(marked ? .isSelected : [])
+        .accessibilityHint("Η Συνέχεια θα ανοίγει στο επόμενο κεφάλαιο.")
+        .sensoryFeedback(.success, trigger: marked) { !$0 && $1 }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 28)
+    }
+}
+
+struct ChapterReadingView: View {
+    @Environment(\.locale) private var locale
+    @Environment(\.scriptureGuide) private var guide
+    @State private var navigation: ScriptureChapterNavigation
+    @State private var pendingVerse: Int?
+    @State private var shortcutVerse: Int?
+    private var route: ChapterRoute { navigation.route }
+    init(route: ChapterRoute, initialVerse: Int? = nil, showsStudyShortcut: Bool = false) {
+        _navigation = State(initialValue: ScriptureChapterNavigation(route))
+        _pendingVerse = State(initialValue: initialVerse)
+        _shortcutVerse = State(initialValue: showsStudyShortcut ? initialVerse : nil)
+    }
+
+    @Environment(ScriptureStore.self) private var store
+    @Environment(\.chapterDock) private var chapterDock
+    @Environment(\.chapterDockAvailable) private var chapterDockAvailable
+
+    @AppStorage("scriptureFontSize") private var fontSize: Double = 21
     @State private var selectedVerse: Int? = nil
-    @State private var showChapters = false
     @State private var isSearchExpanded = false
     @State private var query = ""
     @State private var searchResults: [Int] = []
     @State private var currentSearchIndex: Int?
     @State private var activeSearchVerse: Int?
     @State private var noteDraft: NotebookSourceNoteDraft?
+    private enum Page: Hashable { case text, study }
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var page: Page? = .text
+    @State private var studyTarget: Int?
+    @State private var returnVerse: Int?
     @FocusState private var searchFieldFocused: Bool
 
     // Honest reading completion: reached the end after a short dwell, or dwelt on
     // a chapter short enough not to need scrolling.
-    @State private var readStart = Date()
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var activeReadingSeconds = 0
     @State private var readReachedBottom = false
     @State private var readContentFits = false
     @State private var readCounted = false
+    @State private var collectedPrint = false
 
     private var book: Book?       { store.book(id: route.bookID) }
     private var chapter: Chapter? { store.chapter(route) }
+    private var study: ScriptureStudy? {
+        chapter.flatMap { ScriptureStudy.lookup(bookID: route.bookID, chapter: $0) }
+    }
 
-    private enum ReadMode: String, CaseIterable, Identifiable {
-        case ancient, modern, parallel
-        var id: String { rawValue }
-        var label: String {
-            switch self { case .ancient: "Αρχαία"; case .modern: "Νέα"; case .parallel: "Παράλληλα" }
+    private func show(_ destination: Page) {
+        withAnimation(reduceMotion ? nil : .smooth(duration: 0.32)) {
+            page = destination
         }
     }
 
-    var body: some View {
+    // Both vertical scroll views stay mounted so a swipe back preserves the verse,
+    // the study position and any explanations the reader has opened.
+    @ViewBuilder private var readerPages: some View {
+        if let study {
+            ScrollView(.horizontal) {
+                HStack(spacing: 0) {
+                    originalText
+                        .containerRelativeFrame(.horizontal)
+                        .id(Page.text)
+                    ScriptureStudyView(study: study, fontSize: fontSize, target: $studyTarget, completion: completionButton,
+                                       isVisiblePage: page == .study) { number in
+                        selectedVerse = nil
+                        returnVerse = number
+                        show(.text)
+                    }
+                    .id(study.id)
+                    .containerRelativeFrame(.horizontal)
+                    .id(Page.study)
+                }
+                .scrollTargetLayout()
+            }
+            .scrollIndicators(.hidden, axes: .horizontal)
+            .scrollTargetBehavior(.paging)
+            .scrollPosition(id: $page)
+            .onChange(of: page) { _, value in
+                if value == .study && isSearchExpanded { collapseSearch() }
+            }
+        } else {
+            originalText
+        }
+    }
+
+    private var originalText: some View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    Color.clear.frame(height: 1).id("top")
                     if let book, let chapter {
-                        modeControl(chapter: chapter)
                         versalHeader(book: book, chapter: chapter)
                         VStack(alignment: .leading, spacing: 14) {
                             ForEach(chapter.verses) { verse in
                                 verseBlock(verse, book: book, chapter: chapter)
                             }
                         }
-                        .animation(.easeInOut(duration: 0.3), value: mode)
+                        completionButton
                     } else {
                         Text("Αυτό το κεφάλαιο δεν είναι ακόμη διαθέσιμο.")
                             .font(.system(size: 16, design: .serif))
@@ -102,17 +292,41 @@ struct ChapterReadingView: View {
                 .padding(.top, 4)
                 .padding(.bottom, 40)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .background {
+                    if #available(iOS 26.0, *), study != nil {
+                        ChapterScrollSource(active: page != .study)
+                    }
+                }
             }
-            .onChange(of: route) { _, _ in
-                selectedVerse = nil
-                collapseSearch()
-                recordPosition()
-                withAnimation(.easeInOut(duration: 0.2)) { proxy.scrollTo("top", anchor: .top) }
+            // Give each new chapter its own vertical scroller, just as the study
+            // page does. Paging sideways still preserves both reading positions.
+            .id(route)
+            .onChange(of: guide?.wrappedValue, initial: true) { _, step in
+                if step == .verse || step == .summary {
+                    selectedVerse = step == .summary ? 1 : nil
+                    proxy.scrollTo("verse-1", anchor: .center)
+                }
+            }
+            .onChange(of: chapter?.number, initial: true) { _, number in
+                guard number != nil, let pendingVerse else { return }
+                self.pendingVerse = nil
+                activeSearchVerse = pendingVerse
+            }
+            .onChange(of: returnVerse) { _, number in
+                guard let number else { return }
+                proxy.scrollTo("verse-\(number)", anchor: .top)
+                returnVerse = nil
             }
             .onChange(of: activeSearchVerse) { _, verse in
                 guard let verse else { return }
+                let focusShortcut = verse == shortcutVerse && !isSearchExpanded && study != nil
                 withAnimation(.easeInOut(duration: 0.22)) {
-                    proxy.scrollTo("verse-\(verse)", anchor: .center)
+                    if focusShortcut {
+                        // Anchor the button itself so a long verse cannot push it behind the toolbar.
+                        proxy.scrollTo("study-\(verse)", anchor: UnitPoint(x: 0.5, y: 0.22))
+                    } else {
+                        proxy.scrollTo("verse-\(verse)", anchor: .center)
+                    }
                 }
             }
             .onScrollGeometryChange(for: ScriptureScrollMetrics.self) { geo in
@@ -127,33 +341,54 @@ struct ChapterReadingView: View {
                 readContentFits = m.contentHeight <= m.containerHeight + 1
             }
         }
+    }
+
+    var body: some View {
+        @Bindable var navigation = navigation
+        readerPages
+        .onChange(of: guide?.wrappedValue, initial: true) { _, step in
+            if let step {
+                page = step == .verse || step == .summary ? .text : .study
+            }
+        }
+        .onChange(of: route) { _, _ in
+            shortcutVerse = nil
+            studyTarget = nil
+            returnVerse = nil
+            selectedVerse = nil
+            collapseSearch()
+            recordPosition()
+        }
+        .onChange(of: study?.id) { _, id in
+            if id == nil { page = .text }
+        }
         .background(Paper.bg.ignoresSafeArea())
         .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(page == .study)
         .toolbar {
+            if page == .study {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { show(.text) } label: {
+                        Image(systemName: "chevron.left").font(.body.bold())
+                    }
+                    .accessibilityLabel("Πίσω στο κείμενο")
+                    .accessibilityIdentifier("scripture.study.back")
+                }
+            }
             ToolbarItem(placement: .principal) {
                 if let book {
-                    Text(book.titleGreek.interfaceGreek)
+                    Text(locale.bibleBookName(book))
                         .font(.system(size: 16, weight: .regular, design: .serif))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                        // Numbered books carry their distinguishing Α΄, Β΄, etc. at the end.
+                        .truncationMode(book.id.first?.isNumber == true ? .middle : .tail)
                         .foregroundStyle(Paper.ink)
                 }
             }
-            ToolbarItem(placement: .topBarTrailing) {
-                HStack(spacing: 8) {
-                    if !isSearchExpanded {
-                        Button { expandSearch() } label: {
-                            Image(systemName: "magnifyingglass")
-                                .font(.system(size: 16, weight: .semibold))
-                                .foregroundStyle(Paper.gold)
-                                .frame(width: 38, height: 38)
-                                .contentShape(Circle())
-                                .klimaxLiquidGlass(in: Circle())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Εύρεση στο κεφάλαιο")
-                    }
-                    sizeControl
-                }
-            }
+            ReaderToolbar(fontSize: guide == nil ? $fontSize : .constant(fontSize),
+                          searchLabel: "Εύρεση στο κεφάλαιο",
+                          search: isSearchExpanded || page == .study ? nil : expandSearch)
         }
         .safeAreaInset(edge: .top, spacing: 0) {
             if isSearchExpanded {
@@ -162,75 +397,80 @@ struct ChapterReadingView: View {
             }
         }
         .animation(.spring(response: 0.32, dampingFraction: 0.84), value: isSearchExpanded)
-        .safeAreaInset(edge: .bottom) { chapterBar }
-        .sheet(isPresented: $showChapters) { chapterJumpSheet }
+        .safeAreaInset(edge: .bottom) {
+            if !chapterDockAvailable || chapterDock == nil {
+                ScriptureChapterBar(navigation: navigation)
+                    .allowsHitTesting(guide == nil).accessibilityHidden(guide != nil)
+                    .klimaxLiquidGlass(in: RoundedRectangle(cornerRadius: 20, style: .continuous), interactive: false)
+                    .padding(.horizontal, 16).padding(.bottom, 6)
+            }
+        }
+        .sheet(isPresented: $navigation.showChapters) { chapterJumpSheet }
         .sheet(item: $noteDraft) { draft in
             NotebookSourceNoteSheet(draft: draft)
                 .presentationDetents([.medium, .large])
         }
         .onAppear {
-            let stored = ReadMode(rawValue: modeRaw) ?? .ancient
-            mode = (stored != .ancient && !(chapter?.hasModern ?? false)) ? .ancient : stored
+            guard guide == nil else { return }
+            chapterDock?.wrappedValue = navigation
             recordPosition()
         }
+        .onDisappear {
+            // A second widget link can install a new reader before this one disappears.
+            if chapterDock?.wrappedValue === navigation { chapterDock?.wrappedValue = nil }
+        }
         .task(id: route) {
-            readStart = Date()
-            readReachedBottom = false
-            readContentFits = false
+            guard guide == nil else { return }
+            activeReadingSeconds = 0
+            collectedPrint = false
             readCounted = false
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(1))
                 if Task.isCancelled || readCounted { break }
-                let elapsed = Date().timeIntervalSince(readStart)
+                guard scenePhase == .active, noteDraft == nil, page == .text,
+                      !navigation.showChapters, !isSearchExpanded,
+                      let chapter, !chapter.verses.isEmpty else { continue }
+                activeReadingSeconds += 1
+                let elapsed = activeReadingSeconds
                 let byScroll = readReachedBottom && elapsed >= 10
                 let byDwell = readContentFits && elapsed >= 15
                 if byScroll || byDwell {
-                    readCounted = true
-                    StreakStore.shared.record(.scripture, itemID: "\(route.bookID):\(route.chapterNumber)")
+                    creditReading()
                     break
                 }
             }
         }
-        .onChange(of: mode) { _, _ in updateSearch() }
+        .overlay(alignment: .top) {
+            if collectedPrint {
+                Label("Το εξώφυλλο προστέθηκε στη συλλογή σου", systemImage: "book.closed")
+                    .font(.subheadline.weight(.semibold)).padding(12)
+                    .background(.regularMaterial, in: Capsule()).padding(8)
+                    .allowsHitTesting(false)
+                    .task {
+                        try? await Task.sleep(for: .seconds(3))
+                        if !Task.isCancelled { collectedPrint = false }
+                    }
+            }
+        }
     }
 
-    // MARK: - Mode control
+    // Both reading pages share one bookmark. Moving it doesn't navigate away
+    // from the text or award a second goal credit after automatic tracking.
+    private var completionButton: ChapterReadButton {
+        ChapterReadButton(marked: store.lastMarkedChapter == route) {
+            guard guide == nil else { return }
+            store.markRead(route)
+            creditReading()
+        }
+    }
 
-    @ViewBuilder private func modeControl(chapter: Chapter) -> some View {
-        if chapter.hasModern {
-            HStack(spacing: 5) {
-                ForEach(ReadMode.allCases) { m in
-                    Button {
-                        withAnimation(.easeInOut(duration: 0.2)) { mode = m }
-                        modeRaw = m.rawValue
-                    } label: {
-                        Text(m.label)
-                            .font(.system(size: 14, design: .serif))
-                            .foregroundStyle(mode == m ? Paper.ink : Paper.inkMute)
-                            .frame(maxWidth: .infinity).padding(.vertical, 7)
-                            .background {
-                                if mode == m {
-                                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                        .fill(Paper.card)
-                                }
-                            }
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-            .padding(4)
-            .background(Paper.ink.opacity(0.05), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
-            .padding(.top, 6).padding(.bottom, 2)
-        } else {
-            HStack(spacing: 7) {
-                Image(systemName: "hourglass").font(.system(size: 11, weight: .semibold))
-                Text("Νεοελληνική μετάφραση — σύντομα")
-                    .font(.system(size: 12, weight: .medium))
-            }
-            .foregroundStyle(Paper.inkMute)
-            .padding(.vertical, 7).padding(.horizontal, 12)
-            .klimaxLiquidGlass(in: Capsule(), interactive: false)
-            .padding(.top, 6)
+    private func creditReading() {
+        guard guide == nil, !readCounted else { return }
+        readCounted = true
+        StreakStore.shared.record(.scripture, itemID: "\(route.bookID):\(route.chapterNumber)")
+        if let book, let print = ScripturePrint(book) {
+            collectedPrint = PersonalCollectionStore.shared.collectFinishedBooks(
+                [print], readings: StreakStore.shared.completedScriptureChapters)
         }
     }
 
@@ -238,17 +478,54 @@ struct ChapterReadingView: View {
 
     private func versalHeader(book: Book, chapter: Chapter) -> some View {
         VStack(spacing: 6) {
-            Text(book.titleEnglish.uppercased())
+            #if GREEK_ONLY
+            Text("ΚΕΦΑΛΑΙΟ")
                 .font(.system(size: 11, weight: .semibold)).tracking(3)
                 .foregroundStyle(Paper.inkMute)
+            #else
+            Text(AppLanguage.english.locale.bibleBookName(book).uppercased())
+                .font(.system(size: 11, weight: .semibold)).tracking(3)
+                .foregroundStyle(Paper.inkMute)
+            #endif
             Text("\(chapter.number)")
                 .font(.system(size: 70, weight: .regular, design: .serif))
                 .foregroundStyle(Paper.gold)
                 .lineLimit(1)
-            Capsule().fill(Paper.hairline).frame(width: 110, height: 1).padding(.top, 4)
+            if study != nil {
+                studyButton()
+            } else {
+                Capsule().fill(Paper.hairline).frame(width: 110, height: 1).padding(.top, 4)
+            }
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 18).padding(.bottom, 18)
+    }
+
+    private func studyButton(passage: ScriptureStudy.Passage? = nil) -> some View {
+        let target = guide?.wrappedValue == .summary && passage?.start == 1
+        return Button {
+            if let guide {
+                if target { guide.wrappedValue = .interpretation }
+                return
+            }
+            studyTarget = passage?.start ?? 0
+            show(.study)
+        } label: {
+            HStack(spacing: 8) {
+                Image(systemName: "book.pages")
+                Text(locale.orthodox("Σύνοψη & ερμηνεία") + (passage.map { " · \($0.rangeLabel)" } ?? ""))
+                Image(systemName: "chevron.right").font(.caption.bold())
+            }
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(LogosReadingPalette.scripture)
+            .padding(.horizontal, 16).padding(.vertical, 10)
+            .frame(minHeight: 44)
+            .background(LogosReadingPalette.scripture.opacity(0.065), in: Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Μπορείς επίσης να σύρεις προς τα αριστερά")
+        .accessibilityIdentifier(target ? "guide.scripture.summary" : passage == nil ? "scripture.study" : "scripture.study.selected")
+        .guideFocus(target, radius: 22)
     }
 
     // MARK: - Verse
@@ -256,53 +533,67 @@ struct ChapterReadingView: View {
     @ViewBuilder private func verseBlock(_ verse: Verse, book: Book, chapter: Chapter) -> some View {
         let selected = selectedVerse == verse.number
         let searchSelected = activeSearchVerse == verse.number
+        let showShortcut = verse.number == shortcutVerse && !isSearchExpanded
+        let passage = (selected || showShortcut) ? study?.passages.first {
+            ($0.start...$0.end).contains(verse.number)
+        } : nil
         VStack(alignment: .leading, spacing: 5) {
-            if mode == .modern {
-                verseLine(number: verse.number, text: verse.modern ?? verse.ancient, primary: true)
+            if showShortcut, let passage {
+                studyButton(passage: passage).frame(maxWidth: .infinity).padding(.bottom, 6)
+                    .id("study-\(verse.number)")
+            }
+            if let guide {
+                let target = guide.wrappedValue == .verse && verse.number == 1
+                Button { guide.wrappedValue = .summary } label: { verseLine(verse) }
+                    .buttonStyle(.plain)
+                    .allowsHitTesting(target).accessibilityHidden(!target)
+                    .accessibilityIdentifier("guide.scripture.verse.\(verse.number)")
+                    .guideFocus(target, radius: 10)
             } else {
-                verseLine(number: verse.number, text: verse.ancient, primary: true)
-                if mode == .parallel, let m = verse.modern, !m.isEmpty {
-                    verseLine(number: nil, text: m, primary: false)
+                verseLine(verse)
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        withAnimation(.easeInOut(duration: 0.15)) {
+                            selectedVerse = selected ? nil : verse.number
+                        }
+                    }
+            }
+            if selected {
+                verseActions(verse, book: book, chapter: chapter)
+                    .allowsHitTesting(guide == nil).accessibilityHidden(guide != nil)
+                if !showShortcut, let passage {
+                    studyButton(passage: passage)
+                        .frame(maxWidth: .infinity).padding(.vertical, 6)
                 }
             }
-            if selected { verseActions(verse, book: book, chapter: chapter) }
         }
         .padding(.vertical, 4).padding(.horizontal, 6)
         .background(
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .fill(selected ? Paper.gold.opacity(0.09) : (searchSelected ? Paper.gold.opacity(0.16) : .clear))
         )
-        .contentShape(Rectangle())
         .id("verse-\(verse.number)")
-        .onTapGesture {
-            withAnimation(.easeInOut(duration: 0.15)) {
-                selectedVerse = selected ? nil : verse.number
-            }
-        }
     }
 
-    private func verseLine(number: Int?, text: String, primary: Bool) -> some View {
+    private func verseLine(_ verse: Verse) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Text(number.map(String.init) ?? "")
+            Text(String(verse.number))
                 .font(.system(size: 12, weight: .semibold, design: .serif))
                 .foregroundStyle(Paper.gold)
                 .frame(minWidth: 18, alignment: .trailing)
                 .baselineOffset(2)
-            Text(text)
-                .font(.system(size: primary ? fontSize : fontSize - 3,
-                               weight: .regular, design: .serif))
-                .italic(!primary)
-                .foregroundStyle(primary ? Paper.ink : Paper.inkSoft)
-                .lineSpacing(primary ? 7 : 5)
+            Text(verse.ancient)
+                .font(.system(size: fontSize, design: .serif))
+                .foregroundStyle(Paper.ink)
+                .lineSpacing(7)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
     private func verseActions(_ verse: Verse, book: Book, chapter: Chapter) -> some View {
-        let primary = (mode == .modern) ? (verse.modern ?? verse.ancient) : verse.ancient
-        let ref = "\(book.titleGreek) \(chapter.number):\(verse.number)"
-        let share = "«\(primary)»\n— \(ref)"
+        let ref = "\(locale.isOrthodoxEnglish ? locale.bibleBookName(book) : book.titleGreek) \(chapter.number):\(verse.number)"
+        let share = "«\(verse.ancient)»\n— \(ref)"
         return HStack(spacing: 7) {
             Button {
                 UIPasteboard.general.string = share
@@ -312,7 +603,7 @@ struct ChapterReadingView: View {
             ShareLink(item: share) { actionLabel("Κοινοποίηση", "square.and.arrow.up") }
 
             Button {
-                noteDraft = makeVerseNoteDraft(verse, book: book, chapter: chapter, text: primary)
+                noteDraft = makeVerseNoteDraft(verse, book: book, chapter: chapter)
                 withAnimation { selectedVerse = nil }
             } label: { actionLabel("Σημείωση", "note.text.badge.plus") }
         }
@@ -321,7 +612,7 @@ struct ChapterReadingView: View {
         .transition(.opacity)
     }
 
-    private func makeVerseNoteDraft(_ verse: Verse, book: Book, chapter: Chapter, text: String) -> NotebookSourceNoteDraft {
+    private func makeVerseNoteDraft(_ verse: Verse, book: Book, chapter: Chapter) -> NotebookSourceNoteDraft {
         let reference = "\(book.titleGreek) \(chapter.number):\(verse.number)"
         return NotebookSourceNoteDraft(
             title: reference,
@@ -329,7 +620,7 @@ struct ChapterReadingView: View {
             anchor: NotebookAnchor(
                 kind: .scripture,
                 title: reference,
-                excerpt: text,
+                excerpt: verse.ancient,
                 routeValue: "\(book.id):\(chapter.number)",
                 startTime: nil
             )
@@ -339,7 +630,7 @@ struct ChapterReadingView: View {
     private func actionLabel(_ title: String, _ icon: String) -> some View {
         HStack(spacing: 6) {
             Image(systemName: icon).font(.system(size: 12, weight: .semibold))
-            Text(title)
+            Text(locale.orthodox(title))
                 .font(.system(size: 11.5, weight: .semibold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.62)
@@ -436,7 +727,7 @@ struct ChapterReadingView: View {
 
         let needle = chapterSearchKey(trimmed)
         searchResults = chapter.verses.compactMap { verse in
-            chapterSearchText(for: verse).contains(needle) ? verse.number : nil
+            chapterSearchKey(verse.ancient).contains(needle) ? verse.number : nil
         }
         currentSearchIndex = searchResults.isEmpty ? nil : 0
         activeSearchVerse = searchResults.first
@@ -450,64 +741,13 @@ struct ChapterReadingView: View {
         activeSearchVerse = searchResults[next]
     }
 
-    private func chapterSearchText(for verse: Verse) -> String {
-        switch mode {
-        case .ancient:
-            return chapterSearchKey(verse.ancient)
-        case .modern:
-            return chapterSearchKey(verse.modern ?? verse.ancient)
-        case .parallel:
-            return chapterSearchKey("\(verse.ancient) \(verse.modern ?? "")")
-        }
-    }
-
-    // MARK: - Bottom chapter bar
-
-    private var chapterBar: some View {
-        let count = book?.chapters.count ?? 0
-        let n = route.chapterNumber
-        return HStack {
-            navButton(system: "chevron.left", enabled: n > 1) {
-                route.chapterNumber = n - 1
-            }
-            Spacer()
-            Button {
-                showChapters = true
-            } label: {
-                HStack(spacing: 7) {
-                    Image(systemName: "square.grid.2x2").font(.system(size: 13))
-                    Text("Κεφάλαιο \(n)").font(.system(size: 15, design: .serif))
-                }
-                .foregroundStyle(Paper.ink)
-            }
-            Spacer()
-            navButton(system: "chevron.right", enabled: n < count) {
-                route.chapterNumber = n + 1
-            }
-        }
-        .padding(.horizontal, 10).frame(height: 50)
-        .klimaxLiquidGlass(in: RoundedRectangle(cornerRadius: 20, style: .continuous), interactive: false)
-        .padding(.horizontal, 16).padding(.bottom, 6)
-    }
-
-    private func navButton(system: String, enabled: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: system)
-                .font(.system(size: 17, weight: .semibold))
-                .foregroundStyle(enabled ? Paper.ink : Paper.inkMute.opacity(0.3))
-                .frame(width: 42, height: 42)
-                .klimaxLiquidGlass(in: Circle(), selected: enabled)
-        }
-        .disabled(!enabled)
-    }
-
     // MARK: - Chapter jump sheet
 
     private var chapterJumpSheet: some View {
         let cols = Array(repeating: GridItem(.flexible(), spacing: 10), count: 6)
         return VStack(spacing: 0) {
             Capsule().fill(Paper.ink.opacity(0.18)).frame(width: 38, height: 5).padding(.top, 10).padding(.bottom, 14)
-            Text(book?.titleGreek ?? "")
+            Text(book.map { locale.bibleBookName($0) } ?? "")
                 .font(.system(size: 21, weight: .regular, design: .serif))
                 .foregroundStyle(Paper.ink)
             Text("ΜΕΤΑΒΑΣΗ ΣΕ ΚΕΦΑΛΑΙΟ")
@@ -519,8 +759,8 @@ struct ChapterReadingView: View {
                         let isCur = c.number == route.chapterNumber
                         let isRead = c.number < route.chapterNumber
                         Button {
-                            route.chapterNumber = c.number
-                            showChapters = false
+                            navigation.route.chapterNumber = c.number
+                            navigation.showChapters = false
                         } label: {
                             Text("\(c.number)")
                                 .font(.system(size: 16, weight: .regular, design: .serif))
@@ -550,23 +790,8 @@ struct ChapterReadingView: View {
 
     // MARK: - Helpers
 
-    private var sizeControl: some View {
-        HStack(spacing: 16) {
-            Button { fontSize = max(15, fontSize - 2) } label: {
-                Image(systemName: "textformat.size.smaller")
-                    .frame(width: 34, height: 34)
-                    .klimaxLiquidGlass(in: Circle())
-            }
-            Button { fontSize = min(30, fontSize + 2) } label: {
-                Image(systemName: "textformat.size.larger")
-                    .frame(width: 34, height: 34)
-                    .klimaxLiquidGlass(in: Circle())
-            }
-        }
-        .foregroundStyle(Paper.inkSoft)
-    }
-
     private func recordPosition() {
+        guard guide == nil else { return }
         ReadingState.record(bookID: route.bookID, chapter: route.chapterNumber)
     }
 }

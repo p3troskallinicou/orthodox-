@@ -1,0 +1,127 @@
+{
+  "entries": [
+    {
+      "id": "gordios",
+      "art": "saint-gordios",
+      "imagePath": "Klimax/Assets.xcassets/saint-gordios.imageset/saint-gordios.png",
+      "source": "https://www.saint.gr/361/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part1-gordios.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/01/0361/photos/AgiosGordios01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/361/saint.aspx",
+      "referenceSHA256": "e81695f3944b59bead6a9e9fd727a0e064af757ed2d095dd3f723c34551b0770",
+      "referenceNote": "Named portrait of Gordius of Caesarea, with dark beard, red mantle, blue tunic and raised palm.",
+      "publishedChecksum": "aaa8a0e6bc49037b11c2b0aa6db53f0e910981cdfd08a2e092799bf18fc0e29f"
+    },
+    {
+      "id": "thomaislesvo",
+      "art": "saint-thomaislesvo",
+      "imagePath": "Klimax/Assets.xcassets/saint-thomaislesvo.imageset/saint-thomaislesvo.png",
+      "source": "https://www.saint.gr/357/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part1-thomaislesvo.jpg",
+      "identityImageURL": "https://1.bp.blogspot.com/-SkJeIThBocM/Xo2X5Hv1RHI/AAAAAAAAB3U/kE-60B7y3nwJGl1jPHiAQal95yD2tb5dwCLcBGAsYHQ/s1600/Saint%2BThomais.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/357/saint.aspx",
+      "referenceSHA256": "6a4675a13d43a2237582f729484e58ae2406321c1de7cb5d910716c305663d8e",
+      "referenceNote": "Reference by Lydia Gourioti shows Thomaïs of Lesbos holding a cross and the verse from Luke 21:19. Greek text was checked against https://onlinechapel.goarch.org/biblegreek/?book=Luke&chapter=21&id=2 and typeset on the scroll.",
+      "publishedChecksum": "a49861ac345069ad191994a709800449709412b0d4cd5d7298e91bdcd3368007"
+    },
+    {
+      "id": "theopemptostheonas",
+      "art": "saint-theopemptostheonas",
+      "imagePath": "Klimax/Assets.xcassets/saint-theopemptostheonas.imageset/saint-theopemptostheonas.png",
+      "source": "https://www.saint.gr/583/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part1-theopemptostheonas.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0105/AgiosTheopemptos01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/583/saint.aspx",
+      "referenceSHA256": "bf1cb1285680ea8a81e7fa8ed639533d5134ab0fc06d7332c520152da29dc54a",
+      "referenceNote": "The Synaxarion identifies each figure separately. Theopemptus, in episcopal vestments with the Gospel, stands beside the dark-haired Theonas with the martyr cross.",
+      "publishedChecksum": "7d7fffd080b00b5df04f0a023867e411e9403daf50ed2791e13f958e7a88326d",
+      "additionalIdentityReferences": [
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part1-theonas.jpg",
+          "identityImageURL": "https://files.saint.gr/photos/standard/0105/AgiosTheonas01.jpg",
+          "identitySourcePageUrl": "https://www.saint.gr/583/saint.aspx",
+          "referenceSHA256": "86030e50b57ec469470dd9c7f301201e023ba6a9f973c4211d28db39c189cc7e"
+        }
+      ]
+    },
+    {
+      "id": "athanasiosattaleias",
+      "art": "saint-athanasiosattaleias",
+      "imagePath": "Klimax/Assets.xcassets/saint-athanasiosattaleias.imageset/saint-athanasiosattaleias.png",
+      "source": "https://www.saint.gr/109/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part1-athanasiosattaleias.jpg",
+      "identityImageURL": "https://www.impisidias.com/mainsite/images/stories/agiologia/neomartyres/athanasios-neomartys-antalya-1.jpg",
+      "identitySourcePageUrl": "https://www.impisidias.com/mainsite/index.php?Itemid=92&catid=51&id=80%3Aagios-neomartys-athanasios-attaleias&option=com_content&view=article",
+      "referenceSHA256": "b2639aac6c0c4f7377f39bf97f561e3b520479c7bd6ed8d89ff54b249841be22",
+      "referenceNote": "The Metropolis of Pisidia identifies its black-and-white portrait of Athanasius of Attaleia. His short dark hair, youthful face and lay clothing follow that portrait; the vest color is interpreted.",
+      "publishedChecksum": "94322d1d992054a1483faaf8afb803648c93ca5d701606a89016b243ed1d38e7"
+    },
+    {
+      "id": "polyeyktos",
+      "art": "saint-polyeyktos",
+      "imagePath": "Klimax/Assets.xcassets/saint-polyeyktos.imageset/saint-polyeyktos.png",
+      "source": "https://www.saint.gr/1103/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part1-polyeyktos.jpg",
+      "identityImageURL": "https://images.oca.org/icons/lg/january/0109polyeuctus.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1103/saint.aspx",
+      "referenceSHA256": "d23f4636e10ba6fe791c8c17f45efd23a8b6acccbd7f2ba37fbaf2dea3be930c",
+      "referenceNote": "Named portrait of Polyeuctus of Melitene. Youthful soldier with red mantle and armor.",
+      "publishedChecksum": "5c9e8417793ea5087cd653b3dd2d2127a708a1768ba73bc949dd4edab23df52d"
+    },
+    {
+      "id": "tatiani",
+      "art": "saint-tatiani",
+      "imagePath": "Klimax/Assets.xcassets/saint-tatiani.imageset/saint-tatiani.png",
+      "source": "https://www.saint.gr/1391/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part1-tatiani.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0112/AgiaTatiani04s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1391/saint.aspx",
+      "referenceSHA256": "0bb5059fe05992df0d905c388af7cebe5a9fdc9c3669888114e7c788bb4fa2a2",
+      "referenceNote": "Named January 12 icon of the Roman martyr Tatiana. Head wrapping, cross and open palm follow the source.",
+      "publishedChecksum": "66d7f1268d8e5ef63442fe7755cf21be85ab9e3e9dd0935c8e5358186cff9ee0"
+    },
+    {
+      "id": "mertios",
+      "art": "saint-mertios",
+      "imagePath": "Klimax/Assets.xcassets/saint-mertios.imageset/saint-mertios.png",
+      "source": "https://www.saint.gr/1393/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "12 ΙΑΝΟΥΑΡΙΟΥ",
+      "displayTitle": "Άγιος Μέρτιος",
+      "displayText": "Στρατιώτης και μάρτυρας\nστα χρόνια του Διοκλητιανού.",
+      "referenceNote": "Gold Orthodox-cross commemoration with a short Greek summary of the linked Synaxarion. A named visual reference for the individual could not be established.",
+      "publishedChecksum": "1c3afa5dbc8268e7d9e8670396483f40322174bd8061052f72c7feb013ac9872"
+    },
+    {
+      "id": "eythasia",
+      "art": "saint-eythasia",
+      "imagePath": "Klimax/Assets.xcassets/saint-eythasia.imageset/saint-eythasia.png",
+      "source": "https://www.saint.gr/1395/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "12 ΙΑΝΟΥΑΡΙΟΥ",
+      "displayTitle": "Αγία Ευθασία",
+      "displayText": "Η Εκκλησία τιμά τη μνήμη της\nως μάρτυρος.",
+      "referenceNote": "Gold Orthodox-cross commemoration with a short Greek summary of the linked Synaxarion. A named visual reference for the individual could not be established.",
+      "publishedChecksum": "ab92eb158b70920881d4e4fd4328a9df90f8f055a64483c63bf2144fb43efec2"
+    },
+    {
+      "id": "ermylosstratonikos",
+      "art": "saint-ermylosstratonikos",
+      "imagePath": "Klimax/Assets.xcassets/saint-ermylosstratonikos.imageset/saint-ermylosstratonikos.png",
+      "source": "https://www.saint.gr/1411/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part1-ermylosstratonikos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0113/AgiosErmilosStratonikos01s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1411/saint.aspx",
+      "referenceSHA256": "16d21444642fabaa4392dbfce8fb488b80f5e76bf9bec086ff3bd3aacd9a5a30",
+      "referenceNote": "The joint icon depicts Hermylus on the left as a deacon and Stratonicus as the older martyr holding a cross. Their lower vestments are extended to show both figures standing.",
+      "publishedChecksum": "6dd208f01875fe92d230d3e7b2cbffccdf780ad81a2b542a74e39e93db52f710"
+    }
+  ]
+}

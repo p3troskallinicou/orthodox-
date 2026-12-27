@@ -12,6 +12,7 @@
 import SwiftUI
 
 struct TodayFastingCard: View {
+    @Environment(\.locale) private var locale
 
     var date: Date = Date()
     var showsCalendarHint: Bool = false
@@ -22,7 +23,7 @@ struct TodayFastingCard: View {
     var body: some View {
         VStack(spacing: 14) {
             HStack(alignment: .firstTextBaseline) {
-                Text(status.isFast ? "ΝΗΣΤΕΙΑ" : "ΧΩΡΙΣ ΝΗΣΤΕΙΑ")
+                Text(LocalizedStringKey(status.isFast ? "ΝΗΣΤΕΙΑ" : "ΧΩΡΙΣ ΝΗΣΤΕΙΑ"))
                     .font(.system(size: 10, weight: .semibold)).tracking(2)
                     .foregroundStyle(Paper.gold)
                 Spacer()
@@ -36,12 +37,12 @@ struct TodayFastingCard: View {
             medallion
 
             VStack(spacing: 5) {
-                Text(level.cardTitle)
+                Text(LocalizedStringKey(level.cardTitle))
                     // Ὅταν μπεῖ ἡ GFS Didot: .font(.custom("GFSDidot", size: 22))
                     .font(.system(size: 22, weight: .regular, design: .serif))
                     .foregroundStyle(Paper.ink)
                     .multilineTextAlignment(.center)
-                Text(level.cardGuidance)
+                Text(LocalizedStringKey(level.cardGuidance))
                     .font(.system(size: 13, design: .serif))
                     .foregroundStyle(Paper.inkMute)
                     .multilineTextAlignment(.center)
@@ -64,8 +65,8 @@ struct TodayFastingCard: View {
         .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Paper.hairline, lineWidth: 1))
         .shadow(color: .black.opacity(0.05), radius: 12, x: 0, y: 6)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(status.isFast ? "Νηστεία" : "Χωρὶς νηστεία"). \(level.cardTitle). \(level.cardGuidance)")
-        .accessibilityHint(showsCalendarHint ? "Άνοιγμα του πλήρους νηστειοδρομίου" : "")
+        .accessibilityLabel([locale.orthodox(status.isFast ? "Νηστεία" : "Χωρίς νηστεία"), locale.orthodox(level.cardTitle), locale.orthodox(level.cardGuidance)].joined(separator: ". "))
+        .accessibilityHint(LocalizedStringKey(showsCalendarHint ? "Άνοιγμα του πλήρους νηστειοδρομίου" : ""))
     }
 
     private var medallion: some View {
@@ -92,8 +93,8 @@ struct TodayFastingCard: View {
 
     private var dateString: String {
         let f = DateFormatter()
-        f.locale = Locale(identifier: "el_GR")
-        f.dateFormat = "EEEE, d MMMM"
+        f.locale = locale
+        f.setLocalizedDateFormatFromTemplate("EEEEdMMMM")
         return f.string(from: date)
     }
 }

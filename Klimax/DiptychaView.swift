@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 struct DiptychaView: View {
     let document: DeisisDocument
 
+    @Environment(\.locale) private var locale
     @Environment(DiptychaStore.self) private var store
     @State private var editor: DiptychaEditorContext?
     @State private var draggedEntryID: UUID?
@@ -19,10 +20,10 @@ struct DiptychaView: View {
 
                 Spacer(minLength: 28)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 12)
+            .padding(.horizontal, 24)
+            .padding(.top, 24).padding(.bottom, 80)
         }
-        .background(Paper.bg.ignoresSafeArea())
+        .background { AppAtmosphere().ignoresSafeArea() }
         .navigationTitle("Δίπτυχα")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -35,7 +36,6 @@ struct DiptychaView: View {
                         .foregroundStyle(Paper.gold)
                         .frame(width: 38, height: 38)
                         .contentShape(Circle())
-                        .glassChrome(in: Circle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Προσθήκη ονόματος")
@@ -56,16 +56,8 @@ struct DiptychaView: View {
     }
 
     private var intro: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(document.title)
-                .font(.custom("GFSDidot-Regular", size: 30))
-                .foregroundStyle(Paper.ink)
-            Text("Τα ονόματα μένουν μόνο στη συσκευή σου και μπορούν να ενσωματώνονται στην προσευχή.")
-                .font(.custom("GentiumBookPlus-Italic", size: 14))
-                .foregroundStyle(Paper.inkMute)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(.bottom, 4)
+        PrayerLibraryHeading(eyebrow: "Προσωπική μνημόνευση", title: "Τα ονόματά σου",
+                             subtitle: "Τα ονόματα μένουν μόνο στη συσκευή σου και ενσωματώνονται στην προσευχή.")
     }
 
     @ViewBuilder
@@ -73,8 +65,8 @@ struct DiptychaView: View {
         let entries = store.entries(in: category)
         VStack(alignment: .leading, spacing: 11) {
             HStack(spacing: 10) {
-                Text(label(for: category))
-                    .font(.custom("GFSDidot-Regular", size: 23))
+                Text(label(for: category).interfaceGreek)
+                    .font(.system(size: 21, weight: .medium, design: .serif))
                     .foregroundStyle(Paper.ink)
 
                 Spacer()
@@ -129,7 +121,7 @@ struct DiptychaView: View {
     }
 
     private func label(for category: DiptychaCategory) -> String {
-        document.nameFormulas[category.rawValue]?.label ?? category.rawValue
+        locale.orthodox(document.nameFormulas[category.rawValue]?.label ?? category.rawValue)
     }
 }
 
@@ -163,6 +155,7 @@ private struct DiptychaEditorView: View {
     let onSave: (String, DiptychaCategory, String?, PrayerNameGrammar?, PrayerNameGrammar.Gender?) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @State private var name: String
     @State private var category: DiptychaCategory
     @State private var note: String
@@ -255,7 +248,7 @@ private struct DiptychaEditorView: View {
                 .padding(20)
             }
             .background(Paper.bg.ignoresSafeArea())
-            .navigationTitle(context.entry == nil ? "Νέο όνομα" : "Επεξεργασία")
+            .navigationTitle(LocalizedStringKey(context.entry == nil ? "Νέο όνομα" : "Επεξεργασία"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -321,14 +314,14 @@ private struct DiptychaEditorView: View {
         }.tint(Paper.gold)
     }
 
-    private func fieldTitle(_ value: String) -> some View {
+    private func fieldTitle(_ value: LocalizedStringKey) -> some View {
         Text(value)
             .font(.system(size: 13, weight: .heavy))
             .foregroundStyle(Paper.inkSoft)
     }
 
     private func label(for category: DiptychaCategory) -> String {
-        document.nameFormulas[category.rawValue]?.label ?? category.rawValue
+        locale.orthodox(document.nameFormulas[category.rawValue]?.label ?? category.rawValue)
     }
 }
 

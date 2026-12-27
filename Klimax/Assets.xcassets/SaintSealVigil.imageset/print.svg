@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="36 31 128 155">
+<defs><linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#f8dfa2"/><stop offset=".5" stop-color="#bb8852"/><stop offset="1" stop-color="#76502e"/></linearGradient></defs>
+<path d="M66 31L57 125 M134 31L143 125 M100 26V99" fill="none" stroke="#a58b68" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M100 117C82 107 97 91 103 82C101 96 116 100 100 117Z" fill="#e7984c" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M100 113Q94 107 100 99Q107 108 100 113Z" fill="#ffde91" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M55 122Q101 132 145 122L135 134Q125 157 100 161Q75 157 65 134Z" fill="#9a5945" stroke="#e4bc75" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M70 135Q100 143 131 135Q120 154 100 157Q80 154 70 135Z" fill="#763342" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M54 121Q100 130 146 121" fill="none" stroke="#e4bc75" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M78 150Q100 161 122 150" fill="none" stroke="#e4bc75" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="100" cy="163" r="3" fill="#e4bc75" stroke="none" stroke-width="1"/>
+<g transform="translate(100 175) scale(0.7)"><path d="M0 -12V13 M-6 -7H6 M-10 -2H10 M-5 5L5 9" fill="none" stroke="#e4bc75" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>
+</svg>

@@ -1,0 +1,194 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/ioannis-theologos.imageset/ioannis-theologos.png",
+  "visualReview": "Compared each individual portrait with its named reference, including the pose, clothing, objects and framing. Single-saint entries use a waist-up composition. Each face was inspected in a separate facial close-up for forehead rings, raised brow arcs and discontinuous skin tones.",
+  "entries": [
+    {
+      "id": "paylosa",
+      "art": "saint-paylosa",
+      "referenceNote": "High balding forehead, dark tapering parted beard, strong red and black crosses on his white episcopal vestment, gold closed Gospel held low as in reference.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/06novEng.pdf#page=1",
+      "prompt": "Create one new vertical 3:4 waist-up Orthodox icon of Paul the Confessor. FIRST reference is the named primary icon: retain its distinctive face, posture, hands, clothing, gaze, colors and objects. High balding forehead, dark tapering parted beard, strong red and black crosses on his white episcopal vestment, gold closed Gospel held low as in reference. SECOND reference is only the rendering style: warm gold tempera, fine circular halo around the head, soft modeled faces and rich drapery like the app's first Apostle portraits. Smooth naturally lit forehead from hairline to brow. One natural eyebrow per eye. Avoid circular patches, extra eyebrow strokes, color bands, bright wrinkle arcs or weather damage. Render natural hands. A complete halo inside the frame; extend the torso's drapery fully through the bottom canvas edge. Gold ground, NO text, ornamental borders, labels or typography. Keep the saint's own pose and identity, without substituting objects from the style image. Follow-up edit: Local skin retouch only. Keep the existing portrait, beard, hair around the sides, bald crown, robe, Gospel, halo and exact composition. Remove the isolated little spiral on top of the bald scalp entirely and blend out the pale semicircular arc and band on the forehead above the brows. Give this entire bare scalp and forehead one continuous natural skin surface with very gentle tonal shading, without linear wrinkles, curls, patches, furrows or small painted shapes. Preserve the natural eyebrows and the mature face.",
+      "imagePath": "Klimax/Assets.xcassets/saint-paylosa.imageset/saint-paylosa.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part7-paylosa.jpg",
+      "referenceSHA256": "f0a34561981c0ac4d2f4d06879992f9fdd2f205c7868d0ceda87ae6b3010e256",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/06novEng.pdf"
+    },
+    {
+      "id": "klimisieromartyras",
+      "art": "saint-klimisieromartyras",
+      "referenceNote": "Turned slightly toward viewer left, tidy light gray rounded hair and curled fringe, compact white beard, checkered vestments, red and gold closed Gospel held across his chest.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/24novEng.pdf#page=1",
+      "prompt": "Create one new vertical 3:4 waist-up Orthodox icon of Clement of Rome. FIRST reference is the named primary icon: retain its distinctive face, posture, hands, clothing, gaze, colors and objects. Turned slightly toward viewer left, tidy light gray rounded hair and curled fringe, compact white beard, checkered vestments, red and gold closed Gospel held across his chest. SECOND reference is only the rendering style: warm gold tempera, fine circular halo around the head, soft modeled faces and rich drapery like the app's first Apostle portraits. Smooth naturally lit forehead from hairline to brow. One natural eyebrow per eye. Avoid circular patches, extra eyebrow strokes, color bands, bright wrinkle arcs or weather damage. Render natural hands. A complete halo inside the frame; extend the torso's drapery fully through the bottom canvas edge. Gold ground, NO text, ornamental borders, labels or typography. Keep the saint's own pose and identity, without substituting objects from the style image.",
+      "imagePath": "Klimax/Assets.xcassets/saint-klimisieromartyras.imageset/saint-klimisieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part7-klimisieromartyras.jpg",
+      "referenceSHA256": "58b7511050e2126d18af70baa6e2f29d01dae387a8bce17f385466790d34a48d",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/24novEng.pdf"
+    },
+    {
+      "id": "merkoyriosmegalomartyras",
+      "art": "saint-merkoyriosmegalomartyras",
+      "referenceNote": "Young warrior in plumed helmet and red cloak, head tilted towards viewer left, with one hand drawing an arrow alongside his cheek and the other supporting its shaft, bow over shoulder. Preserve the reference gesture.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/25novEng.pdf#page=1",
+      "prompt": "Create one new vertical 3:4 waist-up Orthodox icon of Mercurios the Great Martyr. FIRST reference is the named primary icon: retain its distinctive face, posture, hands, clothing, gaze, colors and objects. Young warrior in plumed helmet and red cloak, head tilted towards viewer left, with one hand drawing an arrow alongside his cheek and the other supporting its shaft, bow over shoulder. Preserve the reference gesture. SECOND reference is only the rendering style: warm gold tempera, fine circular halo around the head, soft modeled faces and rich drapery like the app's first Apostle portraits. Smooth naturally lit forehead from hairline to brow. One natural eyebrow per eye. Avoid circular patches, extra eyebrow strokes, color bands, bright wrinkle arcs or weather damage. Render natural hands. A complete halo inside the frame; extend the torso's drapery fully through the bottom canvas edge. Gold ground, NO text, ornamental borders, labels or typography. Keep the saint's own pose and identity, without substituting objects from the style image.",
+      "imagePath": "Klimax/Assets.xcassets/saint-merkoyriosmegalomartyras.imageset/saint-merkoyriosmegalomartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part7-merkoyriosmegalomartyras.jpg2000",
+      "referenceSHA256": "e775c3555811e363321fabf3a94f122175321ba43b1d5d375080ca69a1288491",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/25novEng.pdf"
+    },
+    {
+      "id": "iakovospersis",
+      "art": "saint-iakovospersis",
+      "referenceNote": "Brown curly hair and tapering beard, characteristic red and green Persian headdress, green court tunic with gold ornament, red mantle; hand raised with martyr's cross and other at belt.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/27novEng.pdf#page=1",
+      "prompt": "Create one new vertical 3:4 waist-up Orthodox icon of James the Persian. FIRST reference is the named primary icon: retain its distinctive face, posture, hands, clothing, gaze, colors and objects. Brown curly hair and tapering beard, characteristic red and green Persian headdress, green court tunic with gold ornament, red mantle; hand raised with martyr's cross and other at belt. SECOND reference is only the rendering style: warm gold tempera, fine circular halo around the head, soft modeled faces and rich drapery like the app's first Apostle portraits. Smooth naturally lit forehead from hairline to brow. One natural eyebrow per eye. Avoid circular patches, extra eyebrow strokes, color bands, bright wrinkle arcs or weather damage. Render natural hands. A complete halo inside the frame; extend the torso's drapery fully through the bottom canvas edge. Gold ground, NO text, ornamental borders, labels or typography. Keep the saint's own pose and identity, without substituting objects from the style image.",
+      "imagePath": "Klimax/Assets.xcassets/saint-iakovospersis.imageset/saint-iakovospersis.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part7-iakovospersis.jpg2000",
+      "referenceSHA256": "813e26c697179227b58ffb77db4f5556875697ebfb9c0df6f4a212da62d2985a",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/27novEng.pdf"
+    },
+    {
+      "id": "serafeimneos",
+      "art": "saint-serafeimneos",
+      "referenceNote": "Long flowing gray beard, episcopal mitre, red and gold vestments, head bowed slightly and turned toward viewer left, one hand blessing and the other holding his pastoral staff.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/04decEng.pdf#page=2",
+      "prompt": "Create one new vertical 3:4 waist-up Orthodox icon of Seraphim of Phanarion. FIRST reference is the named primary icon: retain its distinctive face, posture, hands, clothing, gaze, colors and objects. Long flowing gray beard, episcopal mitre, red and gold vestments, head bowed slightly and turned toward viewer left, one hand blessing and the other holding his pastoral staff. SECOND reference is only the rendering style: warm gold tempera, fine circular halo around the head, soft modeled faces and rich drapery like the app's first Apostle portraits. Smooth naturally lit forehead from hairline to brow. One natural eyebrow per eye. Avoid circular patches, extra eyebrow strokes, color bands, bright wrinkle arcs or weather damage. Render natural hands. A complete halo inside the frame; extend the torso's drapery fully through the bottom canvas edge. Gold ground, NO text, ornamental borders, labels or typography. Keep the saint's own pose and identity, without substituting objects from the style image.",
+      "imagePath": "Klimax/Assets.xcassets/saint-serafeimneos.imageset/saint-serafeimneos.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part7-serafeimneos.jpg",
+      "referenceSHA256": "86da81986a0386bdcff41ccaa420d5f14b54c46a790520c15b50ad75051b79d2",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/04decEng.pdf"
+    },
+    {
+      "id": "eleytheriosieromartyras",
+      "art": "saint-eleytheriosieromartyras",
+      "referenceNote": "Young russet-haired bishop with short beard, frontal, dark cross-patterned vestments and ivory omophorion; blessing with the right and bearing a red closed Gospel in the left.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/15decEng.pdf#page=1",
+      "prompt": "Create one new vertical 3:4 waist-up Orthodox icon of Eleutherios of Illyria. FIRST reference is the named primary icon: retain its distinctive face, posture, hands, clothing, gaze, colors and objects. Young russet-haired bishop with short beard, frontal, dark cross-patterned vestments and ivory omophorion; blessing with the right and bearing a red closed Gospel in the left. SECOND reference is only the rendering style: warm gold tempera, fine circular halo around the head, soft modeled faces and rich drapery like the app's first Apostle portraits. Smooth naturally lit forehead from hairline to brow. One natural eyebrow per eye. Avoid circular patches, extra eyebrow strokes, color bands, bright wrinkle arcs or weather damage. Render natural hands. A complete halo inside the frame; extend the torso's drapery fully through the bottom canvas edge. Gold ground, NO text, ornamental borders, labels or typography. Keep the saint's own pose and identity, without substituting objects from the style image.",
+      "imagePath": "Klimax/Assets.xcassets/saint-eleytheriosieromartyras.imageset/saint-eleytheriosieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part7-eleytheriosieromartyras.jpg2000",
+      "referenceSHA256": "4ab229fc57a47d64e311c1bb1bde6b077ec3481f8b7085c3672a42c2e6530222",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/15decEng.pdf"
+    },
+    {
+      "id": "ignatiostheoforos",
+      "art": "saint-ignatiostheoforos",
+      "referenceNote": "Older white-haired bishop with a long divided pale beard. Pale rose vestment covered in dark crosses, white stole with red crosses. Right hand at chest, closed Gospel held upright with the draped left hand.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/20decEng.pdf#page=1",
+      "prompt": "Create one new vertical 3:4 waist-up Orthodox icon of Ignatios the God-bearer. FIRST reference is the named primary icon: retain its distinctive face, posture, hands, clothing, gaze, colors and objects. Older white-haired bishop with a long divided pale beard. Pale rose vestment covered in dark crosses, white stole with red crosses. Right hand at chest, closed Gospel held upright with the draped left hand. SECOND reference is only the rendering style: warm gold tempera, fine circular halo around the head, soft modeled faces and rich drapery like the app's first Apostle portraits. Smooth naturally lit forehead from hairline to brow. One natural eyebrow per eye. Avoid circular patches, extra eyebrow strokes, color bands, bright wrinkle arcs or weather damage. Render natural hands. A complete halo inside the frame; extend the torso's drapery fully through the bottom canvas edge. Gold ground, NO text, ornamental borders, labels or typography. Keep the saint's own pose and identity, without substituting objects from the style image.",
+      "imagePath": "Klimax/Assets.xcassets/saint-ignatiostheoforos.imageset/saint-ignatiostheoforos.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part7-ignatiostheoforos.jpg",
+      "referenceSHA256": "3586d4bbf3bb83b20605b0227bdf72a35bc7328644581fee8c90701e4bd05296",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/20decEng.pdf"
+    },
+    {
+      "id": "anastasiamegalomartys",
+      "art": "saint-anastasiamegalomartys",
+      "referenceNote": "Frontal woman with scarlet mantle, blue underveil and distinctive blue upright cross and blue two-handled medicine vessel. Match the robe ornament with restraint.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/22decEng.pdf#page=1",
+      "prompt": "Create one new vertical 3:4 waist-up Orthodox icon of Anastasia the Deliverer from Potions. FIRST reference is the named primary icon: retain its distinctive face, posture, hands, clothing, gaze, colors and objects. Frontal woman with scarlet mantle, blue underveil and distinctive blue upright cross and blue two-handled medicine vessel. Match the robe ornament with restraint. SECOND reference is only the rendering style: warm gold tempera, fine circular halo around the head, soft modeled faces and rich drapery like the app's first Apostle portraits. Smooth naturally lit forehead from hairline to brow. One natural eyebrow per eye. Avoid circular patches, extra eyebrow strokes, color bands, bright wrinkle arcs or weather damage. Render natural hands. A complete halo inside the frame; extend the torso's drapery fully through the bottom canvas edge. Gold ground, NO text, ornamental borders, labels or typography. Keep the saint's own pose and identity, without substituting objects from the style image.",
+      "imagePath": "Klimax/Assets.xcassets/saint-anastasiamegalomartys.imageset/saint-anastasiamegalomartys.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part7-anastasiamegalomartys.jpg2000",
+      "referenceSHA256": "9982785d943f62bf9480dbcf5df13cea0815b511568ef4da5428d2cd598e3127",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/22decEng.pdf"
+    },
+    {
+      "id": "eygeniaosioparthenomartys",
+      "art": "saint-eygeniaosioparthenomartys",
+      "referenceNote": "Young woman, deep teal head covering and red mantle. Simple slender upright cross in right hand, left palm facing outward.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/24decEng.pdf#page=1",
+      "prompt": "Create one new vertical 3:4 waist-up Orthodox icon of Eugenia of Rome. FIRST reference is the named primary icon: retain its distinctive face, posture, hands, clothing, gaze, colors and objects. Young woman, deep teal head covering and red mantle. Simple slender upright cross in right hand, left palm facing outward. SECOND reference is only the rendering style: warm gold tempera, fine circular halo around the head, soft modeled faces and rich drapery like the app's first Apostle portraits. Smooth naturally lit forehead from hairline to brow. One natural eyebrow per eye. Avoid circular patches, extra eyebrow strokes, color bands, bright wrinkle arcs or weather damage. Render natural hands. A complete halo inside the frame; extend the torso's drapery fully through the bottom canvas edge. Gold ground, NO text, ornamental borders, labels or typography. Keep the saint's own pose and identity, without substituting objects from the style image.",
+      "imagePath": "Klimax/Assets.xcassets/saint-eygeniaosioparthenomartys.imageset/saint-eygeniaosioparthenomartys.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part7-eygeniaosioparthenomartys.jpg",
+      "referenceSHA256": "6a05c766cb106ac31d5db52b21d7b8736c4efed8de3d299f03aba855edc5af3c",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/24decEng.pdf"
+    },
+    {
+      "id": "stefanosprotomartyras",
+      "art": "saint-stefanosprotomartyras",
+      "referenceNote": "Young clean-shaven face, short dark ringlets, pale blue-white sticharion with gold collar and blue-green orarion. Fine dark cross in right hand and a small gold model church on the red cloth covering the left hand.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/27decEng.pdf#page=1",
+      "prompt": "Create one new vertical 3:4 waist-up Orthodox icon of Stephen the Protomartyr. FIRST reference is the named primary icon: retain its distinctive face, posture, hands, clothing, gaze, colors and objects. Young clean-shaven face, short dark ringlets, pale blue-white sticharion with gold collar and blue-green orarion. Fine dark cross in right hand and a small gold model church on the red cloth covering the left hand. SECOND reference is only the rendering style: warm gold tempera, fine circular halo around the head, soft modeled faces and rich drapery like the app's first Apostle portraits. Smooth naturally lit forehead from hairline to brow. One natural eyebrow per eye. Avoid circular patches, extra eyebrow strokes, color bands, bright wrinkle arcs or weather damage. Render natural hands. A complete halo inside the frame; extend the torso's drapery fully through the bottom canvas edge. Gold ground, NO text, ornamental borders, labels or typography. Keep the saint's own pose and identity, without substituting objects from the style image.",
+      "imagePath": "Klimax/Assets.xcassets/saint-stefanosprotomartyras.imageset/saint-stefanosprotomartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part7-stefanosprotomartyras.jpg",
+      "referenceSHA256": "854d2fbcfad76cc724645be1564ea43d9632f4428aabf98b3d98bac22f6ef54e",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/27decEng.pdf"
+    },
+    {
+      "id": "anysiaosiomartys",
+      "art": "saint-anysiaosiomartys",
+      "referenceNote": "Pale blue-white head covering and mantle over burgundy dress; dark blue inner veil; bronze cross held in right hand and left palm outward. Follow the solemn expression in the reference.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/30decEng.pdf#page=1",
+      "prompt": "Create one new vertical 3:4 waist-up Orthodox icon of Anysia of Thessalonica. FIRST reference is the named primary icon: retain its distinctive face, posture, hands, clothing, gaze, colors and objects. Pale blue-white head covering and mantle over burgundy dress; dark blue inner veil; bronze cross held in right hand and left palm outward. Follow the solemn expression in the reference. SECOND reference is only the rendering style: warm gold tempera, fine circular halo around the head, soft modeled faces and rich drapery like the app's first Apostle portraits. Smooth naturally lit forehead from hairline to brow. One natural eyebrow per eye. Avoid circular patches, extra eyebrow strokes, color bands, bright wrinkle arcs or weather damage. Render natural hands. A complete halo inside the frame; extend the torso's drapery fully through the bottom canvas edge. Gold ground, NO text, ornamental borders, labels or typography. Keep the saint's own pose and identity, without substituting objects from the style image.",
+      "imagePath": "Klimax/Assets.xcassets/saint-anysiaosiomartys.imageset/saint-anysiaosiomartys.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part7-anysiaosiomartys.jpg2000",
+      "referenceSHA256": "37967f3ce29b4a3f88cb1ff31e3851616d0a61c78565e5966eef82f9937ba176",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/30decEng.pdf"
+    },
+    {
+      "id": "gedeonneos",
+      "art": "saint-gedeonneos",
+      "referenceNote": "Dark wrapped monastic hood, long warm brown beard, brown-green mantle. Hold thin dark cross tilted across the shoulder; free hand before chest as painted.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/30decEng.pdf#page=1",
+      "prompt": "Create one new vertical 3:4 waist-up Orthodox icon of Gideon of Karakallou. FIRST reference is the named primary icon: retain its distinctive face, posture, hands, clothing, gaze, colors and objects. Dark wrapped monastic hood, long warm brown beard, brown-green mantle. Hold thin dark cross tilted across the shoulder; free hand before chest as painted. SECOND reference is only the rendering style: warm gold tempera, fine circular halo around the head, soft modeled faces and rich drapery like the app's first Apostle portraits. Smooth naturally lit forehead from hairline to brow. One natural eyebrow per eye. Avoid circular patches, extra eyebrow strokes, color bands, bright wrinkle arcs or weather damage. Render natural hands. A complete halo inside the frame; extend the torso's drapery fully through the bottom canvas edge. Gold ground, NO text, ornamental borders, labels or typography. Keep the saint's own pose and identity, without substituting objects from the style image.",
+      "imagePath": "Klimax/Assets.xcassets/saint-gedeonneos.imageset/saint-gedeonneos.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part7-gedeonneos.jpg",
+      "referenceSHA256": "eb3bea5a36f9d6375234b60c89335569e0851daef269ecaa9adc0a3c3a133db2",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/30decEng.pdf"
+    },
+    {
+      "id": "minasto",
+      "art": "saint-minasto",
+      "referenceNote": "Mature cropped and curling gray hair, rounded gray beard, olive green tunic and clasped reddish-brown shoulder cloak; hand holding a thin light cross before chest.",
+      "source": "https://www.oca.org/saints/lives/2026/11/11/103277-martyr-menas-of-egypt",
+      "prompt": "Create one new vertical 3:4 waist-up Orthodox icon of Menas of Egypt. FIRST reference is the named primary icon: retain its distinctive face, posture, hands, clothing, gaze, colors and objects. Mature cropped and curling gray hair, rounded gray beard, olive green tunic and clasped reddish-brown shoulder cloak; hand holding a thin light cross before chest. SECOND reference is only the rendering style: warm gold tempera, fine circular halo around the head, soft modeled faces and rich drapery like the app's first Apostle portraits. Smooth naturally lit forehead from hairline to brow. One natural eyebrow per eye. Avoid circular patches, extra eyebrow strokes, color bands, bright wrinkle arcs or weather damage. Render natural hands. A complete halo inside the frame; extend the torso's drapery fully through the bottom canvas edge. Gold ground, NO text, ornamental borders, labels or typography. Keep the saint's own pose and identity, without substituting objects from the style image.",
+      "imagePath": "Klimax/Assets.xcassets/saint-minasto.imageset/saint-minasto.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part7-minasto.jpg",
+      "referenceSHA256": "2fa2d02a4b1ff42cc95094166dae8c3675e119844f597e6003732763ea9dbf1b",
+      "identityImageURL": "https://images.oca.org/icons/lg/november/1111mennas.jpg"
+    },
+    {
+      "id": "vikentiosdiakonos",
+      "art": "saint-vikentiosdiakonos",
+      "referenceNote": "Smooth young beardless face, short dark hair with tonsure visible, teal deacon’s sticharion and green orarion, deep red drape, holding the censer by its chains, visible hanging at viewer left.",
+      "source": "https://www.oca.org/saints/lives/2026/11/11/103279-martyr-vincent-of-spain",
+      "prompt": "Create one new vertical 3:4 waist-up Orthodox icon of Vincent of Zaragoza. FIRST reference is the named primary icon: retain its distinctive face, posture, hands, clothing, gaze, colors and objects. Smooth young beardless face, short dark hair with tonsure visible, teal deacon’s sticharion and green orarion, deep red drape, holding the censer by its chains, visible hanging at viewer left. SECOND reference is only the rendering style: warm gold tempera, fine circular halo around the head, soft modeled faces and rich drapery like the app's first Apostle portraits. Smooth naturally lit forehead from hairline to brow. One natural eyebrow per eye. Avoid circular patches, extra eyebrow strokes, color bands, bright wrinkle arcs or weather damage. Render natural hands. A complete halo inside the frame; extend the torso's drapery fully through the bottom canvas edge. Gold ground, NO text, ornamental borders, labels or typography. Keep the saint's own pose and identity, without substituting objects from the style image.",
+      "imagePath": "Klimax/Assets.xcassets/saint-vikentiosdiakonos.imageset/saint-vikentiosdiakonos.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part7-vikentiosdiakonos.jpg",
+      "referenceSHA256": "dcff3f2d37b5a7ee35ee29068eb0c42f51391a0a1279cfa29cca75ab31612f5e",
+      "identityImageURL": "https://images.oca.org/icons/lg/november/1111-vincent-spain0012.jpg"
+    },
+    {
+      "id": "petrosieromartyras",
+      "art": "saint-petrosieromartyras",
+      "referenceNote": "Bishop facing front with short dark hair and beard beneath a pale patterned rounded cap; checked green vestment and pale omophorion, holding a closed book bearing a cross in front of the chest. Restore the muted colors and worn facial details gently.",
+      "source": "https://www.oca.org/saints/lives/2026/11/25/103394-hieromartyr-peter-archbishop-of-alexandria",
+      "prompt": "Create one new vertical 3:4 waist-up Orthodox icon of Peter of Alexandria. FIRST reference is the named primary icon: retain its distinctive face, posture, hands, clothing, gaze, colors and objects. Bishop facing front with short dark hair and beard beneath a pale patterned rounded cap; checked green vestment and pale omophorion, holding a closed book bearing a cross in front of the chest. Restore the muted colors and worn facial details gently. SECOND reference is only the rendering style: warm gold tempera, fine circular halo around the head, soft modeled faces and rich drapery like the app's first Apostle portraits. Smooth naturally lit forehead from hairline to brow. One natural eyebrow per eye. Avoid circular patches, extra eyebrow strokes, color bands, bright wrinkle arcs or weather damage. Render natural hands. A complete halo inside the frame; extend the torso's drapery fully through the bottom canvas edge. Gold ground, NO text, ornamental borders, labels or typography. Keep the saint's own pose and identity, without substituting objects from the style image.",
+      "imagePath": "Klimax/Assets.xcassets/saint-petrosieromartyras.imageset/saint-petrosieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part7-petrosieromartyras.jpg",
+      "referenceSHA256": "d4777310501a678a22fcd3cefc819b0c14605d1fb8dd00d3c532efd3b7ca5323",
+      "identityImageURL": "https://images.oca.org/icons/lg/november/1125apeteralexandria.jpg"
+    },
+    {
+      "id": "georgiosneos_2",
+      "art": "saint-georgiosneos_2",
+      "referenceNote": "Use only the central saint, named as George of Neapolis, in the reference. Black flat monastic hat and long veil, gray divided beard, right hand raised in blessing, left holds the closed decorated Gospel, gold and green cross-patterned phelonion over deep brown. Exclude all neighboring figures.",
+      "source": "https://www.saint.gr/2878/saint.aspx",
+      "prompt": "Create one new vertical 3:4 waist-up Orthodox icon of George of Neapolis. FIRST reference is the named primary icon: retain its distinctive face, posture, hands, clothing, gaze, colors and objects. Use only the central saint, named as George of Neapolis, in the reference. Black flat monastic hat and long veil, gray divided beard, right hand raised in blessing, left holds the closed decorated Gospel, gold and green cross-patterned phelonion over deep brown. Exclude all neighboring figures. SECOND reference is only the rendering style: warm gold tempera, fine circular halo around the head, soft modeled faces and rich drapery like the app's first Apostle portraits. Smooth naturally lit forehead from hairline to brow. One natural eyebrow per eye. Avoid circular patches, extra eyebrow strokes, color bands, bright wrinkle arcs or weather damage. Render natural hands. A complete halo inside the frame; extend the torso's drapery fully through the bottom canvas edge. Gold ground, NO text, ornamental borders, labels or typography. Keep the saint's own pose and identity, without substituting objects from the style image.",
+      "imagePath": "Klimax/Assets.xcassets/saint-georgiosneos_2.imageset/saint-georgiosneos_2.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part7-georgiosneos_2.jpg",
+      "referenceSHA256": "0ab80fd00406819506284ef94298d44b5e8a7b7debbb24f17b4408046a1bf5aa",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1103/AgiosGeorgiosNeapolitis01.jpg"
+    },
+    {
+      "id": "viktormegalomartyras",
+      "art": "saint-viktormegalomartyras",
+      "referenceNote": "Short dark curly hair and beard, face turned towards viewer left. Military cuirass with pale blue bands and red cloak, spear, elongated red shield bearing a curved ornament. Preserve his stance in the upper-body crop.",
+      "source": "https://www.saint.gr/2979/saint.aspx",
+      "prompt": "Create one new vertical 3:4 waist-up Orthodox icon of Victor the Great Martyr. FIRST reference is the named primary icon: retain its distinctive face, posture, hands, clothing, gaze, colors and objects. Short dark curly hair and beard, face turned towards viewer left. Military cuirass with pale blue bands and red cloak, spear, elongated red shield bearing a curved ornament. Preserve his stance in the upper-body crop. SECOND reference is only the rendering style: warm gold tempera, fine circular halo around the head, soft modeled faces and rich drapery like the app's first Apostle portraits. Smooth naturally lit forehead from hairline to brow. One natural eyebrow per eye. Avoid circular patches, extra eyebrow strokes, color bands, bright wrinkle arcs or weather damage. Render natural hands. A complete halo inside the frame; extend the torso's drapery fully through the bottom canvas edge. Gold ground, NO text, ornamental borders, labels or typography. Keep the saint's own pose and identity, without substituting objects from the style image.",
+      "imagePath": "Klimax/Assets.xcassets/saint-viktormegalomartyras.imageset/saint-viktormegalomartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part7-viktormegalomartyras.jpg",
+      "referenceSHA256": "65b13b4d38af3a054544511aff585ec9c4c991899ab52b8c63e8bddbf053b370",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1111/AgiosViktor02.jpg"
+    }
+  ]
+}

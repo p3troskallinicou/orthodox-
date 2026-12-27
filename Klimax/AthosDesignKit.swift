@@ -16,6 +16,73 @@ import UIKit
 import MediaPlayer
 import AVKit
 
+// Decode card artwork away from the UI executor. The same prepared pixels are
+// reused by the grid and its zoom destination; the cache has a bounded cost.
+final class CardArtworkCache: @unchecked Sendable {
+    static let shared = CardArtworkCache()
+    let images: NSCache<NSString, UIImage> = {
+        let cache = NSCache<NSString, UIImage>()
+        cache.totalCostLimit = 96 * 1024 * 1024
+        return cache
+    }()
+}
+
+actor CardArtworkLoader {
+    static let shared = CardArtworkLoader()
+
+    func image(named asset: String) -> UIImage? {
+        let cache = CardArtworkCache.shared.images
+        if let image = cache.object(forKey: asset as NSString) { return image }
+        guard !Task.isCancelled, let source = UIImage(named: asset) else { return nil }
+        let image = source.preparingForDisplay() ?? source
+        let cost = image.cgImage.map { $0.bytesPerRow * $0.height } ?? 0
+        cache.setObject(image, forKey: asset as NSString, cost: cost)
+        return image
+    }
+
+    func image(at url: URL) -> UIImage? {
+        let cache = CardArtworkCache.shared.images
+        let key = url.absoluteString as NSString
+        if let image = cache.object(forKey: key) { return image }
+        guard !Task.isCancelled, let source = UIImage(contentsOfFile: url.path) else { return nil }
+        let image = source.preparingForDisplay() ?? source
+        let cost = image.cgImage.map { $0.bytesPerRow * $0.height } ?? 0
+        cache.setObject(image, forKey: key, cost: cost)
+        return image
+    }
+
+}
+
+struct PreparedCardArtwork<Content: View>: View {
+    let asset: String
+    @ViewBuilder var content: (Image) -> Content
+    @State private var prepared: UIImage?
+    @State private var loadedAsset: String
+
+    init(_ asset: String, @ViewBuilder content: @escaping (Image) -> Content) {
+        self.asset = asset
+        self.content = content
+        _loadedAsset = State(initialValue: asset)
+        _prepared = State(initialValue: CardArtworkCache.shared.images.object(forKey: asset as NSString))
+    }
+
+    var body: some View {
+        Group {
+            if let image = loadedAsset == asset ? prepared : CardArtworkCache.shared.images.object(forKey: asset as NSString) {
+                content(Image(uiImage: image))
+            } else {
+                Color.clear
+            }
+        }
+        .task(id: asset) {
+            let image = await CardArtworkLoader.shared.image(named: asset)
+            guard !Task.isCancelled else { return }
+            loadedAsset = asset
+            prepared = image
+        }
+    }
+}
+
 // MARK: - Lock Screen artwork
 
 @MainActor
@@ -43,7 +110,7 @@ enum AthosNowPlayingArtwork {
             context.fill(CGRect(origin: .zero, size: size))
             let scale = max(size.width / source.size.width, size.height / source.size.height)
             let rendered = CGSize(width: source.size.width * scale, height: source.size.height * scale)
-            source.draw(in: CGRect(x: (size.width - rendered.width) / 2,
+            source.draw(in: CGRect(x: size.width - rendered.width,
                                    y: (size.height - rendered.height) / 2,
                                    width: rendered.width, height: rendered.height))
         }
@@ -56,7 +123,9 @@ enum AthosNowPlayingArtwork {
 // MARK: - Podcast reference surfaces
 
 enum AthosPodcastStyle {
-    static let background = Color(uiColor: .systemBackground)
+    static let background = Color.adaptive(
+        Color(red: 0.975, green: 0.974, blue: 0.965),
+        Color(red: 0.045, green: 0.052, blue: 0.067))
     static let secondary = Color(uiColor: .secondaryLabel)
     static let separator = Color(uiColor: .separator).opacity(0.35)
     static let videoTone = Color(red: 0.12, green: 0.20, blue: 0.25)
@@ -66,7 +135,7 @@ enum AthosPodcastStyle {
     static func tone(for asset: String) -> Color {
         if let cached = tones.object(forKey: asset as NSString) { return Color(cached) }
         var pixel: [UInt8] = [0, 0, 0, 255]
-        if let image = UIImage(named: asset)?.cgImage {
+        if let image = (CardArtworkCache.shared.images.object(forKey: asset as NSString) ?? UIImage(named: asset))?.cgImage {
             pixel.withUnsafeMutableBytes { bytes in
                 if let context = CGContext(data: bytes.baseAddress, width: 1, height: 1,
                     bitsPerComponent: 8, bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(),
@@ -86,6 +155,273 @@ enum AthosPodcastStyle {
     }
 }
 
+extension Locale {
+    func athosTalkCount(_ count: Int) -> String {
+        count == 1 ? orthodox("1 ομιλία") : String(format: orthodox("%lld ομιλίες"), count)
+    }
+
+    func athosDuration(_ seconds: Int, compact: Bool = true) -> String {
+        guard seconds > 0 else { return "" }
+        let minutes = max(1, seconds / 60)
+        let hours = minutes / 60
+        let remainder = minutes % 60
+        if hours == 0 {
+            return String(format: orthodox(compact ? "%lldλ" : "%lld λεπ."), minutes)
+        }
+        if remainder == 0 {
+            return String(format: orthodox(compact ? "%lldω" : "%lld ώρ."), hours)
+        }
+        return String(format: orthodox(compact ? "%lldω %lldλ" : "%lld ώρ. %lld λεπ."), hours, remainder)
+    }
+}
+
+/// TV and Audio share one navigation language; switching medium is one tap.
+struct AthosNavigationHeader: View {
+    @Environment(\.guidedAudio) private var tour
+    @Binding var mode: AthosMediaMode
+    @Binding var isSearching: Bool
+    @Binding var query: String
+    var showsSearch = true
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Namespace private var selectionMotion
+    @FocusState private var searchFocused: Bool
+
+    var body: some View {
+        GeometryReader { geometry in
+        HStack(spacing: 14) {
+            if !isSearching {
+                Text("Athos TV").rootTabTitle()
+                    .transition(.opacity)
+                Spacer(minLength: 0)
+                HStack(spacing: 2) {
+                    ForEach(AthosMediaMode.allCases) { item in
+                        Button { mode = item } label: {
+                            Text(LocalizedStringKey(item == .television ? "TV" : "Audio"))
+                                .font(.system(size: 12, weight: .semibold))
+                                .lineLimit(1).minimumScaleFactor(0.9)
+                                .foregroundStyle(mode == item ? Paper.ink : Paper.inkMute)
+                                .frame(width: 52, height: 34)
+                                .background {
+                                    if mode == item {
+                                        Capsule().fill(Paper.card)
+                                            .matchedGeometryEffect(id: "medium", in: selectionMotion)
+                                    }
+                                }
+                        }
+                        .buttonStyle(.plain)
+                        .guideFocus(tour != nil && mode == .television && item == .audio, radius: 20)
+                        .guideCue(tour != nil && mode == .television && item == .audio ? "Πάτησε «Ήχος» για να περάσεις από τα βίντεο στις ομιλίες." : nil)
+                        .accessibilityLabel(LocalizedStringKey(item.title))
+                        .accessibilityAddTraits(mode == item ? .isSelected : [])
+                    }
+                }
+                .padding(3)
+                .background(Paper.ink.opacity(0.07), in: Capsule())
+                .transition(.opacity)
+            }
+
+            // One persistent capsule grows from the search button into the field.
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass")
+                    .font(.system(size: 18, weight: .medium))
+                    .frame(width: 42, height: 42)
+                if isSearching {
+                    TextField("Αναζήτηση", text: $query)
+                        .font(.system(size: 16))
+                        .textInputAutocapitalization(.never).autocorrectionDisabled()
+                        .focused($searchFocused)
+                        .submitLabel(.search)
+                        .transition(.opacity)
+                    if !query.isEmpty {
+                        Button { query = "" } label: {
+                            Image(systemName: "xmark.circle.fill").foregroundStyle(Paper.inkMute)
+                                .frame(width: 32, height: 42)
+                        }.accessibilityLabel("Καθαρισμός αναζήτησης")
+                    }
+                }
+            }
+            .padding(.trailing, isSearching ? 10 : 0)
+            .frame(width: isSearching ? max(42, geometry.size.width - 96) : 42, height: 42)
+            .foregroundStyle(Paper.ink)
+            .background(Paper.card, in: Capsule())
+            .contentShape(Capsule())
+            .onTapGesture { isSearching = true }
+            .opacity(showsSearch ? 1 : 0)
+            .allowsHitTesting(showsSearch)
+            .accessibilityElement(children: isSearching ? .contain : .ignore)
+            .accessibilityLabel(LocalizedStringKey(isSearching ? "" : "Αναζήτηση"))
+            .accessibilityAddTraits(isSearching ? [] : .isButton)
+            .accessibilityAction { isSearching = true }
+            .accessibilityHidden(!showsSearch)
+            if isSearching {
+                Button {
+                    searchFocused = false
+                    isSearching = false
+                    query = ""
+                } label: {
+                    Image(systemName: "xmark").font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(Paper.ink).frame(width: 42, height: 42)
+                        .background(Paper.ink.opacity(0.06), in: Circle())
+                }.buttonStyle(.plain).accessibilityLabel("Κλείσιμο αναζήτησης")
+                    .transition(.opacity)
+            }
+        }
+        .padding(.horizontal, 20)
+        .frame(width: geometry.size.width, height: 64)
+        }
+        .frame(height: 64)
+        .animation(reduceMotion ? nil : .smooth(duration: 0.32), value: isSearching)
+        .animation(reduceMotion ? nil : .snappy(duration: 0.32, extraBounce: 0.02), value: mode)
+        .task(id: isSearching) {
+            guard isSearching else { searchFocused = false; return }
+            if !reduceMotion { try? await Task.sleep(for: .milliseconds(280)) }
+            guard !Task.isCancelled, isSearching else { return }
+            searchFocused = true
+        }
+    }
+}
+
+/// Native zoom keeps the pressed card and its return destination connected.
+/// Reduced Motion uses the system's ordinary presentation instead.
+struct KlimaxCardZoom<ID: Hashable>: ViewModifier {
+    let sourceID: ID
+    let namespace: Namespace.ID?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ViewBuilder func body(content: Content) -> some View {
+        if let namespace, !reduceMotion {
+            content.navigationTransition(.zoom(sourceID: sourceID, in: namespace))
+        } else {
+            content
+        }
+    }
+}
+
+extension View {
+    func cardZoom<ID: Hashable>(from id: ID, in namespace: Namespace.ID?) -> some View {
+        modifier(KlimaxCardZoom(sourceID: id, namespace: namespace))
+    }
+
+    @ViewBuilder func cardZoomSource<ID: Hashable>(_ id: ID, in namespace: Namespace.ID?) -> some View {
+        if let namespace { matchedTransitionSource(id: id, in: namespace) } else { self }
+    }
+}
+
+private struct TodayWidgetZoomKey: EnvironmentKey {
+    static let defaultValue: Namespace.ID? = nil
+}
+extension EnvironmentValues {
+    var todayWidgetZoom: Namespace.ID? {
+        get { self[TodayWidgetZoomKey.self] }
+        set { self[TodayWidgetZoomKey.self] = newValue }
+    }
+}
+
+struct AthosBrowseChips: View {
+    let options: [String]
+    @Binding var selection: String
+    var compact = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            chips(iconDownloads: false).fixedSize(horizontal: true, vertical: false)
+            ScrollViewReader { proxy in
+                ScrollView(.horizontal) {
+                    chips(iconDownloads: true)
+                }
+                .scrollIndicators(.hidden)
+                .onChange(of: selection, initial: true) { _, value in
+                    proxy.scrollTo(value)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, minHeight: 44, maxHeight: 44)
+        .padding(.vertical, 4)
+    }
+
+    private func chips(iconDownloads: Bool) -> some View {
+            HStack(spacing: compact ? 5 : 8) {
+                ForEach(options, id: \.self) { title in
+                    Button {
+                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.18)) { selection = title }
+                    } label: {
+                        Group {
+                            if title == "Λήψεις" && iconDownloads {
+                                Image(systemName: "arrow.down.circle").font(.system(size: 18, weight: .medium))
+                            } else {
+                                Text(LocalizedStringKey(title)).font(.system(size: 13, weight: .semibold))
+                            }
+                        }
+                            .foregroundStyle(selection == title ? Paper.card : Paper.inkSoft)
+                            .padding(.horizontal, compact ? (options.count > 4 ? 8 : 12) : 16)
+                            .frame(minWidth: 44, minHeight: 34)
+                            .background(selection == title ? Paper.ink : Paper.ink.opacity(0.05), in: Capsule())
+                            .frame(minHeight: 44)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(LocalizedStringKey(title))
+                    .accessibilityAddTraits(selection == title ? .isSelected : [])
+                    .id(title)
+                }
+            }.padding(.horizontal, 12)
+    }
+}
+
+struct AthosCatalogueBanner: View {
+    let mode: AthosMediaMode
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var audio: Bool { mode == .audio }
+    private var headline: String {
+        audio ? "Σύντομα περισσότερες ομιλίες" : "Σύντομα περισσότερα επεισόδια"
+    }
+
+    var body: some View {
+        HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 12) {
+                Label(LocalizedStringKey(audio ? "Athos Audio" : "Athos TV"), systemImage: audio ? "waveform" : "tv")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color(red: 1, green: 0.85, blue: 0.62))
+                Text(LocalizedStringKey(headline))
+                    .font(.system(.title2, design: .rounded, weight: .bold))
+                    .foregroundStyle(.white)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if !typeSize.isAccessibilitySize {
+                ZStack {
+                    cover(audio ? "AthosAudioCoverPrayer" : "AthosTVHeroFamilyMirror")
+                        .rotationEffect(.degrees(-12)).offset(x: -17, y: -5)
+                    cover(audio ? "AthosAudioCoverSpiritualLife" : "AthosTVHeroHolyFiguresNostalgia")
+                        .rotationEffect(.degrees(9)).offset(x: 17, y: 9)
+                }
+                .frame(width: 114, height: 120)
+                .accessibilityHidden(true)
+            }
+        }
+        .padding(.horizontal, 20).padding(.vertical, 20)
+        .background {
+            LinearGradient(colors: audio
+                ? [Color(red: 0.16, green: 0.07, blue: 0.13), Color(red: 0.46, green: 0.18, blue: 0.22)]
+                : [Color(red: 0.04, green: 0.09, blue: 0.17), Color(red: 0.12, green: 0.32, blue: 0.38)],
+                startPoint: .leading, endPoint: .bottomTrailing)
+                .overlay(RadialGradient(colors: [.orange.opacity(0.30), .clear],
+                    center: UnitPoint(x: 0.84, y: 0.35), startRadius: 0, endRadius: 145))
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .padding(.horizontal, 20)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func cover(_ asset: String) -> some View {
+        PreparedCardArtwork(asset) { $0.resizable().scaledToFill() }
+            .frame(width: audio ? 86 : 72, height: audio ? 86 : 108, alignment: .trailing)
+            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.white.opacity(0.35), lineWidth: 0.8))
+            .shadow(color: .black.opacity(0.35), radius: 8, y: 5)
+    }
+}
+
 struct AthosPodcastCover: View {
     let title: String
     var showsTitle = true
@@ -96,8 +432,8 @@ struct AthosPodcastCover: View {
     var body: some View {
         GeometryReader { geometry in
             ZStack(alignment: .bottomLeading) {
-                Image(asset).resizable().scaledToFill()
-                    .frame(width: geometry.size.width, height: geometry.size.height).clipped()
+                PreparedCardArtwork(asset) { $0.resizable().scaledToFill() }
+                    .frame(width: geometry.size.width, height: geometry.size.height, alignment: .trailing).clipped()
                 LinearGradient(colors: [.black.opacity(0.08), .clear, .black.opacity(0.32)],
                                startPoint: .top, endPoint: .bottom)
                 if fades {
@@ -144,7 +480,7 @@ struct AthosPodcastPlayButton: View {
 
     var body: some View {
         Button(action: action) {
-            Label(title, systemImage: "play.fill")
+            Label(LocalizedStringKey(title), systemImage: "play.fill")
                 .font(.system(.headline, weight: .bold))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(tone)
@@ -190,28 +526,25 @@ struct AthosSeriesGlassToolbar: View {
         HStack {
             AthosGlassIconButton(symbol: "chevron.left", tint: foreground, accessibility: "Πίσω", action: onBack)
             Spacer()
-            HStack(spacing: 0) {
-                Menu {
-                    Picker("Επεισόδια", selection: $filter) {
-                        ForEach(AthosEpisodeFilter.allCases) { item in Text(item.rawValue).tag(item) }
-                    }
-                } label: { toolbarSymbol("line.3.horizontal.decrease") }
-                .accessibilityLabel("Φίλτρο επεισοδίων")
-                Menu {
-                    Picker("Ταξινόμηση", selection: $reversed) {
-                        Text("Από την αρχή").tag(false)
-                        Text("Από το τέλος").tag(true)
-                    }
-                } label: { toolbarSymbol("arrow.up.arrow.down") }
-                .accessibilityLabel("Σειρά επεισοδίων")
-                Menu {
-                    Button("Όλα τα επεισόδια", systemImage: "list.bullet") { onEpisodes() }
-                    Button("Πρώτο επεισόδιο", systemImage: "play.fill", action: onPlayFirst)
-                    Button("Τελευταίο επεισόδιο", systemImage: "play.fill", action: onPlayLatest)
-                } label: { toolbarSymbol("ellipsis") }
-                .accessibilityLabel("Επιλογές σειράς")
+            Menu {
+                Picker("Φίλτρο επεισοδίων", selection: $filter) {
+                    ForEach(AthosEpisodeFilter.allCases) { item in Text(LocalizedStringKey(item.rawValue)).tag(item) }
+                }.pickerStyle(.menu)
+                Picker("Σειρά επεισοδίων", selection: $reversed) {
+                    Text("Από την αρχή").tag(false)
+                    Text("Από το τέλος").tag(true)
+                }.pickerStyle(.menu)
+                Divider()
+                Button("Όλα τα επεισόδια", systemImage: "list.bullet", action: onEpisodes)
+                Button("Πρώτο επεισόδιο", systemImage: "play.fill", action: onPlayFirst)
+                Button("Τελευταίο επεισόδιο", systemImage: "play.fill", action: onPlayLatest)
+            } label: {
+                toolbarSymbol(filter == .all ? "ellipsis" : "line.3.horizontal.decrease")
+                    .athosGlass(in: Circle())
             }
-            .athosGlass(in: Capsule())
+            .accessibilityLabel("Επιλογές σειράς")
+            .accessibilityValue(LocalizedStringKey(filter.rawValue))
+
         }
         .padding(.horizontal, 16).padding(.vertical, 6)
         .environment(\.colorScheme, overContent ? colorScheme : .dark)
@@ -233,7 +566,7 @@ struct AthosPodcastVolume: UIViewRepresentable {
         view.minimumTrackTintColor = UIColor.white.withAlphaComponent(0.55)
         view.maximumTrackTintColor = UIColor.white.withAlphaComponent(0.18)
         view.setThumbImage(UIImage(), for: .normal)
-        view.accessibilityLabel = "Ένταση ήχου — διαθέσιμη στη συσκευή"
+        view.accessibilityLabel = context.environment.locale.orthodox("Ένταση ήχου — διαθέσιμη στη συσκευή")
         return view
         #else
         let view = MPVolumeView(frame: .zero)
@@ -258,7 +591,6 @@ struct AthosPodcastScrubber: UIViewRepresentable {
         slider.maximumTrackTintColor = UIColor.white.withAlphaComponent(0.20)
         slider.setThumbImage(UIImage(systemName: "circle.fill",
             withConfiguration: UIImage.SymbolConfiguration(pointSize: 6))?.withTintColor(.white, renderingMode: .alwaysOriginal), for: .normal)
-        slider.accessibilityLabel = "Θέση αναπαραγωγής"
         slider.addTarget(context.coordinator, action: #selector(Coordinator.began), for: .touchDown)
         slider.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .valueChanged)
         slider.addTarget(context.coordinator, action: #selector(Coordinator.ended), for: [.touchUpInside, .touchUpOutside, .touchCancel])
@@ -268,6 +600,7 @@ struct AthosPodcastScrubber: UIViewRepresentable {
         context.coordinator.parent = self
         slider.maximumValue = Float(max(1, duration))
         slider.value = Float(value)
+        slider.accessibilityLabel = context.environment.locale.orthodox("Θέση αναπαραγωγής")
         slider.accessibilityValue = athosClock(value)
     }
     final class Coordinator: NSObject {
@@ -377,7 +710,7 @@ struct AthosGlassIconButton: View {
         }
         .buttonStyle(.plain)
         .athosGlass(in: Circle())
-        .accessibilityLabel(accessibility)
+        .accessibilityLabel(LocalizedStringKey(accessibility))
     }
 }
 
@@ -533,7 +866,7 @@ struct AthosSummaryText: View {
                         )
                         .frame(width: 44)
 
-                        Text(moreLabel)
+                        Text(LocalizedStringKey(moreLabel))
                             .font(.system(size: 13, weight: .bold))
                             .foregroundStyle(AthosPalette.ink)
                             .padding(.leading, 1)
@@ -560,7 +893,7 @@ struct AthosSectionHeading: View {
         if let action {
             Button(action: action) {
                 HStack(spacing: 6) {
-                    Text(title)
+                    Text(LocalizedStringKey(title))
                         .font(.system(size: 23, weight: .bold))
                         .foregroundStyle(AthosPalette.ink)
                     Image(systemName: "chevron.right")
@@ -570,7 +903,7 @@ struct AthosSectionHeading: View {
             }
             .buttonStyle(.plain)
         } else {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.system(size: 23, weight: .bold))
                 .foregroundStyle(AthosPalette.ink)
         }

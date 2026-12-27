@@ -1,0 +1,68 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/ioannis-theologos.imageset/ioannis-theologos.png",
+  "visualReview": "Compared each face, pose, gesture and Gospel with the individually labelled icon. Checked complete halos, bottom-edge framing and closed books.",
+  "entries": [
+    {
+      "id": "silvestrospapas",
+      "art": "saint-silvestrospapas",
+      "source": "https://www.saint.gr/20/saint.aspx",
+      "identityImageURL": "https://images.oca.org/icons/lg/january/0102sylvester.jpg",
+      "prompt": "Create ONE new Orthodox+ painted icon, 3:4 portrait. Image 1 is only the approved drawing style, gold leaf ochre texture, delicate outlined halo and framing. Image 2 alone determines which saint, face, hair, posture, objects and clothing. Sylvester of Rome. Frontal face, close dark brown hair, high forehead, flowing forked wavy beard, right hand raised distinctly outward toward viewer left and red jewelled closed Gospel at viewer right. Preserve his tessellated white episcopal robe with bold dark crosses. Omit the architectural arch in front. Waist-up portrait, full thin circular halo inset from top, hands shown, robe exits the bottom edge, no gap below. Calm natural eyebrows and eyes; avoid harsh double brow lines, generic faces, photorealism. No lettering, labels, border, scenery or other figures. No written scroll.",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-silvestrospapas.jpg",
+      "referenceSHA256": "759e290aed36167769f11547ec44c9c6ac6bccde98eeeeb8c7c9694a10391fab",
+      "imagePath": "Klimax/Assets.xcassets/saint-silvestrospapas.imageset/saint-silvestrospapas.png",
+      "faceCorrection": {
+        "previousSHA256": "c0571c55456deb4b929a3610336c83a75241852a39afe0ab9e18eaed9f6c5d5a",
+        "publishedSHA256": "57eb223059b070a3628f303ace9761d7ee73a50073465b4c556e3463fc749ed7"
+      }
+    },
+    {
+      "id": "kyrosarchiepiskopos",
+      "art": "saint-kyrosarchiepiskopos",
+      "source": "https://www.saint.gr/120/saint.aspx",
+      "identityImageURL": "https://4.bp.blogspot.com/-ZlWO_IWxZeU/UIVeUkC2ZaI/AAAAAAAAAgs/WNeWnVX_Pbk/s1600/%CE%91%CE%93%CE%99%CE%9F%CE%A3+%CE%9A%CE%A5%CE%A1%CE%9F%CE%A3.jpg",
+      "prompt": "Create ONE new Orthodox+ painted icon, 3:4 portrait. Image 1 is only the approved drawing style, gold leaf ochre texture, delicate outlined halo and framing. Image 2 alone determines which saint, face, hair, posture, objects and clothing. Cyrus patriarch of Constantinople. Elderly bald crown, tiny central forelock, white hair over ears, distinct long narrow white beard divided in strands. Frontal, slender, blue drapery, golden omophorion with small crosses, hands gathered at upper chest as in the reference holding the closed red Gospel. Waist-up portrait, full thin circular halo inset from top, hands shown, robe exits the bottom edge, no gap below. Calm natural eyebrows and eyes; avoid harsh double brow lines, generic faces, photorealism. No lettering, labels, border, scenery or other figures. No written scroll.",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-kyrosarchiepiskopos.jpg",
+      "referenceSHA256": "6b2ea7cc556e52cf192fd786091eea8b78e5ac0505fa4298ecaeda1fa0ce82db",
+      "imagePath": "Klimax/Assets.xcassets/saint-kyrosarchiepiskopos.imageset/saint-kyrosarchiepiskopos.png",
+      "faceCorrection": {
+        "previousSHA256": "f2ad38cd9db847659fc13fc8760390e25eb2cf1dbe6cc090b1eb28f0498b0449",
+        "publishedSHA256": "1fbdc904a4a310176c304b069cd127d34a33bc7bab83487bf000188ee662d266"
+      }
+    },
+    {
+      "id": "grigoriosepiskopos",
+      "art": "saint-grigoriosepiskopos",
+      "source": "https://www.saint.gr/1109/saint.aspx",
+      "identityImageURL": "https://upload.wikimedia.org/wikipedia/commons/f/fe/St._Gregory_of_Nyssa.jpg",
+      "prompt": "Create ONE new Orthodox+ painted icon, 3:4 portrait. Image 1 is only the approved drawing style, gold leaf ochre texture, delicate outlined halo and framing. Image 2 alone determines which saint, face, hair, posture, objects and clothing. Gregory of Nyssa. Use the mosaic reference: forward, short dark cropped hair, brown medium-length tapered beard, raised right hand discreetly blessing, left holds closed rectangular golden jewelled Gospel flat against chest. Pale cream episcopal robes, two black crosses near shoulders. Preserve his individual face and hand placement. Waist-up portrait, full thin circular halo inset from top, hands shown, robe exits the bottom edge, no gap below. Calm natural eyebrows and eyes; avoid harsh double brow lines, generic faces, photorealism. No lettering, labels, border, scenery or other figures. No written scroll.",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-grigoriosepiskopos.jpg",
+      "referenceSHA256": "eb77324a2e076b8358b42af0b04a7b178e0200fc811db035fc9806956ac880f2",
+      "imagePath": "Klimax/Assets.xcassets/saint-grigoriosepiskopos.imageset/saint-grigoriosepiskopos.png",
+      "faceCorrection": {
+        "previousSHA256": "82e8ea5a2d4af4f9abe206254b0e045877a89f5d625782dc0ffd21f5cbe6ae8e",
+        "publishedSHA256": "9002c7d00b60273bbdd650e88764c5acd0fd47a6b9e5f567be80e3e7a5e176e1"
+      }
+    },
+    {
+      "id": "dometianosepiskopos",
+      "art": "saint-dometianosepiskopos",
+      "source": "https://www.saint.gr/1108/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0110/OsiosDometianos01.jpg",
+      "prompt": "Create ONE new Orthodox+ painted icon, 3:4 portrait. Image 1 is only the approved drawing style, gold leaf ochre texture, delicate outlined halo and framing. Image 2 alone determines which saint, face, hair, posture, objects and clothing. Dometian of Melitene. White centre-parted hair, lined but serene full face, forked white pointed beard, turned slightly as in painting. Raised right hand blessing held well out to viewer left; book is the small closed golden book held close at viewer right by a covered hand. Polystavrion lavender/white crosses, ochre and vermilion omophorion exactly as reference. No other bishop. Waist-up portrait, full thin circular halo inset from top, hands shown, robe exits the bottom edge, no gap below. Calm natural eyebrows and eyes; avoid harsh double brow lines, generic faces, photorealism. No lettering, labels, border, scenery or other figures. No written scroll.",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-dometianosepiskopos.jpg",
+      "referenceSHA256": "1f7c309949d1090c397940f00172d1345a5ac95c973817a5dc894a35d934b699",
+      "imagePath": "Klimax/Assets.xcassets/saint-dometianosepiskopos.imageset/saint-dometianosepiskopos.png",
+      "faceCorrection": {
+        "previousSHA256": "1e1663f8ebb63fab0a9a8de96274cee5530daf90d13bb554ed4701d4bc7536bc",
+        "publishedSHA256": "2fb026f7d969be4c5abb2678394f2b2e733fa58ea479fc735cb61c0d899b4045"
+      }
+    }
+  ],
+  "faceReview": {
+    "styleReference": "Klimax/Assets.xcassets/petros.imageset/petros.png",
+    "prompt": "Precision local repaint of image 1, a square crop from a finished Orthodox icon. This will be set back into the original icon at the same coordinates. Keep the silhouette, subject, age, gaze, sizes, alignment and positions of face, eyes, nose, lips, eyebrows, hairline, hair, beard, ears and halo exactly as in image 1. Repaint facial SKIN only, including bare scalp. Give the forehead and cheeks broad quiet matte areas of continuous warm muted flesh colour and gentle natural shading, like warm ochre and peach tempera. The second image is a STYLE swatch for the natural flesh hues and restrained modelling only. DO NOT borrow its face or angle. Wipe away the strange marks visible in image 1: nested arcs, circular swirls and hatch marks across the forehead, brows and cheeks, shiny white stripes, amber metallic skin, extra brow ridges, abrupt colour islands. Where the photograph shows those marks there should be a single smooth gently round skin surface, not new drawn creases. One pair of ordinary unexaggerated eyebrows. The saint's age comes from his features, not etched decoration. No changes to anything outside facial skin; specifically retain current hair/beard, scene, crop and scale. Output same square composition filling all the image.",
+    "method": "Inspected the forehead, brow and cheek of each portrait at full resolution alongside the approved Apostle Peter. Repainted the facial skin locally and blended the correction inside the head."
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "entries": [
+    {
+      "id": "theodorostiron",
+      "art": "saint-theodorostiron",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodorostiron.imageset/saint-theodorostiron.png",
+      "source": "https://www.saint.gr/2378/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part4-theodorostiron.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0217/AgiosTheodorosTiron07s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2378/saint.aspx",
+      "referenceSHA256": "1c5583450608135592d75c51f7817492adb89a15486c30454f94a5c6ab456355",
+      "referenceNote": "Theodore the Recruit after the named February 17 icon, with soldier’s lance, cloak and sword.",
+      "publishedChecksum": "58cfa4ca8bb74e20bdced7bdad6254123c1ace6522a5271922e8de43e5933005"
+    },
+    {
+      "id": "markianospoylcheria",
+      "art": "saint-markianospoylcheria",
+      "imagePath": "Klimax/Assets.xcassets/saint-markianospoylcheria.imageset/saint-markianospoylcheria.png",
+      "source": "https://www.saint.gr/2374/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part4-markianospoylcheria.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0217/AgiosMarkianos01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2374/saint.aspx",
+      "referenceSHA256": "79d029d1c24b1491ac4209253a039afc4c9dbd0a0f9bb73945ccbec76e776af4",
+      "referenceNote": "Full-length paired composition after the separate named Marcian and Pulcheria icons on their common feast page.",
+      "publishedChecksum": "5c3b537b0fbdaa64c7f32d1c8a5fc647b55ff2410db20d301015dce564242001",
+      "additionalIdentityReferences": [
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part4-pulcheria.jpg",
+          "identityImageURL": "https://files.saint.gr/photos/standard/0217/AgiaPoulxeria01.jpg",
+          "identitySourcePageUrl": "https://www.saint.gr/2374/saint.aspx",
+          "referenceSHA256": "4f7feb386f8db0eae35750cf8cb3b3d2df7d4ea9728d052d5e6dd25a35b85a6d"
+        }
+      ]
+    },
+    {
+      "id": "filotheiathinaia",
+      "art": "saint-filotheiathinaia",
+      "imagePath": "Klimax/Assets.xcassets/saint-filotheiathinaia.imageset/saint-filotheiathinaia.png",
+      "source": "https://www.saint.gr/3757/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part4-filotheiathinaia.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0219/AgiaFilothei01s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3757/saint.aspx",
+      "referenceSHA256": "fe187c9a4bd9009fae3621d915e13f3e0b2edcc9fccd85ed207cf82c1d15cc52",
+      "referenceNote": "Philothei of Athens after the named icon with her characteristic layered monastic head covering.",
+      "publishedChecksum": "0785cf46c7837cb4a057d954e782dd24e441b6f65ade12efcb11b63ff5cd5a29"
+    },
+    {
+      "id": "gorgoniaadelfi",
+      "art": "saint-gorgoniaadelfi",
+      "imagePath": "Klimax/Assets.xcassets/saint-gorgoniaadelfi.imageset/saint-gorgoniaadelfi.png",
+      "source": "https://www.saint.gr/3687/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part4-gorgoniaadelfi.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/08/3687/photos/AgiaGorgonia02s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3687/saint.aspx",
+      "referenceSHA256": "558be981fe6654da2ee19262884e731cf875ab8fded998cdc20da23e7cb5c238",
+      "referenceNote": "Gorgonia, sister of Gregory the Theologian, after the named icon with rose head covering and blue garment.",
+      "publishedChecksum": "514e94ebe295a66c5ea8636fb8ecbdad5cdfb986c7669dc7aabf538afabf4cbc"
+    },
+    {
+      "id": "gelasiosmimos",
+      "art": "saint-gelasiosmimos",
+      "imagePath": "Klimax/Assets.xcassets/saint-gelasiosmimos.imageset/saint-gelasiosmimos.png",
+      "source": "https://www.saint.gr/3590/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part4-gelasiosmimos.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/08/3590/photos/AgiosGelasios02s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3590/saint.aspx",
+      "referenceSHA256": "411fe607e6b86a719d21843b7e1920c59a55ce6ae1af01a2b84bb6289e6139a2",
+      "referenceNote": "Gelasius of Heliopolis after the baptismal depiction by Kyriaki Lalioti reproduced in the Greek Synaxarion.",
+      "publishedChecksum": "28a90d54ed10010f4590b17f516d70e382bdfe81bb28af8444f54a75d09ac2c5"
+    },
+    {
+      "id": "antonina",
+      "art": "saint-antonina",
+      "imagePath": "Klimax/Assets.xcassets/saint-antonina.imageset/saint-antonina.png",
+      "source": "https://www.saint.gr/3775/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part4-antonina.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0301/AgiaAntonina01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3775/saint.aspx",
+      "referenceSHA256": "0f34784d28dc42bd2857cf4f4ea6ac6701fa6e738b0d092e2ea0a311b31637eb",
+      "referenceNote": "Antonina of Nicaea after the named March 1 martyr icon with hand cross and open palm.",
+      "publishedChecksum": "68e549fffe47eb40c76bb0507b44d0f269ac1448ad58436ff8e8955ce214e08e"
+    },
+    {
+      "id": "isychiossygklitikos",
+      "art": "saint-isychiossygklitikos",
+      "imagePath": "Klimax/Assets.xcassets/saint-isychiossygklitikos.imageset/saint-isychiossygklitikos.png",
+      "source": "https://www.saint.gr/3880/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part4-isychiossygklitikos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0302/AgiosIsixios01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3880/saint.aspx",
+      "referenceSHA256": "0d2a43ace09574d03ee8ef017699d860129c913e79cc635d5a2ea57ed0f53719",
+      "referenceNote": "Hesychius the Senator after the individually identified central figure in the March 2 reference.",
+      "publishedChecksum": "71e0408d88ded792a6e5ce5f6902e4d8cabd1070ce51c56156efa8e192b6b42e"
+    },
+    {
+      "id": "nikolaosplanas",
+      "art": "saint-nikolaosplanas",
+      "imagePath": "Klimax/Assets.xcassets/saint-nikolaosplanas.imageset/saint-nikolaosplanas.png",
+      "source": "https://www.saint.gr/3878/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part4-nikolaosplanas.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0302/AgiosNikolaosPlanas06.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3878/saint.aspx",
+      "referenceSHA256": "1c81b02747a508698f8e080debc1aa0de94835d32ca5924453b244fedd7ac47a",
+      "referenceNote": "Nicholas Planas after the named priestly icon, with cylindrical headwear, white beard and Gospel book.",
+      "publishedChecksum": "36cc51678c24fe37156c9e29c18bac833d4e7569be9851420e3cb2b88ee19e59"
+    },
+    {
+      "id": "eytropioskleonikos",
+      "art": "saint-eytropioskleonikos",
+      "imagePath": "Klimax/Assets.xcassets/saint-eytropioskleonikos.imageset/saint-eytropioskleonikos.png",
+      "source": "https://www.saint.gr/1728/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part4-eytropioskleonikos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0303/AgiosEutropios01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1728/saint.aspx",
+      "referenceSHA256": "79629bc21b5123f6e68f252aaaecf1afbf92a04ff1a342583799f225fdf702f0",
+      "referenceNote": "Eutropius and Cleonicus after their individual named March 3 images. Basiliscus after his own May 22 icon identifying him as the martyr from Amasea.",
+      "publishedChecksum": "c6e5e3960995c218b3eabfb12e33145814a8a97f232bc0b028d3b106235da43d",
+      "additionalIdentityReferences": [
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part4-cleonicus.jpg",
+          "identityImageURL": "https://files.saint.gr/photos/standard/0303/AgiosKleonikos01.jpg",
+          "identitySourcePageUrl": "https://www.saint.gr/1728/saint.aspx",
+          "referenceSHA256": "448ea4036a7d41150c87c4c5e58f18f16646f30fb692bab574b37e6561fb45fb"
+        },
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part4-basiliscus.jpg",
+          "identityImageURL": "https://files.saint.gr/photos/standard/0522/AgiosBasiliskos01.jpg",
+          "identitySourcePageUrl": "https://www.saint.gr/1736/saint.aspx",
+          "referenceSHA256": "256be10bdc40d1536103773aa629d1f7a62994ca7f09c4d0978bb74270ca62b9"
+        }
+      ]
+    },
+    {
+      "id": "kononisayros",
+      "art": "saint-kononisayros",
+      "imagePath": "Klimax/Assets.xcassets/saint-kononisayros.imageset/saint-kononisayros.png",
+      "source": "https://www.saint.gr/3832/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part4-kononisayros.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0305/AgiosKononIsauros02s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3832/saint.aspx",
+      "referenceSHA256": "d7687e1ccc6ba2517d1f8960428ec190ab4d5fd083734d0847f66e3d047dab42",
+      "referenceNote": "Conon the Isaurian after his named March 5 icon.",
+      "publishedChecksum": "f3181316713bd24ac9eeda70d75a437b40f24566667d901fa29eedf742613148"
+    },
+    {
+      "id": "efraimvasileys",
+      "art": "saint-efraimvasileys",
+      "imagePath": "Klimax/Assets.xcassets/saint-efraimvasileys.imageset/saint-efraimvasileys.png",
+      "source": "https://www.saint.gr/3871/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part4-efraimvasileys.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0307/AgioiEptaMartyres01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3871/saint.aspx",
+      "referenceSHA256": "95948db441422be069414aff12afcd4cfcad1f41e0dab35fb7591f8bc91e0f2f",
+      "referenceNote": "All seven hieromartyrs of Cherson after the named March 7 group icon, arranged in two tiers.",
+      "publishedChecksum": "f171391544e75a79c4d392f59c47b019164a1b2557c2fea42e8e78bb7cc97885"
+    },
+    {
+      "id": "kodratosanektos",
+      "art": "saint-kodratosanektos",
+      "imagePath": "Klimax/Assets.xcassets/saint-kodratosanektos.imageset/saint-kodratosanektos.png",
+      "source": "https://www.saint.gr/1257/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "10 ΜΑΡΤΙΟΥ",
+      "displayTitle": "Οι Μάρτυρες\nτης Κορίνθου",
+      "displayText": "Κοδράτος, Άνεκτος, Παύλος,\nΔιονύσιος, Κυπριανός και Κρήσκης.",
+      "referenceNote": "Gold Orthodox-cross commemoration naming all six March 10 martyrs. The Synaxarion labels its portrait as Quadratus alone. The six individual likenesses could not be established.",
+      "publishedChecksum": "4eb8331713eba1f212ac2957f8cf60fd0667e622cc0f2b05634511f21b4796b3"
+    }
+  ]
+}

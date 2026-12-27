@@ -1,0 +1,173 @@
+{
+  "entries": [
+    {
+      "id": "potamiaini",
+      "art": "saint-potamiaini",
+      "imagePath": "Klimax/Assets.xcassets/saint-potamiaini.imageset/saint-potamiaini.png",
+      "source": "https://www.saint.gr/501/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "7 ΙΟΥΝΙΟΥ",
+      "displayTitle": "Αγία Ποταμιαίνη",
+      "displayText": "Μάρτυρας της Αλεξάνδρειας,\nέμεινε πιστή στον Χριστό.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified.",
+      "publishedChecksum": "e5f668dae7e0b87d00765eaabe4ba6d66d05eb818753d6c74c8078087d8d050d",
+      "sourcesChecked": [
+        "https://www.saint.gr/501/saint.aspx",
+        "https://www.monasticrepublic.com/en/orthodox-synaxarion/june/saint-potamiaena",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/06-June/07JuneEng.pdf"
+      ]
+    },
+    {
+      "id": "kalliopi",
+      "art": "saint-kalliopi",
+      "imagePath": "Klimax/Assets.xcassets/saint-kalliopi.imageset/saint-kalliopi.png",
+      "source": "https://www.saint.gr/527/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part4-kalliopi.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0608/AgiaKalliopi02.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/527/saint.aspx",
+      "referenceSHA256": "64b7210955049f40fe19e00bc7e107063a52d27b445fc8e56e20d598576dbb73",
+      "referenceNote": "Kalliopi with palm, cross and indigo veil after the identified icon of Christos Stylos.",
+      "publishedChecksum": "6e019016ee21effa591339032ef83c18662afd42ae3d6c98fbf20adbc9b5899a"
+    },
+    {
+      "id": "theklamariamni",
+      "art": "saint-theklamariamni",
+      "imagePath": "Klimax/Assets.xcassets/saint-theklamariamni.imageset/saint-theklamariamni.png",
+      "source": "https://www.saint.gr/1834/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part4-theklamariamni.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/06-June/09JuneEng.pdf",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/06-June/09JuneEng.pdf",
+      "referenceSHA256": "ffca18990e0a1262d899f25b269889c494493534f0e1a36df65c7dc80508b6e6",
+      "referenceNote": "Five Persian virgin martyrs as depicted on page 2 of the June 9 illustrated Synaxarion, with individually coloured garments, crosses and staggered rows.",
+      "publishedChecksum": "4d3c192138ad62097d91ede64a5bc577fbddf0d9eba8d7b85c95f330569c742c"
+    },
+    {
+      "id": "ananias",
+      "art": "saint-ananias",
+      "imagePath": "Klimax/Assets.xcassets/saint-ananias.imageset/saint-ananias.png",
+      "source": "https://www.saint.gr/1837/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "9 ΙΟΥΝΙΟΥ",
+      "displayTitle": "Άγιος Ανανίας",
+      "displayText": "Ο Συναξαριστής αναφέρει ότι\nμαρτύρησε διά ξίφους.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified.",
+      "publishedChecksum": "d30bc569b61d6ee4eff68da4b9ce8fa19f807de7cfc1104cb4e2c21c14b5aac5",
+      "sourcesChecked": [
+        "https://www.saint.gr/1837/saint.aspx",
+        "https://sinaxarion.ro/en/saints/ananias-2",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/06-June/09JuneEng.pdf"
+      ]
+    },
+    {
+      "id": "alexandrosantonina",
+      "art": "saint-alexandrosantonina",
+      "imagePath": "Klimax/Assets.xcassets/saint-alexandrosantonina.imageset/saint-alexandrosantonina.png",
+      "source": "https://www.saint.gr/545/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part4-alexandrosantonina.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0545/photos/AgioiAlexandrosAntonina01s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/545/saint.aspx",
+      "referenceSHA256": "9f9f8c4111843a10d0f10a54f4294ed4ceeca1bd5fcf75766f4de29a0b07992f",
+      "referenceNote": "Alexander and Antonina in the paired icon, with court robes and blue veil.",
+      "publishedChecksum": "ef3536567705d4e6f1a383c21a4cb92e2f70110c79d05169684aa32b2b8b95ed"
+    },
+    {
+      "id": "akylini",
+      "art": "saint-akylini",
+      "imagePath": "Klimax/Assets.xcassets/saint-akylini.imageset/saint-akylini.png",
+      "source": "https://www.saint.gr/1847/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part4-akylini.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0613/AgiaAkylini01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1847/saint.aspx",
+      "referenceSHA256": "3ba19e7f48d5fd7a103d13d08edaa90d89662e3e4ea2f2c609e8f48a918fd40c",
+      "referenceNote": "Aquilina of Byblos as a young martyr in a red veil, with cross and raised palm.",
+      "publishedChecksum": "c747134331c3cf2ea2f9e45de31cbb29d02d13cc36184f8d29bdbadd6451b961"
+    },
+    {
+      "id": "manoyilsavel",
+      "art": "saint-manoyilsavel",
+      "imagePath": "Klimax/Assets.xcassets/saint-manoyilsavel.imageset/saint-manoyilsavel.png",
+      "source": "https://www.saint.gr/597/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part4-manoyilsavel.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0617/AgioiManouilIshmailSabel01s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/597/saint.aspx",
+      "referenceSHA256": "3adb1f65c86d97a2e42ac070672812a3267a07da38e9908a673537881d20eacd",
+      "referenceNote": "Manuel, Sabel and Ishmael as in the named group icon, with a white-bearded central brother.",
+      "publishedChecksum": "d12c9a84786a47aaa3329da99217b49a9dd284d203477500d5b0163cd7d6c71c"
+    },
+    {
+      "id": "leontiosayto",
+      "art": "saint-leontiosayto",
+      "imagePath": "Klimax/Assets.xcassets/saint-leontiosayto.imageset/saint-leontiosayto.png",
+      "source": "https://www.saint.gr/1894/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part4-leontiosayto.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0618/AgioiLeontiosYpatiosTheodoulos01s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1894/saint.aspx",
+      "referenceSHA256": "22ef24bb748bfd80ab1ecd119c605b20f685f2d5544a2863fd76d9efd7b72325",
+      "referenceNote": "Leontios, Hypatios and Theodoulos in the order and dress of the joint June 18 icon.",
+      "publishedChecksum": "24b9852d7589cbbc544d24f5024434dfc63d1eb0c257774d49325a3204b0d8c1"
+    },
+    {
+      "id": "aitherios",
+      "art": "saint-aitherios",
+      "imagePath": "Klimax/Assets.xcassets/saint-aitherios.imageset/saint-aitherios.png",
+      "source": "https://www.saint.gr/1895/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "18 ΙΟΥΝΙΟΥ",
+      "displayTitle": "Άγιος Αιθέριος",
+      "displayText": "Ομολόγησε τον Χριστό στον διωγμό\nτου Διοκλητιανού.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified.",
+      "publishedChecksum": "3a47b1bc98c780bc6ec250a569d9906c253f66da15dfed7b88f397802ccfb107",
+      "sourcesChecked": [
+        "https://www.saint.gr/1895/saint.aspx",
+        "https://immorfou.org.cy/μνήμη-του-αγίου-μάρτυρος-αιθερίου-18-ιο/",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/06-June/18JuneEng.pdf"
+      ]
+    },
+    {
+      "id": "nikolaoskavasilas",
+      "art": "saint-nikolaoskavasilas",
+      "imagePath": "Klimax/Assets.xcassets/saint-nikolaoskavasilas.imageset/saint-nikolaoskavasilas.png",
+      "source": "https://www.saint.gr/1947/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part4-nikolaoskavasilas.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0620/AgiosNikolaosKavasilas01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1947/saint.aspx",
+      "referenceSHA256": "066ec61fd80a8249b5ab0aa821757025fa49330b11d61b36423961a493dea626",
+      "referenceNote": "Nicholas Cabasilas with his quill and inscribed scroll. The inscription comes from his Commentary on the Divine Liturgy, chapter on the offering for the saints, paragraph 3.",
+      "publishedChecksum": "3fa0f68e68f56f15faf0cdf0d390416e74c7ba2af85abeae03b77418947891d1",
+      "inscriptionTextSource": "https://greekdownloads.wordpress.com/2013/07/19/άγιος-νικόλαος-καβάσιλας-εις-την-θεία/"
+    },
+    {
+      "id": "ioylianoskilikia",
+      "art": "saint-ioylianoskilikia",
+      "imagePath": "Klimax/Assets.xcassets/saint-ioylianoskilikia.imageset/saint-ioylianoskilikia.png",
+      "source": "https://www.saint.gr/608/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part4-ioylianoskilikia.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0621/AgiosIoulianos01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/608/saint.aspx",
+      "referenceSHA256": "880805cf10e0e7463b91f8777b69ebb9304dd3fcc42e28a77cc506cd03f124d0",
+      "referenceNote": "Julian of Cilicia with the red mantle and cross from his individual June 21 icon.",
+      "publishedChecksum": "2537c2529a7bf19e7027d391ffbf91b74a9e106519c7f8288124c8798747e1ef"
+    },
+    {
+      "id": "nikitasnisyrios",
+      "art": "saint-nikitasnisyrios",
+      "imagePath": "Klimax/Assets.xcassets/saint-nikitasnisyrios.imageset/saint-nikitasnisyrios.png",
+      "source": "https://www.saint.gr/605/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part4-nikitasnisyrios.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0605/photos/AgiosNikitas04s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/605/saint.aspx",
+      "referenceSHA256": "c6bc5cc4987bb1256b55bf2efb4cabda01952a84d9e6c42701fce728e7907586",
+      "referenceNote": "Niketas of Nisyros in his red jacket and wrapped headdress, after his named icon.",
+      "publishedChecksum": "198b6f9945f99a2177f4bed60c306a6313d5db9db0a57315a3487832aab0fa9d"
+    }
+  ]
+}

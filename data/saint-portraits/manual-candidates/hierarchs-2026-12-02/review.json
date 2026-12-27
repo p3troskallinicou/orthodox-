@@ -1,0 +1,210 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/ioannis-theologos.imageset/ioannis-theologos.png",
+  "visualReview": "Individual half-length portraits reviewed against the named references for facial type, posture, gestures, episcopal vestments and objects. Neighbouring figures in reference paintings are excluded.",
+  "entries": [
+    {
+      "id": "leontiospatriarchis",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Leontios Patriarch of Jerusalem, match the monastery's fresco: thick dark brown wavy hair, medium SHORT dark brown beard tapering below chin, young/middle-aged angular face, slightly inclined head. Pale mint-white phelonion with narrow red outlined crosses and broad pale omophorion. Right fingers bless close to the near vertical Gospel; left supports the closed red book with plain golden centre through white fringed cloth. Gold diamond epigonation lower left, no mitre. Do not turn him into a generic white-bearded elder. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "art": "saint-leontiospatriarchis",
+      "source": "https://www.patmosmonastery.gr/index.php/topiki-agiologia/66-o-agios-leontios-patriarxis-ierosolymon",
+      "identityImageURL": "https://www.patmosmonastery.gr/images/stories/TopikiAgiologia/AgiosLeontios.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-leontiospatriarchis.jpg",
+      "referenceSHA256": "73d6ffa19b0fd2dd536e0d89c02dcf63636f7ffb7dfd927480bca8a2256a09d1",
+      "imagePath": "Klimax/Assets.xcassets/saint-leontiospatriarchis.imageset/saint-leontiospatriarchis.png"
+    },
+    {
+      "id": "achilliosepiskopos",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Achillios of Larissa: precise narrow severe mature face, high wavy dark-grey hair with silver stripes, long forked silver-grey pointed beard, frontal gaze. Burgundy phelonion with ochre trim, broad ochre/cream omophorion with black crosses. Right hand rests across upper front of upright red Gospel in centre; left supports lower Gospel through fabric. No raised blessing hand. Retain the frontal compact posture. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "art": "saint-achilliosepiskopos",
+      "source": "https://www.saint.gr/1593/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/filesnew/04/1593/photos/OsiosAchillios02.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-achilliosepiskopos.jpg",
+      "referenceSHA256": "14963a3e71db3a12c375213d552b35a914f21c92d075ac8862d804a515edf0f7",
+      "imagePath": "Klimax/Assets.xcassets/saint-achilliosepiskopos.imageset/saint-achilliosepiskopos.png"
+    },
+    {
+      "id": "athanasiosneos",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Athanasios the New of Christianoupolis, not Athanasios of Alexandria. Only the central figure in reference. Jewelled gold-burgundy mitre, curly grey beard reaching upper chest, frontal mature face and alert eyes. Black-white checker-cross sakkos edged gold, white omophorion with black crosses. Right hand blessing near chest; left holds tall slender red episcopal staff with small cross-shaped top near left shoulder. Do not add a Gospel. Omit surrounding people. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "art": "saint-athanasiosneos",
+      "source": "https://www.saint.gr/1620/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0517/AgiosAthanasios01.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-athanasiosneos.jpg",
+      "referenceSHA256": "a73f6699d8c9dc402862d11a821554d4ffebef01efedd2e6fcd2156f0da0f368",
+      "imagePath": "Klimax/Assets.xcassets/saint-athanasiosneos.imageset/saint-athanasiosneos.png"
+    },
+    {
+      "id": "michailepiskopos",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Michael of Synnada: frontal face, swept wavy blue-grey short hair, medium-long silver-grey beard separated in two points. Dark mauve/black densely cross-patterned phelonion, muted olive/grey omophorion with dark crosses, burnt orange cuff. Right hand raised modestly blessing beside book at centre; left supports closed ochre Gospel through grey-green striped cloth. Bareheaded. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "art": "saint-michailepiskopos",
+      "source": "https://www.saint.gr/4049/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/filesnew/09/4049/photos/OsiosMichail01.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-michailepiskopos.jpg",
+      "referenceSHA256": "55684e2c547ec1f24b71154d54ec256d088df3e7d88f4a405ca125dad50b6ca6",
+      "imagePath": "Klimax/Assets.xcassets/saint-michailepiskopos.imageset/saint-michailepiskopos.png"
+    },
+    {
+      "id": "synesiosepiskopos",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Synesios bishop of Cyprus: frontally facing elder with swept grey hair and medium-length forked grey beard. Blue-purple outer phelonion and gold ochre robe, cream-gold omophorion with black crosses and sage green inner band. Right palm blesses directly forward close to chest, left arm holds red closed Gospel upright at angle over ivory-and-gold hanging cloth. Match stance and facial proportions. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "art": "saint-synesiosepiskopos",
+      "source": "https://www.saint.gr/3940/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0526/AgiosSinesios02.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-synesiosepiskopos.jpg",
+      "referenceSHA256": "1691879f9faf0b309bdd3533cfff949cdfc9242e272dd87423750b08b149dbac",
+      "imagePath": "Klimax/Assets.xcassets/saint-synesiosepiskopos.imageset/saint-synesiosepiskopos.png"
+    },
+    {
+      "id": "eytychisepiskopos",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Eutyches bishop of Melitene: high balding forehead, short side white hair and pointed medium white beard, slender face front-on. White phelonion scattered with small red and gold star-crosses, pale gold omophorion with black crosses, burgundy and cream folds. Right hand blessing at chest; left arm holds red Gospel tilted against the body. Only this central saint; omit neighbour at right. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "art": "saint-eytychisepiskopos",
+      "source": "https://www.saint.gr/1760/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0528/AgiosEutixis01.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-eytychisepiskopos.jpg",
+      "referenceSHA256": "dacdea4e77a734a6d07c7e930ffe8243d91e3ec76be72896dcfe0e0d615a7d87",
+      "imagePath": "Klimax/Assets.xcassets/saint-eytychisepiskopos.imageset/saint-eytychisepiskopos.png"
+    },
+    {
+      "id": "nikitasarchiepiskopos",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Niketas of Chalcedon is the bishop illustrated in the middle of the supplied cathedral bulletin. Copy ONLY the icon figure, no page frame/text or church. Medium-length centre-parted grey-brown hair and long grey-brown tapered beard, bare head and slim mature frontal face. Deep green phelonion with circular gold crosses, broad light cream omophorion with fine red-gold crosses over red inner robe. Right hand blessing at upper chest, left holds small red-gold upright Gospel supported by white patterned cloth. Do not use monastic hood, mitre or the different Nicetas of Medikion. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "referenceNote": "Cathedral publication explicitly identifies Bishop Niketas of Chalcedon. Rejected Commons file Nicetas_of_Chalcedon.jpg: the depicted monastic portrait inscription identifies Niketas of Medikion.",
+      "art": "saint-nikitasarchiepiskopos",
+      "source": "https://sttheodosius.org/files/Ambo/Ambo-St.-Theodosius-5-24-2020.pdf#page=1",
+      "identityImageURL": "https://sttheodosius.org/files/Ambo/Ambo-St.-Theodosius-5-24-2020.pdf#page=1",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-nikitasarchiepiskopos.jpg",
+      "referenceSHA256": "b0db1876cdcabf1fa862479a2fb5ccca5e12149c546ca8380a13f9d2bfc08b76",
+      "imagePath": "Klimax/Assets.xcassets/saint-nikitasarchiepiskopos.imageset/saint-nikitasarchiepiskopos.png"
+    },
+    {
+      "id": "nikiforosomologitis",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Nikephoros the Confessor Patriarch of Constantinople: tall bare forehead, sparse white-grey hair at sides, very long narrow silver beard. Pale peach-gold phelonion with broad hanging folds and white omophorion with large black crosses. Both hands gently hold a closed red jewelled Gospel DIAGONALLY across chest, right laid across front, left underneath through white cloth with black bands. NO raised blessing hand. Match frontal aged narrow face. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "art": "saint-nikiforosomologitis",
+      "source": "https://www.saint.gr/460/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0602/agiosnikiforos02.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-nikiforosomologitis.jpg",
+      "referenceSHA256": "ef731b47edb6efd352e4f790533ad83fc9a3880b0eba5b55828b348cdd5e7873",
+      "imagePath": "Klimax/Assets.xcassets/saint-nikiforosomologitis.imageset/saint-nikiforosomologitis.png"
+    },
+    {
+      "id": "mitrofanisarchiepiskopos",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Metrophanes of Constantinople: match the distinctive old fresco face exactly: balding tall forehead with a small central curled tuft, sparse white side hair, deep brow, exceptionally long divided white beard with several large curled ringlets at its ends. Head faces front, gaze slightly toward viewer left. Cream-white episcopal vestment with broad dark burgundy/black crosses, white omophorion. A large closed red jewelled Gospel held centrally before chest, hands wrapped beneath the robe as reference; no invented raised hand. Repaint in the reference 1 smooth refined Byzantine style but retain this unusual beard and mature facial structure. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "art": "saint-mitrofanisarchiepiskopos",
+      "source": "https://holyorthodoxsaints.com/saint/saint-metrophanes-of-constantinople/",
+      "identityImageURL": "https://holyorthodoxsaints.com/wp-content/uploads/2026/11/Agios_Metrophanes_Staro_NagoriC48Dane.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-mitrofanisarchiepiskopos.jpg",
+      "referenceSHA256": "d4ec2feb8e0615c18afe73e35701e4b6d93434bc2b1572c8d6a063ed76644d07",
+      "imagePath": "Klimax/Assets.xcassets/saint-mitrofanisarchiepiskopos.imageset/saint-mitrofanisarchiepiskopos.png"
+    },
+    {
+      "id": "timotheosepiskopos",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Timothy bishop of Prusa: thick dark brown wavy short hair and short tapered dark beard, young/middle-aged face, frontal solemn gaze. Cream-white phelonion densely patterned with strong black crosses, pale omophorion with large burgundy crosses. Right hand gives restrained blessing near chest centre; left holds upright red-gold Gospel through cross-pattern fabric on viewer right. Match the youthful face and dark hair instead of white-bearded elder. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "art": "saint-timotheosepiskopos",
+      "source": "https://www.saint.gr/543/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0543/photos/AgiosTimotheosPrusas01.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-timotheosepiskopos.jpg",
+      "referenceSHA256": "bfd89914a0fab6ae865675699378306113809983aa374599dc73801177a20fbc",
+      "imagePath": "Klimax/Assets.xcassets/saint-timotheosepiskopos.imageset/saint-timotheosepiskopos.png"
+    },
+    {
+      "id": "antipatrosepiskopos",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Antipater of Bostra: middle-aged narrow face, receding hairline/high bald upper forehead, dark-grey short side hair, SHORT rounded dark brown beard. Frontal upright head. White/grey checker-cross phelonion, pale salmon omophorion with black crosses, muted purple sleeves. Right hand blesses beside central chest; left holds red Gospel upright against body over draped cloth. Keep small beard and bald frontal shape. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "correctionPrompt": "Use case: precise-object-edit. Image 1 is the completed Saint Antipater portrait to correct. Image 2 is his named identity reference. Change ONLY the pattern on the main outer phelonion robe: replace the plain grey-and-white chessboard squares with a traditional polystaurion of repeating connected DARK GREY GREEK CROSSES on ivory cloth, following image 2. Each symbol must clearly have a centre and four arms, not just alternating square tiles. Keep the existing muted purple under-sleeves and salmon omophorion exactly unchanged. Preserve the face, beard, hairline, expression, anatomy, hand gestures, Gospel, framing, gold ground and halo exactly as image1. Same size and composition. No new lettering, no border.",
+      "art": "saint-antipatrosepiskopos",
+      "source": "https://www.saint.gr/1850/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0613/AgiosAntipatros01.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-antipatrosepiskopos.jpg",
+      "referenceSHA256": "1a499322e32e38e7c481addefb9f64ef8a6ca236e420271f2db9adc363e1db6d",
+      "imagePath": "Klimax/Assets.xcassets/saint-antipatrosepiskopos.imageset/saint-antipatrosepiskopos.png"
+    },
+    {
+      "id": "trifylliosepiskopos",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Triphyllios of Ledra: distinctive tightly curled white hair circling high forehead, long silver beard with two large inward-curving points, deep-set eyes and straight frontal head. Dark green phelonion with golden square crosses, ivory/gold omophorion with dark decorated cross medallions, red sleeves. BOTH hands hold red Gospel diagonally across centre, right over its upper cover, left supporting bottom. Ivory cloth over left forearm. No blessing gesture. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "art": "saint-trifylliosepiskopos",
+      "source": "https://www.saint.gr/1854/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0613/AgiosTrifilios03.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-trifylliosepiskopos.jpg",
+      "referenceSHA256": "641aa4844e060eabb69b9d781e2889438121b94bb3b9959a24be9ef9894baff9",
+      "imagePath": "Klimax/Assets.xcassets/saint-trifylliosepiskopos.imageset/saint-trifylliosepiskopos.png"
+    },
+    {
+      "id": "methodiosomologitis",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Methodios the Confessor of Constantinople: elderly face high bald forehead, white curly side hair and long pointed white beard, front gaze. Deep green phelonion with broad folds and white omophorion with black crosses over pale rose inner vestment. Right hand blessing at central chest, left supports closed ornate dark red/gold Gospel at chest through ample white drape. Do not invent a mitre. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "art": "saint-methodiosomologitis",
+      "source": "https://www.saint.gr/589/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0614/AgiosMethodios01.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-methodiosomologitis.jpg",
+      "referenceSHA256": "5d52c74faeffcd9f274d9c5f2ebdecc8d148a3bb2c2f9a68f47383a44e0a0fff",
+      "imagePath": "Klimax/Assets.xcassets/saint-methodiosomologitis.imageset/saint-methodiosomologitis.png"
+    },
+    {
+      "id": "aygoystinosepiskopos",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Augustine bishop of Hippo, as in the supplied Greek icon: thick black curly short hair, dark medium-length beard tapering to point, pale oval mature face looking forward. Burgundy-red phelonion covered in fine gold floral motifs, white omophorion with fine gold crosses, dark green inner robe and gold embroidered vestment. Right hand blesses near upper chest, left arm supports dark gold-edged Gospel held at slight diagonal. No Western mitre or flaming heart. Remove landscape/buildings. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "art": "saint-aygoystinosepiskopos",
+      "source": "https://www.saint.gr/1861/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/filesnew/04/1861/photos/AgiosAugoustinos03.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-aygoystinosepiskopos.jpg",
+      "referenceSHA256": "d1f3ab8d78bc4461122769b5998a8f7a6ca8b3281fa5afc08760421bbf901f8b",
+      "imagePath": "Klimax/Assets.xcassets/saint-aygoystinosepiskopos.imageset/saint-aygoystinosepiskopos.png"
+    },
+    {
+      "id": "tychonthaymatoyrgos",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Tychon of Amathus: close short curly blue-grey hair, broad mature frontal face, dark blue-grey pointed forked beard with strong moustache. Light blue phelonion with medium blue crosses, pale grey-white omophorion with large black crosses, dark red cuff. BOTH hands hold the closed red jewel Gospel at a pronounced diagonal across abdomen, right resting over front cover. No raised blessing hand. Retain compact head and beard shape. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "art": "saint-tychonthaymatoyrgos",
+      "source": "https://www.saint.gr/1873/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0616/AgiosTixon01s.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-tychonthaymatoyrgos.jpg",
+      "referenceSHA256": "a779b0f7b9c25a4a1724597005b9751d58cf804ef62c9539636c90faa35d3860",
+      "imagePath": "Klimax/Assets.xcassets/saint-tychonthaymatoyrgos.imageset/saint-tychonthaymatoyrgos.png"
+    },
+    {
+      "id": "anatoliospatriarchis",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Anatolios of Constantinople: frontal slim face with tall forehead, swept silver-grey hair and a very long narrow divided white beard. Gold phelonion patterned with many circular black cross medallions; white narrow omophorion with fine black crosses. Red closed Gospel held at central chest, right hand at upper book edge and left beneath. Do not invent raised blessing gesture. No neighbouring saints. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "art": "saint-anatoliospatriarchis",
+      "source": "https://www.saint.gr/669/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0703/AgiosAnatolios01.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-anatoliospatriarchis.jpg",
+      "referenceSHA256": "521e1fb1c4a9a2da6afe5a07dbc47dd5cf4757aa7f272ec43503457c271a2d26",
+      "imagePath": "Klimax/Assets.xcassets/saint-anatoliospatriarchis.imageset/saint-anatoliospatriarchis.png"
+    },
+    {
+      "id": "andreasierosolymitis",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Andrew of Crete: long centre-parted silver-grey hair framing high forehead, long grey-white beard in divided wavy strands, aged narrow face front-on. Purple/lilac omophorion with large black crosses, muted burgundy-purple phelonion and sleeves. Both hands hold red ornate Gospel at diagonal across torso, right at top left book edge, left supporting lower edge beneath pale lilac cloth. Keep purple hue and unique face. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "art": "saint-andreasierosolymitis",
+      "source": "https://www.saint.gr/1988/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0704/AgiosAndreas03.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-andreasierosolymitis.jpg",
+      "referenceSHA256": "ddb58c3099f4bb9498d53e47a72bed7361add851b52aa6dd788f25c68ef0729a",
+      "imagePath": "Klimax/Assets.xcassets/saint-andreasierosolymitis.imageset/saint-andreasierosolymitis.png"
+    },
+    {
+      "id": "michailchoniatis",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Michael Choniates of Athens: the central bishop in the photograph on page 4 of supplied reference. Preserve high bald crown, long sparse grey-white side locks reaching neck, elongated lined elderly face with heavy eyelids, exceptionally long tapering grey beard and deeply inclined head toward viewer LEFT. Body also turns LEFT as in fresco. Both hands hold a broad unrolled scroll DIAGONALLY across torso: right hand on upper left curled edge and left gripping lower right wooden roller. Scroll blank without letters. White/cream phelonion with broad grey-green geometric crosses, pale omophorion and ornate gold-red cuffs. Keep this very specific bent reading posture. No book, no blessing hand, no surrounding figures/page caption/border. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "referenceNote": "Page 4: 13th-century fresco, Church of Saint Peter, Kalyvia Kouvara. Full-page render used as reference.",
+      "art": "saint-michailchoniatis",
+      "source": "https://media.inagnps.gr/pdf/ekdosis/CHONIATIS_book_1630391239.pdf#page=4",
+      "identityImageURL": "https://media.inagnps.gr/pdf/ekdosis/CHONIATIS_book_1630391239.pdf#page=4",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-michailchoniatis.jpg",
+      "referenceSHA256": "b0994cdb8bcf456fb8e9c59ac44faeb2f33db7ffc49832d902a40226e2dc90e9",
+      "imagePath": "Klimax/Assets.xcassets/saint-michailchoniatis.imageset/saint-michailchoniatis.png"
+    },
+    {
+      "id": "theodorossavvaitis",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Theodore of Edessa, only the central full bishop in the supplied 17th-century menaion icon. High receding forehead with swept-back grey hair and long straight tapering brown-grey beard reaching well below upper chest, slender dark mature face facing front, gaze slightly viewer left. Cream phelonion with orange/red stepped crosses, broad white omophorion with black crosses and horizontal black bands. Right hand gives blessing close to chest and left holds closed gold Gospel with dark teal edge over white cloth. Omit the cropped neighbouring bishop at left. Adapt faithfully to half-length and reference1 refined rendering. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "art": "saint-theodorossavvaitis",
+      "source": "https://commons.wikimedia.org/wiki/Category:Theodore_the_Bishop_of_Edessa",
+      "identityImageURL": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Menaion_icon_%2817_c.%2C_TsAK%29_-_July_-_13_-_Theodore_of_Edessa.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-theodorossavvaitis.jpg",
+      "referenceSHA256": "6aeeeceae84b51b8101b45b3d3e41f780b83c8c94c0fd0b6ce31dcd75c7e898a",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodorossavvaitis.imageset/saint-theodorossavvaitis.png"
+    },
+    {
+      "id": "partheniosepiskopos_2",
+      "prompt": "Use case: style-transfer. Create one new Orthodox+ saint icon. Reference 1 supplies ONLY rendering style and half-length framing: refined Byzantine tempera painting, warm ochre aged gold ground, delicate grain, thin dark brown circular halo, finely modelled faces and crisp robe folds. Reference 2 is the named iconographic identity reference and controls face, hair, beard, clothing, posture, head tilt, gaze and hand gestures. Saint Parthenios bishop of Radoviz: mature frontal face, short straight swept silver-grey hair, long narrow white beard divided at point. Black-and-ivory bold cross-check phelonion; pale gold omophorion with dark crosses over coral-pink robe. Right hand blessing at centre, left supports closed burgundy gold-jewelled Gospel upright on viewer right through striped pale cloth. No mitre. Preserve distinct facial structure. Reproduce this individual's distinctive features faithfully, do not copy John's face or pose from reference 1. Convert full-length reference to CLOSE WAIST-UP framing: head about one quarter canvas height, torso fills most width, hands and held objects visible, robes run off bottom edge. Keep entire halo inside image with at least 5 percent top margin. One saint only, no legs or feet. Gold backdrop only, no scene, no border, no inscriptions, no watermark. Portrait 3:4.",
+      "art": "saint-partheniosepiskopos_2",
+      "source": "https://www.saint.gr/2028/saint.aspx",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0721/AgiosParthenios01.jpg",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-02-partheniosepiskopos_2.jpg",
+      "referenceSHA256": "4d37e203de07f9e8efa8e2e604a5cef9614a9d9dc67aaba16321a58872182e78",
+      "imagePath": "Klimax/Assets.xcassets/saint-partheniosepiskopos_2.imageset/saint-partheniosepiskopos_2.png"
+    }
+  ]
+}

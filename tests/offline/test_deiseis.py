@@ -1,5 +1,6 @@
 import json
 import pathlib
+import unicodedata
 import unittest
 
 
@@ -41,7 +42,23 @@ class DeiseisCorpusTests(unittest.TestCase):
             self.assertTrue(block["items"])
             self.assertTrue(all("response" not in item for item in block["items"]))
 
+    def test_archbishop_petition_matches_the_horologion(self):
+        petition = next(
+            item["text"] for block in self.deiseis["blocks"]
+            for item in block.get("items", []) if item["id"] == "pet-03"
+        )
+        self.assertIn("τοῦ Ἀρχιεπισκόπου ἡμῶν (δεῖνος)", petition)
+        # Greek oxia and tonos can be encoded differently in the two editions.
+        office = next(
+            prayer for category in self.prayers["categories"] for prayer in category["prayers"]
+            if prayer["id"] == "orthodox-prayer-book-mesonuktiko-kathimeran"
+        )
+        self.assertIn(unicodedata.normalize("NFC", petition),
+                      [unicodedata.normalize("NFC", line) for line in office["body"]])
+
     def test_placements_resolve_through_prayer_anchor_metadata(self):
+        self.assertEqual({p["service"] for p in self.deiseis["placements"]},
+                         {"prooimiaki", "mikron-apodeipnon"})
         all_prayers = [
             prayer
             for category in self.prayers["categories"]
@@ -56,6 +73,7 @@ class DeiseisCorpusTests(unittest.TestCase):
             ]
             self.assertEqual(len(matches), 1, placement["service"])
             prayer = matches[0]
+            self.assertEqual(prayer["id"], placement["service"])
             after = prayer["anchors"][placement["anchor_after"]]
             before = prayer["anchors"][placement["anchor_before"]]
             self.assertGreater(before, after)

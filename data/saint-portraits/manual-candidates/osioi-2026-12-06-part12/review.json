@@ -1,0 +1,95 @@
+{
+  "entries": [
+    {
+      "id": "anastasiapatrikia",
+      "art": "saint-anastasiapatrikia",
+      "imagePath": "Klimax/Assets.xcassets/saint-anastasiapatrikia.imageset/saint-anastasiapatrikia.png",
+      "source": "https://www.saint.gr/1256/saint.aspx",
+      "identitySourcePageUrl": "https://www.saint.gr/1256/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part12-anastasiapatrikia.jpg",
+      "referenceSHA256": "c5d8c6353b49060c506cdd55bb8cbdb8321202d672e8199e2db955a5f33ccf17",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0310/OsiaAnastasia01.jpg",
+      "referenceNote": "Named Synaxarion icon of Anastasia the Patrician. Dark veil, green mantle, upright cross and cupped left hand.",
+      "publishedChecksum": "feedceb9f7c72d037fa3eaa0263588c8e3951c9e040e12ebe389a0eca598ab18"
+    },
+    {
+      "id": "nikiforos-lepros",
+      "art": "saint-nikiforos-lepros",
+      "imagePath": "Klimax/Assets.xcassets/saint-nikiforos-lepros.imageset/saint-nikiforos-lepros.png",
+      "source": "https://www.saint.gr/4301/saint.aspx",
+      "identitySourcePageUrl": "https://www.saint.gr/4301/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part12-nikiforos-lepros.jpg",
+      "referenceSHA256": "f47ae7ade6ddc6f6b049f9e89d002cbea5847ccc9558035fbf52188884bf7307",
+      "identityImageURL": "https://files.saint.gr/filesnew/09/4301/photos/OsiosNikiforosLepros02.jpg",
+      "referenceNote": "Named January 4 Synaxarion icon of Nikephoros the Leper holding an icon of the Mother of God.",
+      "publishedChecksum": "bd302630cf70f9ce64bdff7348837f7730eb51eaa1041e946b4df78b7a29f9de"
+    },
+    {
+      "id": "vissarion-agathonitis",
+      "art": "saint-vissarion-agathonitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-vissarion-agathonitis.imageset/saint-vissarion-agathonitis.png",
+      "source": "https://www.saint.gr/4484/saint.aspx",
+      "identitySourcePageUrl": "https://www.saint.gr/4484/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part12-vissarion-agathonitis.jpg",
+      "referenceSHA256": "aff467a574b8a42774f767aec566fbb7d44faac872c8427e07aad9e2478d13f9",
+      "identityImageURL": "https://files.saint.gr/filesnew/09/4484/photos/OsiosBissarion02.jpg",
+      "referenceNote": "Named January 22 Synaxarion icon of Bessarion of Agathonos with a dark cap, grey beard, staff and hand cross.",
+      "publishedChecksum": "846e9835ae5e8a900b78a372b1c502e67fa1215d4bbaa44866c2ec8692f6770f"
+    },
+    {
+      "id": "poyplios",
+      "art": "saint-poyplios",
+      "imagePath": "Klimax/Assets.xcassets/saint-poyplios.imageset/saint-poyplios.png",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/01-January/25janEng.pdf",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/01-January/25janEng.pdf",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part12-poyplios.jpg",
+      "referenceSHA256": "34bd3da77edf5ad8a5df7edcd44d060435ddb0b1042f3aeb3b9704e187531a4e",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/01-January/25janEng.pdf",
+      "referenceNote": "January 25 Iconological Synaxarion, page 2, lower centre, captioned St. Publios of Syria. Hooded monastic habit and narrow embroidered schema.",
+      "publishedChecksum": "a395f7176a56b62768d1c3fc92da9452c4a29a898f10a9cdf2d7651413802a50"
+    },
+    {
+      "id": "theodosiosantiocheias",
+      "art": "saint-theodosiosantiocheias",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodosiosantiocheias.imageset/saint-theodosiosantiocheias.png",
+      "source": "https://www.saint.gr/3581/saint.aspx",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/02-February/05febEng.pdf",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part12-theodosiosantiocheias.jpg",
+      "referenceSHA256": "f07313b4769fea3f61f6a7c21e2a47c13ccf20c5c8938367125999d87015a724",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/02-February/05febEng.pdf",
+      "referenceNote": "February 5 Iconological Synaxarion, page 1, captioned St. Theodosius of Antioch, founder of a monastery in Skupela. Russet mantle and hand cross. The archbishop of Chernigov has a separate image on this page.",
+      "publishedChecksum": "99addc824160f25ff7791c7328168adec4e33ebaef37fedf99634ca289c1da0e"
+    },
+    {
+      "id": "theostiriktosomologitis",
+      "art": "saint-theostiriktosomologitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-theostiriktosomologitis.imageset/saint-theostiriktosomologitis.png",
+      "source": "https://www.saint.gr/3909/saint.aspx",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/03-March/17MarEng.pdf",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part12-theostiriktosomologitis.jpg",
+      "referenceSHA256": "f3a5c4db0274dfc6b9009f8d59572f8f9c96362d9e0a8b62bbf5e89b61570993",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/03-March/17MarEng.pdf",
+      "referenceNote": "March 17 Iconological Synaxarion, page 1, captioned Theosterictos the Confessor of the Monastery of Pelecete. Dark hood, blue cloak, white beard and hand cross.",
+      "publishedChecksum": "849181af04a0ac1f5636bc19c1dcd7cb387e063cb112bbbc538969d4bb6562d1"
+    },
+    {
+      "id": "markos-1129",
+      "art": "saint-markos-1129",
+      "imagePath": "Klimax/Assets.xcassets/saint-markos-1129.imageset/saint-markos-1129.png",
+      "source": "https://www.saint.gr/3110/saint.aspx",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/29novEng.pdf",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part12-markos-1129.jpg",
+      "referenceSHA256": "d2e2fa5e3025c7f0d711b2fdb192e9e128bc22a0b79ad995fa8294a7d62bcbd8",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/29novEng.pdf",
+      "referenceNote": "November 29 Iconological Synaxarion, page 2, captioned St. Mark. Green habit, purple mantle and divided beard. The calendar date identifies the entry.",
+      "publishedChecksum": "fffab78acc00c7c95bb624170af0ab40345736d25c266955ceefc6a52d7dd25a"
+    }
+  ]
+}

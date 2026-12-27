@@ -1,3 +1,4 @@
+#if CHURCH_MAP
 import Foundation
 import CoreLocation
 import Observation
@@ -48,3 +49,4 @@ final class ChurchLocationManager: NSObject, CLLocationManagerDelegate {
         locationError = error.localizedDescription
     }
 }
+#endif

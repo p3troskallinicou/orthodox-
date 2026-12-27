@@ -1,0 +1,232 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/ioannis-theologos.imageset/ioannis-theologos.png",
+  "visualReview": "Compared each individual portrait with its named reference, including the pose, clothing, objects and framing. Single-saint entries use a waist-up composition. Each face was inspected in a separate facial close-up for forehead rings, raised brow arcs and discontinuous skin tones.",
+  "entries": [
+    {
+      "id": "charalampos",
+      "art": "saint-charalampos",
+      "referenceNote": "Old priest with high bald crown, long flowing divided gray beard, purple-red priestly robe, blessing gesture and closed Gospel, as in his named icon.",
+      "source": "https://www.saint.gr/1212/saint.aspx",
+      "prompt": "Create a 3:4 portrait oriented Orthodox icon of Charalambos of Magnesia. The FIRST image is the primary identification reference for the saint(s), face, age, gaze, robe, hands, symbols and characteristic posture. Old priest with high bald crown, long flowing divided gray beard, purple-red priestly robe, blessing gesture and closed Gospel, as in his named icon. The SECOND image is the reference for warm softly modeled tempera, early Apostles collection, textured gold ground, single fine circular halo behind each head. Single waist-up portrait, clothes extend all the way through the bottom edge of the card. Paint natural faces with smoothly blended unified skin tones, one natural brow per eye and softly lit continuous forehead. No circle motifs, spirals, harsh painted ridge above brow, doubled eyebrows or discolored spots on skin. No writing, invented text, name, border, label or UI. Retain the individual likeness and gesture.",
+      "imagePath": "Klimax/Assets.xcassets/saint-charalampos.imageset/saint-charalampos.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part1-charalampos.jpg",
+      "referenceSHA256": "0af5cf14eec6e9ab4932c41992ca908f7cfedca76a115c02b2f11ae8190f91a1",
+      "identityImageURL": "https://files.saint.gr/filesnew/03/1212/photos/AgiosCharalambos06.jpg",
+      "faceCorrection": {
+        "previousSHA256": "ffb23e0921e27a73c2c367ce00e645a3e1d6d5c5a4468219f8fc3a8f0d77318a",
+        "publishedSHA256": "8ba326da8faf9ac3767509188035ee827ecaf67ee0b7258d7e103c86e4bb4d2d",
+        "scope": "Localized repaint of the forehead, brow and cheek shading. Isolated circular marks removed from the crown."
+      }
+    },
+    {
+      "id": "malachiasneos",
+      "art": "saint-malachiasneos",
+      "referenceNote": "Athletic upright slender monk with black cylindrical cap and veil, long chestnut beard, scarlet mantle and black habit. Holds a thin upright cross and rolled white scroll.",
+      "source": "https://www.saint.gr/2404/saint.aspx",
+      "prompt": "Create a 3:4 portrait oriented Orthodox icon of Malachias of Rhodes. The FIRST image is the primary identification reference for the saint(s), face, age, gaze, robe, hands, symbols and characteristic posture. Athletic upright slender monk with black cylindrical cap and veil, long chestnut beard, scarlet mantle and black habit. Holds a thin upright cross and rolled white scroll. The SECOND image is the reference for warm softly modeled tempera, early Apostles collection, textured gold ground, single fine circular halo behind each head. Single waist-up portrait, clothes extend all the way through the bottom edge of the card. Paint natural faces with smoothly blended unified skin tones, one natural brow per eye and softly lit continuous forehead. No circle motifs, spirals, harsh painted ridge above brow, doubled eyebrows or discolored spots on skin. No writing, invented text, name, border, label or UI. Retain the individual likeness and gesture.",
+      "imagePath": "Klimax/Assets.xcassets/saint-malachiasneos.imageset/saint-malachiasneos.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part1-malachiasneos.jpg",
+      "referenceSHA256": "051bbb342f5484a170bb2cdb2f4b428109e9ddaf3e15ac69033d554aab3da71f",
+      "identityImageURL": "https://files.saint.gr/filesnew/05/2404/photos/AgiosMalaxiasRodos01.jpg",
+      "faceCorrection": {
+        "previousSHA256": "b2ef4b1ec94c371489fe9c631bd7acac76acd8336adf52e96932b2f57f17ab8f",
+        "publishedSHA256": "c42753f75fc7308292ccd8c26590cc5c43309d9a8cab895cf9cc9c21128dc873",
+        "scope": "Localized repaint of the forehead, brow and cheek shading."
+      }
+    },
+    {
+      "id": "anastasiaromaia",
+      "art": "saint-anastasiaromaia",
+      "referenceNote": "Ash-brown monastic veil and layered beige-brown mantle, serene mature female face, raised right palm, rolled scroll at her waist in the opposite hand.",
+      "source": "https://www.saint.gr/2834/saint.aspx",
+      "prompt": "Create a 3:4 portrait oriented Orthodox icon of Anastasia of Rome. The FIRST image is the primary identification reference for the saint(s), face, age, gaze, robe, hands, symbols and characteristic posture. Ash-brown monastic veil and layered beige-brown mantle, serene mature female face, raised right palm, rolled scroll at her waist in the opposite hand. The SECOND image is the reference for warm softly modeled tempera, early Apostles collection, textured gold ground, single fine circular halo behind each head. Single waist-up portrait, clothes extend all the way through the bottom edge of the card. Paint natural faces with smoothly blended unified skin tones, one natural brow per eye and softly lit continuous forehead. No circle motifs, spirals, harsh painted ridge above brow, doubled eyebrows or discolored spots on skin. No writing, invented text, name, border, label or UI. Retain the individual likeness and gesture.",
+      "imagePath": "Klimax/Assets.xcassets/saint-anastasiaromaia.imageset/saint-anastasiaromaia.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part1-anastasiaromaia.jpg",
+      "referenceSHA256": "316c173c0effce54581688e42d3820ed4120c843f09fdaee744692aa488ef656",
+      "identityImageURL": "https://files.saint.gr/filesnew/06/2834/photos/AgiaAnastasiaRomaia02.jpg"
+    },
+    {
+      "id": "artemonieromartyras",
+      "art": "saint-artemonieromartyras",
+      "referenceNote": "Elderly priest in green phelonion with gold decoration, rose garment and ochre epitrachelion; gray-brown beard. Turn the head towards viewer right; carry the closed Gospel with the hands as in the reference.",
+      "source": "https://www.oca.org/saints/lives/2026/04/13/101072-hieromartyr-artemon-of-laodikeia",
+      "prompt": "Create a 3:4 portrait oriented Orthodox icon of Artemon of Laodicea. The FIRST image is the primary identification reference for the saint(s), face, age, gaze, robe, hands, symbols and characteristic posture. Elderly priest in green phelonion with gold decoration, rose garment and ochre epitrachelion; gray-brown beard. Turn the head towards viewer right; carry the closed Gospel with the hands as in the reference. The SECOND image is the reference for warm softly modeled tempera, early Apostles collection, textured gold ground, single fine circular halo behind each head. Single waist-up portrait, clothes extend all the way through the bottom edge of the card. Paint natural faces with smoothly blended unified skin tones, one natural brow per eye and softly lit continuous forehead. No circle motifs, spirals, harsh painted ridge above brow, doubled eyebrows or discolored spots on skin. No writing, invented text, name, border, label or UI. Retain the individual likeness and gesture.",
+      "imagePath": "Klimax/Assets.xcassets/saint-artemonieromartyras.imageset/saint-artemonieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part1-artemonieromartyras.jpg",
+      "referenceSHA256": "e69c78551845295c921dbbc8716d3521da7f48eeffbd169236dad99f51a47a18",
+      "identityImageURL": "https://images.oca.org/icons/lg/april/0413artemonlaodicea.jpg",
+      "faceCorrection": {
+        "previousSHA256": "ea49f8939a782b1495f57efc05336383ee6ac737ad295ae82615f37e0e900770",
+        "publishedSHA256": "64dedfd408877c7ef295e51bd7aa16b31ab42b94981251fe09c631344d62a86f",
+        "scope": "Local facial shading repaint at original coordinates."
+      }
+    },
+    {
+      "id": "pafnoytiosierosolymitis",
+      "art": "saint-pafnoytiosierosolymitis",
+      "referenceNote": "Frontal balding gray-bearded saint, russet cross-patterned episcopal vestment, small martyr cross raised at viewer left, red closed Gospel in opposite hand.",
+      "source": "https://www.oca.org/saints/lives/2026/04/19/101150-hieromartyr-paphnutius-of-jerusalem",
+      "prompt": "Create a 3:4 portrait oriented Orthodox icon of Paphnutius of Jerusalem. The FIRST image is the primary identification reference for the saint(s), face, age, gaze, robe, hands, symbols and characteristic posture. Frontal balding gray-bearded saint, russet cross-patterned episcopal vestment, small martyr cross raised at viewer left, red closed Gospel in opposite hand. The SECOND image is the reference for warm softly modeled tempera, early Apostles collection, textured gold ground, single fine circular halo behind each head. Single waist-up portrait, clothes extend all the way through the bottom edge of the card. Paint natural faces with smoothly blended unified skin tones, one natural brow per eye and softly lit continuous forehead. No circle motifs, spirals, harsh painted ridge above brow, doubled eyebrows or discolored spots on skin. No writing, invented text, name, border, label or UI. Retain the individual likeness and gesture.",
+      "imagePath": "Klimax/Assets.xcassets/saint-pafnoytiosierosolymitis.imageset/saint-pafnoytiosierosolymitis.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part1-pafnoytiosierosolymitis.jpg",
+      "referenceSHA256": "a6d918dab84045ed50187ebf2143ab6be113ec9a5212cc9155d951e255570a60",
+      "identityImageURL": "https://images.oca.org/icons/lg/april/0419paphnutios.jpg",
+      "faceCorrection": {
+        "previousSHA256": "9921adf5a95d24e53f46a7debfd7b6f0d162ada629e91a9476643b67437f9de9",
+        "publishedSHA256": "8969f9073e31f4c26a75bc28933648595c56f909c9d6594574109dedc55816c0",
+        "scope": "Localized repaint of the forehead, brow and cheek shading."
+      }
+    },
+    {
+      "id": "anastasiospersis",
+      "art": "saint-anastasiospersis",
+      "referenceNote": "Monastic saint in turquoise head covering and mantle over maroon tunic. Short warm brown beard, his eyes turned a little to the side. Slim cross in right hand and open palm of left.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/01-January/22janEng.pdf#page=1",
+      "prompt": "Create a 3:4 portrait oriented Orthodox icon of Anastasios the Persian. The FIRST image is the primary identification reference for the saint(s), face, age, gaze, robe, hands, symbols and characteristic posture. Monastic saint in turquoise head covering and mantle over maroon tunic. Short warm brown beard, his eyes turned a little to the side. Slim cross in right hand and open palm of left. The SECOND image is the reference for warm softly modeled tempera, early Apostles collection, textured gold ground, single fine circular halo behind each head. Single waist-up portrait, clothes extend all the way through the bottom edge of the card. Paint natural faces with smoothly blended unified skin tones, one natural brow per eye and softly lit continuous forehead. No circle motifs, spirals, harsh painted ridge above brow, doubled eyebrows or discolored spots on skin. No writing, invented text, name, border, label or UI. Retain the individual likeness and gesture.",
+      "imagePath": "Klimax/Assets.xcassets/saint-anastasiospersis.imageset/saint-anastasiospersis.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part1-anastasiospersis.jpg",
+      "referenceSHA256": "608f7f0589ebf25bea142c891371a150c60f1a4e479ad3e43a6476914b03e5be",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/01-January/22janEng.pdf"
+    },
+    {
+      "id": "filoneidisieromartyras",
+      "art": "saint-filoneidisieromartyras",
+      "referenceNote": "Elderly bishop, silver hair and short rounded white beard, white vestment with broad dark crosses, hands supporting a gold and red closed Gospel.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/06-June/17JuneEng.pdf#page=2",
+      "prompt": "Create a 3:4 portrait oriented Orthodox icon of Philoneides of Kourion. The FIRST image is the primary identification reference for the saint(s), face, age, gaze, robe, hands, symbols and characteristic posture. Elderly bishop, silver hair and short rounded white beard, white vestment with broad dark crosses, hands supporting a gold and red closed Gospel. The SECOND image is the reference for warm softly modeled tempera, early Apostles collection, textured gold ground, single fine circular halo behind each head. Single waist-up portrait, clothes extend all the way through the bottom edge of the card. Paint natural faces with smoothly blended unified skin tones, one natural brow per eye and softly lit continuous forehead. No circle motifs, spirals, harsh painted ridge above brow, doubled eyebrows or discolored spots on skin. No writing, invented text, name, border, label or UI. Retain the individual likeness and gesture.",
+      "imagePath": "Klimax/Assets.xcassets/saint-filoneidisieromartyras.imageset/saint-filoneidisieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part1-filoneidisieromartyras.jpg",
+      "referenceSHA256": "2b0675dc2466bf80c2689292f0f37d711f63e0199a5c5ba719766b493944188b",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/06-June/17JuneEng.pdf",
+      "faceCorrection": {
+        "previousSHA256": "a140353f797fbaa1453649be5b2b98292e0f858e2f55ad680ecb1240f3694795",
+        "publishedSHA256": "7e747a17d02b946275c46fce27c8b90743f7debf334c47520aab74584e8701e9",
+        "scope": "Localized repaint of the forehead, brow and cheek shading."
+      }
+    },
+    {
+      "id": "alexandrosieromartyras",
+      "art": "saint-alexandrosieromartyras",
+      "referenceNote": "Older bishop with short gray hair receding on forehead and divided pointed gray beard; gold geometric vestment, light omophorion with dark crosses, right hand blessing, closed red ornamented Gospel.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/05-May/16MayEng.pdf#page=1",
+      "prompt": "Create a 3:4 portrait oriented Orthodox icon of Alexander of Jerusalem. The FIRST image is the primary identification reference for the saint(s), face, age, gaze, robe, hands, symbols and characteristic posture. Older bishop with short gray hair receding on forehead and divided pointed gray beard; gold geometric vestment, light omophorion with dark crosses, right hand blessing, closed red ornamented Gospel. The SECOND image is the reference for warm softly modeled tempera, early Apostles collection, textured gold ground, single fine circular halo behind each head. Single waist-up portrait, clothes extend all the way through the bottom edge of the card. Paint natural faces with smoothly blended unified skin tones, one natural brow per eye and softly lit continuous forehead. No circle motifs, spirals, harsh painted ridge above brow, doubled eyebrows or discolored spots on skin. No writing, invented text, name, border, label or UI. Retain the individual likeness and gesture.",
+      "imagePath": "Klimax/Assets.xcassets/saint-alexandrosieromartyras.imageset/saint-alexandrosieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part1-alexandrosieromartyras.jpg",
+      "referenceSHA256": "5a852ba2190bf8b24d8a30b7d8b72390777112c22286e61b4dc913446e2c7d0f",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/05-May/16MayEng.pdf",
+      "faceCorrection": {
+        "previousSHA256": "23f04051fb7b4eaafd8dec96fd89610c1bfd4e61869919ab2e02a8084b41aee0",
+        "publishedSHA256": "9ffb74fb01b208f5f248226e253dc2f4b1ecaddc4b26b7a5db07b706b1b3cdbe",
+        "scope": "Localized repaint of the forehead, brow and cheek shading."
+      }
+    },
+    {
+      "id": "potheinos-lougdounou",
+      "art": "saint-potheinos-lougdounou",
+      "referenceNote": "Frontal elderly bishop with high forehead, white side hair and tapering gray beard, pale blue vestment and pale omophorion with dark crosses. Extend the folds down through the card.",
+      "source": "https://www.saint.gr/854/saint.aspx",
+      "prompt": "Create a 3:4 portrait oriented Orthodox icon of Pothinus of Lyon. The FIRST image is the primary identification reference for the saint(s), face, age, gaze, robe, hands, symbols and characteristic posture. Frontal elderly bishop with high forehead, white side hair and tapering gray beard, pale blue vestment and pale omophorion with dark crosses. Extend the folds down through the card. The SECOND image is the reference for warm softly modeled tempera, early Apostles collection, textured gold ground, single fine circular halo behind each head. Single waist-up portrait, clothes extend all the way through the bottom edge of the card. Paint natural faces with smoothly blended unified skin tones, one natural brow per eye and softly lit continuous forehead. No circle motifs, spirals, harsh painted ridge above brow, doubled eyebrows or discolored spots on skin. No writing, invented text, name, border, label or UI. Retain the individual likeness and gesture.",
+      "imagePath": "Klimax/Assets.xcassets/saint-potheinos-lougdounou.imageset/saint-potheinos-lougdounou.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part1-potheinos-lougdounou.jpg",
+      "referenceSHA256": "f8f1bf3f5bdb97e56afc8ba3f7b1f9de3a27005ec5fcb57c3171728cb43f8ea1",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0854/photos/AgiosPothinos01.jpg",
+      "faceCorrection": {
+        "previousSHA256": "207279c0a7db285b9bdf936ecb933e5143c270b04b29422798c48d7f6b1953ca",
+        "publishedSHA256": "675334911adefdbea01ba32690742ab8731c4ba14dd78cc250ce0c0a89fe928a",
+        "scope": "Localized repaint of the forehead, brow and cheek shading."
+      }
+    },
+    {
+      "id": "athanasia-thygateres",
+      "art": "saint-athanasia-thygateres",
+      "referenceNote": "A family group of exactly FOUR females. Mother Athanasia behind the daughters, older and taller in the red-brown veil and mantle with cross as in reference. Three girls of distinct ages in the foreground; preserve their individual clothing colours and poses. Show each girl's whole figure with visible feet, with the mother standing just behind. Omit the partial figures from neighboring panels of the source; exactly four halos.",
+      "source": "https://www.saint.gr/3576/saint.aspx",
+      "prompt": "Create a 3:4 portrait oriented Orthodox icon of Athanasia and her three daughters. The FIRST image is the primary identification reference for the saint(s), face, age, gaze, robe, hands, symbols and characteristic posture. A family group of exactly FOUR females. Mother Athanasia behind the daughters, older and taller in the red-brown veil and mantle with cross as in reference. Three girls of distinct ages in the foreground; preserve their individual clothing colours and poses. Show each girl's whole figure with visible feet, with the mother standing just behind. Omit the partial figures from neighboring panels of the source; exactly four halos. The SECOND image is the reference for warm softly modeled tempera, early Apostles collection, textured gold ground, single fine circular halo behind each head. Group composition, full-length front figures with feet, roomy arrangement. Paint natural faces with smoothly blended unified skin tones, one natural brow per eye and softly lit continuous forehead. No circle motifs, spirals, harsh painted ridge above brow, doubled eyebrows or discolored spots on skin. No writing, invented text, name, border, label or UI. Retain the individual likeness and gesture.",
+      "imagePath": "Klimax/Assets.xcassets/saint-athanasia-thygateres.imageset/saint-athanasia-thygateres.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part1-athanasia-thygateres.jpg",
+      "referenceSHA256": "b137aedc9989bd5c9c93a3eb4c7c8aa6cf142da476832d8249d5e5975c77a2d3",
+      "identityImageURL": "https://files.saint.gr/filesnew/08/3576/photos/AgiesAthanasiaTheodotiEudoxiaTheoktisti01.jpg"
+    },
+    {
+      "id": "vavylasieromartyras",
+      "art": "saint-vavylasieromartyras",
+      "referenceNote": "Exactly FOUR distinct saints. The bishop Babylas with greying beard and pink episcopal vestment holds the closed Gospel behind the three smaller boys in white robes. All three youths' faces, garments and feet visible. One adult, three youths, four halos. Match their gestures and relative ages.",
+      "source": "https://www.oca.org/saints/lives/2026/09/04/102485-hieromartyr-babylas-bishop-of-antioch-and-those-with-him",
+      "prompt": "Create a 3:4 portrait oriented Orthodox icon of Babylas and the three youths. The FIRST image is the primary identification reference for the saint(s), face, age, gaze, robe, hands, symbols and characteristic posture. Exactly FOUR distinct saints. The bishop Babylas with greying beard and pink episcopal vestment holds the closed Gospel behind the three smaller boys in white robes. All three youths' faces, garments and feet visible. One adult, three youths, four halos. Match their gestures and relative ages. The SECOND image is the reference for warm softly modeled tempera, early Apostles collection, textured gold ground, single fine circular halo behind each head. Group composition, full-length front figures with feet, roomy arrangement. Paint natural faces with smoothly blended unified skin tones, one natural brow per eye and softly lit continuous forehead. No circle motifs, spirals, harsh painted ridge above brow, doubled eyebrows or discolored spots on skin. No writing, invented text, name, border, label or UI. Retain the individual likeness and gesture.",
+      "imagePath": "Klimax/Assets.xcassets/saint-vavylasieromartyras.imageset/saint-vavylasieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part1-vavylasieromartyras.jpg",
+      "referenceSHA256": "725ff5390738c642ce7f34b531518d58d9ba787269bd120ff6c91994a4dc3986",
+      "identityImageURL": "https://images.oca.org/icons/lg/september/0904babylas.etal.jpg",
+      "faceCorrection": {
+        "previousSHA256": "c3fcd79e046f910b301ecacfab59ea433787749c5af94d85fdf248d8e1db3266",
+        "publishedSHA256": "83ba1458e68532482a04c2f6f4fddcd4fdbd614d65fd689e45331868acbcbf75",
+        "scope": "Local facial shading repaint at original coordinates."
+      }
+    },
+    {
+      "id": "akakiososiomartyras",
+      "art": "saint-akakiososiomartyras",
+      "referenceNote": "One cohesive group of exactly THREE young male saints with the separate identities of the supplied plate: left blue robe, ivory mantle and red sash with small framed icon; centre green mantle over warm red robe holding cross; right white and deep blue with red mantle and small framed icon. Full-length figures with visible feet and haloes, slight variation of depth and gestures like the original.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/05-May/01MayEng.pdf#page=2",
+      "prompt": "Create a 3:4 portrait oriented Orthodox icon of Euthymios, Ignatios and Akakios. The FIRST image is the primary identification reference for the saint(s), face, age, gaze, robe, hands, symbols and characteristic posture. One cohesive group of exactly THREE young male saints with the separate identities of the supplied plate: left blue robe, ivory mantle and red sash with small framed icon; centre green mantle over warm red robe holding cross; right white and deep blue with red mantle and small framed icon. Full-length figures with visible feet and haloes, slight variation of depth and gestures like the original. The SECOND image is the reference for warm softly modeled tempera, early Apostles collection, textured gold ground, single fine circular halo behind each head. Group composition, full-length front figures with feet, roomy arrangement. Paint natural faces with smoothly blended unified skin tones, one natural brow per eye and softly lit continuous forehead. No circle motifs, spirals, harsh painted ridge above brow, doubled eyebrows or discolored spots on skin. No writing, invented text, name, border, label or UI. Retain the individual likeness and gesture.",
+      "imagePath": "Klimax/Assets.xcassets/saint-akakiososiomartyras.imageset/saint-akakiososiomartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part1-akakiososiomartyras.jpg",
+      "referenceSHA256": "a487666483779554ed0b7b224d56244dca4138be4cde3f0ce4b31b9e5221b172",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/05-May/01MayEng.pdf"
+    },
+    {
+      "id": "dekamartyres_2",
+      "art": "saint-dekamartyres_2",
+      "referenceNote": "Exactly TEN saints grouped as in the named icon. Exactly SIX complete standing saints in the foreground with visible feet, ordered green, red/gold, cream, pale violet, light blue, red from left to right. Behind them exactly FOUR more distinct faces and haloes in a single staggered row. Natural proportional height; feet grounded and all faces visible. Preserve differences in the saints' facial hair, age, drapery colours, and gestures. Do not add any other people.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/23decEng.pdf#page=1",
+      "prompt": "Create a 3:4 portrait oriented Orthodox icon of Ten Martyrs of Crete. The FIRST image is the primary identification reference for the saint(s), face, age, gaze, robe, hands, symbols and characteristic posture. Exactly TEN saints grouped as in the named icon. Exactly SIX complete standing saints in the foreground with visible feet, ordered green, red/gold, cream, pale violet, light blue, red from left to right. Behind them exactly FOUR more distinct faces and haloes in a single staggered row. Natural proportional height; feet grounded and all faces visible. Preserve differences in the saints' facial hair, age, drapery colours, and gestures. Do not add any other people. The SECOND image is the reference for warm softly modeled tempera, early Apostles collection, textured gold ground, single fine circular halo behind each head. Group composition, full-length front figures with feet, roomy arrangement. Paint natural faces with smoothly blended unified skin tones, one natural brow per eye and softly lit continuous forehead. No circle motifs, spirals, harsh painted ridge above brow, doubled eyebrows or discolored spots on skin. No writing, invented text, name, border, label or UI. Retain the individual likeness and gesture.",
+      "imagePath": "Klimax/Assets.xcassets/saint-dekamartyres_2.imageset/saint-dekamartyres_2.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part1-dekamartyres_2.jpg",
+      "referenceSHA256": "468a09a206e574544800ca5bb751137971b6481ab2bcf929f0f54dc0efa3c6bb",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/23decEng.pdf",
+      "faceCorrection": {
+        "previousSHA256": "1b077224af733130b4a523e3b0329e011939625bacc22647dd8c86dd46629fe0",
+        "publishedSHA256": "3a2fe61e21436df60db93f32dd18b6cf6fdfcf52a2daf1f51a21b3960eda7024",
+        "scope": "Local facial shading repaint at original coordinates."
+      }
+    },
+    {
+      "id": "artemonieromartyras_2",
+      "art": "saint-artemonieromartyras",
+      "referenceNote": "Both lives identify the Laodicean presbyter associated with Bishop Sisinnius.",
+      "source": "https://www.oca.org/saints/lives/2026/04/13/101072-hieromartyr-artemon-of-laodikeia",
+      "prompt": "Create a 3:4 portrait oriented Orthodox icon of Artemon of Laodicea. The FIRST image is the primary identification reference for the saint(s), face, age, gaze, robe, hands, symbols and characteristic posture. Elderly priest in green phelonion with gold decoration, rose garment and ochre epitrachelion; gray-brown beard. Turn the head towards viewer right; carry the closed Gospel with the hands as in the reference. The SECOND image is the reference for warm softly modeled tempera, early Apostles collection, textured gold ground, single fine circular halo behind each head. Single waist-up portrait, clothes extend all the way through the bottom edge of the card. Paint natural faces with smoothly blended unified skin tones, one natural brow per eye and softly lit continuous forehead. No circle motifs, spirals, harsh painted ridge above brow, doubled eyebrows or discolored spots on skin. No writing, invented text, name, border, label or UI. Retain the individual likeness and gesture.",
+      "imagePath": "Klimax/Assets.xcassets/saint-artemonieromartyras.imageset/saint-artemonieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part1-artemonieromartyras.jpg",
+      "referenceSHA256": "e69c78551845295c921dbbc8716d3521da7f48eeffbd169236dad99f51a47a18",
+      "identityImageURL": "https://images.oca.org/icons/lg/april/0413artemonlaodicea.jpg",
+      "reusesPortraitOf": "artemonieromartyras",
+      "identityComparison": [
+        "https://www.saint.gr/83/saint.aspx",
+        "https://www.saint.gr/241/saint.aspx"
+      ],
+      "faceCorrection": {
+        "previousSHA256": "ea49f8939a782b1495f57efc05336383ee6ac737ad295ae82615f37e0e900770",
+        "publishedSHA256": "64dedfd408877c7ef295e51bd7aa16b31ab42b94981251fe09c631344d62a86f",
+        "scope": "Local facial shading repaint at original coordinates."
+      }
+    },
+    {
+      "id": "nikitasneos_2",
+      "art": "saint-nikitasneos",
+      "referenceNote": "Both lives identify the Athonite hieromonk martyred at Serres. Their dates differ and are not resolved by this attribution.",
+      "source": "https://www.saint.gr/3758/saint.aspx",
+      "prompt": "Create a single 3:4 waist-up Orthodox saint portrait. Reference 1 defines the specific person's costume, individual features, head turn, hands and attributes. The second image supplies the collection's warm tempera and gold ground only. Preserve youthful or mature facial proportions as shown, calm eyes, single natural eyebrows, softly modeled continuous skin from hairline to brow without decorative marks, loops, rims or abrupt colour changes. A complete fine halo above the head and robe continuing cleanly to the bottom edge. No printed letters, frames, cropped neighbour figures, extra objects or bottom stripe. Niketas of Serres (19 February), explicitly identified on the icon by name and place. Dark beard, blue-grey monastic head covering, deep red robe with ochre drapery. Right palm raised, left hand extended at waist. Final retouch: Edit this exact finished icon. Retouch only the four short lines of Greek lettering, on the gold background to the left and right of the head. Inpaint those areas with matching uninterrupted gold-leaf texture seamlessly. The entire finished image must be completely text-free. Preserve the original saint, face, eyes, halo, gesture, fabrics, body size and bottom edge, same 3:4 vertical format. All gold surrounding the fine halo must be clean, no shapes resembling letters.",
+      "imagePath": "Klimax/Assets.xcassets/saint-nikitasneos.imageset/saint-nikitasneos.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part2-nikitasneos.jpg",
+      "referenceSHA256": "142afc7169dfd8c5fdce84d570b4331de465734d8fad3bff9aacdabeed817b65",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0219/AgiosNikitasSerres01.jpg",
+      "reusesPortraitOf": "nikitasneos",
+      "identityComparison": [
+        "https://www.saint.gr/3758/saint.aspx",
+        "https://www.saint.gr/175/saint.aspx"
+      ]
+    }
+  ]
+}

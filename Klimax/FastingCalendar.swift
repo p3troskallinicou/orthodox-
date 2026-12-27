@@ -158,6 +158,16 @@ final class FastingCalendar {
 
     // MARK: Δημόσιο API
 
+    /// The rule engine works with UTC civil dates. Translate the user's
+    /// Gregorian day first, otherwise midnight east of UTC becomes yesterday.
+    static func civilDate(for date: Date, calendar: Calendar = Calendar(identifier: .gregorian)) -> Date {
+        Paschalion.cal.date(from: calendar.dateComponents([.year, .month, .day], from: date)) ?? date
+    }
+
+    func level(onLocalDate date: Date, calendar: Calendar = Calendar(identifier: .gregorian)) -> FastingLevel {
+        level(for: Self.civilDate(for: date, calendar: calendar))
+    }
+
     /// Ὁ χαρακτηρισμὸς νηστείας γιὰ μιὰ ἡμερομηνία.
     func status(for date: Date) -> FastingStatus {
         let lvl = level(for: date)

@@ -1,0 +1,134 @@
+{
+  "section": "profitai",
+  "reviewed": 24,
+  "generator": "Built-in ImageGen",
+  "prompt": "Edit image one locally: repaint ONLY the painted skin on the face. Keep this precise prophet's facial silhouette, age, nose, eyes, gaze, tilt, hair and beard; keep every other detail and composition including pose, garments, scroll, and colours. The forehead, temples, brow ridges and cheeks must be simply and softly modelled in continuous warm ochre planes. Erase decorative white etched arcs, forehead rings, secondary eyebrows and metallic highlights. One dark natural eyebrow per eye. The second image is Thomas, the original app style reference for restrained skin shading ONLY. Preserve all features that distinguish the first person. Calm dignified expression. No lettering or new objects. Keep the original half-length 3:4 painting, full halo and the robe continuing through bottom edge with no margin underneath.",
+  "styleReference": "Klimax/Assets.xcassets/thomas.imageset/thomas.png",
+  "priorIdentityReview": "data/saint-portraits/manual-candidates/prophets-2026-12-01/review.json",
+  "entries": [
+    {
+      "id": "ionas",
+      "imagePath": "Klimax/Assets.xcassets/saint-ionas.imageset/saint-ionas.png",
+      "previousChecksum": "fac9694abc4df2293653c561b8b007efcdc5e29c81ba591b0a7955ae17429c25",
+      "publishedChecksum": "8016b42cf19a248ca4cfd7cf5ef9abd079e1a6797b1e6b702c72527d8e3ecbb6",
+      "source": "https://www.saint.gr/1011/saint.aspx",
+      "identityReference": "data/saint-portraits/identity-sources/prophets-2026-12-01-ionas.jpg"
+    },
+    {
+      "id": "elissaios",
+      "imagePath": "Klimax/Assets.xcassets/saint-elissaios.imageset/saint-elissaios.png",
+      "previousChecksum": "3ac87c9f2d362a57e1362981c91fd92e12794465a20b79d604326c8d47989f3b",
+      "publishedChecksum": "9ed3059f4f21b595d39dcc170adb2bb3f4a752af5e1f798a04902fd0387df7a3",
+      "source": "https://www.saint.gr/590/saint.aspx",
+      "identityReference": "data/saint-portraits/identity-sources/prophets-2026-12-01-elissaios.jpg"
+    },
+    {
+      "id": "malachias",
+      "imagePath": "Klimax/Assets.xcassets/saint-malachias.imageset/saint-malachias.png",
+      "previousChecksum": "484adf32a1572294f63a2e685f960bf28b89480d3144483eb99f72c3bf507654",
+      "publishedChecksum": "1611d52e60f78d5e3113780931f625189750dbde12e87f5c0a1a78739efa171a",
+      "source": "https://www.saint.gr/362/saint.aspx",
+      "identityReference": "data/saint-portraits/identity-sources/prophets-2026-12-01-malachias.jpg"
+    },
+    {
+      "id": "amos",
+      "imagePath": "Klimax/Assets.xcassets/saint-amos.imageset/saint-amos.png",
+      "previousChecksum": "cd9918f7b2e3874ce692210a5814359aa5b123558c30d9140c93599a25d344de",
+      "publishedChecksum": "a1ee4333957c18219735103916bdf65d28efdb84f2a3531caa24c9711d6e90d1",
+      "source": "https://www.saint.gr/1856/saint.aspx",
+      "identityReference": "data/saint-portraits/identity-sources/prophets-2026-12-01-amos.jpg"
+    },
+    {
+      "id": "iezekiil",
+      "imagePath": "Klimax/Assets.xcassets/saint-iezekiil.imageset/saint-iezekiil.png",
+      "previousChecksum": "7459be27151b5a544345da0b7b788470ff59d510b8fa4ea3f5641322e2a7bef1",
+      "publishedChecksum": "c1d6bc6fe7b7b22ed814402632eddc30cd2ee1c33d8b98dd8aae2e33a6c154d1",
+      "source": "https://www.saint.gr/2034/saint.aspx",
+      "identityReference": "data/saint-portraits/identity-sources/prophets-2026-12-01-iezekiil.jpg"
+    },
+    {
+      "id": "michaias",
+      "imagePath": "Klimax/Assets.xcassets/saint-michaias.imageset/saint-michaias.png",
+      "previousChecksum": "b0d809ff8b318fa69604fcce63cbf56b15e6ba4790fe90231bfee843fba4de04",
+      "publishedChecksum": "4d59eb1a39bc135f6b6cc5d2ebdaf8715fac59df203c16c7400e61e9076de908",
+      "source": "https://www.saint.gr/2265/saint.aspx",
+      "identityReference": "data/saint-portraits/identity-sources/prophets-2026-12-01-michaias.jpg"
+    },
+    {
+      "id": "samoyil",
+      "imagePath": "Klimax/Assets.xcassets/saint-samoyil.imageset/saint-samoyil.png",
+      "previousChecksum": "6e288948b5a50736dc011e16376acb239942f99ac820bd1a5ef64a1a982ee2b4",
+      "publishedChecksum": "9f32e47de4454f960035c0a1394be0005700c6f4f29ab9f84cbc0d4931c7de44",
+      "source": "https://www.saint.gr/2299/saint.aspx",
+      "identityReference": "data/saint-portraits/identity-sources/prophets-2026-12-01-samoyil.jpg"
+    },
+    {
+      "id": "varoychdikaios",
+      "imagePath": "Klimax/Assets.xcassets/saint-varoychdikaios.imageset/saint-varoychdikaios.png",
+      "previousChecksum": "4c9a0421ade26b90dafc81f38fe285bc723e2ec88f2921f7f1fec33345adb668",
+      "publishedChecksum": "3ff557fb48a4902cf70fdacde9da53f12af2473d76ee2aa7c0760b931d8a2490",
+      "source": "https://www.saint.gr/2467/saint.aspx",
+      "identityReference": "data/saint-portraits/identity-sources/prophets-2026-12-01-varoychdikaios.jpg"
+    },
+    {
+      "id": "osie",
+      "imagePath": "Klimax/Assets.xcassets/saint-osie.imageset/saint-osie.png",
+      "previousChecksum": "25b06db863b43bf3de9b76c3e00d94ada13d7088b76a043618727ab3ac5c7b7f",
+      "publishedChecksum": "898c85a3568ce20416fd757933e2aed5946052dd4a28e29b01b317ed64bc59c3",
+      "source": "https://www.saint.gr/2536/saint.aspx",
+      "identityReference": "data/saint-portraits/identity-sources/prophets-2026-12-01-osie.jpg"
+    },
+    {
+      "id": "ioil",
+      "imagePath": "Klimax/Assets.xcassets/saint-ioil.imageset/saint-ioil.png",
+      "previousChecksum": "de0c0d170043c8b74a4d8fc74833d31aebaec13db95eee9ef2b468315953ce62",
+      "publishedChecksum": "e86b1372215603aa9a21db2066c144a1922ea879694c53183b6d21abab21ac08",
+      "source": "https://www.saint.gr/2766/saint.aspx",
+      "identityReference": "data/saint-portraits/identity-sources/prophets-2026-12-01-ioil.jpg"
+    },
+    {
+      "id": "avdioy",
+      "imagePath": "Klimax/Assets.xcassets/saint-avdioy.imageset/saint-avdioy.png",
+      "previousChecksum": "cddc434cc8c8a166233e94feed34ea5f1431442fd8b13a2c2d13795dbab12933",
+      "publishedChecksum": "cd92649bdcc37167a44ffe315a025b5de45cee05a43595195c9ee52e4490b141",
+      "source": "https://www.saint.gr/2902/saint.aspx",
+      "identityReference": "data/saint-portraits/identity-sources/prophets-2026-12-01-avdioy.jpg"
+    },
+    {
+      "id": "naoym",
+      "imagePath": "Klimax/Assets.xcassets/saint-naoym.imageset/saint-naoym.png",
+      "previousChecksum": "30cc5bb88ea4cc57b3680e88ce2544b6285a8fa437d00e4d0f2c62962e0c31ee",
+      "publishedChecksum": "f9a5837902d14570b622b110bf24f469f77d171c6cce1fb0d4bd7ea8dfd97242",
+      "source": "https://www.saint.gr/3001/saint.aspx",
+      "identityReference": "data/saint-portraits/identity-sources/prophets-2026-12-01-naoym.jpg"
+    },
+    {
+      "id": "sofonias",
+      "imagePath": "Klimax/Assets.xcassets/saint-sofonias.imageset/saint-sofonias.png",
+      "previousChecksum": "8f1c45ab18ebcf5cb04e866b13f92ad0fee2d78ba28ea50b94d45636898b7e9d",
+      "publishedChecksum": "2e5afcc9764b0e148eb260b29a9aaaa496a89d207fdcf793906eb24947c4bf9c",
+      "source": "https://www.saint.gr/254/saint.aspx",
+      "identityReference": "data/saint-portraits/identity-sources/prophets-2026-12-01-sofonias.jpg"
+    },
+    {
+      "id": "aggaios",
+      "imagePath": "Klimax/Assets.xcassets/saint-aggaios.imageset/saint-aggaios.png",
+      "previousChecksum": "98306e737c895f3100e92c9f8fbf70e91bddba64ea1312ba5eb24c40d2260325",
+      "publishedChecksum": "22548863034d6d1aef9c245e22b71007a73981e6e9da9c4d8d6f93a2ed4c51bd",
+      "source": "https://www.saint.gr/3281/saint.aspx",
+      "identityReference": "data/saint-portraits/identity-sources/prophets-2026-12-01-aggaios.jpg"
+    }
+  ],
+  "preserved": [
+    "ilias",
+    "moysis",
+    "isaias",
+    "ieremias",
+    "daniil",
+    "ioannis-prodromos",
+    "zacharias",
+    "iovprofitis",
+    "zachariassyzygos",
+    "avvakoym"
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "entries": [
+    {
+      "id": "symeontrapezoyntios",
+      "art": "saint-symeontrapezoyntios",
+      "imagePath": "Klimax/Assets.xcassets/saint-symeontrapezoyntios.imageset/saint-symeontrapezoyntios.png",
+      "source": "https://www.saint.gr/2270/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part3-symeontrapezoyntios.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/08-August/14AugEng.pdf",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/08-August/14AugEng.pdf",
+      "referenceSHA256": "f6cf2e3e6d0aa2d479563d19d25899fca6d62f6b6ae68e24abcf68fb6160046e",
+      "referenceNote": "Symeon of Trebizond, named on page 2 of the August 14 illustrated Synaxarion. Young martyr with white cross, open palm and light mantle.",
+      "publishedChecksum": "cff84aaa991fa5fba1f541ae09395c5cb89ba1011492ffa5230b2d6a7a132c93"
+    },
+    {
+      "id": "diomidis",
+      "art": "saint-diomidis",
+      "imagePath": "Klimax/Assets.xcassets/saint-diomidis.imageset/saint-diomidis.png",
+      "source": "https://www.saint.gr/807/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part3-diomidis.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0816/AgiosDiomidis02.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/807/saint.aspx",
+      "referenceSHA256": "14df92b21fa6c9bd88b4192f0f82e269c2b66b85aae21988f20951787d750d50",
+      "referenceNote": "Diomedes the physician of Tarsus, after the first named portrait with a medicine box, cross-handled spoon and red and dark blue garments.",
+      "publishedChecksum": "5f8c62d7a51f8d830c6e283b7789bae11eda867f1c80a40096df40a41c66e436"
+    },
+    {
+      "id": "stamatiosvolo",
+      "art": "saint-stamatiosvolo",
+      "imagePath": "Klimax/Assets.xcassets/saint-stamatiosvolo.imageset/saint-stamatiosvolo.png",
+      "source": "https://www.saint.gr/796/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part3-stamatiosvolo.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0816/AgiosStamatiosVolos01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/796/saint.aspx",
+      "referenceSHA256": "d0f474b0d0a7c6ad893be1f2b96cb06cb0d81d6b7d1e997195b2a0e1b2e2f1ec",
+      "referenceNote": "Stamatios of Volos. The first named local portrait shows a young man with a moustache, lowered cross and traditional buttoned outer garment.",
+      "publishedChecksum": "77b38f9c8b5f7b33bce889d3b54dc120202d7c3e88581905e81443281764ef66"
+    },
+    {
+      "id": "myron_2",
+      "art": "saint-myron_2",
+      "imagePath": "Klimax/Assets.xcassets/saint-myron_2.imageset/saint-myron_2.png",
+      "source": "https://www.saint.gr/824/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part3-myron_2.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0817/AgiosMyron01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/824/saint.aspx",
+      "referenceSHA256": "7f44aefeae499adba7f32af157e38da2f32d7c29ee6eb4c373b5f502beb5b88f",
+      "referenceNote": "Myron the presbyter of August 17, not the Cretan bishop of August 8. Only the named central figure with raised cross and mauve mantle. Also identified in the August 17 illustrated Synaxarion, page 1.",
+      "publishedChecksum": "9ee71c5178fd64cb086c83819add5841a227a106af0e39780e11ea560c173f2f"
+    },
+    {
+      "id": "stratonfilippos",
+      "art": "saint-stratonfilippos",
+      "imagePath": "Klimax/Assets.xcassets/saint-stratonfilippos.imageset/saint-stratonfilippos.png",
+      "source": "https://www.saint.gr/823/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "17 ΑΥΓΟΥΣΤΟΥ",
+      "displayTitle": "Στράτων, Φίλιππος,\nΕυτυχιανός και Κυπριανός",
+      "displayText": "Οι τέσσερις μάρτυρες δίδασκαν\nστο αμφιθέατρο της Νικομήδειας.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified. The joint August 17 illustration includes Myron and does not identify the four martyrs individually. The separate entry for Myron uses his own named model.",
+      "publishedChecksum": "1011c060ee5a55e41e853f4b7495596c91c0fcbc15c62abd4b02035add9db456",
+      "sourcesChecked": [
+        "https://www.saint.gr/823/saint.aspx",
+        "https://www.sidirokastro.org/2024/08/blog-post_86.html",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/08-August/17AugEng.pdf",
+        "https://www.pravenc.ru/text/2897335.html",
+        "https://www.saint.gr/824/saint.aspx"
+      ]
+    },
+    {
+      "id": "dimitriosmonachos",
+      "art": "saint-dimitriosmonachos",
+      "imagePath": "Klimax/Assets.xcassets/saint-dimitriosmonachos.imageset/saint-dimitriosmonachos.png",
+      "source": "https://www.saint.gr/816/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part3-dimitriosmonachos.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/08-August/17AugEng.pdf",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/08-August/17AugEng.pdf",
+      "referenceSHA256": "13c75c2e7664877362cde96ad636b787e718f1b6a9963f96c3e7952464949d06",
+      "referenceNote": "Demetrios of Samarina, after the named icon on page 1 of the August 17 illustrated Synaxarion. Upward gaze, hands lifted in prayer and brown mantle.",
+      "publishedChecksum": "797d452770089f5a74babc4531db2981e3e43c867d5ab41121b2b20afc6e2a1f"
+    },
+    {
+      "id": "floroslayros",
+      "art": "saint-floroslayros",
+      "imagePath": "Klimax/Assets.xcassets/saint-floroslayros.imageset/saint-floroslayros.png",
+      "source": "https://www.saint.gr/2273/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part3-floroslayros.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/05/2273/photos/AgioiFlorosLauros03.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2273/saint.aspx",
+      "referenceSHA256": "748f402748ede41908830f03477a613f61f041e198eddd538807b8ce56a65f0f",
+      "referenceNote": "Florus and Laurus following the second joint icon, distinct green and red mantles and different positions of the crosses.",
+      "publishedChecksum": "64446a20959852f97732900952ec576ae09066b6e84403b049a1d1ae62162ae1"
+    },
+    {
+      "id": "iliodorosdosas",
+      "art": "saint-iliodorosdosas",
+      "imagePath": "Klimax/Assets.xcassets/saint-iliodorosdosas.imageset/saint-iliodorosdosas.png",
+      "source": "https://www.saint.gr/2304/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "20 ΑΥΓΟΥΣΤΟΥ",
+      "displayTitle": "Ηλιόδωρος και Δοσάς",
+      "displayText": "Ομολόγησαν την πίστη τους στον Χριστό\nμπροστά στον βασιλιά των Περσών.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified. No identified pair could be located for the martyrs under the Persian king.",
+      "publishedChecksum": "836afa50f329f11efe477599a1086993a7bec1b086bd271b6296a98f3a2d212e",
+      "sourcesChecked": [
+        "https://www.saint.gr/2304/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/08-August/20AugEng.pdf",
+        "https://pravenc.ru/text/%D0%98%D0%BB%D0%B8%D0%BE%D0%B4%D0%BE%D1%80%20%D0%B8%20%D0%94%D0%BE%D1%81%D0%B0.html",
+        "https://azbyka.ru/days/sv-iliodor"
+      ]
+    },
+    {
+      "id": "theocharisneapolitis",
+      "art": "saint-theocharisneapolitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-theocharisneapolitis.imageset/saint-theocharisneapolitis.png",
+      "source": "https://www.saint.gr/2306/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part3-theocharisneapolitis.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/05/2306/photos/AgiosTheoxarisNeapolitis01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2306/saint.aspx",
+      "referenceSHA256": "295bb4bc4b0d8cdd635dc064c25ab5035da9413cb21bc1eabb05b3ca0fb06319",
+      "referenceNote": "Theocharis of Neapolis in Cappadocia, first portrait with red cap, striped white wrap, blue vest and red mantle.",
+      "publishedChecksum": "a1dbd027a32342513e9c378eea5e70fc314bdca404c197463c99c0c4eb8b631f"
+    },
+    {
+      "id": "riginosorestis",
+      "art": "saint-riginosorestis",
+      "imagePath": "Klimax/Assets.xcassets/saint-riginosorestis.imageset/saint-riginosorestis.png",
+      "source": "https://www.saint.gr/2305/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part3-riginosorestis.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0820/AgiosRiginos01s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2305/saint.aspx",
+      "referenceSHA256": "947c4944f10b68165cb0f23fcb44905e1081bce9e0ed9e1f32d1ce777f1d6f23",
+      "referenceNote": "Reginos and Orestes, after their two separately identified icons from the same Cypriot commemoration. Reginos at left with a cross and Orestes at right with his raised hand.",
+      "publishedChecksum": "8f61d3d737e25c3989991e0795f34e55391b80830b987cae957b0242e4e7dd41",
+      "additionalIdentityReferences": [
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part3-orestis-cyprus.jpg",
+          "identityImageURL": "https://files.saint.gr/photos/standard/0820/AgiosOrestis01s.jpg",
+          "identitySourcePageUrl": "https://www.saint.gr/2305/saint.aspx",
+          "referenceSHA256": "11e6674ef702bec4c7e6698741c2aab3f2d98dde0db36062a428c6eb81723c71"
+        }
+      ]
+    },
+    {
+      "id": "vassapaidia",
+      "art": "saint-vassapaidia",
+      "imagePath": "Klimax/Assets.xcassets/saint-vassapaidia.imageset/saint-vassapaidia.png",
+      "source": "https://www.saint.gr/826/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part3-vassapaidia.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0821/AgiaVassa01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/826/saint.aspx",
+      "referenceSHA256": "5f223cf6b95fcfee59dacad02b2a2f739d002630f64ead7998061315a782d977",
+      "referenceNote": "Bassa with her sons Theognius, Agapius and Pistus. Veiled mother in pink behind three white-robed boys as in the named group icon.",
+      "publishedChecksum": "34f68d816c2113c0aa89192519ac46e7a1732b8d7690ae6c894491ac175036b9"
+    },
+    {
+      "id": "agathonikosmazi",
+      "art": "saint-agathonikosmazi",
+      "imagePath": "Klimax/Assets.xcassets/saint-agathonikosmazi.imageset/saint-agathonikosmazi.png",
+      "source": "https://www.saint.gr/832/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "22 ΑΥΓΟΥΣΤΟΥ",
+      "displayTitle": "Αγαθόνικος, Ζωτικός,\nΖήνων, Θεοπρέπιος,\nΑκίνδυνος και Σεβηριανός",
+      "displayText": "Οι έξι μάρτυρες έμειναν πιστοί\nστον Χριστό μέχρι το τέλος.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified. The named images identify Agathonicus alone. The other five companions could not be individually matched.",
+      "publishedChecksum": "d00d745575942615800317574f32a5ea3ecbc85a18f892f2d6174848287894be",
+      "sourcesChecked": [
+        "https://www.saint.gr/832/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/08-August/22AugEng.pdf",
+        "https://www.pravenc.ru/text/63268.html",
+        "https://www.oca.org/saints/all-lives/2026/08/22",
+        "https://holyorthodoxsaints.com/saint/martyr-agathonicus-and-companions/"
+      ]
+    }
+  ]
+}

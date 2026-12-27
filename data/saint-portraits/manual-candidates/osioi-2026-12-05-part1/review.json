@@ -1,0 +1,76 @@
+{
+  "entries": [
+    {
+      "id": "savvas-igiasmenos",
+      "art": "saint-savvas-igiasmenos",
+      "imagePath": "Klimax/Assets.xcassets/saint-savvas-igiasmenos.imageset/saint-savvas-igiasmenos.png",
+      "source": "https://www.saint.gr/3154/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part1-savvas-igiasmenos.jpg",
+      "referenceSHA256": "605051558d18dda212f4b3ae816badf485fb64e5c9583d2b4d6624c505a0ae89",
+      "identityImageURL": "https://files.saint.gr/filesnew/07/3154/photos/OsiosSavvasIgiasmenos03.jpg",
+      "referenceNote": "Elder blessing in an olive mantle, orange habit and slate analavos. Open scroll follows the reference with new line breaks.",
+      "publishedChecksum": "4d7d1d1bd44903407215e45010c17d26140fbf7a14177ea6f5e63b4c899ff880"
+    },
+    {
+      "id": "theoktistosigoymenos",
+      "art": "saint-theoktistosigoymenos",
+      "imagePath": "Klimax/Assets.xcassets/saint-theoktistosigoymenos.imageset/saint-theoktistosigoymenos.png",
+      "source": "https://www.saint.gr/481/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part1-theoktistosigoymenos.jpg",
+      "referenceSHA256": "c4198bd9d2d07fc674ed84b3ff6659c91426700b0aeaa8de993de7c1fe977742",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0104/OsiosTheoktistos01.jpg",
+      "referenceNote": "Sicilian abbot, center-parted hair and divided beard. Both hands rest on the parchment. Only the opening word is visible in the waist-up composition.",
+      "publishedChecksum": "8c5473eee51c5e3618351a051e9189f5477ae64b6d5546e7d9d6db48b8417d75"
+    },
+    {
+      "id": "onoyfriosneos",
+      "art": "saint-onoyfriosneos",
+      "imagePath": "Klimax/Assets.xcassets/saint-onoyfriosneos.imageset/saint-onoyfriosneos.png",
+      "source": "https://www.saint.gr/475/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part1-onoyfriosneos.jpg",
+      "referenceSHA256": "f4cbc8b80719ebf25e6421ac0963b09ec3ce00d9ab7afd624fb91a8914196e95",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0104/AgiosOnoufrios01s.jpg",
+      "referenceNote": "Chios monk-martyr, young with short hair and a beard, both palms open. The source is monochrome; the muted monastic garment colors are an artistic choice.",
+      "publishedChecksum": "34da476f66b95d5d692205d1c6d2eba84f449342e9938b44974275189e0637ad"
+    },
+    {
+      "id": "sygklitiki",
+      "art": "saint-sygklitiki",
+      "imagePath": "Klimax/Assets.xcassets/saint-sygklitiki.imageset/saint-sygklitiki.png",
+      "source": "https://www.saint.gr/582/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part1-sygklitiki.jpg",
+      "referenceSHA256": "b498834a5ed1b4dc599448102f8d2efcb6ec6c0a362f00f1b03dd0628f387121",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0582/photos/OsiaSigklitiki03s.jpg",
+      "referenceNote": "Alexandrian ascetic with a dark head covering, plum mantle, hand cross and rolled scroll.",
+      "publishedChecksum": "619c6bef1d3d28be054959520def44147dd090285fe793288468e2ba50649d11"
+    },
+    {
+      "id": "domniki",
+      "art": "saint-domniki",
+      "imagePath": "Klimax/Assets.xcassets/saint-domniki.imageset/saint-domniki.png",
+      "source": "https://www.saint.gr/127/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part1-domniki.jpg",
+      "referenceSHA256": "f0a48f5dd38479796c33ef63a567692686fb346084e5500f888a51da969b4aac",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0108/OsiaDomniki01.jpg",
+      "referenceNote": "Monastic head covering, gray-blue drapery, right hand holding a cross and left hand holding a rolled scroll.",
+      "publishedChecksum": "158a124e6cc07d498cb5858dcd8e9e226b330c94ae56191eba862adff2432044"
+    },
+    {
+      "id": "georgioschozevitis",
+      "art": "saint-georgioschozevitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-georgioschozevitis.imageset/saint-georgioschozevitis.png",
+      "source": "https://www.saint.gr/128/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part1-georgioschozevitis.jpg",
+      "referenceSHA256": "30d07f4d07fac263ac80c05b8b8c3bf1cc401cf5abbc62b01f29c46809acb97b",
+      "identityImageURL": "https://files.saint.gr/filesnew/01/0128/photos/OsiosGeorgiosXozevitis02.jpg",
+      "referenceNote": "The single-figure depiction of George of Choziba with a blue monastic cap, forked gray beard and blessing hand.",
+      "publishedChecksum": "08b9066b957013cda50c9d9b099227b06244eb301ac5391d32dc3bb399fc3e49"
+    }
+  ]
+}

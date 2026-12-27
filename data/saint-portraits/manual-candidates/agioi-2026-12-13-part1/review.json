@@ -1,0 +1,180 @@
+{
+  "entries": [
+    {
+      "id": "veronikiaimorrooysa",
+      "art": "saint-veronikiaimorrooysa",
+      "imagePath": "Klimax/Assets.xcassets/saint-veronikiaimorrooysa.imageset/saint-veronikiaimorrooysa.png",
+      "source": "https://www.saint.gr/2061/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part1-veronikiaimorrooysa.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0712/AgiaVeroniki02.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2061/saint.aspx",
+      "referenceSHA256": "ec496d75a3104893d6a6561ca2b708eb4073dd3166e3e4fcf559d1f74533a0a7",
+      "referenceNote": "Veronica, July 12. The named Greek icon shows her holding the cloth with the Holy Face.",
+      "publishedChecksum": "c09d056df8945fa6d8388ede9c9cf1db694c624fb5e3ea2592914915b1d4dd7a"
+    },
+    {
+      "id": "ioystos",
+      "art": "saint-ioystos",
+      "imagePath": "Klimax/Assets.xcassets/saint-ioystos.imageset/saint-ioystos.png",
+      "source": "https://www.saint.gr/707/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part1-ioystos.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/07-July/14JulyEng.pdf",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/07-July/14JulyEng.pdf",
+      "referenceSHA256": "dedd71ca5022154da90289f6005951aa7b4e295debd3063bc55e21c26f005f56",
+      "referenceNote": "Justus of Rome, from the named July 14 image in the illustrated Synaxarion, page 1.",
+      "publishedChecksum": "e1258c328c526418132b420d9133dd2d37e0356d6a385c7f40f64a6d4d6088b1"
+    },
+    {
+      "id": "kirykosioylitta",
+      "art": "saint-kirykosioylitta",
+      "imagePath": "Klimax/Assets.xcassets/saint-kirykosioylitta.imageset/saint-kirykosioylitta.png",
+      "source": "https://www.saint.gr/2178/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part1-kirykosioylitta.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0715/AgiaIoulitaAgiosKirikos04s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2178/saint.aspx",
+      "referenceSHA256": "5a71bdf81e3600c27973f996ee467377f7a505987633e4862177a7b133e59b59",
+      "referenceNote": "Julitta and her son Cyricus, following the first joint icon, with the child beside his mother.",
+      "publishedChecksum": "3a228eef1384d24e7b593c7b3352cb77aabfa138657dadfffdc04e44455678f1"
+    },
+    {
+      "id": "faystos",
+      "art": "saint-faystos",
+      "imagePath": "Klimax/Assets.xcassets/saint-faystos.imageset/saint-faystos.png",
+      "source": "https://www.saint.gr/2099/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "16 ΙΟΥΛΙΟΥ",
+      "displayTitle": "Άγιος Φαύστος",
+      "displayText": "Ομολόγησε τον Χριστό και μαρτύρησε\nστον διωγμό του Δεκίου.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified.",
+      "publishedChecksum": "f54371ae1a8932bb1f8a00338e93316d6b321e16f0b438c2dca3c92436ca8c3c",
+      "sourcesChecked": [
+        "https://www.saint.gr/2099/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/07-July/16JulyEng.pdf",
+        "https://sinaxarion.ro/en/saints/faustus-ro-1xpcpki",
+        "https://www.synaxarion.gr/gr/m/7/d/16/sxsaintlist.aspx"
+      ]
+    },
+    {
+      "id": "aimilianos",
+      "art": "saint-aimilianos",
+      "imagePath": "Klimax/Assets.xcassets/saint-aimilianos.imageset/saint-aimilianos.png",
+      "source": "https://www.saint.gr/2146/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part1-aimilianos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0718/AgiosEmilianos02s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2146/saint.aspx",
+      "referenceSHA256": "d77d6f64a684b5806ef52bd981c9cc06e0a40f2e2a3d60806066870991c35c7b",
+      "referenceNote": "Emilian of Dorostolon with his cross and hammer, after the second named icon.",
+      "publishedChecksum": "848ac741aaa5f0a608144b912d50ffb828cf7d817fb02bcca6fb34d0313bcda2"
+    },
+    {
+      "id": "paylosoyalentini",
+      "art": "saint-paylosoyalentini",
+      "imagePath": "Klimax/Assets.xcassets/saint-paylosoyalentini.imageset/saint-paylosoyalentini.png",
+      "source": "https://www.saint.gr/2147/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "18 ΙΟΥΛΙΟΥ",
+      "displayTitle": "Παύλος, Ουαλεντίνη\nκαι Θέη",
+      "displayText": "Τρία αδέλφια από την Αίγυπτο που\nομολόγησαν μαζί την πίστη τους.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified.",
+      "publishedChecksum": "3df2d3a386c9c534d2629c4eea0ff7710ac9a09a6b051f0d4667ca006423ef9d",
+      "sourcesChecked": [
+        "https://www.saint.gr/2147/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/07-July/18JulyEng.pdf",
+        "https://www.oca.org/saints/lives/2026/07/16/102035-martyrs-paul-and-two-sisters-chionia-thea-and-alevtina-valentina",
+        "https://azbyka.ru/days/svv-pavel-drugoi-alevtina-valentinahionija-kesarijskie"
+      ]
+    },
+    {
+      "id": "yakinthosamastrida",
+      "art": "saint-yakinthosamastrida",
+      "imagePath": "Klimax/Assets.xcassets/saint-yakinthosamastrida.imageset/saint-yakinthosamastrida.png",
+      "source": "https://www.saint.gr/2148/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part1-yakinthosamastrida.jpg",
+      "identityImageURL": "https://azbyka.ru/days/storage/images/icons-of-saints/4513/p1e23pp79o1lqgaimc8i1ms01g2j3.jpg",
+      "identitySourcePageUrl": "https://azbyka.ru/days/sv-iakinf-amastridskij",
+      "referenceSHA256": "8204cc9be3b66c14460324531f13fa9d0515f952e35366ea933e67822a8f4ee8",
+      "referenceNote": "Hyacinth of Amastris, after the fresco identified in his individual calendar entry, with grey beard, light green tunic and pale martyr cross.",
+      "publishedChecksum": "f1e7ce9b2446cb78179a4cc985fa6079ad44e7d5e798d2c0ef80347888113c39"
+    },
+    {
+      "id": "symeondia",
+      "art": "saint-symeondia",
+      "imagePath": "Klimax/Assets.xcassets/saint-symeondia.imageset/saint-symeondia.png",
+      "source": "https://www.saint.gr/2019/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part1-symeondia.jpg",
+      "identityImageURL": "https://www.pemptousia.ro/files/2014/07/symioan-IN-00-Moscova-1901.jpg",
+      "identitySourcePageUrl": "https://www.pemptousia.ro/2014/07/sfintii-simeon-si-ioan-cei-nebuni-pentru-hristos-21-iulie/",
+      "referenceSHA256": "45b131047cc17265f657812648c41c5bfc7a80144ccbf4580462edc2f527f8fd",
+      "referenceNote": "The ascetics John and Symeon after the joint Moscow icon, one holding the staff and the other barefoot with his palms raised.",
+      "publishedChecksum": "7b4eefe377c878fe929a2b9835d0727ec341e6ead94c818ef14c2be9c6215ea9"
+    },
+    {
+      "id": "ermolaosermippos",
+      "art": "saint-ermolaosermippos",
+      "imagePath": "Klimax/Assets.xcassets/saint-ermolaosermippos.imageset/saint-ermolaosermippos.png",
+      "source": "https://www.saint.gr/2160/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "26 ΙΟΥΛΙΟΥ",
+      "displayTitle": "Ερμόλαος, Έρμιππος\nκαι Ερμοκράτης",
+      "displayText": "Οι τρεις ιερείς μαρτύρησαν\nστη Νικομήδεια.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified.",
+      "publishedChecksum": "0c159c94e3656470c1d5c228b11cb8b7452b95e6e59bcb682405c1c493b5e8b1",
+      "sourcesChecked": [
+        "https://www.saint.gr/2160/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/07-July/26JulyEng.pdf",
+        "https://www.oca.org/saints/lives/2026/07/26/102092-hieromartyr-hermolaus-and-martyrs-hermippus-and-hermocrates-at-n",
+        "https://pravenc.ru/text/%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%B0%D1%8E%20%20%D0%95%D1%80%D0%BC%D0%B8%D0%BF%D0%BF%D1%83%20%D0%B8%20%D0%95%D1%80%D0%BC%D0%BE%D0%BA%D1%80%D0%B0%D1%82%D1%83.html"
+      ]
+    },
+    {
+      "id": "oraiozili",
+      "art": "saint-oraiozili",
+      "imagePath": "Klimax/Assets.xcassets/saint-oraiozili.imageset/saint-oraiozili.png",
+      "source": "https://www.saint.gr/2162/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part1-oraiozili.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0726/AgiaOreozili02.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2162/saint.aspx",
+      "referenceSHA256": "07b701aa01ac9d3610d2685a681aa2301152c6a50ede7f66aacfd96425bb55c6",
+      "referenceNote": "Oraiozili, after the medallion portrait with olive veil, red robe and raised silver cross.",
+      "publishedChecksum": "fe153a5ecc5c0ebcbceda8d6e114f2f04d68bf612a1218e4a576a94614f9204b"
+    },
+    {
+      "id": "kallinikos",
+      "art": "saint-kallinikos",
+      "imagePath": "Klimax/Assets.xcassets/saint-kallinikos.imageset/saint-kallinikos.png",
+      "source": "https://www.saint.gr/744/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part1-kallinikos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0729/AgiosKallinikos02.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/744/saint.aspx",
+      "referenceSHA256": "daad910374dc9b61cacfd8c065b2e8a71afde995aba01d391b5cf1d0bd163e93",
+      "referenceNote": "Callinicus of Cilicia with an inclined head, silver cross and red mantle.",
+      "publishedChecksum": "ddf7381ac85e30996aa15c107159b183d266b0e98735591307594f7bb82ecd48"
+    },
+    {
+      "id": "theodotitria",
+      "art": "saint-theodotitria",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodotitria.imageset/saint-theodotitria.png",
+      "source": "https://www.saint.gr/743/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "29 ΙΟΥΛΙΟΥ",
+      "displayTitle": "Αγία Θεοδότη\nκαι τα τρία παιδιά της",
+      "displayText": "Η μητέρα και τα παιδιά της\nμαρτύρησαν μαζί στη Βιθυνία.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified.",
+      "publishedChecksum": "92b19be0ccc0116187b97d9df5ae4d423e2d2242382408587090d410eea76aaf",
+      "sourcesChecked": [
+        "https://www.saint.gr/743/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/07-July/29JulyEng.pdf",
+        "https://www.oca.org/saints/lives/2024/07/29/102127-martyr-theodota-and-her-three-sons-in-bithynia",
+        "https://www.nif.gr/agiologio-eortologio/agia-theodoti-kai-ta-tria-paidia-tis/"
+      ]
+    }
+  ]
+}

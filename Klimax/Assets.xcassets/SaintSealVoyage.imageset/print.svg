@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="44 55 124 124">
+<defs><linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#f8dfa2"/><stop offset=".5" stop-color="#bb8852"/><stop offset="1" stop-color="#76502e"/></linearGradient></defs>
+<path d="M104 66V144" fill="none" stroke="#395662" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M101 76Q79 94 69 122L101 120Z" fill="#fbefd2" stroke="#71847e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M109 73Q139 89 147 118Q129 111 109 121Z" fill="#c27c52" stroke="#86654f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64 130Q105 141 151 124L138 140Q108 155 79 143Z" fill="#2e5960" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M67 131Q111 142 148 126" fill="none" stroke="#caa671" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(105 65) scale(0.4)"><path d="M0 -12V13 M-6 -7H6 M-10 -2H10 M-5 5L5 9" fill="none" stroke="#456561" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<path d="M46 153q11 -4 22 0t22 0t22 0t22 0t22 0" fill="none" stroke="#8aa79b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M46 159q11 -4 22 0t22 0t22 0t22 0t22 0" fill="none" stroke="#8aa79b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M46 165q11 -4 22 0t22 0t22 0t22 0t22 0" fill="none" stroke="#8aa79b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

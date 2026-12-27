@@ -5,7 +5,7 @@ metadata update, including pause, seek and queue changes. The artwork uses the
 episode's subject rather than a navigation label (for example Search or Daily
 Clip), matching the full-screen audio player's cover. Bundled source covers are
 rendered once into a square 600px image and cached with an eight-cover limit.
-No cover download is needed for offline playback.
+The cover artwork is local. Streaming the recording requires a connection.
 
 Verification on 22 October 2026:
 

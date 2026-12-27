@@ -18,7 +18,7 @@ To inspect or restore an old version without altering main, create a new branch
 from the relevant backup through GitHub's branch selector. Review any restoration
 as a new pull request. Do not reset or force-push main.
 
-## Final native feature scope
+## Original native feature scope
 
 - 33 Porphyrios quotes, in the eight supplied categories, with seven original images.
 - Existing Paisios quote texts, source attribution and verification status retained.
@@ -47,8 +47,8 @@ No browser-preview files, credentials or private transfer data belong in this re
 
 ## Approved November 9 collection and glass controls
 
-- Native catalog now matches the approved collection: 116 replacement Paisios entries, 33 Evmenios sayings, 33 unchanged Porphyrios sayings and six unchanged Iakovos sayings. All 12 existing topic IDs and names are retained.
-- The Paisios replacement covers every one of the 129 supplied source blocks. Continuous quotations and question-answer exchanges remain together. Original source wording, spelling and excerpt markers are retained; comparison status concerns the supplied PDF/page, not historical authentication.
+- The initial import contained 116 replacement Paisios entries, 33 Evmenios sayings, 33 unchanged Porphyrios sayings and six unchanged Iakovos sayings. All 12 existing topic IDs and names are retained.
+- The initial Paisios import grouped all 129 supplied blocks, including interview questions and editorial context.
 - New Paisios IDs use the `paisios-haidari-` prefix. Retired `PAI-` favourites remain in the versioned stored set, but never resolve to unrelated replacement text or inflate visible favourites counts.
 - Nine original Evmenios images are included. Two WebP images are converted to PNG with identical decoded pixels for Xcode asset compatibility. Existing Paisios image files are unchanged; their approved crop/text metadata is updated. Porphyrios and Iakovos data and image metadata are retained.
 - Very long feed text begins collapsed, expands over the photo in place, scrolls when necessary and collapses using the same control. Complete shorter text stays visible. There is no separate dark reading panel.
@@ -90,3 +90,29 @@ Browser/model fixtures cover all 167 dictionary rows and aliases (501 checks), 3
 The Prayer library previously extended all section content through the bottom safe area. Κομποσχοίνι now opts out of that bottom-edge override; other Prayer sections retain their existing layout. Session progress, completion/review actions and save/return live in a native bottom `safeAreaInset`, so SwiftUI reserves their measured height above the home indicator or tab bar. The rope and text remain scrollable above the controls; fixed bottom padding no longer acts as the protection for session actions.
 
 Completion actions retain their labels and behaviour. `ViewThatFits` chooses the existing horizontal row when it fits and a vertical stack when width/text size requires it; native large controls provide proper touch targets. Counting, prayer/name resolution, session persistence, artwork, dependency/project settings, existing workflows and original backup references are unchanged. Native compilation uses the existing manual macOS workflow; actual home-indicator layout still requires simulator/device visual review.
+
+## Modern Greek display edition 2.10
+
+The app shows 175 sayings across the same 12 topics. There are 106 entries for Paisios, 32 each for Porphyrios and Evmenios, and five for Iakovos. The excerpt with ID `iakovos-tsalikis-0001` was retired because the pronoun «τα» has no antecedent on the card. Leave that ID unused so saved favourites keep their meaning. The four source catalogues in `data/` carry the reviewed display text. Keep existing IDs and photo assignments when correcting text. Use modern Greek spelling, punctuation and verb forms, while preserving the saint’s voice and embedded biblical quotations.
+
+The original 129 Paisios transcription blocks in `data/paisios-haidari-sayings.json` remain available for comparison. Blocks 19, 47 and 106 contain editorial narration or attribution. Their IDs are retired. From interviews 69, 76, 119 and 126, only self-contained excerpts of the replies appear. Keep editorial explanations and interviewers’ words out of the displayed sayings.
+
+The second review retired Paisios blocks 27, 44, 45, 58, 87, 89 and 93, Porphyrios 25 and Evmenios 2. Keep their IDs unused. The displayed excerpts for Paisios 101 and 122 and Porphyrios 16 now end earlier. Porphyrios 33 omits a reference to an earlier event. Paisios 95 uses «τον νομό του» as printed in [Πνευματική αφύπνιση](https://iporta.gr/wp-content/uploads/2022/05/a.Paisiou_1999_Logoi-2-polytoniko.pdf#page=18). The original Paisios blocks remain unchanged.
+
+The source-check fields refer to the supplied source material. They do not certify historical authorship or verbatim modern spelling. The 32 Porphyrios entries still await comparison with the original PDF. Run `node Scripts/test-saint-sayings.mjs` after an import to check the transcription, displayed text, retired IDs, favourites and gallery.
+
+## Συμβουλές ζωής · display edition 2.11
+
+The supplied document adds 236 entries from 27 saints to the previous 175. The subsequent review retired the displayed saying `paisios-haidari-0088`, preserving the original transcription and the photograph `paisios-06`. The current edition contains 410 sayings from 28 saints across 13 topics. Six entries introduce «Φιλία και σχέσεις». The old IDs remain assigned to the same texts.
+
+The editable records are in `data/saint-sayings-advice.json`. Preserve the IDs, category assignments, bibliography and links when correcting an entry. The document identifies 24 extracts by their enclosing guillemets. Only that enclosing pair was removed. It also supplies 211 modern Greek paraphrases and the introduced excerpt `advice-nektarios-0005`. The words «Να σκέφτεσαι» are an editorial introduction. The [account of St Nektarios](https://www.pemptousia.gr/2020/03/i-sigchoritikotita-tou-agiou-nektariou-3/) records the words inside the quotation marks. The source labels reflect the supplied edition. They do not represent an independent verification of every attribution.
+
+The image index in `data/saint-sayings-portraits.json` records the source and credit for 67 portraits across the 24 added collections. These include 22 existing app illustrations and 45 dedicated assets. The first portrait is the stable avatar. Where multiple portraits are available, sayings rotate through them at local midnight. The gallery, full-screen view and share image use the same selection.
+
+The full-screen quality review first retired 13 images and added the existing icon of St Evmenios to his collection. A further review retired 29 portraits and added 34, bringing the total to 91 across all 28 saints. The fuller frame of the same St Porphyrios photograph retains the ID `porfyrios-06`. Review the face at reader size as well as the thumbnail before adding a portrait. Retired numbers stay unused so that an old reference cannot point to a different photograph.
+
+The [Orthodox Synaxarist](https://www.saint.gr/aboutus.aspx) publishes terms for its own material. Externally hosted images need a separate check. The owner confirmed reuse permission for these three photographs for release 1.0.3, `advice-efraim-katounakiotis-04`, `advice-iosif-isychastis-04` and `advice-silouanos-03`. The source records retain the original attribution and the limits of independent verification.
+
+The gallery’s «Βρες Άγιο» button and the saint selector in the vertical feed open the same alphabetical list. Stars share the favorite saints used in biographies where a matching entry exists. The heart in the gallery filters individual saved sayings. Name search ignores accents, case and final sigma. The separate search below the featured saying filters the wording of sayings.
+
+Run `node Scripts/import-saint-sayings.mjs` to refresh the bundled collection and `node Scripts/test-saint-sayings.mjs` to check the imported text, image assets, rotation, navigation and previous editions. The import needs no local copy of the Word document.

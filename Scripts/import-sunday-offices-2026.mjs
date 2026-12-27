@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { proofreadLine, proofreadPassion } from "./liturgical/proofread-greek.mjs";
+import { decodeEntities, parseGreekColumn, searchKey, hasPaschalOpening } from "./liturgical/greek-office.mjs";
 
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -10,154 +12,6 @@ const calendarPath = path.join(root, "Klimax", "LiturgicalData", "kanonion-2026.
 const outputPath = path.join(root, "Klimax", "LiturgicalData", "sunday-offices-2026.json");
 const sundayCalendar = JSON.parse(await readFile(calendarPath, "utf8"));
 const sundayByDate = new Map(sundayCalendar.map((entry) => [entry.date, entry]));
-
-function decodeEntities(value) {
-  const named = new Map([
-    ["amp", "&"], ["lt", "<"], ["gt", ">"], ["quot", "\""],
-    ["apos", "'"], ["nbsp", " "], ["hellip", "…"], ["middot", "·"],
-    ["ndash", "–"], ["mdash", "—"], ["lsquo", "‘"], ["rsquo", "’"],
-    ["ldquo", "“"], ["rdquo", "”"],
-  ]);
-  return value.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, entity) => {
-    if (entity.startsWith("#x")) return String.fromCodePoint(Number.parseInt(entity.slice(2), 16));
-    if (entity.startsWith("#")) return String.fromCodePoint(Number.parseInt(entity.slice(1), 10));
-    return named.get(entity.toLowerCase()) ?? match;
-  });
-}
-
-function visibleText(html) {
-  return decodeEntities(html
-    .replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, " ")
-    .replace(/<br\s*\/?>/gi, "\n")
-    .replace(/<[^>]+>/g, " "))
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function searchKey(value) {
-  return value.normalize("NFD").replace(/\p{M}/gu, "")
-    .toLocaleLowerCase("el-GR").replaceAll("ς", "σ")
-    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-}
-
-function speakerFrom(label) {
-  const key = searchKey(label);
-  if (key.startsWith("ιερευσ")) return "Ἱερεύς";
-  if (key.startsWith("αρχιερευσ") || key.startsWith("επισκοποσ")) return "Ἀρχιερεύς";
-  if (key.startsWith("διακονοσ")) return "Διάκονος";
-  if (key.startsWith("χοροσ") || key.startsWith("ψαλτησ")
-      || key.includes("χοροσ") || key === "κληροσ" || key === "κληροσ και λαοσ") return "Χορός";
-  if (key.startsWith("λαοσ")) return "Λαός";
-  if (key.startsWith("αναγνωστησ")) return "Ἀναγνώστης";
-  return null;
-}
-
-function withoutResponseParentheses(value) {
-  const trimmed = value.trim();
-  const wrapped = trimmed.match(/^\(\s*([\s\S]*?)\s*\)$/u);
-  return (wrapped?.[1] ?? trimmed).trim();
-}
-
-function normalizedHeading(text) {
-  const prayerHeading = text.match(/^ΕΥΧΗ\s+(.+)$/u);
-  if (prayerHeading) return normalizedHeading(`Εὐχὴ ${prayerHeading[1]}`);
-  const letters = [...text].filter((character) => /\p{L}/u.test(character));
-  if (letters.length >= 4 && letters.every((character) => character === character.toLocaleUpperCase("el-GR"))) {
-    const lower = text.toLocaleLowerCase("el-GR");
-    return lower.charAt(0).toLocaleUpperCase("el-GR") + lower.slice(1);
-  }
-  return text;
-}
-
-function parseGreekColumn(html) {
-  const body = [];
-  let currentSpeaker = null;
-  const leftCells = [...html.matchAll(/<td\s+class=['"]leftCell['"][^>]*>([\s\S]*?)<\/td>/gi)];
-
-  for (const cell of leftCells) {
-    const paragraphs = [...cell[1].matchAll(/<p\s+class=['"]([^'"]+)['"][^>]*>([\s\S]*?)<\/p>/gi)];
-    for (const paragraph of paragraphs) {
-      const kind = paragraph[1].toLowerCase();
-      const text = visibleText(paragraph[2]).replace(/\bN(?=ʹ)/gu, "Ν");
-      if (!text) continue;
-      if (/[A-Za-z]{4}/u.test(text) && !/[\u0370-\u03ff\u1f00-\u1fff]/u.test(text)) continue;
-
-      if (["servicesourcestitle", "servicesources", "servicesourcessection", "source", "source0"]
-          .includes(kind) || /^(?:b|e)(?:r|m)c_/u.test(kind) || /^bkmrk/u.test(kind)) {
-        continue;
-      }
-
-      // Some service pages expose actor changes as plain/rubric paragraphs.
-      // Treat a standalone role label as state, never as visible prayer text.
-      const standaloneRole = /^(?:ΑΡΧΙ)?ΙΕΡΕΥΣ|^ΔΙΑΚΟΝΟΣ|^ΑΝΑΓΝΩΣΤΗΣ|^(?:ΔΕΞΙΟΣ |ΑΡΙΣΤΕΡΟΣ )?ΧΟΡΟΣ|^ΚΛΗΡΟΣ(?: ΚΑΙ ΛΑΟΣ)?/u.test(text)
-        ? speakerFrom(text)
-        : null;
-      if (standaloneRole && !text.includes(":")) {
-        currentSpeaker = standaloneRole;
-        continue;
-      }
-
-      if (kind === "dialogwithactor") {
-        const match = text.match(/^([^:：]+)[:：]\s*(.*)$/u);
-        const speaker = match ? speakerFrom(match[1]) : null;
-        const dialogue = withoutResponseParentheses(match?.[2] ?? "");
-        if (speaker && dialogue) body.push(`@s:${speaker}|${dialogue}`);
-        else body.push(text);
-        currentSpeaker = null;
-        continue;
-      }
-
-      if (kind === "designation" || kind === "chapverse") {
-        currentSpeaker = null;
-        body.push(`@h:${normalizedHeading(text)}`);
-        continue;
-      }
-      if (kind === "mode") {
-        currentSpeaker = null;
-        body.push(`@m:${text}`);
-        continue;
-      }
-      if (["rubric", "mixed", "break"].includes(kind)) {
-        currentSpeaker = null;
-        if (/^_+$/u.test(text) || ["ορθροσ", "εσπερινοσ"].includes(searchKey(text))) continue;
-        body.push(`@r:${normalizedHeading(text)}`);
-        continue;
-      }
-      if (kind === "actor") {
-        const match = text.match(/^([^:：]+)[:：]?\s*(.*)$/u);
-        const speaker = match ? speakerFrom(match[1]) : null;
-        currentSpeaker = speaker;
-        const dialogue = withoutResponseParentheses(match?.[2] ?? "");
-        if (speaker && dialogue) body.push(`@s:${speaker}|${dialogue}`);
-        else if (!speaker) body.push(`@r:${text}`);
-        continue;
-      }
-      if (kind === "inaudible") {
-        body.push(currentSpeaker ? `@s:${currentSpeaker}|${text}` : `@r:${text}`);
-        continue;
-      }
-
-      const isContent = [
-        "dialog", "dialogzero", "prayer", "prayerzero", "reading", "readingzero",
-        "hymn", "chant", "verse", "greekmelody",
-      ].includes(kind);
-      if (!isContent) {
-        const heading = normalizedHeading(text);
-        body.push(heading === text ? text : `@h:${heading}`);
-      } else if (/^\(\s*(?:Ἀμ[ήή]ν|Κ[ύύ]ριε,?\s*ἐλ[έέ]ησον|Σο[ίί],?\s*Κ[ύύ]ριε)/u.test(text)
-          || (currentSpeaker === "Ἱερεύς" && /^(?:Ἀμ[ήή]ν|Κ[ύύ]ριε,?\s*ἐλ[έέ]ησον)/u.test(text))) {
-        body.push(`@s:Χορός|${withoutResponseParentheses(text)}`);
-      } else if (currentSpeaker) {
-        body.push(`@s:${currentSpeaker}|${withoutResponseParentheses(text)}`);
-      } else if (["hymn", "chant", "verse", "greekmelody"].includes(kind)) {
-        body.push(`@s:Χορός|${withoutResponseParentheses(text)}`);
-      } else {
-        body.push(text);
-      }
-    }
-  }
-  return body;
-}
 
 async function fetchText(url) {
   const response = await fetch(url, {
@@ -229,7 +83,8 @@ async function importEntry(date) {
   ]);
   let vespersService = chooseService(todayServices,
     ["vl2", "vl", "pl1", "ve2", "ve", "co7"]);
-  let orthrosService = chooseService(todayServices, ["em3", "em", "ma3", "ma"]);
+  const anticipated = date >= "2026-04-06" && date <= "2026-04-11";
+  let orthrosService = anticipated ? null : chooseService(todayServices, ["ma3", "ma", "em3", "em"]);
   let orthrosServiceDate = date;
   if (!orthrosService) {
     orthrosService = chooseService(previousServices, ["em3", "em"]);
@@ -249,11 +104,13 @@ async function importEntry(date) {
       : Promise.resolve(null),
   ]);
   const variableOrthros = parseGreekColumn(orthrosHTML);
+  if (date === "2026-04-10") proofreadPassion(variableOrthros);
   const containsFixedOpening = variableOrthros.slice(0, 140).some((line) => {
     const key = searchKey(line);
     return key.includes("αρχη του ορθρου") || key.includes("ο εξαψαλμοσ");
   });
-  const orthros = containsFixedOpening ? variableOrthros : [...fixedOrthros, ...variableOrthros];
+  const orthros = containsFixedOpening || hasPaschalOpening(variableOrthros)
+    ? variableOrthros : [...fixedOrthros, ...variableOrthros];
   const vespers = vespersHTML ? parseGreekColumn(vespersHTML) : fixedVespers;
   if (orthros.length < 100 || vespers.length < (vespersService.code === "ordinary" ? 35 : 150)) {
     throw new Error(`${date}: incomplete extraction (vespers ${vespers.length}, orthros ${orthros.length})`);
@@ -303,6 +160,7 @@ await Promise.all(Array.from({ length: concurrency }, worker));
 const strings = [];
 const stringIDs = new Map();
 function intern(value) {
+  value = proofreadLine(value);
   if (!stringIDs.has(value)) {
     stringIDs.set(value, strings.length);
     strings.push(value);

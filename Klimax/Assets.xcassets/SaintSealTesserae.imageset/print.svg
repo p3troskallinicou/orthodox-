@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="24 40 152 152">
+<defs><linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#f8dfa2"/><stop offset=".5" stop-color="#bb8852"/><stop offset="1" stop-color="#76502e"/></linearGradient></defs>
+<path d="M100.00 40.00 L161.00 100.00 L161.00 139.00 L100.00 196.00 L39.00 139.00 L39.00 100.00 Z" fill="#203844" stroke="#e7c780" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M100.00 51.00 L151.00 103.00 L151.00 135.00 L100.00 185.00 L49.00 135.00 L49.00 103.00 Z" fill="#31555d" stroke="#90a89a" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(100 118) rotate(0)"><path d="M0 -10C-22 -17 -14 -38 0 -43C14 -38 22 -17 0 -10Z" fill="#9d6657" stroke="#e7c780" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(100 118) rotate(90)"><path d="M0 -10C-22 -17 -14 -38 0 -43C14 -38 22 -17 0 -10Z" fill="#9d6657" stroke="#e7c780" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(100 118) rotate(180)"><path d="M0 -10C-22 -17 -14 -38 0 -43C14 -38 22 -17 0 -10Z" fill="#9d6657" stroke="#e7c780" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(100 118) rotate(270)"><path d="M0 -10C-22 -17 -14 -38 0 -43C14 -38 22 -17 0 -10Z" fill="#9d6657" stroke="#e7c780" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/></g>
+<circle cx="100" cy="118" r="20" fill="#183642" stroke="#e7c780" stroke-width="1"/>
+<g transform="translate(100 118) scale(0.95)"><path d="M0 -13V14 M-6 -7H6 M-10 -2H10 M-5 5L5 9" fill="none" stroke="#fff1ca" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/></g>
+</svg>

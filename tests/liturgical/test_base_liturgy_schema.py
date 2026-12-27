@@ -50,6 +50,25 @@ class BaseLiturgySchemaTests(unittest.TestCase):
             self.assertIn("{{APOSTLE}}", text)
             self.assertIn("{{GOSPEL}}", text)
 
+    def test_readings_order_and_trisagion_omission_from_ieratikon(self) -> None:
+        for name in ("chrysostom", "basil"):
+            payload = self.load(name)
+            self.assertEqual(payload, json.loads((APP_BASE / f"{name}.el.json").read_text()))
+            blocks = [b for s in payload["sections"] for b in s["blocks"]]
+            by_id = {b["id"]: b for b in blocks}
+            self.assertIn("ἀλλὰ θέμενος ἐπὶ σωτηρίᾳ μετάνοιαν", by_id["trisagion-readings-block-2"]["text_el"])
+            self.assertEqual(by_id["trisagion-readings-block-9"]["text_el"], "Εἰρήνη σοι τῷ ἀναγινώσκοντι.")
+            self.assertEqual(by_id["litanies-block-6"]["text_el"], "Εἰρήνη σοι τῷ εὐαγγελιζομένῳ.")
+            gospel_index = next(i for i, b in enumerate(blocks) if "{{GOSPEL}}" in b["text_el"])
+            before = next(b for b in reversed(blocks[:gospel_index]) if b["kind"] == "spoken")
+            self.assertEqual(before["speaker"], "Χορός")
+            self.assertEqual(before["text_el"], "Δόξα σοι, Κύριε, δόξα σοι.")
+            for section in payload["sections"]:
+                if "text_el" not in section:
+                    continue
+                for block in section["blocks"]:
+                    self.assertIn(block["text_el"], section["text_el"])
+
     def test_presanctified_is_not_claimed_as_sunday_liturgy(self) -> None:
         payload = self.load("presanctified")
         warnings = " ".join(payload["warnings"]).lower()
@@ -140,7 +159,8 @@ class BaseLiturgySchemaTests(unittest.TestCase):
         swift = APP_SWIFT.read_text(encoding="utf-8")
         self.assertIn("yearlySundays: try loadYearlySundays()", swift)
         self.assertIn("yearlyEntry(for: date", swift)
-        self.assertIn("annual?.additionalGospels", swift)
+        # Composite-reading assembly and completeness are exercised by the
+        # actual Swift runtime test, rather than matching a local variable name.
 
         project = (ROOT / "Klimax.xcodeproj/project.pbxproj").read_text(encoding="utf-8")
         self.assertIn("kanonion-2026.json in Resources", project)
@@ -151,7 +171,7 @@ class BaseLiturgySchemaTests(unittest.TestCase):
         self.assertIn("currentMatchIndex", swift)
         self.assertIn("moveMatch(by: -1)", swift)
         self.assertIn("moveMatch(by: 1)", swift)
-        self.assertIn("proxy.scrollTo(result.id", swift)
+        self.assertIn("ReaderSearchScroll(proxy: proxy, matchID: selectedResult?.id", swift)
         self.assertIn("searchMatchAnchor", swift)
         self.assertIn("glassCircleFallback(shape: Capsule(), interactive: false)", swift)
         self.assertNotIn("ServiceSearchSheet", swift)

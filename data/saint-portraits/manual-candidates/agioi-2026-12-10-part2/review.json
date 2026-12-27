@@ -1,0 +1,132 @@
+{
+  "entries": [
+    {
+      "id": "triantatreis",
+      "art": "saint-triantatreis",
+      "imagePath": "Klimax/Assets.xcassets/saint-triantatreis.imageset/saint-triantatreis.png",
+      "source": "https://www.saint.gr/219/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "14 ΙΑΝΟΥΑΡΙΟΥ",
+      "displayTitle": "Οι Τριάντα Τρεις\nΠατέρες της Ραϊθού",
+      "displayText": "Ασκητές της ερήμου της Ραϊθού,\nπου τιμώνται μαζί ως οσιομάρτυρες.",
+      "referenceNote": "The Synaxarion commemorates 33. The identified Raithou monastery panel depicts 40 monks in four rows of ten. Gold Orthodox-cross commemoration used for this specific group.",
+      "iconographyStudy": "https://doi.org/10.2298/ZOG2044101Z",
+      "publishedChecksum": "9e772bdb4d276f7ed25ce070d3f5194beec0c0d20c3bf563cae85fe6ad2185e5"
+    },
+    {
+      "id": "markoseygenikos",
+      "art": "saint-markoseygenikos",
+      "imagePath": "Klimax/Assets.xcassets/saint-markoseygenikos.imageset/saint-markoseygenikos.png",
+      "source": "https://www.saint.gr/1135/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part2-markoseygenikos.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/03/1135/photos/AgiosMarkosEugenikos04.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1135/saint.aspx",
+      "referenceSHA256": "098e835c353916719f9ecc4d943228c040d82d91e19228e89353c6b8773d5ac9",
+      "referenceNote": "Synaxarion icon of Mark of Ephesus, with episcopal crosses, monastic covering, raised cross, pointing gesture and open scroll. The Greek inscription was transcribed and typeset with the abbreviated words expanded.",
+      "publishedChecksum": "6c13b949d092b51171d6e9fc78d9b832834ee1ad95f06d59f414c60e877b3747"
+    },
+    {
+      "id": "agni",
+      "art": "saint-agni",
+      "imagePath": "Klimax/Assets.xcassets/saint-agni.imageset/saint-agni.png",
+      "source": "https://www.saint.gr/962/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part2-agni.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0962/photos/AgiaAgni06s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/962/saint.aspx",
+      "referenceSHA256": "9c2007027d7c78ce1f305c3b2524e655a3d0e5203c9a994ef6217ac5180f70fc",
+      "referenceNote": "Portrait of Agnes of Rome after the January 21 icon identified by the Synaxarion. Pale gray veil, gathered hands, warm rose sleeves.",
+      "publishedChecksum": "1990f309cce5031cd0f3256eba075c53a6c6c3b6de30d1cc9cfa3508637610f6"
+    },
+    {
+      "id": "maximosgraikos",
+      "art": "saint-maximosgraikos",
+      "imagePath": "Klimax/Assets.xcassets/saint-maximosgraikos.imageset/saint-maximosgraikos.png",
+      "source": "https://www.saint.gr/957/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part2-maximosgraikos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0121/AgiosMaximosGreek01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/957/saint.aspx",
+      "referenceSHA256": "a89b4ec8ba098109d4007718ea2e8430b1e3a50aba4f9dd9de9598703e0b6f25",
+      "referenceNote": "Named icon of Maximus the Greek with red cap, broad dark beard, red mantle, and hand resting across his chest.",
+      "publishedChecksum": "d1546ab3d3dcd84f7ca96b62037e338150e3469f56a1391b0c93f89a6ef27914"
+    },
+    {
+      "id": "dionysiosolympo",
+      "art": "saint-dionysiosolympo",
+      "imagePath": "Klimax/Assets.xcassets/saint-dionysiosolympo.imageset/saint-dionysiosolympo.png",
+      "source": "https://www.saint.gr/3370/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part2-dionysiosolympo.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0123/AgiosDionisiosOlympos06s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3370/saint.aspx",
+      "referenceSHA256": "af12f6a4240a60c1351f31d371c6c453fd2d861fff6cf7dd0103932668f935bb",
+      "referenceNote": "Dionysius of Olympus in black monastic headwear with a long gray beard, blessing hand and church model.",
+      "publishedChecksum": "255d604a4a16714316b62c4fa5829dc7a9231c653a2d659d54106e744ad35369"
+    },
+    {
+      "id": "vavylassikelia",
+      "art": "saint-vavylassikelia",
+      "imagePath": "Klimax/Assets.xcassets/saint-vavylassikelia.imageset/saint-vavylassikelia.png",
+      "source": "https://www.saint.gr/3516/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "24 ΙΑΝΟΥΑΡΙΟΥ",
+      "displayTitle": "Βαβύλας, Αγάπιος\nκαι Τιμόθεος",
+      "displayText": "Ο δάσκαλος και οι δύο μαθητές του\nμαρτύρησαν στη Σικελία.",
+      "referenceNote": "Gold Orthodox-cross commemoration with a short Greek summary of the linked Synaxarion. A named visual reference for the individual could not be established.",
+      "publishedChecksum": "bfc942f0fd0471fafa1934e8b7416c36735b35ce8ecc06b103c04966af9e4551"
+    },
+    {
+      "id": "markianivasilissa",
+      "art": "saint-markianivasilissa",
+      "imagePath": "Klimax/Assets.xcassets/saint-markianivasilissa.imageset/saint-markianivasilissa.png",
+      "source": "https://www.saint.gr/3343/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "27 ΙΑΝΟΥΑΡΙΟΥ",
+      "displayTitle": "Αγία Μαρκιανή",
+      "displayText": "Η βασίλισσα που διακρίθηκε\nγια την ευσέβεια και τη φιλανθρωπία της.",
+      "referenceNote": "Gold Orthodox-cross commemoration with a short Greek summary of the linked Synaxarion. A named visual reference for the individual could not be established.",
+      "publishedChecksum": "8d7cf3a94f34ce06ec0ed1b8148be762bbecee845c5b293b5703bf8872e8dbac"
+    },
+    {
+      "id": "charis",
+      "art": "saint-charis",
+      "imagePath": "Klimax/Assets.xcassets/saint-charis.imageset/saint-charis.png",
+      "source": "https://www.saint.gr/3540/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part2-charis.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0128/AgiaCharis01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3540/saint.aspx",
+      "referenceSHA256": "8697ce2d334fb58e70d1c771b39ad427edeef35ea5a534cd95f7f7e4dfeadab6",
+      "referenceNote": "Inscribed panel of the January 28 martyr Charis. Wavy uncovered hair, gilded collar, red mantle and open palm.",
+      "publishedChecksum": "fd38cdb005e182c54ea7faf890edcacd9a02c28e92b96615c6f252cc569a133a"
+    },
+    {
+      "id": "dimitrioschiopolitis",
+      "art": "saint-dimitrioschiopolitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-dimitrioschiopolitis.imageset/saint-dimitrioschiopolitis.png",
+      "source": "https://www.saint.gr/3553/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part2-dimitrioschiopolitis.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0129/AgiosDimitriosXiopolitis01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3553/saint.aspx",
+      "referenceSHA256": "8b43a107b3598b4bcffa7cf0ce7dac38868c9bdcae5810f9df74897b3117d0d4",
+      "referenceNote": "January 29 icon of Demetrios of Chios, a young lay martyr with short hair and a beard, red mantle, raised palm and cross. Only the named figure is shown.",
+      "publishedChecksum": "a4c127c3eb5e3c67e4324815db4ebcf5c025d06e93aa9ebc8a32ca780847c6e7"
+    },
+    {
+      "id": "chrysi",
+      "art": "saint-chrysi",
+      "imagePath": "Klimax/Assets.xcassets/saint-chrysi.imageset/saint-chrysi.png",
+      "source": "https://www.saint.gr/3565/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part2-chrysi.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0130/AgiaXrysi04.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3565/saint.aspx",
+      "referenceSHA256": "d375351bbc7ea3ef9fa8c47e3cbebb912b0842c768f769c591cbfbd38c9c82cf",
+      "referenceNote": "January 30 martyr Chryse. The selected dated Synaxarion portrait shows her blue-gray headcloth, red robe, lifted cross and open palm.",
+      "publishedChecksum": "f790b1b9f02018d38111b38dfcf8f300b673de4c75e71fb1c8789f0720d65d9f"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 
 const profile = readFileSync('Klimax/ProfileView.swift', 'utf8');
+const audio = readFileSync('Klimax/LogosDidaches.swift', 'utf8');
 const library = readFileSync('Klimax/NotebookLibrary.swift', 'utf8');
 const models = profile.slice(profile.indexOf('enum NotebookCategory:'), profile.indexOf('@MainActor\nfinal class NotebookStore:'));
 const factory = library.slice(library.indexOf('extension NotebookAnchor {'), library.indexOf('/// A source keeps'));
@@ -15,6 +16,7 @@ import Foundation
 enum Paper { static let gold = Color.brown }
 enum Gild { static let accentForeground = Color.brown }
 struct ChapterRoute { let bookID: String; let chapterNumber: Int }
+${audio.slice(audio.indexOf('enum AudioEpisodeTitle {'), audio.indexOf('struct Homily: Identifiable'))}
 ${models}
 ${catalog}
 ${factory}
@@ -23,6 +25,8 @@ func expect(_ condition: @autoclosure () -> Bool, _ message: String) {
     guard condition() else { fatalError(message) }
 }
 let decoder = JSONDecoder()
+let clip = NotebookAnchor(kind: .didaches, title: "Χιούμορ · 59 — Ο διακριτικός μοναχός", excerpt: "")
+expect(clip.cleanTitle == "Ο διακριτικός μοναχός", "Clean up old episode references without editing the note")
 let encoder = JSONEncoder()
 let originalKinds = ["scripture", "gerontikon", "didaches", "prayer", "personal"]
 for kind in originalKinds {

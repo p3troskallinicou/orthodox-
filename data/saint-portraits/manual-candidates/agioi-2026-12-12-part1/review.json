@@ -1,0 +1,181 @@
+{
+  "entries": [
+    {
+      "id": "eysevios_2",
+      "art": "saint-eysevios_2",
+      "imagePath": "Klimax/Assets.xcassets/saint-eysevios_2.imageset/saint-eysevios_2.png",
+      "source": "https://www.saint.gr/615/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-12-part1-eysevios_2.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0622/AgiosEusevios02s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/615/saint.aspx",
+      "referenceSHA256": "331b4e545d451019eabe3c00ca68977d2ff7c71321606b193f64b38531b2e8ab",
+      "referenceNote": "Eusebius of Samosata, June 22. Bishop with blessing hand and closed Gospel, after the first named icon.",
+      "publishedChecksum": "289a25c966ee246e8fb6e52cbc602388554c562e6602fe1e9358b55ce6962932"
+    },
+    {
+      "id": "zinonzinas",
+      "art": "saint-zinonzinas",
+      "imagePath": "Klimax/Assets.xcassets/saint-zinonzinas.imageset/saint-zinonzinas.png",
+      "source": "https://www.saint.gr/614/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-12-part1-zinonzinas.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0622/AgiosZinon01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/614/saint.aspx",
+      "referenceSHA256": "130573ca5d232b3943d3e82e91daf1e6d25bd2211e3574293ec916af40dcf7dc",
+      "referenceNote": "Zeno at left and Zenas at right. Paired from their individual labelled icons in the June 22 gallery.",
+      "publishedChecksum": "3cdd209cda2eabb378068710f7d36b13cebc5734b2ba0e9d60ba8f39ec603ebd",
+      "additionalIdentityReferences": [
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-12-part1-zinonzinas-second.jpg",
+          "identityImageURL": "https://files.saint.gr/photos/standard/0622/AgiosZinas01.jpg",
+          "identitySourcePageUrl": "https://www.saint.gr/614/saint.aspx",
+          "referenceSHA256": "3799fcc2145c9de0940a58c6377278fdbfda1269198ce488ef247a30cc61a78b"
+        }
+      ]
+    },
+    {
+      "id": "agrippina",
+      "art": "saint-agrippina",
+      "imagePath": "Klimax/Assets.xcassets/saint-agrippina.imageset/saint-agrippina.png",
+      "source": "https://www.saint.gr/621/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-12-part1-agrippina.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0623/AgiaAgrippina02.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/621/saint.aspx",
+      "referenceSHA256": "1e32066cbfca011a55553640eda506e4793245a9467959603514cdf1446d3c98",
+      "referenceNote": "Agrippina of Rome in a blue veil with open palm and a martyr cross.",
+      "publishedChecksum": "6d0e24ef44db90ba589dfebdea892b533a46ea47fad1fc19bc4a7e61bd614dce"
+    },
+    {
+      "id": "aristoklispresvyteros",
+      "art": "saint-aristoklispresvyteros",
+      "imagePath": "Klimax/Assets.xcassets/saint-aristoklispresvyteros.imageset/saint-aristoklispresvyteros.png",
+      "source": "https://www.saint.gr/620/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-12-part1-aristoklispresvyteros.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0623/AgioiAristoklisDimitrianosAthanasios01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/620/saint.aspx",
+      "referenceSHA256": "1757a6aef1585a84f8a2905d4f40e9a17362de2a55a663287ddaaba50d8fa6ef",
+      "referenceNote": "The three Cypriot martyrs in the order of the labelled icon, the priest Aristocles, deacon Demetrianos and reader Athanasios.",
+      "publishedChecksum": "38f41872d1d08ce98eb34063a5b216d73c2f858fa7cfec29471c62a343807d07"
+    },
+    {
+      "id": "fevronia",
+      "art": "saint-fevronia",
+      "imagePath": "Klimax/Assets.xcassets/saint-fevronia.imageset/saint-fevronia.png",
+      "source": "https://www.saint.gr/1973/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-12-part1-fevronia.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0625/AgiaFebronia02s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1973/saint.aspx",
+      "referenceSHA256": "f36f9932da7f41061d3de2d7701d28497c7c8f5708ce5d4c5705cfec67e87a68",
+      "referenceNote": "Febronia of Nisibis in a dark veil holding a small cross, with her other palm raised.",
+      "publishedChecksum": "01d27f8c8a92c8d580736295eb1592d9fc0df9a95de4c77e4da4ae34ab8c8c03"
+    },
+    {
+      "id": "georgioskrini",
+      "art": "saint-georgioskrini",
+      "imagePath": "Klimax/Assets.xcassets/saint-georgioskrini.imageset/saint-georgioskrini.png",
+      "source": "https://www.saint.gr/1982/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-12-part1-georgioskrini.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0625/AgiosGeorgiosEnKrini01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1982/saint.aspx",
+      "referenceSHA256": "55ec5854371f201b87d316aa19280548d8a732f71b1043381d6b3932c560823e",
+      "referenceNote": "George of Attalia, martyred at Krini. The open scroll ends at the lower edge of the source icon. Only visible letters are reproduced.",
+      "publishedChecksum": "0965675c1a52f8360f0820e7cea7e35251a498514fd8fc1c53f7c48e84d442ed",
+      "sourcesChecked": [
+        "https://www.saint.gr/1982/saint.aspx",
+        "https://apostoliki-diakonia.gr/wp-content/data/files/Eikosiena/synaksaria_neomartires/%CE%93%CE%95%CE%A9%CE%A1%CE%93%CE%99%CE%9F%CE%A3%20%CE%9D%CE%95%CE%9F%CE%9C%CE%91%CE%A1%CE%A4%CE%A5%CE%A3%2C%20%CE%9F%20%CE%95%CE%9E%20%CE%91%CE%A4%CE%A4%CE%91%CE%9B%CE%95%CE%99%CE%91%CE%A3%2C%20%CE%9F%20%CE%98%CE%91%CE%9B%CE%91%CE%A3%CE%A3%CE%99%CE%9D%CE%9F%CE%A3%2C%2025%20%CE%99%CE%9F%CE%A5%CE%9D%CE%99%CE%9F%CE%A5.pdf",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/06-June/25JuneEng.pdf"
+      ]
+    },
+    {
+      "id": "sampsonxenodochos",
+      "art": "saint-sampsonxenodochos",
+      "imagePath": "Klimax/Assets.xcassets/saint-sampsonxenodochos.imageset/saint-sampsonxenodochos.png",
+      "source": "https://www.saint.gr/639/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-12-part1-sampsonxenodochos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0627/AgiosSampson03.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/639/saint.aspx",
+      "referenceSHA256": "082223b9350f761a5115d9abb26acfbf84340f70b49642129c3c6bd75a1241c2",
+      "referenceNote": "Sampson the Hospitable after the named June 27 icon with raised palm and round flask.",
+      "publishedChecksum": "7998ca0a679ecbf933cfefc854cbb7a67456d6db200f8e36ae847a920410a980"
+    },
+    {
+      "id": "ioannamyroforos",
+      "art": "saint-ioannamyroforos",
+      "imagePath": "Klimax/Assets.xcassets/saint-ioannamyroforos.imageset/saint-ioannamyroforos.png",
+      "source": "https://www.saint.gr/635/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-12-part1-ioannamyroforos.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0635/photos/AgiaIoanna01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/635/saint.aspx",
+      "referenceSHA256": "7cfcf41b652bfbb6dfa526c27b3f9e00707d0cfb5625507554109929549d22e5",
+      "referenceNote": "Joanna the Myrrhbearer with silver myrrh vessel, deep blue veil and orange mantle.",
+      "publishedChecksum": "1e3890070b0a34e31c008b7cf40c3c943477c356b1a72f1f9375abdfb429ea34"
+    },
+    {
+      "id": "yakinthoskoyvikoylarios",
+      "art": "saint-yakinthoskoyvikoylarios",
+      "imagePath": "Klimax/Assets.xcassets/saint-yakinthoskoyvikoylarios.imageset/saint-yakinthoskoyvikoylarios.png",
+      "source": "https://www.saint.gr/670/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-12-part1-yakinthoskoyvikoylarios.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0670/photos/AgiosYakinthos02s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/670/saint.aspx",
+      "referenceSHA256": "552ccf4a96fc9549f0d285f2db636ac7fe3961c80ce0fa9774cd2645afdc32f5",
+      "referenceNote": "Hyacinth the chamberlain of Caesarea, in court dress with a white band and a blue cloak.",
+      "publishedChecksum": "31d59c2d938e6fc323a20e3a8ad11222d96fa65c263ff4664d517b26424eab4a"
+    },
+    {
+      "id": "gerasimosneos",
+      "art": "saint-gerasimosneos",
+      "imagePath": "Klimax/Assets.xcassets/saint-gerasimosneos.imageset/saint-gerasimosneos.png",
+      "source": "https://www.saint.gr/4298/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-12-part1-gerasimosneos.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/09/4298/photos/AgiosGerasimos04.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/4298/saint.aspx",
+      "referenceSHA256": "59182eb354578618d70b0f2207c8a264da19341058d2d4ec66be69daa8cc9f8d",
+      "referenceNote": "Gerasimos of Karpenisi after the named painting with the martyr cross and palm.",
+      "publishedChecksum": "9248a100de56b067a51caaefeaf7f13069da5280fed02638e5cc1deef4f582b3"
+    },
+    {
+      "id": "michailpaknanas",
+      "art": "saint-michailpaknanas",
+      "imagePath": "Klimax/Assets.xcassets/saint-michailpaknanas.imageset/saint-michailpaknanas.png",
+      "source": "https://www.saint.gr/644/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-12-part1-michailpaknanas.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0644/photos/AgiosMixailPaknanas03s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/644/saint.aspx",
+      "referenceSHA256": "06814f94499718fb89eb31d114f635757d85c07d7474f0c9c2178157442f3a1a",
+      "referenceNote": "Michael Paknanas the gardener, after the portable icon from the church of Saint Philip. Three-quarter pose with his cross and deep red cloak.",
+      "publishedChecksum": "1301c121f28a114cefdc37c0ac9184c54eb19412522625b7997f287a8cd48a56"
+    },
+    {
+      "id": "proklosilarios",
+      "art": "saint-proklosilarios",
+      "imagePath": "Klimax/Assets.xcassets/saint-proklosilarios.imageset/saint-proklosilarios.png",
+      "source": "https://www.saint.gr/2057/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-12-part1-proklosilarios.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0712/AgiosProklos01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2057/saint.aspx",
+      "referenceSHA256": "c9964fe11af86cf820f1ea0a368ebba99073c8b06992a10b0553e83b3bbf1f85",
+      "referenceNote": "Proclus and Hilary reunited in the order of the two identified portions of their joint icon.",
+      "publishedChecksum": "c1fae36ef8a92f53fe45a30107c3a8220aabc94027472e5b03b56824b381466c",
+      "additionalIdentityReferences": [
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-12-part1-proklosilarios-second.jpg",
+          "identityImageURL": "https://files.saint.gr/photos/standard/0712/AgiosIlarios01.jpg",
+          "identitySourcePageUrl": "https://www.saint.gr/2057/saint.aspx",
+          "referenceSHA256": "c9e3da5ecfe9035adc822a5d2d09aea046c1bf04f236614ee0580fdb1d688120"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "entries": [
+    {
+      "id": "terentiosepiskopos",
+      "art": "saint-terentiosepiskopos",
+      "imagePath": "Klimax/Assets.xcassets/saint-terentiosepiskopos.imageset/saint-terentiosepiskopos.png",
+      "source": "https://www.saint.gr/606/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "21 ΙΟΥΝΙΟΥ",
+      "displayTitle": "Άγιος Τερέντιος",
+      "displayText": "Ο επίσκοπος Ικονίου μαρτύρησε\nανάμεσα σε αγκάθια.",
+      "referenceNote": "Gold Orthodox-cross commemoration. No confirmed image of the bishop of Iconium. Unrelated martyrs named Terentius excluded.",
+      "publishedChecksum": "1ca8e218a20ed05fc94c7c8f2ce6fe26df9e497035c4e2667a0fa04f29a222b7",
+      "sourcesChecked": [
+        "https://www.saint.gr/606/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/06-June/21JuneEng.pdf",
+        "https://www.goarch.org/chapel/saints?contentid=561",
+        "https://apostoliki-diakonia.gr/eortologio/june/21-june/"
+      ]
+    },
+    {
+      "id": "avdaiosepiskopos",
+      "art": "saint-avdaiosepiskopos",
+      "imagePath": "Klimax/Assets.xcassets/saint-avdaiosepiskopos.imageset/saint-avdaiosepiskopos.png",
+      "source": "https://www.saint.gr/288/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "5 ΣΕΠΤΕΜΒΡΙΟΥ",
+      "displayTitle": "Άγιος Αβδαίος",
+      "displayText": "Ο επίσκοπος Περσίας τιμάται και\nστις 31 Μαρτίου με το όνομα Αυδάς.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The September entry links to the March commemoration of Avdas. Neither source provided a named portrait of this bishop.",
+      "publishedChecksum": "beb65b1c0d127d2b45a377d5429e517e39524b74b4766c5193c9facf949bc983",
+      "sourcesChecked": [
+        "https://www.saint.gr/288/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/05SeptEng.pdf",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/03-March/31MarEng.pdf",
+        "https://www.saint.gr/153/saint.aspx",
+        "https://www.oca.org/saints/lives/1002/03/31/100959-hieromartyr-avdas-bishop-of-persia-and-martyr-benjamin-the-deaco",
+        "https://azbyka.ru/days/sv-avda-persidskij"
+      ]
+    },
+    {
+      "id": "nektariosarsakios",
+      "art": "saint-nektariosarsakios",
+      "imagePath": "Klimax/Assets.xcassets/saint-nektariosarsakios.imageset/saint-nektariosarsakios.png",
+      "source": "https://www.saint.gr/2086/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "11 ΟΚΤΩΒΡΙΟΥ",
+      "displayTitle": "Άγιοι Νεκτάριος,\nΑρσάκιος και Σισίνιος",
+      "displayText": "Οι τρεις ιεράρχες διακόνησαν\nτην Εκκλησία ως Πατριάρχες\nΚωνσταντινουπόλεως.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The October fresco identifies two bishops, Arsacios and Nectarios. The wider scene did not securely identify a third bishop as Patriarch Sisinnius I.",
+      "publishedChecksum": "e4a75f768bc1c474f2d092285f6a74b9e1c3c638f6e56fe91c22180a22032817",
+      "sourcesChecked": [
+        "https://www.saint.gr/2086/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/11OctEng.pdf",
+        "https://azbyka.ru/days/sv-sisinij-i-konstantinopolskij",
+        "https://www.pravenc.ru/text/2875267.html"
+      ]
+    },
+    {
+      "id": "gennadiosmaximos",
+      "art": "saint-gennadiosmaximos",
+      "imagePath": "Klimax/Assets.xcassets/saint-gennadiosmaximos.imageset/saint-gennadiosmaximos.png",
+      "source": "https://www.saint.gr/3028/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "17 ΝΟΕΜΒΡΙΟΥ",
+      "displayTitle": "Άγιοι Γεννάδιος\nκαι Μάξιμος",
+      "displayText": "Η Εκκλησία τιμά μαζί τους δύο\nΠατριάρχες Κωνσταντινουπόλεως.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The Greek source itself leaves the identity of Maximos uncertain. The November icon of Gennadios I alone does not represent both patriarchs.",
+      "publishedChecksum": "61408db1aea580e3220d9620fe59cbe1ceeb8bb77d8a8b4ff2a6e1960da101f2",
+      "sourcesChecked": [
+        "https://www.saint.gr/3028/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/17novEng.pdf",
+        "https://www.saint.ge/en/saints/gennadius-and-maximus-of-constantinople?day=2026-11-17"
+      ]
+    },
+    {
+      "id": "ischyrionepiskopos",
+      "art": "saint-ischyrionepiskopos",
+      "imagePath": "Klimax/Assets.xcassets/saint-ischyrionepiskopos.imageset/saint-ischyrionepiskopos.png",
+      "source": "https://www.saint.gr/3078/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "23 ΝΟΕΜΒΡΙΟΥ",
+      "displayTitle": "Όσιος Ισχυρίων",
+      "displayText": "Ο όσιος επίσκοπος\nκοιμήθηκε εν ειρήνη.",
+      "referenceNote": "Gold Orthodox-cross commemoration. No secure visual identification for the bishop. The Greek entry describes his see as uncertain, so it is omitted.",
+      "publishedChecksum": "212b84231e77ea99b34123fb309819a0eb18b6d258bf0da257f92e756a9ab690",
+      "sourcesChecked": [
+        "https://www.saint.gr/3078/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/23novEng.pdf",
+        "https://orthodoxday.org/saints/venerable-ischirion"
+      ]
+    },
+    {
+      "id": "archaggeloygavriil",
+      "art": "saint-archaggeloygavriil",
+      "imagePath": "Klimax/Assets.xcassets/saint-archaggeloygavriil.imageset/saint-archaggeloygavriil.png",
+      "source": "https://www.saint.gr/3859/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/asomatoi-ierarchai-2026-12-15-archaggeloygavriil.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/05/2494/photos/ArchangelGabriel11.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3859/saint.aspx",
+      "referenceSHA256": "f3b67b90a301bf577c5d6ce82fe912e53fdf0b73317a3b3ca20ecb4b7d0e36f2",
+      "referenceNote": "Gabriel, March 26. Protaton model dated 1542 in the Greek Synaxarion. Inclined head, open hands and green mantle.",
+      "publishedChecksum": "201ff76adea79beb4ba6623554347fb6d844d58b9f95e8ebb49054e8fee2e4bc"
+    },
+    {
+      "id": "archaggeloygavriil_2",
+      "art": "saint-archaggeloygavriil_2",
+      "imagePath": "Klimax/Assets.xcassets/saint-archaggeloygavriil_2.imageset/saint-archaggeloygavriil_2.png",
+      "source": "https://www.saint.gr/2090/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/asomatoi-ierarchai-2026-12-15-archaggeloygavriil_2.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0713/ArchagellosGavriil05.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2090/saint.aspx",
+      "referenceSHA256": "05e627811d1168a99c6f16c0dfdcb196225f70be06059e0b0edf0313a73a2bf3",
+      "referenceNote": "Gabriel, July 13. The first Greek model is credited to Λυδία Γουριώτη. The new image shows an upward gaze, staff and plain translucent orb.",
+      "identitySourceCreator": "Λυδία Γουριώτη",
+      "publishedChecksum": "6e4b00ea81da4f85eb78f264e7bb8291c7ed4295c71a890203ce85449c519e64"
+    },
+    {
+      "id": "thaymatosarchaggeloy",
+      "art": "saint-thaymatosarchaggeloy",
+      "imagePath": "Klimax/Assets.xcassets/saint-thaymatosarchaggeloy.imageset/saint-thaymatosarchaggeloy.png",
+      "source": "https://www.saint.gr/2357/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/asomatoi-ierarchai-2026-12-15-thaymatosarchaggeloy.jpg",
+      "identityImageURL": "https://2.bp.blogspot.com/-8NNmFS71frk/WeM3lynhn4I/AAAAAAAABmo/uRFDx-M97wEKluH6J6qyIS9eAAo4qrLhQCLcBGAs/s1600/1508062754733.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2357/saint.aspx",
+      "referenceSHA256": "4f84d4e043602ad7e9f28c35e2bad561bd83695749e18c4fba35b31a617683da",
+      "referenceNote": "Miracle at Chonae, September 6. Michael directs the river into a fissure. Archippus prays beside the church.",
+      "publishedChecksum": "13b4d21acaa38ce44599fb46ca9459a5d24d6bb8a254ad56f9318672bcb72f36"
+    },
+    {
+      "id": "archaggelonmichail",
+      "art": "saint-archaggelonmichail",
+      "imagePath": "Klimax/Assets.xcassets/saint-archaggelonmichail.imageset/saint-archaggelonmichail.png",
+      "source": "https://www.saint.gr/2494/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/asomatoi-ierarchai-2026-12-15-archaggelonmichail.jpg",
+      "identityImageURL": "https://images.oca.org/icons/lg/November/1108ASynaxisAngels.JPG",
+      "identitySourcePageUrl": "https://www.saint.gr/2494/saint.aspx",
+      "referenceSHA256": "3aa5e4511eb52753dabc2386b9b388910e153c4e4a77fcf3b755bb362d21c51e",
+      "referenceNote": "Synaxis of the Archangels, November 8. Simplified choir with two standing archangels supporting a medallion of Christ Emmanuel, angels above and red seraph below.",
+      "publishedChecksum": "98570289048a5746f496ca31596338e40c50e726e953876645dc39b04828e616"
+    }
+  ]
+}

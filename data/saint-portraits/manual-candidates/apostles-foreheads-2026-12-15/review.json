@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-15T20:08:23.913794+00:00",
+  "generator": "Built-in ImageGen",
+  "scope": "Local forehead corrections with individual masks. Original framing, inscriptions, costumes and all pixels outside the masks retained.",
+  "userApprovedFinalImages": false,
+  "entries": [
+    {
+      "id": "petros",
+      "imagePath": "Klimax/Assets.xcassets/petros.imageset/petros.png",
+      "beforeSHA256": "226f85cabf0cf0afb71f2385ab033eba54ea6ec7a07004b99a0ee77b673b6f17",
+      "afterSHA256": "1787effcbd812d836b0e8115f6f1f6616646cf234135a97d85fdd43af8ae8993",
+      "changedPixelBounds": [
+        343,
+        191,
+        472,
+        257
+      ],
+      "scope": "forehead-only"
+    },
+    {
+      "id": "andreas",
+      "imagePath": "Klimax/Assets.xcassets/andreas.imageset/andreas.png",
+      "beforeSHA256": "73f9eabdfb7545eedfa21864bd97e7d84783cc3afede6f90ababfc547800c4da",
+      "afterSHA256": "7cd58c23b1ef941036642189cac1c5a34b5e8196c9480dfefc77803ee3cff33f",
+      "changedPixelBounds": [
+        271,
+        226,
+        419,
+        310
+      ],
+      "scope": "forehead-only"
+    },
+    {
+      "id": "iakovos-zevedaiou",
+      "imagePath": "Klimax/Assets.xcassets/iakovos-zevedaiou.imageset/iakovos-zevedaiou.png",
+      "beforeSHA256": "31dcf495a16c405626a1d11a0cfd96559dbaf118e7fc5e9a73e51170eaf9d1e5",
+      "afterSHA256": "e9d304b2cf84aa2d10c894a49c466aabd10ff8cec0475ad642a24ca6306f568f",
+      "changedPixelBounds": [
+        316,
+        192,
+        440,
+        251
+      ],
+      "scope": "forehead-only"
+    },
+    {
+      "id": "ioannis-theologos",
+      "imagePath": "Klimax/Assets.xcassets/ioannis-theologos.imageset/ioannis-theologos.png",
+      "beforeSHA256": "f2418c3a8015f5de4a1bbecc475d8fc67394970638e090c69fe74ac2d91bcef7",
+      "afterSHA256": "fe2df5b832310a328b51bd9ee997d943edaf81af3faef997e6fe2de29df7c96a",
+      "changedPixelBounds": [
+        298,
+        131,
+        435,
+        266
+      ],
+      "scope": "forehead-only"
+    },
+    {
+      "id": "bartholomaios",
+      "imagePath": "Klimax/Assets.xcassets/bartholomaios.imageset/bartholomaios.png",
+      "beforeSHA256": "9c9e950e03934b4109e4445fdbf672a517bb5d8e8b60983002d3cec3adad285e",
+      "afterSHA256": "41b09d2a9add7e225e97f813b3daea78b763f2dc0a9cdcbd70aeb9973be8bdb9",
+      "changedPixelBounds": [
+        343,
+        157,
+        474,
+        228
+      ],
+      "scope": "forehead-only"
+    },
+    {
+      "id": "matthaios",
+      "imagePath": "Klimax/Assets.xcassets/matthaios.imageset/matthaios.png",
+      "beforeSHA256": "2cf10c289b15ad11ec2810cd5d1df6c511692338c046a7e48dde2835e5b8d1e6",
+      "afterSHA256": "2c637f0ad488f8d217aea3459bc860c2921a437541cc7bf7a0dc2b0c1716dfc1",
+      "changedPixelBounds": [
+        300,
+        177,
+        422,
+        249
+      ],
+      "scope": "forehead-only"
+    },
+    {
+      "id": "iakovos-alfaiou",
+      "imagePath": "Klimax/Assets.xcassets/iakovos-alfaiou.imageset/iakovos-alfaiou.png",
+      "beforeSHA256": "17378047c504693fca1ea6e7bc62028dbf92423a8c58e60c97e01937c2f70c8f",
+      "afterSHA256": "9f0798a7da71ed9ea97814b7359177419a74d9077d5bc67f9f2be0052343db36",
+      "changedPixelBounds": [
+        305,
+        173,
+        446,
+        252
+      ],
+      "scope": "forehead-only"
+    },
+    {
+      "id": "ioudas-thaddaios",
+      "imagePath": "Klimax/Assets.xcassets/ioudas-thaddaios.imageset/ioudas-thaddaios.png",
+      "beforeSHA256": "6584323564f345730d768d6afc2ee0b5e629f36b90b7a6ad8b78c6870cdd2cb3",
+      "afterSHA256": "c25a4fd97d2b8d9520473418056d4159fad21d2861a6707844d4e7b114b0242b",
+      "changedPixelBounds": [
+        332,
+        175,
+        464,
+        257
+      ],
+      "scope": "forehead-only"
+    },
+    {
+      "id": "simon-zilotis",
+      "imagePath": "Klimax/Assets.xcassets/simon-zilotis.imageset/simon-zilotis.png",
+      "beforeSHA256": "5b2a0ffe0c71811d00aa1e503c2e2c0a24b23a3b62b9145897a0eb9671a0a03e",
+      "afterSHA256": "79f508d4a37aa6023d4f44e310bf0a76234f94c6b86474a9f5e7f5efce3c8f25",
+      "changedPixelBounds": [
+        317,
+        137,
+        456,
+        256
+      ],
+      "scope": "forehead-only"
+    },
+    {
+      "id": "matthias",
+      "imagePath": "Klimax/Assets.xcassets/matthias.imageset/matthias.png",
+      "beforeSHA256": "cd73593bef20170de3334662642edc8978cced0c9b0e055d2890bf99c25ec42c",
+      "afterSHA256": "625631275e3bbd7a424d4e91c02e8bca99df7637fd938888695a5033ebfc2f1e",
+      "changedPixelBounds": [
+        292,
+        173,
+        424,
+        253
+      ],
+      "scope": "forehead-only"
+    },
+    {
+      "id": "paulos",
+      "imagePath": "Klimax/Assets.xcassets/paulos.imageset/paulos.png",
+      "beforeSHA256": "6252869e0ff0ae76165231102cc51fb49bd64f208cf10fc54beb5f0f061238cc",
+      "afterSHA256": "bdc879de8503b090884594e2e37828991a4c5a35df31dccbe05989c65297ba1d",
+      "changedPixelBounds": [
+        288,
+        130,
+        443,
+        271
+      ],
+      "scope": "forehead-only"
+    },
+    {
+      "id": "loukas",
+      "imagePath": "Klimax/Assets.xcassets/loukas.imageset/loukas.png",
+      "beforeSHA256": "0f30785eec47a989ed62ba7dac26709e2f9969d5cdd669b6ea4dbc83cd370401",
+      "afterSHA256": "8d834d8c9841fd53feda6c3099548763f1325bd070869f0f0873a37d4ff86d06",
+      "changedPixelBounds": [
+        354,
+        206,
+        498,
+        276
+      ],
+      "scope": "forehead-only"
+    },
+    {
+      "id": "timotheosapostolos",
+      "imagePath": "Klimax/Assets.xcassets/saint-timotheosapostolos.imageset/saint-timotheosapostolos.png",
+      "beforeSHA256": "db50999aee211074b3e8106b85c6d832d95a7108f5d231d5a07018fd5485e7b2",
+      "afterSHA256": "bc1b0575a0965763059decb7ec05696220c422df026b68b6d267d8bf4a7ffe7b",
+      "changedPixelBounds": [
+        273,
+        179,
+        406,
+        250
+      ],
+      "scope": "forehead-only"
+    },
+    {
+      "id": "archipposapostolos",
+      "imagePath": "Klimax/Assets.xcassets/saint-archipposapostolos.imageset/saint-archipposapostolos.png",
+      "beforeSHA256": "8cbc5f75e15d2f718158f7247acf871ded7b5eb9989f5426ceee875744f31872",
+      "afterSHA256": "6ca47f7bb24cd91836b53972e3f120cbe74684037e7b7d4b6d09ff6a8d9b6636",
+      "changedPixelBounds": [
+        295,
+        182,
+        447,
+        257
+      ],
+      "scope": "forehead-only"
+    },
+    {
+      "id": "nathanailapostolos",
+      "imagePath": "Klimax/Assets.xcassets/saint-nathanailapostolos.imageset/saint-nathanailapostolos.png",
+      "beforeSHA256": "fe23d11e4833a8b2a60a6e78b1bbb4320156b504ec71353df2d9cf4e4498b860",
+      "afterSHA256": "f15068e5d7accfca0e5b2556f6851aa612d958823bf8b93365bd4833ea750942",
+      "changedPixelBounds": [
+        311,
+        143,
+        434,
+        222
+      ],
+      "scope": "forehead-only"
+    },
+    {
+      "id": "karposapostolos",
+      "imagePath": "Klimax/Assets.xcassets/saint-karposapostolos.imageset/saint-karposapostolos.png",
+      "beforeSHA256": "7f985cf9cc54574b276b9e5529411f8f8365c3d35ea7b627caae24cad6d48238",
+      "afterSHA256": "40be1dac45f84967c9bd69f704754a1d1c76042eff8fa1cf09466d3b04e2de31",
+      "changedPixelBounds": [
+        319,
+        183,
+        461,
+        252
+      ],
+      "scope": "forehead-only"
+    },
+    {
+      "id": "alfaiosapostolos",
+      "imagePath": "Klimax/Assets.xcassets/saint-alfaiosapostolos.imageset/saint-alfaiosapostolos.png",
+      "beforeSHA256": "08bf6932ff0fd2b823448fb658b13d6d1a3d6fffd894cf1f86305eca8e1ee9a6",
+      "afterSHA256": "be1edb17f34aa7656f7c3b8976132390f62c74c818b0d6ae39ecdb69e374e59b",
+      "changedPixelBounds": [
+        308,
+        172,
+        448,
+        245
+      ],
+      "scope": "forehead-only"
+    },
+    {
+      "id": "apostolosneos",
+      "imagePath": "Klimax/Assets.xcassets/saint-apostolosneos.imageset/saint-apostolosneos.png",
+      "beforeSHA256": "5b05f7af125a940a22a8fedadbc50a49cfd38255137a52959bca62016ed04f49",
+      "afterSHA256": "486da9c66cee53233bd8879655f733dbcedd6b7057630cf089a6ed5099f4f917",
+      "changedPixelBounds": [
+        315,
+        184,
+        442,
+        243
+      ],
+      "scope": "forehead-only"
+    },
+    {
+      "id": "thaddaiosapostolos",
+      "imagePath": "Klimax/Assets.xcassets/saint-thaddaiosapostolos.imageset/saint-thaddaiosapostolos.png",
+      "beforeSHA256": "d7d074157ef705bb5cc268348987f2f168db6f7de28bd283cb29019a3e14e65f",
+      "afterSHA256": "07b79dfcd5d5498aecc760b05f715d07a0e38edeed7eed3ab05c39c0567f7eba",
+      "changedPixelBounds": [
+        329,
+        148,
+        470,
+        219
+      ],
+      "scope": "forehead-only"
+    },
+    {
+      "id": "filipposapostolos",
+      "imagePath": "Klimax/Assets.xcassets/saint-filipposapostolos.imageset/saint-filipposapostolos.png",
+      "beforeSHA256": "8ae1d7658b5175ff28b0350dbc9b7ccc4c8645bae71293354cc30d4a2f61eabe",
+      "afterSHA256": "8ac41f93e64d1f998cadb082d8ae206ffa6377782b93de9e3c8d9f58cd1b23ec",
+      "changedPixelBounds": [
+        294,
+        165,
+        431,
+        250
+      ],
+      "scope": "forehead-only"
+    }
+  ]
+}

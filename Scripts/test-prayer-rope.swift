@@ -3,6 +3,18 @@
 import Foundation
 import CryptoKit
 
+// Tracking adapter records emitted identities without touching app preferences.
+@MainActor final class StreakStore {
+    enum Kind: String { case prayer, prayerRope }
+    static let shared = StreakStore()
+    var events: Set<String> = []
+    var calls = 0
+    func record(_ kind: Kind, itemID: String, occurrenceID: String?) {
+        calls += 1
+        events.insert(kind.rawValue + ":" + (occurrenceID ?? itemID))
+    }
+}
+
 @main struct PrayerRopeChecks {
     struct NameCase: Decodable {
         let name: String
@@ -70,6 +82,8 @@ import CryptoKit
         precondition(draft.prayer(using: [men, women]) == "Κύριε Ιησού Χριστέ, ανάπαυσε την ψυχή του δούλου Σου Γεωργίου και την ψυχή της δούλης Σου Μαρίας.")
         precondition(draft.prayer(using: [men]) == nil, "Missing selected name must not silently disappear")
         for length in PrayerRopeDraft.lengths {
+            let previousEvents = StreakStore.shared.events.count
+            let previousCalls = StreakStore.shared.calls
             var store = PrayerRopeStore(storageURL: url)
             store.draft = .init(length: length)
             precondition(store.start(using: []))
@@ -106,10 +120,29 @@ import CryptoKit
                 }
                 precondition(cycleMidpoints == 1 && cycleCompletions == 1)
             }
+            precondition(StreakStore.shared.events.count == previousEvents + 6, "Three cycles record both prayer and rope progress")
+            precondition(StreakStore.shared.calls == previousCalls + 6, "Persisted boundaries cannot emit twice")
             store.restart(using: []); precondition(store.session?.count == 0 && store.session?.focused == false)
             store.finish(); precondition(PrayerRopeStore(storageURL: url).session == nil)
         }
-        let store = PrayerRopeStore(storageURL: url)
+        var store = PrayerRopeStore(storageURL: url)
+        store.draft = .init(length: 100)
+        precondition(store.start(using: [], focused: true))
+        precondition(store.advance(using: []))
+        store.togglePrayer()
+        store.setFocused(false)
+        store = PrayerRopeStore(storageURL: url)
+        precondition(store.session?.count == 1 && store.session?.focused == false)
+        precondition(store.session?.draft == store.draft && !store.draft.showsPrayer)
+        // Trying another length must not silently replace a paused prayer.
+        store.draft.length = 33
+        store.setFocused(true)
+        store.togglePrayer()
+        store = PrayerRopeStore(storageURL: url)
+        precondition(store.session?.draft.length == 100 && store.session?.draft.showsPrayer == true)
+        precondition(store.session?.count == 1 && store.session?.focused == true)
+        precondition(store.draft.length == 33 && !store.draft.showsPrayer)
+        store.finish()
         store.draft = .init(intention: .living, selectedIDs: [man.id]); precondition(store.start(using: [man]))
         precondition(store.advance(using: [man]))
         var renamed = man; renamed.name = "Different name"

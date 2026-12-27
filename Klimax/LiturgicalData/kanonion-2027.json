@@ -1,0 +1,1049 @@
+[
+  {
+    "date": "2027-01-03",
+    "echos": 6,
+    "eothinon": 9,
+    "liturgical_occasion": "Κυριακὴ πρὸ τῶν Φώτων",
+    "apostle": {
+      "book": "2timothy",
+      "ref": "4:5-8",
+      "display_el": "Β΄ Τιμ. 4:5–8"
+    },
+    "gospel": {
+      "book": "Mark",
+      "ref": "1:1-8",
+      "display_el": "Μάρκ. 1:1–8"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-01-10",
+    "echos": 7,
+    "eothinon": 10,
+    "liturgical_occasion": "Κυριακὴ μετὰ τὰ Φῶτα",
+    "apostle": {
+      "book": "ephesians",
+      "ref": "4:7-13",
+      "display_el": "Ἐφεσ. 4:7–13"
+    },
+    "gospel": {
+      "book": "Matthew",
+      "ref": "4:12-17",
+      "display_el": "Ματθ. 4:12–17"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-01-17",
+    "echos": 8,
+    "eothinon": 11,
+    "liturgical_occasion": "Κυριακὴ ΙΒ΄ Λουκᾶ (τῶν Δέκα Λεπρῶν)",
+    "apostle": {
+      "book": "hebrews",
+      "ref": "13:17-21",
+      "display_el": "Ἑβρ. 13:17–21"
+    },
+    "gospel": {
+      "book": "Luke",
+      "ref": "17:12-19",
+      "display_el": "Λουκ. 17:12–19"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-01-24",
+    "echos": 1,
+    "eothinon": 1,
+    "liturgical_occasion": "Κυριακὴ ΙΔ΄ Λουκᾶ (τοῦ Τυφλοῦ)",
+    "apostle": {
+      "book": "1timothy",
+      "ref": "1:15-17",
+      "display_el": "Α΄ Τιμ. 1:15–17"
+    },
+    "gospel": {
+      "book": "Luke",
+      "ref": "18:35-43",
+      "display_el": "Λουκ. 18:35–43"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-01-31",
+    "echos": 2,
+    "eothinon": 2,
+    "liturgical_occasion": "Κυριακὴ ΙΕ΄ Λουκᾶ (τοῦ Ζακχαίου)",
+    "apostle": {
+      "book": "1timothy",
+      "ref": "4:9-15",
+      "display_el": "Α΄ Τιμ. 4:9–15"
+    },
+    "gospel": {
+      "book": "Luke",
+      "ref": "19:1-10",
+      "display_el": "Λουκ. 19:1–10"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-02-07",
+    "echos": 3,
+    "eothinon": 3,
+    "liturgical_occasion": "Κυριακὴ ΙΣΤ΄ Ματθαίου (τῶν Ταλάντων)",
+    "apostle": {
+      "book": "2corinthians",
+      "ref": "6:1-10",
+      "display_el": "Β΄ Κορ. 6:1–10"
+    },
+    "gospel": {
+      "book": "Matthew",
+      "ref": "25:14-30",
+      "display_el": "Ματθ. 25:14–30"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-02-14",
+    "echos": 4,
+    "eothinon": 4,
+    "liturgical_occasion": "Κυριακὴ ΙΖ΄ Ματθαίου (τῆς Χαναναίας)",
+    "apostle": {
+      "book": "2corinthians",
+      "ref": "6:16-7:1",
+      "display_el": "Β΄ Κορ. 6:16–7:1"
+    },
+    "gospel": {
+      "book": "Matthew",
+      "ref": "15:21-28",
+      "display_el": "Ματθ. 15:21–28"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-02-21",
+    "echos": 5,
+    "eothinon": 5,
+    "liturgical_occasion": "Κυριακὴ ΙΣΤ΄ Λουκᾶ (Τελώνου καὶ Φαρισαίου)",
+    "apostle": {
+      "book": "2timothy",
+      "ref": "3:10-15",
+      "display_el": "Β΄ Τιμ. 3:10–15"
+    },
+    "gospel": {
+      "book": "Luke",
+      "ref": "18:10-14",
+      "display_el": "Λουκ. 18:10–14"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-02-28",
+    "echos": 6,
+    "eothinon": 6,
+    "liturgical_occasion": "Κυριακὴ ΙΖ΄ Λουκᾶ (τοῦ Ἀσώτου)",
+    "apostle": {
+      "book": "1corinthians",
+      "ref": "6:12-20",
+      "display_el": "Α΄ Κορ. 6:12–20"
+    },
+    "gospel": {
+      "book": "Luke",
+      "ref": "15:11-32",
+      "display_el": "Λουκ. 15:11–32"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-03-07",
+    "echos": 7,
+    "eothinon": 7,
+    "liturgical_occasion": "Κυριακὴ τῆς Ἀπόκρεω",
+    "apostle": {
+      "book": "1corinthians",
+      "ref": "8:8-9:2",
+      "display_el": "Α΄ Κορ. 8:8–9:2"
+    },
+    "gospel": {
+      "book": "Matthew",
+      "ref": "25:31-46",
+      "display_el": "Ματθ. 25:31–46"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-03-14",
+    "echos": 8,
+    "eothinon": 8,
+    "liturgical_occasion": "Κυριακὴ τῆς Τυροφάγου",
+    "apostle": {
+      "book": "romans",
+      "ref": "13:11-14:4",
+      "display_el": "Ρωμ. 13:11–14:4"
+    },
+    "gospel": {
+      "book": "Matthew",
+      "ref": "6:14-21",
+      "display_el": "Ματθ. 6:14–21"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-03-21",
+    "echos": 1,
+    "eothinon": 9,
+    "liturgical_occasion": "Κυριακὴ Α΄ τῶν Νηστειῶν (τῆς Ὀρθοδοξίας)",
+    "apostle": {
+      "book": "hebrews",
+      "ref": "11:24-26,32-40",
+      "display_el": "Ἑβρ. 11:24–26, 32–40"
+    },
+    "gospel": {
+      "book": "John",
+      "ref": "1:44-52",
+      "display_el": "Ἰω. 1:44–52"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-03-28",
+    "echos": 2,
+    "eothinon": 10,
+    "liturgical_occasion": "Κυριακὴ Β΄ τῶν Νηστειῶν",
+    "apostle": {
+      "book": "hebrews",
+      "ref": "1:10-2:3",
+      "display_el": "Ἑβρ. 1:10–2:3"
+    },
+    "gospel": {
+      "book": "Mark",
+      "ref": "2:1-12",
+      "display_el": "Μάρκ. 2:1–12"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-04-04",
+    "echos": 3,
+    "eothinon": 11,
+    "liturgical_occasion": "Κυριακὴ Γ΄ τῶν Νηστειῶν (Σταυροπροσκυνήσεως)",
+    "apostle": {
+      "book": "hebrews",
+      "ref": "4:14-5:6",
+      "display_el": "Ἑβρ. 4:14–5:6"
+    },
+    "gospel": {
+      "book": "Mark",
+      "ref": "8:34-9:1",
+      "display_el": "Μάρκ. 8:34–9:1"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-04-11",
+    "echos": 4,
+    "eothinon": 1,
+    "liturgical_occasion": "Κυριακὴ Δ΄ τῶν Νηστειῶν",
+    "apostle": {
+      "book": "hebrews",
+      "ref": "6:13-20",
+      "display_el": "Ἑβρ. 6:13–20"
+    },
+    "gospel": {
+      "book": "Mark",
+      "ref": "9:17-31",
+      "display_el": "Μάρκ. 9:17–31"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-04-18",
+    "echos": 5,
+    "eothinon": 2,
+    "liturgical_occasion": "Κυριακὴ Ε΄ τῶν Νηστειῶν",
+    "apostle": {
+      "book": "hebrews",
+      "ref": "9:11-14",
+      "display_el": "Ἑβρ. 9:11–14"
+    },
+    "gospel": {
+      "book": "Mark",
+      "ref": "10:32-45",
+      "display_el": "Μάρκ. 10:32–45"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-04-25",
+    "echos": null,
+    "eothinon": null,
+    "liturgical_occasion": "Κυριακὴ ΣΤ΄ τῶν Βαΐων",
+    "apostle": {
+      "book": "philippians",
+      "ref": "4:4-9",
+      "display_el": "Φιλιπ. 4:4–9"
+    },
+    "gospel": {
+      "book": "John",
+      "ref": "12:1-18",
+      "display_el": "Ἰω. 12:1–18"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-05-02",
+    "echos": null,
+    "eothinon": 2,
+    "liturgical_occasion": "Κυριακὴ Α΄ τοῦ ΑΓΙΟΥ ΠΑΣΧΑ",
+    "apostle": {
+      "book": "acts",
+      "ref": "1:1-8",
+      "display_el": "Πράξ. 1:1–8"
+    },
+    "gospel": {
+      "book": "John",
+      "ref": "1:1-17",
+      "display_el": "Ἰω. 1:1–17"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-05-09",
+    "echos": null,
+    "eothinon": 1,
+    "liturgical_occasion": "Κυριακὴ Β΄ τοῦ Θωμᾶ",
+    "apostle": {
+      "book": "acts",
+      "ref": "5:12-20",
+      "display_el": "Πράξ. 5:12–20"
+    },
+    "gospel": {
+      "book": "John",
+      "ref": "20:19-31",
+      "display_el": "Ἰω. 20:19–31"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-05-16",
+    "echos": 2,
+    "eothinon": 4,
+    "liturgical_occasion": "Κυριακὴ Γ΄ τῶν Μυροφόρων",
+    "apostle": {
+      "book": "acts",
+      "ref": "6:1-7",
+      "display_el": "Πράξ. 6:1–7"
+    },
+    "gospel": {
+      "book": "Mark",
+      "ref": "15:43-16:8",
+      "display_el": "Μάρκ. 15:43–16:8"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-05-23",
+    "echos": 3,
+    "eothinon": 5,
+    "liturgical_occasion": "Κυριακὴ Δ΄ τοῦ Παραλύτου",
+    "apostle": {
+      "book": "acts",
+      "ref": "9:32-42",
+      "display_el": "Πράξ. 9:32–42"
+    },
+    "gospel": {
+      "book": "John",
+      "ref": "5:1-15",
+      "display_el": "Ἰω. 5:1–15"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-05-30",
+    "echos": 4,
+    "eothinon": 7,
+    "liturgical_occasion": "Κυριακὴ Ε΄ τῆς Σαμαρείτιδος",
+    "apostle": {
+      "book": "acts",
+      "ref": "11:19-30",
+      "display_el": "Πράξ. 11:19–30"
+    },
+    "gospel": {
+      "book": "John",
+      "ref": "4:5-42",
+      "display_el": "Ἰω. 4:5–42"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-06-06",
+    "echos": 5,
+    "eothinon": 8,
+    "liturgical_occasion": "Κυριακὴ ΣΤ΄ τοῦ Τυφλοῦ",
+    "apostle": {
+      "book": "acts",
+      "ref": "16:16-34",
+      "display_el": "Πράξ. 16:16–34"
+    },
+    "gospel": {
+      "book": "John",
+      "ref": "9:1-38",
+      "display_el": "Ἰω. 9:1–38"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-06-13",
+    "echos": 6,
+    "eothinon": 10,
+    "liturgical_occasion": "Κυριακὴ Ζ΄ τῶν Ἁγίων Πατέρων τῆς Α΄ Οἰκ. Συνόδου",
+    "apostle": {
+      "book": "acts",
+      "ref": "20:16-18,28-36",
+      "display_el": "Πράξ. 20:16–18, 28–36"
+    },
+    "gospel": {
+      "book": "John",
+      "ref": "17:1-13",
+      "display_el": "Ἰω. 17:1–13"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-06-20",
+    "echos": null,
+    "eothinon": null,
+    "liturgical_occasion": "Κυριακὴ Η΄ τῆς Πεντηκοστῆς",
+    "apostle": {
+      "book": "acts",
+      "ref": "2:1-11",
+      "display_el": "Πράξ. 2:1–11"
+    },
+    "gospel": {
+      "book": "John",
+      "ref": "7:37-52;8:12",
+      "display_el": "Ἰω. 7:37–52, 8:12"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-06-27",
+    "echos": 8,
+    "eothinon": 1,
+    "liturgical_occasion": "Κυριακὴ Α΄ Ματθαίου (τῶν Ἁγίων Πάντων)",
+    "apostle": {
+      "book": "hebrews",
+      "ref": "11:33-12:2",
+      "display_el": "Ἑβρ. 11:33–12:2"
+    },
+    "gospel": {
+      "book": "Matthew",
+      "ref": "10:32-33,37-38;19:27-30",
+      "display_el": "Ματθ. 10:32–33, 37–38, 19:27–30"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-07-04",
+    "echos": 1,
+    "eothinon": 2,
+    "liturgical_occasion": "Κυριακὴ Β΄ Ματθαίου",
+    "apostle": {
+      "book": "romans",
+      "ref": "2:10-16",
+      "display_el": "Ρωμ. 2:10–16"
+    },
+    "gospel": {
+      "book": "Matthew",
+      "ref": "4:18-23",
+      "display_el": "Ματθ. 4:18–23"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-07-11",
+    "echos": 2,
+    "eothinon": 3,
+    "liturgical_occasion": "Κυριακὴ Γ΄ Ματθαίου",
+    "apostle": {
+      "book": "2corinthians",
+      "ref": "6:1-10",
+      "display_el": "Β΄ Κορ. 6:1–10"
+    },
+    "gospel": {
+      "book": "Matthew",
+      "ref": "6:22-33",
+      "display_el": "Ματθ. 6:22–33"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-07-18",
+    "echos": 3,
+    "eothinon": 4,
+    "liturgical_occasion": "Κυριακὴ τῶν Ἁγίων Πατέρων τῆς Δ΄ Οἰκ. Συνόδου",
+    "apostle": {
+      "book": "titus",
+      "ref": "3:8-15",
+      "display_el": "Τίτ. 3:8–15"
+    },
+    "gospel": {
+      "book": "Matthew",
+      "ref": "5:14-19",
+      "display_el": "Ματθ. 5:14–19"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-07-25",
+    "echos": 4,
+    "eothinon": 5,
+    "liturgical_occasion": "Κυριακὴ Ε΄ Ματθαίου",
+    "apostle": {
+      "book": "galatians",
+      "ref": "4:22-27",
+      "display_el": "Γαλ. 4:22–27"
+    },
+    "gospel": {
+      "book": "Matthew",
+      "ref": "8:28-9:1",
+      "display_el": "Ματθ. 8:28–9:1"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-08-01",
+    "echos": 5,
+    "eothinon": 6,
+    "liturgical_occasion": "Κυριακὴ ΣΤ΄ Ματθαίου",
+    "apostle": {
+      "book": "romans",
+      "ref": "12:6-14",
+      "display_el": "Ρωμ. 12:6–14"
+    },
+    "gospel": {
+      "book": "Matthew",
+      "ref": "9:1-8",
+      "display_el": "Ματθ. 9:1–8"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-08-08",
+    "echos": 6,
+    "eothinon": 7,
+    "liturgical_occasion": "Κυριακὴ Ζ΄ Ματθαίου",
+    "apostle": {
+      "book": "romans",
+      "ref": "15:1-7",
+      "display_el": "Ρωμ. 15:1–7"
+    },
+    "gospel": {
+      "book": "Matthew",
+      "ref": "9:27-35",
+      "display_el": "Ματθ. 9:27–35"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-08-15",
+    "echos": 7,
+    "eothinon": null,
+    "liturgical_occasion": "Τῆς Κοιμήσεως τῆς Θεοτόκου",
+    "apostle": {
+      "book": "philippians",
+      "ref": "2:5-11",
+      "display_el": "Φιλιπ. 2:5–11"
+    },
+    "gospel": {
+      "book": "Luke",
+      "ref": "10:38-42;11:27-28",
+      "display_el": "Λουκ. 10:38–42, 11:27–28"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-08-22",
+    "echos": 8,
+    "eothinon": 9,
+    "liturgical_occasion": "Κυριακὴ Θ΄ Ματθαίου",
+    "apostle": {
+      "book": "1corinthians",
+      "ref": "3:9-17",
+      "display_el": "Α΄ Κορ. 3:9–17"
+    },
+    "gospel": {
+      "book": "Matthew",
+      "ref": "14:22-34",
+      "display_el": "Ματθ. 14:22–34"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-08-29",
+    "echos": 1,
+    "eothinon": 10,
+    "liturgical_occasion": "Τοῦ Προδρόμου",
+    "apostle": {
+      "book": "acts",
+      "ref": "13:25-32",
+      "display_el": "Πράξ. 13:25–32"
+    },
+    "gospel": {
+      "book": "Mark",
+      "ref": "6:14-30",
+      "display_el": "Μάρκ. 6:14–30"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-09-05",
+    "echos": 2,
+    "eothinon": 11,
+    "liturgical_occasion": "Κυριακὴ ΙΑ΄ Ματθαίου",
+    "apostle": {
+      "book": "1corinthians",
+      "ref": "9:2-12",
+      "display_el": "Α΄ Κορ. 9:2–12"
+    },
+    "gospel": {
+      "book": "Matthew",
+      "ref": "18:23-35",
+      "display_el": "Ματθ. 18:23–35"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-09-12",
+    "echos": 3,
+    "eothinon": 1,
+    "liturgical_occasion": "Κυριακὴ πρὸ τῆς Ὑψώσεως",
+    "apostle": {
+      "book": "galatians",
+      "ref": "6:11-18",
+      "display_el": "Γαλ. 6:11–18"
+    },
+    "gospel": {
+      "book": "John",
+      "ref": "3:13-17",
+      "display_el": "Ἰω. 3:13–17"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-09-19",
+    "echos": 4,
+    "eothinon": 2,
+    "liturgical_occasion": "Κυριακὴ μετὰ τὴν Ὕψωσιν",
+    "apostle": {
+      "book": "galatians",
+      "ref": "2:16-20",
+      "display_el": "Γαλ. 2:16–20"
+    },
+    "gospel": {
+      "book": "Mark",
+      "ref": "8:34-9:1",
+      "display_el": "Μάρκ. 8:34–9:1"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-09-26",
+    "echos": 5,
+    "eothinon": 3,
+    "liturgical_occasion": "Τοῦ Εὐαγγελιστοῦ Ἰωάννου",
+    "apostle": {
+      "book": "1john",
+      "ref": "4:12-19",
+      "display_el": "Α΄ Ἰω. 4:12–19"
+    },
+    "gospel": {
+      "book": "John",
+      "ref": "19:25-27;21:24-25",
+      "display_el": "Ἰω. 19:25–27, 21:24–25"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-10-03",
+    "echos": 6,
+    "eothinon": 4,
+    "liturgical_occasion": "Κυριακὴ Β΄ Λουκᾶ",
+    "apostle": {
+      "book": "2corinthians",
+      "ref": "4:6-15",
+      "display_el": "Β΄ Κορ. 4:6–15"
+    },
+    "gospel": {
+      "book": "Luke",
+      "ref": "6:31-36",
+      "display_el": "Λουκ. 6:31–36"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-10-10",
+    "echos": 7,
+    "eothinon": 5,
+    "liturgical_occasion": "Κυριακὴ Γ΄ Λουκᾶ",
+    "apostle": {
+      "book": "2corinthians",
+      "ref": "6:1-10",
+      "display_el": "Β΄ Κορ. 6:1–10"
+    },
+    "gospel": {
+      "book": "Luke",
+      "ref": "7:11-16",
+      "display_el": "Λουκ. 7:11–16"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-10-17",
+    "echos": 8,
+    "eothinon": 6,
+    "liturgical_occasion": "Κυριακὴ Δ΄ Λουκᾶ τῶν Ἁγίων Πατέρων τῆς Ζ΄ Οἰκ. Συνόδου",
+    "apostle": {
+      "book": "titus",
+      "ref": "3:8-15",
+      "display_el": "Τίτ. 3:8–15"
+    },
+    "gospel": {
+      "book": "Luke",
+      "ref": "8:5-15",
+      "display_el": "Λουκ. 8:5–15"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-10-24",
+    "echos": 1,
+    "eothinon": 7,
+    "liturgical_occasion": "Κυριακὴ ΣΤ΄ Λουκᾶ",
+    "apostle": {
+      "book": "2corinthians",
+      "ref": "9:6-11",
+      "display_el": "Β΄ Κορ. 9:6–11"
+    },
+    "gospel": {
+      "book": "Luke",
+      "ref": "8:27-39",
+      "display_el": "Λουκ. 8:27–39"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-10-31",
+    "echos": 2,
+    "eothinon": 8,
+    "liturgical_occasion": "Κυριακὴ Ε΄ Λουκᾶ",
+    "apostle": {
+      "book": "2corinthians",
+      "ref": "11:31-12:9",
+      "display_el": "Β΄ Κορ. 11:31–12:9"
+    },
+    "gospel": {
+      "book": "Luke",
+      "ref": "16:19-31",
+      "display_el": "Λουκ. 16:19–31"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-11-07",
+    "echos": 3,
+    "eothinon": 9,
+    "liturgical_occasion": "Κυριακὴ Ζ΄ Λουκᾶ",
+    "apostle": {
+      "book": "galatians",
+      "ref": "1:11-19",
+      "display_el": "Γαλ. 1:11–19"
+    },
+    "gospel": {
+      "book": "Luke",
+      "ref": "8:41-56",
+      "display_el": "Λουκ. 8:41–56"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-11-14",
+    "echos": 4,
+    "eothinon": 10,
+    "liturgical_occasion": "Κυριακὴ Η΄ Λουκᾶ",
+    "apostle": {
+      "book": "1corinthians",
+      "ref": "4:9-16",
+      "display_el": "Α΄ Κορ. 4:9–16"
+    },
+    "gospel": {
+      "book": "Luke",
+      "ref": "10:25-37",
+      "display_el": "Λουκ. 10:25–37"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-11-21",
+    "echos": 5,
+    "eothinon": null,
+    "liturgical_occasion": "Τῶν Εἰσοδίων τῆς Θεοτόκου",
+    "apostle": {
+      "book": "hebrews",
+      "ref": "9:1-7",
+      "display_el": "Ἑβρ. 9:1–7"
+    },
+    "gospel": {
+      "book": "Luke",
+      "ref": "10:38-42;11:27-28",
+      "display_el": "Λουκ. 10:38–42, 11:27–28"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-11-28",
+    "echos": 6,
+    "eothinon": 1,
+    "liturgical_occasion": "Κυριακὴ ΙΓ΄ Λουκᾶ",
+    "apostle": {
+      "book": "ephesians",
+      "ref": "2:4-10",
+      "display_el": "Ἐφεσ. 2:4–10"
+    },
+    "gospel": {
+      "book": "Luke",
+      "ref": "18:18-27",
+      "display_el": "Λουκ. 18:18–27"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-12-05",
+    "echos": 7,
+    "eothinon": 2,
+    "liturgical_occasion": "Κυριακὴ Ι΄ Λουκᾶ",
+    "apostle": {
+      "book": "galatians",
+      "ref": "5:22-6:2",
+      "display_el": "Γαλ. 5:22–6:2"
+    },
+    "gospel": {
+      "book": "Luke",
+      "ref": "13:10-17",
+      "display_el": "Λουκ. 13:10–17"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-12-12",
+    "echos": 8,
+    "eothinon": 3,
+    "liturgical_occasion": "Κυριακὴ ΙΑ΄ Λουκᾶ",
+    "apostle": {
+      "book": "ephesians",
+      "ref": "5:8-19",
+      "display_el": "Ἐφεσ. 5:8–19"
+    },
+    "gospel": {
+      "book": "Luke",
+      "ref": "14:16-24",
+      "display_el": "Λουκ. 14:16–24"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1",
+    "additional_gospels": [
+      {
+        "book": "Matthew",
+        "ref": "22:14",
+        "display_el": "Ματθ. 22:14"
+      }
+    ]
+  },
+  {
+    "date": "2027-12-19",
+    "echos": 1,
+    "eothinon": 4,
+    "liturgical_occasion": "Κυριακὴ πρὸ τῆς Χριστοῦ Γεννήσεως",
+    "apostle": {
+      "book": "hebrews",
+      "ref": "11:9-10,32-40",
+      "display_el": "Ἑβρ. 11:9–10, 32–40"
+    },
+    "gospel": {
+      "book": "Matthew",
+      "ref": "1:1-25",
+      "display_el": "Ματθ. 1:1–25"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  },
+  {
+    "date": "2027-12-26",
+    "echos": 2,
+    "eothinon": 5,
+    "liturgical_occasion": "Κυριακὴ μετὰ τὴν Χριστοῦ Γέννησιν",
+    "apostle": {
+      "book": "galatians",
+      "ref": "1:11-19",
+      "display_el": "Γαλ. 1:11–19"
+    },
+    "gospel": {
+      "book": "Matthew",
+      "ref": "2:13-23",
+      "display_el": "Ματθ. 2:13–23"
+    },
+    "readings_verification_status": "not_yet_checked_against_greek_source",
+    "readings_source_organisation": "Οἰκουμενικὸν Πατριαρχεῖον",
+    "readings_source_edition": "Κανόνιον τοῦ σωτηρίου ἔτους 2027 (Σεπτέμβριος 2026)",
+    "readings_source_page": "1"
+  }
+]

@@ -7,3 +7,7 @@
 - Browser previews are separate prototypes. Only changes explicitly approved for the iOS application should be translated into SwiftUI. Do not commit browser preview files, private transfer artifacts, or credentials here.
 
 See `Documentation/quote-update-and-backups.md` for this update's verified backup references.
+
+## Simulator
+
+- Always use the standard iPhone 17 for simulator runs and previews. Prefer the existing iPhone 17 named `Orthodox UI Checks` so the same test progress is available each time.

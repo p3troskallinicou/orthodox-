@@ -1,0 +1,29 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/ioannis-theologos.imageset/ioannis-theologos.png",
+  "visualReview": "Compared each individual portrait with its named reference, including the pose, clothing, objects and waist-up framing. Each face was inspected at native resolution for forehead rings, raised brow arcs and discontinuous skin tones.",
+  "entries": [
+    {
+      "id": "savinosepiskopos",
+      "art": "saint-savinosepiskopos",
+      "referenceNote": "Menologion of Basil II, Vatican Library, Vat.gr.1613 p.116 (scan 0138). The Greek heading identifies Sabinus the Bishop. The robe, right-hand blessing, veiled supporting hand, beard and decorated Gospel follow the single standing saint. The Metropolitanate of Morphou independently identifies the miniature with his October 15 commemoration.",
+      "source": "https://digi.vatlib.it/view/MSS_Vat.gr.1613/0138",
+      "prompt": "Paint the Orthodox+ app icon for Saint Sabinus the Bishop, following the NAMED MANUSCRIPT DETAIL in reference one. Distinct face: mature, short dark-grey hair at the temples and hairline, close grey beard tapering at chin, earnest deep-set eyes, warm olive complexion. His standing head is almost frontal with a slight turn as in the miniature. Follow posture, right hand raised modestly at his chest in blessing and fingers delicately turned as in source; left hand veiled under brown robe, holding a CLOSED gold Gospel upright at upper chest, red spine and small red jewels/cross arrangement on its cover. Dark plum-brown mantle with warm brown folds over gray-blue tunic, folded pale omophorion with small dark marks. Reference TWO supplies collection painting manner, finely textured golden ground, single discreet thin circular halo and crop only. Compose 3:4 portrait from waist up with whole halo and robes continuing beyond the bottom edge, figure close enough to read when small. Source proportions and demeanor. Restrained luminous tempera with gently blended flesh, anatomically ordinary forehead, natural brows and no circular markings, colored patches or extra brow/forehead lines. No rectangular border, lettering, parchment or background buildings.",
+      "imagePath": "Klimax/Assets.xcassets/saint-savinosepiskopos.imageset/saint-savinosepiskopos.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part10-savinosepiskopos.jpg",
+      "referenceSHA256": "d16cd00f871c1aacf19f27e1f871fc1dc0e6b3ac58947306fca1e2323caf6dfe",
+      "identityImageURL": "https://digi.vatlib.it/iiifimage/MSS_Vat.gr.1613/Vat.gr.1613_0138_pa_0116.jp2/full/1200,/0/default.jpg"
+    },
+    {
+      "id": "theodorosieromonachos",
+      "art": "saint-theodorosieromonachos",
+      "referenceNote": "Menologion of Basil II, Vatican Library, Vat.gr.1613 p.221 (scan 0243). The Greek heading identifies Theodore, Bishop of Alexandria, and dates his commemoration to December 3. The haloed figure in the martyrdom miniature provides the inclined head, gaze, grey curls, rounded beard and pale vestment. The standing waist-up portrait and covered hands adapt the scene for the card.",
+      "source": "https://digi.vatlib.it/view/MSS_Vat.gr.1613/0243",
+      "prompt": "Create one 3:4 vertical Orthodox+ Byzantine icon, Hieromartyr Theodore, Archbishop of Alexandria. Reference ONE is a detail of his specifically inscribed Vatican Menologion portrait. Follow only the haloed man: his head turned three quarters toward the viewer's right, gently inclined, his short soft rounded grey curls, short rounded grey beard and moustache, face proportions and expression. Adapt his bowed upper torso to a dignified standing waist-up commemoration, slight forward incline, eyes looking right. Bring his hands modestly together under the drape of his plain flowing warm ivory phelonion; light blue undergarment as in the original and narrow cross-marked pale omophorion. Do not add a mitre, book, text, scroll or other people. Second image is only the app's existing reference for gold-ground texture, quiet tempera brushwork, fine single halo outline, composition and devotional quality. His robe must meet and continue beyond the bottom edge; upper body only, complete halo. Model the human face in subtle continuous color, soft natural brow bones, one natural eyebrow above each eye, unobtrusive forehead with gentle light, no circles, duplicated brow lines, ridges, stark skin patches or decorative stripe marks. Gold ground fills frame with no borders or text. Close enough for eyes and features to read clearly in small app card.",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodorosieromonachos.imageset/saint-theodorosieromonachos.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part10-theodorosieromonachos.jpg",
+      "referenceSHA256": "63dcddd4b3a3cc6833f75faeeb45211c4afc94a4c3127d3151a8e8eea76a4b61",
+      "identityImageURL": "https://digi.vatlib.it/iiifimage/MSS_Vat.gr.1613/Vat.gr.1613_0243_pa_0221.jp2/full/1200,/0/default.jpg"
+    }
+  ]
+}

@@ -5,6 +5,7 @@
 
 import SwiftUI
 import UIKit
+import CryptoKit
 
 @MainActor
 final class VirtualIconostasisStore: ObservableObject {
@@ -57,21 +58,36 @@ private extension Array where Element: Hashable {
 }
 
 struct VirtualIconostasisCard: View {
+    var tour: ProfileTour?
+    @Environment(\.locale) private var locale
     @State private var saints = SaintsStore.shared
     @ObservedObject private var collection = SaintCollectionStore.shared
     @ObservedObject private var iconostasis = VirtualIconostasisStore.shared
     @State private var showingEditor = false
+    @State private var publishedWidgetArtwork: [IconostasisArtworkRequest]?
 
     private var allItems: [SaintCollectionItem] { saints.ranks.saintCollectionItems }
 
+    private var isConfigured: Bool { tour?.previewing ?? iconostasis.isConfigured }
+    private var layoutCount: Int { tour?.shelf.count ?? iconostasis.layoutCount }
+    private var practicing: Bool { tour?.target == .iconostasis && !isConfigured }
+
     private var selectedItems: [SaintCollectionItem] {
-        iconostasis.selectedSaintIDs.compactMap { id in
+        if let tour { return tour.shelf }
+        return iconostasis.selectedSaintIDs.compactMap { id in
             allItems.first(where: { $0.saint.id == id && collection.contains($0.saint) })
         }
     }
 
     private var collectedCount: Int {
-        allItems.filter { collection.contains($0.saint) }.count
+        if tour != nil { return 3 }
+        return allItems.filter { collection.contains($0.saint) }.count
+    }
+
+    private var subtitle: LocalizedStringKey {
+        guard isConfigured else { return "Ένας προσωπικός χώρος μνήμης" }
+        if layoutCount == 1 { return "1 εικόνα από τη συλλογή σου" }
+        return "\(layoutCount) εικόνες από τη συλλογή σου"
     }
 
     var body: some View {
@@ -86,34 +102,34 @@ struct VirtualIconostasisCard: View {
                 .frame(width: 44, height: 44)
 
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Το εικονοστάσι μου")
+                    Text("Το εικονοστάσι σου")
                         .font(.system(size: 20, weight: .semibold, design: .serif))
                         .foregroundStyle(Paper.ink)
                         .lineLimit(1)
                         .minimumScaleFactor(0.82)
-                    Text(iconostasis.isConfigured ? "\(iconostasis.layoutCount) εικόνες από τη συλλογή σου" : "Ένας προσωπικός χώρος μνήμης")
+                    Text(subtitle)
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundStyle(Paper.inkMute)
                 }
 
                 Spacer()
 
-                Button { showingEditor = true } label: {
-                    Image(systemName: iconostasis.isConfigured ? "pencil" : "plus")
+                Button { if tour == nil { showingEditor = true } } label: {
+                    Image(systemName: isConfigured ? "pencil" : "plus")
                         .font(.system(size: 14, weight: .bold))
                         .foregroundStyle(Paper.ink)
-                        .frame(width: 36, height: 36)
+                        .frame(width: 44, height: 44)
                         .glassCircleFallback(shape: Circle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(iconostasis.isConfigured ? "Επεξεργασία εικονοστασίου" : "Δημιουργία εικονοστασίου")
+                .accessibilityLabel(locale.orthodox(isConfigured ? "Επεξεργασία εικονοστασίου" : "Δημιουργία εικονοστασίου"))
             }
 
-            if saints.ranks.isEmpty && saints.isLoading {
+            if tour == nil && saints.ranks.isEmpty && saints.isLoading {
                 ProgressView().tint(Paper.gold).frame(maxWidth: .infinity).padding(.vertical, 28)
-            } else if iconostasis.isConfigured && selectedItems.count == iconostasis.layoutCount {
-                VirtualIconostasisLayout(items: selectedItems, layoutCount: iconostasis.layoutCount)
-                    .frame(height: iconostasis.layoutCount % 2 == 1 ? 158 : 138)
+            } else if isConfigured && selectedItems.count == layoutCount {
+                VirtualIconostasisLayout(items: selectedItems, layoutCount: layoutCount)
+                    .frame(height: layoutCount % 2 == 1 ? 158 : 138)
 
                 Text("Πάτησε μία εικόνα για να ανοίξεις τον βίο του Αγίου.")
                     .font(.system(size: 11, weight: .medium, design: .serif))
@@ -124,15 +140,17 @@ struct VirtualIconostasisCard: View {
                     Image(systemName: "rectangle.portrait.on.rectangle.portrait.angled")
                         .font(.system(size: 31, weight: .light))
                         .foregroundStyle(Paper.gold)
-                    Text(collectedCount > 0
+                    Text(locale.orthodox(collectedCount > 0
                          ? "Διάλεξε όσες ξεκλειδωμένες κάρτες θέλεις, από μία έως έξι."
-                         : "Ξεκλείδωσε μία κάρτα Αγίου για να ξεκινήσεις.")
+                         : "Ξεκλείδωσε μία κάρτα Αγίου για να ξεκινήσεις."))
                         .font(.system(size: 14, weight: .semibold, design: .serif))
                         .foregroundStyle(Paper.inkMute)
                         .multilineTextAlignment(.center)
 
                     if collectedCount > 0 {
-                        Button { showingEditor = true } label: {
+                        Button {
+                            if let tour { tour.select(.iconostasis) } else { showingEditor = true }
+                        } label: {
                             Label("Δημιουργία", systemImage: "sparkles")
                                 .font(.system(size: 14, weight: .bold))
                                 .foregroundStyle(.white)
@@ -140,9 +158,11 @@ struct VirtualIconostasisCard: View {
                                 .background(Paper.gold, in: Capsule())
                         }
                         .buttonStyle(.plain)
+                        .guideFocus(practicing, radius: 24)
+                        .accessibilityIdentifier(practicing ? "guide.open.iconostasis" : "profile.iconostasis.create")
                     } else if !saints.ranks.isEmpty {
                         NavigationLink {
-                            SaintCollectionView(ranks: saints.ranks)
+                            SaintsCatalogView(startsInCollection: true)
                         } label: {
                             Label("Άνοιγμα Συλλογής Αγίων", systemImage: "rectangle.portrait.on.rectangle.portrait")
                                 .font(.system(size: 14, weight: .bold))
@@ -154,16 +174,37 @@ struct VirtualIconostasisCard: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 18)
             }
+            if isConfigured && !saints.ranks.isEmpty {
+                Divider().overlay(Paper.hairline)
+                NavigationLink {
+                    SaintsCatalogView(startsInCollection: true)
+                } label: {
+                    HStack {
+                        Label("Συλλογή Αγίων", systemImage: "rectangle.stack")
+                        Spacer()
+                        Text("\(collectedCount)")
+                        Image(systemName: "chevron.right").font(.caption2.weight(.semibold))
+                    }.font(.subheadline).foregroundStyle(Gild.accentForeground)
+                        .padding(.vertical, 3)
+                }.buttonStyle(.plain)
+            }
         }
-        .padding(18)
+        .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .modifier(YouCardSurface())
-        .task {
-            await saints.load()
-            syncIconostasisWidget()
-        }
-        .onChange(of: iconostasis.selectedSaintIDs) { _, _ in
-            syncIconostasisWidget()
+        .modifier(YouCardSurface(cornerRadius: 28))
+        .allowsHitTesting(tour == nil || practicing)
+        .task { if tour == nil { await saints.load() } }
+        .task(id: widgetArtwork) {
+            guard tour == nil, !saints.ranks.isEmpty else { return }
+            let requests = widgetArtwork
+            guard requests != publishedWidgetArtwork else { return }
+            let entries = await IconostasisArtworkExporter.shared.prepare(requests)
+            guard !Task.isCancelled else { return }
+            WidgetSharedStore.updateIconostasis(.init(saints: entries))
+            if WidgetSharedStore.containerURL != nil,
+               zip(requests, entries).allSatisfy({ $0.0.asset?.isEmpty != false || $0.1.imageFileName != nil }) {
+                publishedWidgetArtwork = requests
+            }
         }
         .sheet(isPresented: $showingEditor) {
             VirtualIconostasisEditor()
@@ -171,43 +212,51 @@ struct VirtualIconostasisCard: View {
         }
     }
 
-    /// Ἀντιγράφει μόνο τὶς 1–6 ἐπιλεγμένες εἰκόνες στὸ App Group. Ἔτσι τὸ
-    /// Widget Extension μπορεῖ νὰ δείξει τὸ προσωπικὸ εἰκονοστάσι χωρὶς νὰ
-    /// κουβαλᾷ ὁλόκληρο τὸ asset catalogue τῆς εφαρμογῆς.
-    private func syncIconostasisWidget() {
-        guard !saints.ranks.isEmpty else { return }
-
-        let entries = iconostasis.selectedSaintIDs.compactMap { id -> IconostasisWidgetSaint? in
+    private var widgetArtwork: [IconostasisArtworkRequest] {
+        guard tour == nil else { return [] }
+        return iconostasis.selectedSaintIDs.compactMap { id in
             guard let item = allItems.first(where: { $0.saint.id == id }) else { return nil }
-            let fileName = copyIconToWidgetContainer(item.saint.icon, saintID: item.saint.id)
-            return IconostasisWidgetSaint(
-                id: item.saint.id,
-                name: item.saint.displayName,
-                imageFileName: fileName
-            )
+            return .init(id: id, name: locale.saintName(item.saint), asset: item.saint.icon)
         }
-        WidgetSharedStore.updateIconostasis(.init(saints: entries))
+    }
+}
+
+private struct IconostasisArtworkRequest: Hashable, Sendable {
+    let id: String
+    let name: String
+    let asset: String?
+}
+
+// Serial, off-main export. Returning from a detail view must never re-encode
+// the icon PNGs on the UI thread while the navigation animation is running.
+private actor IconostasisArtworkExporter {
+    static let shared = IconostasisArtworkExporter()
+    private var exported: [String: String] = [:]
+
+    func prepare(_ requests: [IconostasisArtworkRequest]) -> [IconostasisWidgetSaint] {
+        requests.map { request in
+            .init(id: request.id, name: request.name, imageFileName: export(request))
+        }
     }
 
-    private func copyIconToWidgetContainer(_ assetName: String?, saintID: String) -> String? {
-        guard let assetName, !assetName.isEmpty,
-              let image = UIImage(named: assetName),
-              let root = WidgetSharedStore.containerURL,
-              let data = image.pngData() else { return nil }
-
-        let safeID = saintID.unicodeScalars.map { scalar -> Character in
+    private func export(_ request: IconostasisArtworkRequest) -> String? {
+        guard !Task.isCancelled, let asset = request.asset, !asset.isEmpty,
+              let root = WidgetSharedStore.containerURL else { return nil }
+        let key = request.id + ":" + asset
+        if let filename = exported[key], FileManager.default.fileExists(atPath: root.appendingPathComponent(filename).path) {
+            return filename
+        }
+        guard let image = UIImage(named: asset), let data = image.pngData() else { return nil }
+        let safeID = request.id.unicodeScalars.map { scalar -> Character in
             CharacterSet.alphanumerics.contains(scalar) ? Character(String(scalar)) : "-"
         }
-        let fileName = "iconostasis-\(String(safeID)).png"
+        let revision = SHA256.hash(data: Data(key.utf8)).prefix(8).map { String(format: "%02x", $0) }.joined()
+        let filename = "iconostasis-\(String(safeID))-\(revision).png"
         do {
-            try data.write(to: root.appendingPathComponent(fileName), options: .atomic)
-            return fileName
-        } catch {
-            #if DEBUG
-            print("[IconostasisWidget] αποτυχία αντιγραφής εικόνας: \(error)")
-            #endif
-            return nil
-        }
+            try data.write(to: root.appendingPathComponent(filename), options: .atomic)
+            exported[key] = filename
+            return filename
+        } catch { return nil } // Retrying remains possible after a failed write.
     }
 }
 
@@ -249,7 +298,8 @@ private struct VirtualIconostasisLayout: View {
     }
 }
 
-private struct VirtualSaintIcon: View {
+struct VirtualSaintIcon: View {
+    @Environment(\.locale) private var locale
     let item: SaintCollectionItem
 
     var body: some View {
@@ -262,12 +312,15 @@ private struct VirtualSaintIcon: View {
 
             if let icon = item.saint.icon, !icon.isEmpty, UIImage(named: icon) != nil {
                 SaintPortraitCanvas(icon: icon)
+                    // The portrait and its blurred backing are static artwork.
+                    // Composite once at the displayed size before animating the
+                    // surrounding card; keep the original crop and blur intact.
+                    .drawingGroup()
                     .padding(3)
             } else {
                 ZStack {
                     Paper.gold.opacity(0.16)
-                    Image(systemName: SaintGlyph.forRank(item.rank.id))
-                        .font(.system(size: 23, weight: .light))
+                    SaintGlyph.forRank(item.rank.id, size: 24)
                         .foregroundStyle(Paper.gold)
                 }
                 .padding(3)
@@ -281,7 +334,7 @@ private struct VirtualSaintIcon: View {
                 .padding(1)
         }
         .shadow(color: Color.black.opacity(0.24), radius: 6, y: 4)
-        .accessibilityLabel(item.saint.displayName)
+        .accessibilityLabel(locale.saintName(item.saint))
     }
 }
 
@@ -320,8 +373,10 @@ private struct IconostasisShelf: View {
     }
 }
 
-private struct VirtualIconostasisEditor: View {
+struct VirtualIconostasisEditor: View {
+    private let tour: IconostasisTour?
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @State private var saints = SaintsStore.shared
     @ObservedObject private var collection = SaintCollectionStore.shared
     @ObservedObject private var iconostasis = VirtualIconostasisStore.shared
@@ -329,12 +384,19 @@ private struct VirtualIconostasisEditor: View {
     @State private var selectedIDs: [String]
     @State private var query = ""
 
-    init() {
-        _selectedIDs = State(initialValue: VirtualIconostasisStore.shared.selectedSaintIDs)
+    init(tour: IconostasisTour? = nil) {
+        self.tour = tour
+        _selectedIDs = State(initialValue: tour?.selection ?? VirtualIconostasisStore.shared.selectedSaintIDs)
     }
 
     private var collectedItems: [SaintCollectionItem] {
-        saints.ranks.saintCollectionItems.filter { collection.contains($0.saint) }
+        if let tour { return tour.choices }
+        return saints.ranks.saintCollectionItems.filter { collection.contains($0.saint) }
+    }
+
+    private var nextExample: SaintCollectionItem? {
+        guard let tour, selectedIDs.count < 2 else { return nil }
+        return tour.choices.first { !selectedIDs.contains($0.id) }
     }
 
     private var visibleItems: [SaintCollectionItem] {
@@ -354,73 +416,119 @@ private struct VirtualIconostasisEditor: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Το εικονοστάσι σου")
-                            .font(.system(size: 30, weight: .heavy, design: .rounded))
-                            .foregroundStyle(Paper.ink)
-                        Text("Διάλεξε από μία έως έξι κάρτες και τοποθέτησέ τες με τη σειρά που θέλεις. Η διάταξη προσαρμόζεται αυτόματα.")
-                            .font(.system(size: 14, weight: .semibold, design: .serif))
-                            .foregroundStyle(Paper.inkMute)
-                    }
-
-                    IconostasisArrangementEditor(
-                        items: selectedItems,
-                        selectedIDs: $selectedIDs,
-                        layoutCount: layoutCount
-                    )
-                    .frame(height: layoutCount % 2 == 1 ? 166 : 146)
-
-                    HStack {
-                        Text("ΞΕΚΛΕΙΔΩΜΕΝΕΣ ΚΑΡΤΕΣ")
-                            .font(.system(size: 11, weight: .black)).tracking(2.4).foregroundStyle(Paper.gold)
-                        Spacer()
-                        Text("\(selectedIDs.count)/6")
-                            .font(.system(size: 12, weight: .black)).foregroundStyle(canSave ? Paper.gold : Paper.inkMute)
-                    }
-
-                    if collectedItems.isEmpty {
-                        collectionEmptyState
-                    } else {
-                        HStack(spacing: 10) {
-                            Image(systemName: "magnifyingglass").foregroundStyle(Paper.inkMute)
-                            TextField("Αναζήτηση Αγίου", text: $query)
+            if let tour {
+                guidedEditor(tour)
+            } else {
+                editor
+                .navigationTitle("Εικονοστάσι")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) { Button("Άκυρο") { dismiss() } }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Αποθήκευση") {
+                            iconostasis.configure(selectedSaintIDs: selectedIDs)
+                            dismiss()
                         }
-                        .font(.system(size: 15, weight: .semibold))
-                        .padding(13)
-                        .background(Paper.card.opacity(0.72), in: RoundedRectangle(cornerRadius: 16))
-
-                        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 13) {
-                            ForEach(visibleItems) { item in
-                                iconChoice(item)
-                            }
-                        }
+                        .fontWeight(.bold)
+                        .disabled(!canSave)
                     }
                 }
-                .padding(20).padding(.bottom, 30)
-            }
-            .background(Paper.bg.ignoresSafeArea())
-            .navigationTitle("Επεξεργασία")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Άκυρο") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Αποθήκευση") {
-                        iconostasis.configure(selectedSaintIDs: selectedIDs)
-                        dismiss()
-                    }
-                    .fontWeight(.bold)
-                    .disabled(!canSave)
+                .task {
+                    await saints.load()
+                    let validIDs = Set(collectedItems.map(\.id))
+                    selectedIDs = selectedIDs.filter(validIDs.contains)
                 }
-            }
-            .task {
-                await saints.load()
-                let validIDs = Set(collectedItems.map(\.id))
-                selectedIDs = selectedIDs.filter(validIDs.contains)
             }
         }
-        .tint(Paper.gold)
+        .tint(Gild.accentForeground)
+        .guideBack(enabled: tour != nil && !selectedIDs.isEmpty) {
+            if !selectedIDs.isEmpty { selectedIDs.removeLast() }
+        }
+    }
+
+    private func guidedEditor(_ tour: IconostasisTour) -> some View {
+        let target = nextExample
+        return VStack(spacing: 0) {
+            HStack {
+                Text("Άκυρο").foregroundStyle(Paper.inkMute)
+                Spacer()
+                Text("Εικονοστάσι").font(.headline)
+                Spacer()
+                Button("Αποθήκευση") { tour.save(selectedItems) }
+                    .fontWeight(.bold).frame(minHeight: 44)
+                    .disabled(target != nil || !canSave)
+                    .accessibilityIdentifier("guide.iconostasis.save")
+                    .guideFocus(target == nil)
+            }
+            .padding(.horizontal, 18)
+            ScrollViewReader { reader in
+                editor
+                    .onChange(of: target?.id, initial: true) { _, id in
+                        if let id { reader.scrollTo(id, anchor: .center) }
+                        else { reader.scrollTo("shelf", anchor: .center) }
+                    }
+            }
+        }
+        .guideCue(target.map { "Πάτησε την εικόνα «\($0.saint.displayName.interfaceGreek)» για να τη βάλεις στο ράφι." }
+            ?? "Πάτησε «Αποθήκευση» για να δεις το αποτέλεσμα της δοκιμής στο Προφίλ.")
+    }
+
+    private var editor: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Το εικονοστάσι σου")
+                        .font(.system(size: 32, weight: .semibold, design: .serif))
+                        .foregroundStyle(Paper.ink)
+                    Text("Έως έξι εικόνες, με τη δική σου σειρά. Σύρε μια εικόνα για να της αλλάξεις θέση.")
+                        .font(.system(size: 14, weight: .semibold, design: .serif))
+                        .foregroundStyle(Paper.inkMute)
+                }
+
+                IconostasisArrangementEditor(
+                    items: selectedItems,
+                    selectedIDs: $selectedIDs,
+                    layoutCount: layoutCount
+                )
+                .frame(height: layoutCount % 2 == 1 ? 196 : 176)
+                .padding(24)
+                .modifier(YouCardSurface(cornerRadius: 28))
+                .id("shelf")
+                .allowsHitTesting(tour == nil)
+
+                HStack {
+                    Text("Από τη συλλογή σου")
+                        .font(.system(.title3, design: .serif).weight(.semibold)).foregroundStyle(Paper.ink)
+                    Spacer()
+                    Text("\(selectedIDs.count)/6")
+                        .font(.system(size: 12, weight: .black)).foregroundStyle(canSave ? Gild.accentForeground : Paper.inkMute)
+                }
+
+                if collectedItems.isEmpty {
+                    collectionEmptyState
+                } else {
+                    HStack(spacing: 10) {
+                        Image(systemName: "magnifyingglass").foregroundStyle(Paper.inkMute)
+                        TextField("Αναζήτηση Αγίου", text: $query).disabled(tour != nil)
+                    }
+                    .font(.system(size: 15, weight: .semibold))
+                    .padding(13)
+                    .background(Paper.card.opacity(0.72), in: RoundedRectangle(cornerRadius: 16))
+
+                    LazyVGrid(columns: [GridItem(.flexible(), alignment: .top), GridItem(.flexible(), alignment: .top), GridItem(.flexible(), alignment: .top)], spacing: 13) {
+                        ForEach(visibleItems) { item in
+                            iconChoice(item)
+                                .id(item.id)
+                                .allowsHitTesting(tour == nil || item.id == nextExample?.id)
+                                .accessibilityIdentifier(tour == nil ? "iconostasis.pick.\(item.id)" : "guide.iconostasis.pick.\(item.id)")
+                                .guideFocus(item.id == nextExample?.id)
+                        }
+                    }
+                }
+            }
+            .padding(20).padding(.bottom, 30)
+        }
+        .background(YouAtmosphere().ignoresSafeArea())
     }
 
     @ViewBuilder
@@ -447,11 +555,11 @@ private struct VirtualIconostasisEditor: View {
                             .padding(4)
                     }
                 }
-                Text(item.saint.displayName)
-                    .font(.system(size: 11, weight: .bold, design: .serif))
+                Text(locale.saintName(item.saint))
+                    .font(.system(size: 12, weight: .medium, design: .serif))
                     .foregroundStyle(Paper.ink)
-                    .lineLimit(2)
-                    .multilineTextAlignment(.center)
+                    .lineLimit(3)
+                    .multilineTextAlignment(.center).frame(minHeight: 48, alignment: .top)
             }
             .opacity(selectionIsFull ? 0.38 : 1)
         }
@@ -468,7 +576,7 @@ private struct VirtualIconostasisEditor: View {
                 .foregroundStyle(Paper.inkMute).multilineTextAlignment(.center)
             if !saints.ranks.isEmpty {
                 NavigationLink {
-                    SaintCollectionView(ranks: saints.ranks)
+                    SaintsCatalogView(startsInCollection: true)
                 } label: {
                     Label("Μετάβαση στη συλλογή", systemImage: "arrow.right")
                         .font(.system(size: 14, weight: .bold)).foregroundStyle(Paper.gold)
@@ -479,7 +587,7 @@ private struct VirtualIconostasisEditor: View {
     }
 }
 
-private struct IconostasisArrangementEditor: View {
+struct IconostasisArrangementEditor: View {
     let items: [SaintCollectionItem]
     @Binding var selectedIDs: [String]
     let layoutCount: Int

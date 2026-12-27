@@ -1,3 +1,4 @@
+#if CHURCH_MAP
 import SwiftUI
 import MapKit
 
@@ -1204,3 +1205,4 @@ private struct ChurchDetailSheet: View {
 #Preview {
     ChurchMapView()
 }
+#endif

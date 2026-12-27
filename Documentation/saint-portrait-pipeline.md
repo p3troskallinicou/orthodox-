@@ -196,6 +196,8 @@ npm run saints:review
 
 Open `http://127.0.0.1:4178`. The page shows identity source, candidate, selected style references, verified metadata, prompt and style versions, QA results, cost, and previous attempts.
 
+Inspect each face at native resolution, including every face in a group. Trace the skin from the hairline down to each eyebrow and compare it with an approved Apostle portrait. Return a candidate for correction if a highlight forms a separate coloured patch, concentric ring or second arch above the eyebrow. A thumbnail can hide these marks.
+
 Actions include approval, rejection, regeneration with required notes, metadata correction, and source rejection. Automated QA never publishes. The page has no generation endpoint.
 
 ## QA

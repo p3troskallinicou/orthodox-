@@ -6,7 +6,8 @@
   "generated_at": "2026-08-14",
   "sources": [
     "https://churchofcyprus.org.cy/all/διακονια/χρησιμες-πληροφοριες/τυπική-διάταξη/έτους-2026",
-    "https://www.ec-patr.net/typikon/TYPIKO_2/2026/"
+    "https://www.ec-patr.net/typikon/TYPIKO_2/2026/",
+    "https://psaltiri.gr/media.php?file=4568&download=1"
   ],
   "note": "Προελεύσεως Εκκλησίας Κύπρου. ΜΗ πιστοποιημένο Τυπικό Εκκλησίας Ελλάδος. Κατάλογος προγραμματισμένων τελέσεων, όχι αναλυτικά ενοριακά Δίπτυχα.",
   "entries": [
@@ -17,7 +18,26 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "fixed_feast",
-      "liturgy_kind": "basil"
+      "liturgy_kind": "basil",
+      "apostle": {
+        "book": "colossians",
+        "ref": "2:8-12",
+        "display_el": "Κολ. 2:8–12"
+      },
+      "gospel": {
+        "book": "Luke",
+        "ref": "2:20-21,40-52",
+        "display_el": "Λουκ. 2:20–21, 40–52"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 60,
+        "pdf_page": 36,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
     },
     {
       "date": "2026-01-04",
@@ -35,7 +55,26 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "fixed_feast",
-      "liturgy_kind": "basil"
+      "liturgy_kind": "basil",
+      "apostle": {
+        "book": "1corinthians",
+        "ref": "9:19-27",
+        "display_el": "Α΄ Κορ. 9:19–27"
+      },
+      "gospel": {
+        "book": "Luke",
+        "ref": "3:1-18",
+        "display_el": "Λουκ. 3:1–18"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 66,
+        "pdf_page": 42,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
     },
     {
       "date": "2026-01-06",
@@ -44,7 +83,54 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "fixed_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "titus",
+        "ref": "2:11-14,3:4-7",
+        "display_el": "Τίτ. 2:11–14, 3:4–7"
+      },
+      "gospel": {
+        "book": "Matthew",
+        "ref": "3:13-17",
+        "display_el": "Ματθ. 3:13–17"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 68,
+        "pdf_page": 44,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
+    },
+    {
+      "date": "2026-01-07",
+      "title": "Σύναξη του Τιμίου Προδρόμου",
+      "vespers": true,
+      "orthros": true,
+      "divine_liturgy": true,
+      "office_basis": "fixed_feast",
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "acts",
+        "ref": "19:1-8",
+        "display_el": "Πράξ. 19:1–8"
+      },
+      "gospel": {
+        "book": "John",
+        "ref": "1:29-34",
+        "display_el": "Ιω. 1:29–34"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 69,
+        "pdf_page": 45,
+        "collated_on": "2026-12-17",
+        "scope": "Dated Epistle and Gospel references only."
+      }
     },
     {
       "date": "2026-01-11",
@@ -74,6 +160,34 @@
       "liturgy_kind": "chrysostom"
     },
     {
+      "date": "2026-01-30",
+      "title": "Οι Τρεις Ιεράρχες",
+      "vespers": true,
+      "orthros": true,
+      "divine_liturgy": true,
+      "office_basis": "fixed_feast",
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "hebrews",
+        "ref": "13:7-16",
+        "display_el": "Εβρ. 13:7–16"
+      },
+      "gospel": {
+        "book": "Matthew",
+        "ref": "5:14-19",
+        "display_el": "Ματθ. 5:14–19"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 80,
+        "pdf_page": 56,
+        "collated_on": "2026-12-17",
+        "scope": "Dated Epistle and Gospel references only."
+      }
+    },
+    {
       "date": "2026-02-01",
       "title": "Κυριακή",
       "vespers": true,
@@ -89,7 +203,26 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "fixed_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "hebrews",
+        "ref": "7:7-17",
+        "display_el": "Ἑβρ. 7:7–17"
+      },
+      "gospel": {
+        "book": "Luke",
+        "ref": "2:22-40",
+        "display_el": "Λουκ. 2:22–40"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 86,
+        "pdf_page": 62,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
     },
     {
       "date": "2026-02-08",
@@ -107,7 +240,26 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "movable_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "1thessalonians",
+        "ref": "4:13-17",
+        "display_el": "Α΄ Θεσ. 4:13–17"
+      },
+      "gospel": {
+        "book": "Luke",
+        "ref": "21:8-9,25-27,35-36",
+        "display_el": "Λουκ. 21:8–9,25–27,35–36"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 99,
+        "pdf_page": 75,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
     },
     {
       "date": "2026-02-15",
@@ -120,12 +272,31 @@
     },
     {
       "date": "2026-02-21",
-      "title": "Ψυχοσάββατον πρὸ τῆς Τυρινῆς",
+      "title": "Σάββατο της Τυρινής — Των εν ασκήσει λαμψάντων",
       "vespers": true,
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "movable_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "galatians",
+        "ref": "5:22-6:2",
+        "display_el": "Γαλ. 5:22–6:2"
+      },
+      "gospel": {
+        "book": "Matthew",
+        "ref": "6:1-13",
+        "display_el": "Ματθ. 6:1–13"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 103,
+        "pdf_page": 79,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
     },
     {
       "date": "2026-02-22",
@@ -143,7 +314,26 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "great_lent",
-      "liturgy_kind": "presanctified"
+      "liturgy_kind": "presanctified",
+      "apostle": {
+        "book": "2corinthians",
+        "ref": "4:6-15",
+        "display_el": "Β΄ Κορ. 4:6–15"
+      },
+      "gospel": {
+        "book": "Matthew",
+        "ref": "11:2-15",
+        "display_el": "Ματθ. 11:2–15"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 111,
+        "pdf_page": 87,
+        "collated_on": "2026-11-26",
+        "scope": "Presanctified Liturgy Epistle/Gospel after Κατευθυνθήτω; excludes Matins and Old Testament lections."
+      }
     },
     {
       "date": "2026-02-25",
@@ -164,13 +354,42 @@
       "liturgy_kind": "presanctified"
     },
     {
+      "date": "2026-02-28",
+      "title": "Σάββατο του Αγίου Θεοδώρου του Τήρωνος",
+      "vespers": true,
+      "orthros": true,
+      "divine_liturgy": true,
+      "office_basis": "movable_feast",
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "2timothy",
+        "ref": "2:1-10",
+        "display_el": "Β΄ Τιμ. 2:1–10"
+      },
+      "gospel": {
+        "book": "Mark",
+        "ref": "2:23-3:5",
+        "display_el": "Μάρκ. 2:23–3:5"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 116,
+        "pdf_page": 92,
+        "collated_on": "2026-12-17",
+        "scope": "Dated Epistle and Gospel references only."
+      }
+    },
+    {
       "date": "2026-03-01",
       "title": "Κυριακή",
       "vespers": true,
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "sunday",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "basil",
+      "liturgy_source": "https://www.ec-patr.net/typikon/TYPIKO_2/2026/2026-03-01.htm"
     },
     {
       "date": "2026-03-04",
@@ -197,7 +416,8 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "sunday",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "basil",
+      "liturgy_source": "https://www.ec-patr.net/typikon/TYPIKO_2/2026/2026-03-08.htm"
     },
     {
       "date": "2026-03-09",
@@ -206,7 +426,26 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "great_lent",
-      "liturgy_kind": "presanctified"
+      "liturgy_kind": "presanctified",
+      "apostle": {
+        "book": "hebrews",
+        "ref": "12:1-10",
+        "display_el": "Ἑβρ. 12:1–10"
+      },
+      "gospel": {
+        "book": "Matthew",
+        "ref": "20:1-16",
+        "display_el": "Ματθ. 20:1–16"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 136,
+        "pdf_page": 112,
+        "collated_on": "2026-11-26",
+        "scope": "Presanctified Liturgy Epistle/Gospel after Κατευθυνθήτω; excludes Matins and Old Testament lections."
+      }
     },
     {
       "date": "2026-03-11",
@@ -233,7 +472,8 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "sunday",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "basil",
+      "liturgy_source": "https://www.ec-patr.net/typikon/TYPIKO_2/2026/2026-03-15.htm"
     },
     {
       "date": "2026-03-18",
@@ -260,7 +500,8 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "sunday",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "basil",
+      "liturgy_source": "https://www.ec-patr.net/typikon/TYPIKO_2/2026/2026-03-22.htm"
     },
     {
       "date": "2026-03-25",
@@ -269,7 +510,44 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "fixed_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "hebrews",
+        "ref": "2:11-18",
+        "display_el": "Ἑβρ. 2:11–18"
+      },
+      "gospel": {
+        "book": "Luke",
+        "ref": "1:24-38",
+        "display_el": "Λουκ. 1:24–38"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 150,
+        "pdf_page": 126,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
+    },
+    {
+      "date": "2026-03-26",
+      "title": "Πέμπτη του Μεγάλου Κανόνα",
+      "vespers": true,
+      "orthros": true,
+      "divine_liturgy": true,
+      "office_basis": "movable_feast",
+      "liturgy_kind": "presanctified",
+      "service_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 154,
+        "pdf_page": 130,
+        "collated_on": "2026-12-17",
+        "scope": "Presanctified Liturgy on the Thursday of the Great Canon."
+      }
     },
     {
       "date": "2026-03-27",
@@ -281,13 +559,42 @@
       "liturgy_kind": "presanctified"
     },
     {
+      "date": "2026-03-28",
+      "title": "Σάββατο του Ακαθίστου",
+      "vespers": true,
+      "orthros": true,
+      "divine_liturgy": true,
+      "office_basis": "movable_feast",
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "hebrews",
+        "ref": "9:1-7",
+        "display_el": "Εβρ. 9:1–7"
+      },
+      "gospel": {
+        "book": "Luke",
+        "ref": "1:39-49,56",
+        "display_el": "Λουκ. 1:39–49, 56"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 157,
+        "pdf_page": 133,
+        "collated_on": "2026-12-17",
+        "scope": "Dated Epistle and Gospel references only."
+      }
+    },
+    {
       "date": "2026-03-29",
       "title": "Κυριακή",
       "vespers": true,
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "sunday",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "basil",
+      "liturgy_source": "https://www.ec-patr.net/typikon/TYPIKO_2/2026/2026-03-29.htm"
     },
     {
       "date": "2026-04-01",
@@ -314,7 +621,26 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "movable_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "hebrews",
+        "ref": "12:28-13:8",
+        "display_el": "Ἑβρ. 12:28–13:8"
+      },
+      "gospel": {
+        "book": "John",
+        "ref": "11:1-45",
+        "display_el": "Ἰω. 11:1–45"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 165,
+        "pdf_page": 141,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
     },
     {
       "date": "2026-04-05",
@@ -332,7 +658,19 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "movable_feast",
-      "liturgy_kind": "presanctified"
+      "liturgy_kind": "presanctified",
+      "gospel": {
+        "book": "Matthew",
+        "ref": "24:3-35",
+        "display_el": "Ματθ. 24:3–35"
+      },
+      "readings_source": {
+        "edition": "Τυπικόν 2026 — Προηγιασμένη Μεγάλης Εβδομάδας",
+        "publisher": "Οικουμενικό Πατριαρχείο (κείμενο στο ec-patr.net)",
+        "url": "https://www.ec-patr.net/typikon/TYPIKO_2/2026/2026-04-06.htm",
+        "collated_on": "2026-11-26",
+        "scope": "Gospel after Κατευθυνθήτω, with no Epistle; excludes Matins and Old Testament lections. Supplementary Patriarchal source, not Church of Greece annual certification."
+      }
     },
     {
       "date": "2026-04-07",
@@ -341,7 +679,19 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "movable_feast",
-      "liturgy_kind": "presanctified"
+      "liturgy_kind": "presanctified",
+      "gospel": {
+        "book": "Matthew",
+        "ref": "24:36-26:2",
+        "display_el": "Ματθ. 24:36–26:2"
+      },
+      "readings_source": {
+        "edition": "Τυπικόν 2026 — Προηγιασμένη Μεγάλης Εβδομάδας",
+        "publisher": "Οικουμενικό Πατριαρχείο (κείμενο στο ec-patr.net)",
+        "url": "https://www.ec-patr.net/typikon/TYPIKO_2/2026/2026-04-07.htm",
+        "collated_on": "2026-11-26",
+        "scope": "Gospel after Κατευθυνθήτω, with no Epistle; excludes Matins and Old Testament lections. Supplementary Patriarchal source, not Church of Greece annual certification."
+      }
     },
     {
       "date": "2026-04-08",
@@ -350,7 +700,19 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "movable_feast",
-      "liturgy_kind": "presanctified"
+      "liturgy_kind": "presanctified",
+      "gospel": {
+        "book": "Matthew",
+        "ref": "26:6-16",
+        "display_el": "Ματθ. 26:6–16"
+      },
+      "readings_source": {
+        "edition": "Τυπικόν 2026 — Προηγιασμένη Μεγάλης Εβδομάδας",
+        "publisher": "Οικουμενικό Πατριαρχείο (κείμενο στο ec-patr.net)",
+        "url": "https://www.ec-patr.net/typikon/TYPIKO_2/2026/2026-04-08.htm",
+        "collated_on": "2026-11-26",
+        "scope": "Gospel after Κατευθυνθήτω, with no Epistle; excludes Matins and Old Testament lections. Supplementary Patriarchal source, not Church of Greece annual certification."
+      }
     },
     {
       "date": "2026-04-09",
@@ -359,7 +721,63 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "movable_feast",
-      "liturgy_kind": "basil"
+      "liturgy_kind": "basil",
+      "apostle": {
+        "book": "1corinthians",
+        "ref": "11:23-32",
+        "display_el": "Α΄ Κορ. 11:23–32"
+      },
+      "gospel": {
+        "book": "Matthew",
+        "ref": "26:2-20",
+        "display_el": "Ματθ. 26:2–20"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 170,
+        "pdf_page": 146,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      },
+      "additional_gospels": [
+        {
+          "book": "John",
+          "ref": "13:3-17",
+          "display_el": "Ἰω. 13:3–17"
+        },
+        {
+          "book": "Matthew",
+          "ref": "26:21-39",
+          "display_el": "Ματθ. 26:21–39"
+        },
+        {
+          "book": "Luke",
+          "ref": "22:43-44",
+          "display_el": "Λουκ. 22:43–44"
+        },
+        {
+          "book": "Matthew",
+          "ref": "26:40-27:5",
+          "display_el": "Ματθ. 26:40–27:5"
+        }
+      ],
+      "block_text_overrides": {
+        "cherubic-great-entrance-block-2-text-2": "Τοῦ Δείπνου σου τοῦ μυστικοῦ σήμερον, Υἱὲ Θεοῦ, κοινωνόν με παράλαβε· οὐ μὴ γὰρ τοῖς ἐχθροῖς σου τὸ μυστήριον εἴπω· οὐ φίλημά σοι δώσω, καθάπερ ὁ Ἰούδας· ἀλλ᾿ ὡς ὁ Λῃστὴς ὁμολογῶ σοι· Μνήσθητί μου, Κύριε, ἐν τῇ βασιλείᾳ σου.",
+        "communion-koinonikon-text": "Τοῦ Δείπνου σου τοῦ μυστικοῦ σήμερον, Υἱὲ Θεοῦ, κοινωνόν με παράλαβε· οὐ μὴ γὰρ τοῖς ἐχθροῖς σου τὸ μυστήριον εἴπω· οὐ φίλημά σοι δώσω, καθάπερ ὁ Ἰούδας· ἀλλ᾿ ὡς ὁ Λῃστὴς ὁμολογῶ σοι· Μνήσθητί μου, Κύριε, ἐν τῇ βασιλείᾳ σου.",
+        "communion-block-25": "Τοῦ Δείπνου σου τοῦ μυστικοῦ σήμερον, Υἱὲ Θεοῦ, κοινωνόν με παράλαβε· οὐ μὴ γὰρ τοῖς ἐχθροῖς σου τὸ μυστήριον εἴπω· οὐ φίλημά σοι δώσω, καθάπερ ὁ Ἰούδας· ἀλλ᾿ ὡς ὁ Λῃστὴς ὁμολογῶ σοι· Μνήσθητί μου, Κύριε, ἐν τῇ βασιλείᾳ σου.",
+        "communion-plhrwthetw": "Τοῦ Δείπνου σου τοῦ μυστικοῦ σήμερον, Υἱὲ Θεοῦ, κοινωνόν με παράλαβε· οὐ μὴ γὰρ τοῖς ἐχθροῖς σου τὸ μυστήριον εἴπω· οὐ φίλημά σοι δώσω, καθάπερ ὁ Ἰούδας· ἀλλ᾿ ὡς ὁ Λῃστὴς ὁμολογῶ σοι· Μνήσθητί μου, Κύριε, ἐν τῇ βασιλείᾳ σου."
+      },
+      "proper_texts_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 170,
+        "hymn_text_url": "https://byzantine-music.apostoliki-diakonia.gr/ymnografoi/ymnografoi.asp?contents=contents.asp&main=glossario.asp&page=xi",
+        "collated_on": "2026-11-26",
+        "scope": "Only the named hymn substitutions. Not the full Vesperal Liturgy order."
+      }
     },
     {
       "date": "2026-04-10",
@@ -376,7 +794,38 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "movable_feast",
-      "liturgy_kind": "basil"
+      "liturgy_kind": "basil",
+      "apostle": {
+        "book": "romans",
+        "ref": "6:3-11",
+        "display_el": "Ῥωμ. 6:3–11"
+      },
+      "gospel": {
+        "book": "Matthew",
+        "ref": "28:1-20",
+        "display_el": "Ματθ. 28:1–20"
+      },
+      "readings_source": {
+        "edition": "Τυπικόν 2026 — Μέγα Σάββατο, Θεία Λειτουργία",
+        "publisher": "Οικουμενικό Πατριαρχείο (κείμενο στο ec-patr.net)",
+        "url": "https://www.ec-patr.net/typikon/TYPIKO_2/2026/2026-04-11.htm",
+        "collated_on": "2026-11-26",
+        "scope": "Epistle and Gospel of the Liturgy, not the Matins readings. Supplementary Patriarchal source; not a Church of Greece annual certification."
+      },
+      "block_text_overrides": {
+        "cherubic-great-entrance-block-2-text-2": "Σιγησάτω πᾶσα σὰρξ βροτεία, καὶ στήτω μετὰ φόβου καὶ τρόμου, καὶ μηδὲν γήϊνον ἐν ἑαυτῇ λογιζέσθω· ὁ γὰρ Βασιλεὺς τῶν βασιλευόντων, καὶ Κύριος τῶν κυριευόντων προσέρχεται σφαγιασθῆναι καὶ δοθῆναι εἰς βρῶσιν τοῖς πιστοῖς· προηγοῦνται δὲ τούτου οἱ χοροὶ τῶν Ἀγγέλων μετὰ πάσης ἀρχῆς καὶ ἐξουσίας, τὰ πολυόμματα Χερουβεὶμ καὶ τὰ ἑξαπτέρυγα Σεραφείμ, τὰς ὄψεις καλύπτοντα καὶ βοῶντα τὸν ὕμνον· Ἀλληλούϊα, ἀλληλούϊα, ἀλληλούϊα.",
+        "communion-koinonikon-text": "Ἐξηγέρθη ὡς ὁ ὑπνῶν Κύριος καὶ ἀνέστη σῴζων ἡμᾶς· ἀλληλούϊα.",
+        "communion-block-25": "Μνήσθητι εὔσπλαγχνε καὶ ἡμῶν, καθὼς ἐμνημόνευσας τοῦ λῃστοῦ, ἐν τῇ βασιλείᾳ τῶν οὐρανῶν."
+      },
+      "proper_texts_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 172,
+        "hymn_text_url": "https://byzantine-music.apostoliki-diakonia.gr/ymnografoi/ymnografoi.asp?contents=contents.asp&main=glossario.asp&page=xi",
+        "collated_on": "2026-11-26",
+        "scope": "Only the named hymn substitutions. Not the full Vesperal Liturgy order."
+      }
     },
     {
       "date": "2026-04-12",
@@ -394,7 +843,110 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "movable_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "acts",
+        "ref": "1:12-17,21-26",
+        "display_el": "Πράξ. 1:12–17, 21–26"
+      },
+      "gospel": {
+        "book": "John",
+        "ref": "1:18-28",
+        "display_el": "Ἰω. 1:18–28"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 177,
+        "pdf_page": 153,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
+    },
+    {
+      "date": "2026-04-14",
+      "title": "Τρίτη της Διακαινησίμου",
+      "vespers": true,
+      "orthros": true,
+      "divine_liturgy": true,
+      "office_basis": "movable_feast",
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "acts",
+        "ref": "2:14-21",
+        "display_el": "Πράξ. 2:14–21"
+      },
+      "gospel": {
+        "book": "Luke",
+        "ref": "24:12-35",
+        "display_el": "Λουκ. 24:12–35"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 177,
+        "pdf_page": 153,
+        "collated_on": "2026-12-17",
+        "scope": "Dated Epistle and Gospel references only."
+      }
+    },
+    {
+      "date": "2026-04-15",
+      "title": "Τετάρτη της Διακαινησίμου",
+      "vespers": true,
+      "orthros": true,
+      "divine_liturgy": true,
+      "office_basis": "movable_feast",
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "acts",
+        "ref": "2:22-38",
+        "display_el": "Πράξ. 2:22–38"
+      },
+      "gospel": {
+        "book": "John",
+        "ref": "1:35-52",
+        "display_el": "Ιω. 1:35–52"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 178,
+        "pdf_page": 154,
+        "collated_on": "2026-12-17",
+        "scope": "Dated Epistle and Gospel references only."
+      }
+    },
+    {
+      "date": "2026-04-16",
+      "title": "Πέμπτη της Διακαινησίμου",
+      "vespers": true,
+      "orthros": true,
+      "divine_liturgy": true,
+      "office_basis": "movable_feast",
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "acts",
+        "ref": "2:38-43",
+        "display_el": "Πράξ. 2:38–43"
+      },
+      "gospel": {
+        "book": "John",
+        "ref": "3:1-15",
+        "display_el": "Ιω. 3:1–15"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 178,
+        "pdf_page": 154,
+        "collated_on": "2026-12-17",
+        "scope": "Dated Epistle and Gospel references only."
+      }
     },
     {
       "date": "2026-04-17",
@@ -403,7 +955,54 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "movable_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "acts",
+        "ref": "3:1-8",
+        "display_el": "Πράξ. 3:1–8"
+      },
+      "gospel": {
+        "book": "John",
+        "ref": "2:12-22",
+        "display_el": "Ἰω. 2:12–22"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 180,
+        "pdf_page": 156,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
+    },
+    {
+      "date": "2026-04-18",
+      "title": "Σάββατο της Διακαινησίμου",
+      "vespers": true,
+      "orthros": true,
+      "divine_liturgy": true,
+      "office_basis": "movable_feast",
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "acts",
+        "ref": "3:11-16",
+        "display_el": "Πράξ. 3:11–16"
+      },
+      "gospel": {
+        "book": "John",
+        "ref": "3:22-33",
+        "display_el": "Ιω. 3:22–33"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 180,
+        "pdf_page": 156,
+        "collated_on": "2026-12-17",
+        "scope": "Dated Epistle and Gospel references only."
+      }
     },
     {
       "date": "2026-04-19",
@@ -439,7 +1038,26 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "movable_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "acts",
+        "ref": "14:6-18",
+        "display_el": "Πράξ. 14:6–18"
+      },
+      "gospel": {
+        "book": "John",
+        "ref": "7:14-30",
+        "display_el": "Ἰω. 7:14–30"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 197,
+        "pdf_page": 173,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
     },
     {
       "date": "2026-05-10",
@@ -460,13 +1078,60 @@
       "liturgy_kind": "chrysostom"
     },
     {
+      "date": "2026-05-20",
+      "title": "Απόδοση του Πάσχα",
+      "vespers": true,
+      "orthros": true,
+      "divine_liturgy": true,
+      "office_basis": "movable_feast",
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "acts",
+        "ref": "18:22-28",
+        "display_el": "Πράξ. 18:22–28"
+      },
+      "gospel": {
+        "book": "John",
+        "ref": "12:36-47",
+        "display_el": "Ιω. 12:36–47"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 204,
+        "pdf_page": 180,
+        "collated_on": "2026-12-17",
+        "scope": "Dated Epistle and Gospel references only."
+      }
+    },
+    {
       "date": "2026-05-21",
       "title": "Ἀνάληψις τοῦ Κυρίου",
       "vespers": true,
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "movable_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "acts",
+        "ref": "26:1,12-20",
+        "display_el": "Πράξ. 26:1, 12–20"
+      },
+      "gospel": {
+        "book": "Luke",
+        "ref": "24:36-53",
+        "display_el": "Λουκ. 24:36–53"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 207,
+        "pdf_page": 183,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
     },
     {
       "date": "2026-05-24",
@@ -484,7 +1149,26 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "movable_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "1thessalonians",
+        "ref": "4:13-17",
+        "display_el": "Α΄ Θεσ. 4:13–17"
+      },
+      "gospel": {
+        "book": "John",
+        "ref": "21:14-25",
+        "display_el": "Ἰω. 21:14–25"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 212,
+        "pdf_page": 188,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
     },
     {
       "date": "2026-05-31",
@@ -502,7 +1186,26 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "movable_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "ephesians",
+        "ref": "5:8-19",
+        "display_el": "Ἐφεσ. 5:8–19"
+      },
+      "gospel": {
+        "book": "Matthew",
+        "ref": "18:10-20",
+        "display_el": "Ματθ. 18:10–20"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 219,
+        "pdf_page": 195,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
     },
     {
       "date": "2026-06-07",
@@ -538,7 +1241,26 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "fixed_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "romans",
+        "ref": "13:11-14:4",
+        "display_el": "Ῥωμ. 13:11–14:4"
+      },
+      "gospel": {
+        "book": "Luke",
+        "ref": "1:1-25,57-68,76,80",
+        "display_el": "Λουκ. 1:1–25,57–68,76,80"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 226,
+        "pdf_page": 202,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
     },
     {
       "date": "2026-06-28",
@@ -556,7 +1278,54 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "fixed_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "2corinthians",
+        "ref": "11:21-12:9",
+        "display_el": "Β΄ Κορ. 11:21–12:9"
+      },
+      "gospel": {
+        "book": "Matthew",
+        "ref": "16:13-19",
+        "display_el": "Ματθ. 16:13–19"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 229,
+        "pdf_page": 205,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
+    },
+    {
+      "date": "2026-06-30",
+      "title": "Σύναξη των Δώδεκα Αποστόλων",
+      "vespers": true,
+      "orthros": true,
+      "divine_liturgy": true,
+      "office_basis": "fixed_feast",
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "1corinthians",
+        "ref": "4:9-16",
+        "display_el": "Α΄ Κορ. 4:9–16"
+      },
+      "gospel": {
+        "book": "Matthew",
+        "ref": "9:36-10:8",
+        "display_el": "Ματθ. 9:36–10:8"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 230,
+        "pdf_page": 206,
+        "collated_on": "2026-12-17",
+        "scope": "Dated Epistle and Gospel references only."
+      }
     },
     {
       "date": "2026-07-05",
@@ -595,6 +1364,34 @@
       "liturgy_kind": "chrysostom"
     },
     {
+      "date": "2026-08-01",
+      "title": "Πρόοδος του Τιμίου Σταυρού",
+      "vespers": true,
+      "orthros": true,
+      "divine_liturgy": true,
+      "office_basis": "fixed_feast",
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "hebrews",
+        "ref": "11:33-12:2",
+        "display_el": "Εβρ. 11:33–12:2"
+      },
+      "gospel": {
+        "book": "Matthew",
+        "ref": "10:16-22",
+        "display_el": "Ματθ. 10:16–22"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 247,
+        "pdf_page": 223,
+        "collated_on": "2026-12-17",
+        "scope": "Dated Epistle and Gospel references only."
+      }
+    },
+    {
       "date": "2026-08-02",
       "title": "Κυριακή",
       "vespers": true,
@@ -610,7 +1407,26 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "fixed_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "2peter",
+        "ref": "1:10-19",
+        "display_el": "Β΄ Πέτρ. 1:10–19"
+      },
+      "gospel": {
+        "book": "Matthew",
+        "ref": "17:1-9",
+        "display_el": "Ματθ. 17:1–9"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 251,
+        "pdf_page": 227,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
     },
     {
       "date": "2026-08-09",
@@ -628,7 +1444,26 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "fixed_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "philippians",
+        "ref": "2:5-11",
+        "display_el": "Φιλιπ. 2:5–11"
+      },
+      "gospel": {
+        "book": "Luke",
+        "ref": "10:38-42,11:27-28",
+        "display_el": "Λουκ. 10:38–42, 11:27–28"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 257,
+        "pdf_page": 233,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
     },
     {
       "date": "2026-08-16",
@@ -649,6 +1484,34 @@
       "liturgy_kind": "chrysostom"
     },
     {
+      "date": "2026-08-29",
+      "title": "Αποτομή της κεφαλής του Τιμίου Προδρόμου",
+      "vespers": true,
+      "orthros": true,
+      "divine_liturgy": true,
+      "office_basis": "fixed_feast",
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "acts",
+        "ref": "13:25-32",
+        "display_el": "Πράξ. 13:25–32"
+      },
+      "gospel": {
+        "book": "Mark",
+        "ref": "6:14-30",
+        "display_el": "Μάρκ. 6:14–30"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 262,
+        "pdf_page": 238,
+        "collated_on": "2026-12-17",
+        "scope": "Dated Epistle and Gospel references only."
+      }
+    },
+    {
       "date": "2026-08-30",
       "title": "Κυριακή",
       "vespers": true,
@@ -656,6 +1519,34 @@
       "divine_liturgy": true,
       "office_basis": "sunday",
       "liturgy_kind": "chrysostom"
+    },
+    {
+      "date": "2026-08-31",
+      "title": "Κατάθεση της Τιμίας Ζώνης της Θεοτόκου",
+      "vespers": true,
+      "orthros": true,
+      "divine_liturgy": true,
+      "office_basis": "fixed_feast",
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "hebrews",
+        "ref": "9:1-7",
+        "display_el": "Εβρ. 9:1–7"
+      },
+      "gospel": {
+        "book": "Luke",
+        "ref": "10:38-42,11:27-28",
+        "display_el": "Λουκ. 10:38–42, 11:27–28"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 264,
+        "pdf_page": 240,
+        "collated_on": "2026-12-17",
+        "scope": "Dated Epistle and Gospel references only."
+      }
     },
     {
       "date": "2026-09-06",
@@ -673,7 +1564,26 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "fixed_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "philippians",
+        "ref": "2:5-11",
+        "display_el": "Φιλιπ. 2:5–11"
+      },
+      "gospel": {
+        "book": "Luke",
+        "ref": "10:38-42,11:27-28",
+        "display_el": "Λουκ. 10:38–42, 11:27–28"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 272,
+        "pdf_page": 248,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
     },
     {
       "date": "2026-09-13",
@@ -691,7 +1601,26 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "fixed_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "1corinthians",
+        "ref": "1:18-24",
+        "display_el": "Α΄ Κορ. 1:18–24"
+      },
+      "gospel": {
+        "book": "John",
+        "ref": "19:6-11,13-20,25-28,30-35",
+        "display_el": "Ἰω. 19:6–11, 13–20, 25–28, 30–35"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 277,
+        "pdf_page": 253,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
     },
     {
       "date": "2026-09-20",
@@ -748,6 +1677,62 @@
       "liturgy_kind": "chrysostom"
     },
     {
+      "date": "2026-10-26",
+      "title": "Άγιος Δημήτριος ο Μυροβλύτης",
+      "vespers": true,
+      "orthros": true,
+      "divine_liturgy": true,
+      "office_basis": "fixed_feast",
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "2timothy",
+        "ref": "2:1-10",
+        "display_el": "Β΄ Τιμ. 2:1–10"
+      },
+      "gospel": {
+        "book": "John",
+        "ref": "15:17-16:2",
+        "display_el": "Ιω. 15:17–16:2"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 295,
+        "pdf_page": 271,
+        "collated_on": "2026-12-17",
+        "scope": "Dated Epistle and Gospel references only."
+      }
+    },
+    {
+      "date": "2026-10-28",
+      "title": "Αγία Σκέπη της Θεοτόκου",
+      "vespers": true,
+      "orthros": true,
+      "divine_liturgy": true,
+      "office_basis": "fixed_feast",
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "hebrews",
+        "ref": "9:1-7",
+        "display_el": "Εβρ. 9:1–7"
+      },
+      "gospel": {
+        "book": "Luke",
+        "ref": "10:38-42,11:27-28",
+        "display_el": "Λουκ. 10:38–42, 11:27–28"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 296,
+        "pdf_page": 272,
+        "collated_on": "2026-12-17",
+        "scope": "Dated Epistle and Gospel references only."
+      }
+    },
+    {
       "date": "2026-11-01",
       "title": "Κυριακή",
       "vespers": true,
@@ -781,7 +1766,26 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "fixed_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "hebrews",
+        "ref": "9:1-7",
+        "display_el": "Ἑβρ. 9:1–7"
+      },
+      "gospel": {
+        "book": "Luke",
+        "ref": "10:38-42,11:27-28",
+        "display_el": "Λουκ. 10:38–42, 11:27–28"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 309,
+        "pdf_page": 285,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
     },
     {
       "date": "2026-11-22",
@@ -835,7 +1839,26 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "fixed_feast",
-      "liturgy_kind": "basil"
+      "liturgy_kind": "basil",
+      "apostle": {
+        "book": "hebrews",
+        "ref": "1:1-12",
+        "display_el": "Ἑβρ. 1:1–12"
+      },
+      "gospel": {
+        "book": "Luke",
+        "ref": "2:1-20",
+        "display_el": "Λουκ. 2:1–20"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 329,
+        "pdf_page": 305,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
     },
     {
       "date": "2026-12-25",
@@ -844,7 +1867,54 @@
       "orthros": true,
       "divine_liturgy": true,
       "office_basis": "fixed_feast",
-      "liturgy_kind": "chrysostom"
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "galatians",
+        "ref": "4:4-7",
+        "display_el": "Γαλ. 4:4–7"
+      },
+      "gospel": {
+        "book": "Matthew",
+        "ref": "2:1-12",
+        "display_el": "Ματθ. 2:1–12"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 330,
+        "pdf_page": 306,
+        "collated_on": "2026-11-25",
+        "scope": "Dated Epistle and Gospel references; not whole-service certification."
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Σύναξη της Θεοτόκου · Σάββατο μετά τα Χριστούγεννα",
+      "vespers": true,
+      "orthros": true,
+      "divine_liturgy": true,
+      "office_basis": "fixed_feast",
+      "liturgy_kind": "chrysostom",
+      "apostle": {
+        "book": "1timothy",
+        "ref": "6:11-16",
+        "display_el": "Α΄ Τιμ. 6:11–16"
+      },
+      "gospel": {
+        "book": "Matthew",
+        "ref": "12:15-21",
+        "display_el": "Ματθ. 12:15–21"
+      },
+      "readings_source": {
+        "edition": "Δίπτυχα της Εκκλησίας της Ελλάδος 2026",
+        "publisher": "Αποστολική Διακονία της Εκκλησίας της Ελλάδος",
+        "url": "https://psaltiri.gr/media.php?file=4568&download=1",
+        "printed_page": 332,
+        "pdf_page": 308,
+        "collated_on": "2026-12-17",
+        "scope": "Dated Epistle and Gospel references only."
+      }
     },
     {
       "date": "2026-12-27",

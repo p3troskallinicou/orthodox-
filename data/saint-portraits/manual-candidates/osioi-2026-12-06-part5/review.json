@@ -1,0 +1,148 @@
+{
+  "entries": [
+    {
+      "id": "panagismpasias",
+      "art": "saint-panagismpasias",
+      "imagePath": "Klimax/Assets.xcassets/saint-panagismpasias.imageset/saint-panagismpasias.png",
+      "source": "https://www.saint.gr/495/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part5-panagismpasias.jpg",
+      "referenceSHA256": "41c5696e4cf3a758818d78b5e22639bcbde316298bca7cedaa8f798f3eb5dc86",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0607/OsiosPanagisBassias05s.jpg",
+      "referenceNote": "Reverend Panagis Bassias. Receding grey hair and short rounded white beard. Blessing right hand, closed scarlet Gospel on his left and crimson and cream patterned priestly phelonion.",
+      "publishedChecksum": "e6e0cd53cdb89e14b591affc66095297a64f6a09091516a1b5646dee00de73a5"
+    },
+    {
+      "id": "onoyfriosaigyptios",
+      "art": "saint-onoyfriosaigyptios",
+      "imagePath": "Klimax/Assets.xcassets/saint-onoyfriosaigyptios.imageset/saint-onoyfriosaigyptios.png",
+      "source": "https://www.saint.gr/471/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part5-onoyfriosaigyptios.jpg",
+      "referenceSHA256": "235411f77d1b54e905cb66ee74356dfff5ed850c3f07f42657fcec7739e41e3e",
+      "identityImageURL": "https://files.saint.gr/filesnew/01/0471/photos/OsiosOnoufrios03.jpg",
+      "referenceNote": "The painted face and long flowing hair and beard follow the named icon with a metal cover. The brown mantle and open palms are compositional adaptations.",
+      "publishedChecksum": "9599cfd780f56f28699b8ebea2a08e5add360389f37879ef462d0468e4bfdcd0"
+    },
+    {
+      "id": "petrostheoforos",
+      "art": "saint-petrostheoforos",
+      "imagePath": "Klimax/Assets.xcassets/saint-petrostheoforos.imageset/saint-petrostheoforos.png",
+      "source": "https://www.saint.gr/470/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part5-petrostheoforos.jpg",
+      "referenceSHA256": "7deaba00e83959ee7abcb19b9be54401fba28b78446b6eddd9225ce215f72e9c",
+      "identityImageURL": "https://files.saint.gr/filesnew/01/0470/photos/AgiosPetrosAthonitis01.jpg",
+      "referenceNote": "Peter of Athos. Preserve upright open right hand, left hand across chest, bare ascetic shoulders, long narrow grey-white beard and white tied waist cloth.",
+      "publishedChecksum": "bfd67bc893151552c6f95f2f3870b13e9881251e97618a94d408739f872bd94f"
+    },
+    {
+      "id": "pior",
+      "art": "saint-pior",
+      "imagePath": "Klimax/Assets.xcassets/saint-pior.imageset/saint-pior.png",
+      "source": "https://www.saint.gr/592/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part5-pior.jpg",
+      "referenceSHA256": "efe06837398c2601858e5812a5a1b0a5d399681d0662eb427df2163657c5319f",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0617/OsiosPior01.jpg",
+      "referenceNote": "Pior, the central monk only. Dark cowl, grey-white divided beard, grey mantle, raised right hand over chest, left holding slender walking staff.",
+      "publishedChecksum": "a39a54b18a2d87cd5216779b4e6c018a568d4c1a62f5dbfb30bd5989d5c6e943"
+    },
+    {
+      "id": "athanasiosparios",
+      "art": "saint-athanasiosparios",
+      "imagePath": "Klimax/Assets.xcassets/saint-athanasiosparios.imageset/saint-athanasiosparios.png",
+      "source": "https://www.saint.gr/625/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part5-athanasiosparios.jpg",
+      "referenceSHA256": "860d6d91ad6b89b8252cf4f86c3e4c7dc934d9f82fd3e5758eb267d002663c70",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0624/OsiosAthanasiosParios01.jpg",
+      "referenceNote": "Athanasios Parios. Long narrow grey beard, dark hood, rich dark gold embroidered priestly vestment, right blessing hand and upright closed Gospel.",
+      "publishedChecksum": "67bef1d99bd72eed02c17d153ebdb63847ae09a8d040b48c2d45be76d66f4476"
+    },
+    {
+      "id": "dionysiosktitoras",
+      "art": "saint-dionysiosktitoras",
+      "imagePath": "Klimax/Assets.xcassets/saint-dionysiosktitoras.imageset/saint-dionysiosktitoras.png",
+      "source": "https://www.saint.gr/1979/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part5-dionysiosktitoras.jpg",
+      "referenceSHA256": "c3fd50763983ba827b4f5c5dcb384f88b94f7a911425bc2cdcf7ada9648842dc",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0625/AgiosDionisios01.jpg",
+      "referenceNote": "Dionysios the Athonite founder, only the central monk, reddish brown hood over the head, grey beard, grey-green habit and a model of his monastery with reddish roofs in his hand.",
+      "publishedChecksum": "ac57bdb6ea3f0f03a50eb636067ff5596fa2e6c3c846252e68fddbf6df3544f5"
+    },
+    {
+      "id": "davidthessaloniki",
+      "art": "saint-davidthessaloniki",
+      "imagePath": "Klimax/Assets.xcassets/saint-davidthessaloniki.imageset/saint-davidthessaloniki.png",
+      "source": "https://www.saint.gr/630/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part5-davidthessaloniki.jpg",
+      "referenceSHA256": "9b61f4e5b9e50f8a3b06201f255ecc62261155520448130ba0c9e28a087bde8f",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0626/OsiosDavid03s.jpg",
+      "referenceNote": "David of Thessaloniki seated in the fork of a flowering almond tree. Retain the exceptionally long white beard, hands near the chest, dark brown robes, branches and sparse blossoms at his sides, with warm gold beyond. The almond tree is his identifying attribute.",
+      "publishedChecksum": "5151de070b42b523d3e5c1007b0055d2a07e84ef4e5b9e6cf71e5d8a7e3f1ac4"
+    },
+    {
+      "id": "ilarionneos_2",
+      "art": "saint-ilarionneos_2",
+      "imagePath": "Klimax/Assets.xcassets/saint-ilarionneos_2.imageset/saint-ilarionneos_2.png",
+      "source": "https://www.saint.gr/491/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part5-ilarionneos_2.jpg",
+      "referenceSHA256": "df7e4f63c471f90e2b0fdc11dc8b28b1c33bb44cce63692fdf8c8a87a2d6d306",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0606/OsiosIlarion01.jpg",
+      "referenceNote": "Blessing hand, plum tunic and dark hood after the named June 6 icon. Scroll reproduces its opening ΤΟ ΕΙΣ ΠΑΝΤΑ, with a lunate sigma.",
+      "publishedChecksum": "34b19f7bc4a3b9fd0b52c99c2b7c0e63adc5a66c17d2a542a58ec7938b3ee988"
+    },
+    {
+      "id": "paisiosmegas",
+      "art": "saint-paisiosmegas",
+      "imagePath": "Klimax/Assets.xcassets/saint-paisiosmegas.imageset/saint-paisiosmegas.png",
+      "source": "https://www.saint.gr/601/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part5-paisiosmegas.jpg",
+      "referenceSHA256": "e35445a7114e2577284b1e8cdad20499a1227ecf5159c757a1c94f01055f6e06",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0601/photos/OsiosPaisiosMegas03.jpg",
+      "referenceNote": "Green mantle, blue collar and divided silver beard. Scroll shows the opening ΤΗΝ ΑΓΑΠΗΝ.",
+      "publishedChecksum": "6844ddb33a6bd75bf787e5628d59c9b75b01fb022b56db9d0ebcd21393456aca"
+    },
+    {
+      "id": "nifonathonitis",
+      "art": "saint-nifonathonitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-nifonathonitis.imageset/saint-nifonathonitis.png",
+      "source": "https://www.saint.gr/586/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part5-nifonathonitis.jpg",
+      "referenceSHA256": "90a113efa65c7fac67355805b88a88435b45979b1016f5c54983eaa28af4e065",
+      "identityImageURL": "https://www.diakonima.gr/pdf.php?id=231440#page=1",
+      "referenceNote": "The named Kavsokalyvia portable icon reproduced by Diakonima shows the monk in a green head covering with arms extended. Its photograph is reproduced on page one of the source PDF.",
+      "publishedChecksum": "9b08ecfb87a463b0ce1517c8cdc8bb1e074fdb72e369d7b957705b159d3c6e1d"
+    },
+    {
+      "id": "gervasios-paraskevopoulos",
+      "art": "saint-gervasios-paraskevopoulos",
+      "imagePath": "Klimax/Assets.xcassets/saint-gervasios-paraskevopoulos.imageset/saint-gervasios-paraskevopoulos.png",
+      "source": "https://ec-patr.org/anakoinothen-gia-tis-ergasies-tis-agia-16/",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part5-gervasios-paraskevopoulos.jpg",
+      "referenceSHA256": "6619d2fd5607d02dd3f0fa9637eba2cc13fab04d5e31b909653e9002e8cce0f5",
+      "identityImageURL": "https://www.orthodoxianewsagency.gr/pdf.php?id=91544#page=1",
+      "referenceNote": "After the photograph of Gervasios outdoors with his walking stick reproduced in the report on the Metropolis of Patras submitting his canonization file. Gold field and halo are interpretive.",
+      "publishedChecksum": "a249309384d714541ae8ba9a5ff63980ab039ddb15781c5c3cfec5ae131007d5"
+    },
+    {
+      "id": "ieronymos",
+      "art": "saint-ieronymos",
+      "imagePath": "Klimax/Assets.xcassets/saint-ieronymos.imageset/saint-ieronymos.png",
+      "source": "https://www.saint.gr/1860/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part5-ieronymos.jpg",
+      "referenceSHA256": "9ef518f4364a7f7183310a517f9b0f797da6e1ce06925c050571f12176bf11b5",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0615/AgiosIeronimos02.jpg",
+      "referenceNote": "Leaned head, long white beard, dark red robe, quill and lion follow the named icon. The book is tilted toward him because its original inscription is indistinct.",
+      "publishedChecksum": "34f4370cb801b65bb31faac592e6d8b8d75d4d4ae95475c97db2ba4cb313f280"
+    }
+  ]
+}

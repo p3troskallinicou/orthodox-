@@ -1,0 +1,37 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/petros.imageset/petros.png",
+  "identityReference": "Page 1 of the source in each entry. Reviewed labelled figures against final artwork.",
+  "entries": [
+    {
+      "id": "aristarchospoydis",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/04-April/14AprEng.pdf",
+      "prompt": "New 3:4 Orthodox+ catalogue illustration. First reference is style only: reproduce the luminous gold field, thin oxblood circular halo outlines, crisp sculpted Byzantine facial planes, garment folds and restrained warm modeling of our Peter portrait. The second reference supplies identities. Golden ground edge to edge, upright half-length figures, readable at thumbnail size, complete halos, no border, no inscriptions or other lettering. Exactly three saints, the three portraits on the RIGHT of the dated identity reference sheet only. Group the three together in ONE coherent half-length composition. In the centre Aristarchus (top right reference): high bald crown with small forelock and white side hair, short broad white beard, bishop's white omophorion with dark crosses. On viewer's left Pudens (bottom right reference): dark wavy brown hair, compact brown beard, muted red tunic and pale earth mantle. On viewer's right Trophimus (middle right reference): receding hairline, longer dark pointed beard, rose tunic and dusty blue mantle. Keep three heads distinct, each with separate outlined halo and ample space around the group. Do not include the Theotokos, child, or female martyr from the sheet.",
+      "art": "saint-aristarchospoydis"
+    },
+    {
+      "id": "apostolosneos",
+      "source": "https://www.tezaurliturgic.ro/wp-content/uploads/2022/07/VIATA-2-GR-VOLOS1998.pdf",
+      "prompt": "New 3:4 Orthodox+ catalogue illustration. First reference is style only: reproduce the luminous gold field, thin oxblood circular halo outlines, crisp sculpted Byzantine facial planes, garment folds and restrained warm modeling of our Peter portrait. The second reference supplies identities. Golden ground edge to edge, upright half-length figures, readable at thumbnail size, complete halos, no border, no inscriptions or other lettering. One young beardless Saint Apostolos the New Martyr of Pelion, following the ICON ON THE LEFT of the Volos chapel reference page. Frontal youthful face, dark curls around ears, small dark cap, long dark warm-toned secular coat with distinctive pale fur trim along opening and cuffs. Martyr's slender upright hand cross in his right hand, pale unlettered scroll in left. Preserve these identifiers in a waist-up composition. No episcopal vestments.",
+      "art": "saint-apostolosneos"
+    },
+    {
+      "id": "ermisapostolos",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/03-March/08MarEng.pdf",
+      "prompt": "New 3:4 Orthodox+ catalogue illustration. First reference is style only: reproduce the luminous gold field, thin oxblood circular halo outlines, crisp sculpted Byzantine facial planes, garment folds and restrained warm modeling of our Peter portrait. The second reference supplies identities. Golden ground edge to edge, upright half-length figures, readable at thumbnail size, complete halos, no border, no inscriptions or other lettering. Only the Apostle Hermes (middle of RIGHT column in the dated March 8 sheet, identified by ΕΡΜΗΣ), older noble face, thick grey-white swept hair parted centrally, long full flowing grey beard tapering to point, warm grey tunic and brick red mantle over his left shoulder, small closed pale scroll in left hand, right hand at chest. No other figure or lettering.",
+      "art": "saint-ermisapostolos"
+    },
+    {
+      "id": "agavosroyfos",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/04-April/08AprEng.pdf",
+      "grouping": "Joint commemoration of these four in the Great Synaxarion on April 8. The Apostoliki Diakonia calendar also names Hermes and Herodion, who have their own entries here.",
+      "groupingSources": [
+        "https://www.msoe.gr/min-aprilios/apriliou-8h",
+        "https://apostoliki-diakonia.gr/eortologio/april/8-apriliou/"
+      ],
+      "prompt": "Recompose the four saints from the first image into one Orthodox+ icon. Single 3:4 vertical panel: exactly FOUR standing figures shoulder to shoulder in ONE horizontal row on a common ground line. Four faces equally scaled, every pair of eyes at the same height near the upper third of the panel; four separate heads, all four visible within the center square crop of the vertical panel. Bring their bodies close, drapery and shoulder edges naturally overlapping, gently turning inward as one assembly; show long draped garments down to shins or ankles to fill the vertical panel. Full heads and halos with a little breathing room on both sides. No divisions, no montage, no floating torsos, no second rank of faces. Gold field edge to edge. In the exact order of the Greek catalogue entry from viewer left to right: Agabus, Rufus, Phlegon, Asyncritus. Reference 2 is the NAMED identity source on April 8; take Agabus from lower-left icon's rightmost man (older, receding grey hair, pointed grey beard, salmon tunic with warm russet mantle, UNROLLED prophet's scroll shown vertically); Rufus from that icon's leftmost man (dark wavy hair and dark beard, blue tunic with plum mantle, rolled scroll); Phlegon from the isolated bottommost right icon (young, clean shaven, short brown hair, muted violet tunic, draped blue mantle); Asyncritus from standalone middle right portrait (older, white hair, longer parted white beard, blue tunic, cool grey mantle). Omit the other figures of this reference sheet. Image 3 (Peter) is exclusively for the golden field, thin russet halo rings, warm sculpted facial planes and folds. Preserve this catalogue style with four distinct faces, hands anatomically clear, restrained gestures. No letters, ornamented frame or added scenery.",
+      "visualReview": "Agabus, Rufus, Phlegon and Asyncritus stand in a single row, with all four halos and the feet visible in the full portrait.",
+      "art": "saint-agavosroyfos"
+    }
+  ]
+}

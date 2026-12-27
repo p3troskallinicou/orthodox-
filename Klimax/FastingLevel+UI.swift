@@ -11,6 +11,16 @@ import SwiftUI
 
 extension FastingLevel {
 
+    var widgetTitle: String {
+        switch self {
+        case .free: "Χωρίς νηστεία"
+        case .noMeat: "Χωρίς κρέας"
+        case .fish: "Επιτρέπεται ψάρι"
+        case .oilWine: "Λάδι και κρασί"
+        case .xerophagy: "Ξηροφαγία"
+        }
+    }
+
     /// Quiet semantic colours for the widget's diagonal highlight.
     var widgetTint: Color {
         switch self {

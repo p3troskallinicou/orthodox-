@@ -30,7 +30,7 @@ struct NotebookSourcePreview: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 8) {
-                Label(anchor.kind.title, systemImage: anchor.kind.icon)
+                Label(LocalizedStringKey(anchor.kind.title), systemImage: anchor.kind.icon)
                     .font(.caption.weight(.semibold))
                 Spacer(minLength: 4)
                 if showsOpenHint && anchor.kind != .personal {
@@ -123,6 +123,7 @@ struct NotebookEditableSource: View {
     var body: some View {
         VStack(alignment: .trailing, spacing: 4) {
             NotebookAnchorCard(anchor: anchor)
+                .environment(\.chapterDock, nil)
             Button(role: .destructive, action: remove) {
                 Label("Αφαίρεση πηγής", systemImage: "link.badge.minus")
                     .font(.caption).frame(minHeight: 36)
@@ -138,13 +139,13 @@ struct NotebookCategoryMenu: View {
             Button("Χωρίς κατηγορία") { selection = nil }
             ForEach(NotebookCategory.allCases) { category in
                 Button { selection = category } label: {
-                    Label(category.title, systemImage: selection == category ? "checkmark" : category.icon)
+                    Label(LocalizedStringKey(category.title), systemImage: selection == category ? "checkmark" : category.icon)
                 }
             }
         } label: {
             HStack(spacing: 9) {
                 Image(systemName: selection?.icon ?? "tag")
-                Text(selection?.title ?? "Κατηγορία · προαιρετική")
+                Text(LocalizedStringKey(selection?.title ?? "Κατηγορία · προαιρετική"))
                 Spacer()
                 Image(systemName: "chevron.up.chevron.down").font(.caption)
             }.font(.subheadline.weight(.medium)).foregroundStyle(selection?.tint ?? Paper.inkMute)
@@ -184,6 +185,7 @@ struct SaintSayingNotebookLink: View {
 }
 
 struct SaintSayingSourcePicker: View {
+    @Environment(\.locale) private var locale
     let onAdd: (NotebookAnchor) -> Void
     @State private var query = ""
     @State private var saintID: String?
@@ -197,7 +199,7 @@ struct SaintSayingSourcePicker: View {
                         Button(saint.shortName) { saintID = saint.id }
                     }
                 } label: {
-                    Label(catalog.saints.first { $0.id == saintID }?.shortName ?? "Όλοι οι Άγιοι",
+                    Label(catalog.saints.first { $0.id == saintID }?.shortName ?? locale.orthodox("Όλοι οι Άγιοι"),
                           systemImage: "line.3.horizontal.decrease")
                         .font(.subheadline.weight(.medium)).padding(.vertical, 8)
                 }.tint(Gild.accentForeground)
@@ -224,15 +226,18 @@ struct SaintSayingSourcePicker: View {
 struct SaintSayingNoteButton: View {
     let saying: SaintSaying
     let catalog: SaintSayingsCatalog
+    var open: ((NotebookSourceNoteDraft) -> Void)?
     @State private var draft: NotebookSourceNoteDraft?
     var body: some View {
         Button {
             let anchor = NotebookAnchor.saintSaying(saying, catalog: catalog)
-            draft = NotebookSourceNoteDraft(title: anchor.cleanTitle, category: .saintSayings, anchor: anchor)
+            let item = NotebookSourceNoteDraft(title: anchor.cleanTitle, category: .saintSayings, anchor: anchor)
+            if let open { open(item) } else { draft = item }
         } label: {
             Image(systemName: "square.and.pencil").font(.system(size: 16, weight: .semibold))
                 .frame(width: 44, height: 44).foregroundStyle(.white)
                 .glassCircleFallback(shape: Circle())
+                .contentShape(Rectangle())
         }.buttonStyle(.plain).accessibilityLabel("Σημείωση για αυτόν τον λόγο")
             .sheet(item: $draft) { NotebookSourceNoteSheet(draft: $0) }
     }
@@ -532,6 +537,10 @@ final class NotebookLibraryStore: ObservableObject {
         save()
     }
 
+    func imageURL(filename: String?) -> URL? {
+        filename.map { mediaURL.appendingPathComponent($0) }
+    }
+
     func image(filename: String?) -> UIImage? {
         guard let filename else { return nil }
         return UIImage(contentsOfFile: mediaURL.appendingPathComponent(filename).path)
@@ -666,13 +675,23 @@ private extension UIImage {
 
 // MARK: - Notes home
 
+private extension Locale {
+    func notebookCount(_ count: Int) -> String {
+        if count == 1 { return orthodox("1 σημείωση") }
+        return String(format: orthodox("%lld σημειώσεις"), locale: self, Int64(count))
+    }
+}
+
 struct NotebookHomeView: View {
+    var tour: NotebookTour?
+    @Environment(\.locale) private var locale
     @ObservedObject private var notes = NotebookStore.shared
     @ObservedObject private var library = NotebookLibraryStore.shared
     @State private var query = ""
     @State private var creation: NotebookCreation?
     @State private var editMode: EditMode = .inactive
     @State private var selectedCategory: NotebookCategory?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var rootFolders: [NotebookFolder] { library.folders(parentID: nil, bookID: nil) }
     private var visibleNotes: [NotebookNote] {
@@ -685,35 +704,26 @@ struct NotebookHomeView: View {
 
     var body: some View {
         List {
-            VStack(alignment: .leading, spacing: 14) {
-                Text("Σημειώσεις").font(.system(size: 30, weight: .semibold, design: .serif)).foregroundStyle(Paper.ink)
-                Text("Οι σκέψεις, οι αναγνώσεις και οι σελίδες σου σε τάξη.")
-                    .font(.subheadline).foregroundStyle(Paper.inkMute)
+            VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Σημειώσεις").font(.system(size: 34, weight: .semibold, design: .serif)).foregroundStyle(Paper.ink)
+                    Text("\(notes.notes.count) \(locale.orthodox(notes.notes.count == 1 ? "σελίδα" : "σελίδες")) · ο δικός σου τόπος σκέψης")
+                        .font(.subheadline).foregroundStyle(Paper.inkMute)
+                }
                 NotebookSearchField(text: $query)
-                Button { creation = .note(folderID: nil, bookID: nil) } label: {
-                    HStack {
-                        Label("Νέα σημείωση", systemImage: "square.and.pencil")
-                        Spacer()
-                        Image(systemName: "plus")
-                    }.font(.subheadline.weight(.semibold)).foregroundStyle(Gild.accentForeground)
-                        .padding(16).modifier(YouCardSurface(cornerRadius: 18))
-                }.buttonStyle(.borderless)
             }.modifier(NotebookBrowserRow(isHeader: true))
+                .allowsHitTesting(tour == nil)
 
             if query.isEmpty {
                 Section {
-                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
-                        ForEach(NotebookCategory.allCases) { category in
-                            Button { selectedCategory = category } label: {
-                                HStack(spacing: 9) {
-                                    Image(systemName: category.icon).frame(width: 20)
-                                    Text(category.title).font(.system(size: 13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
-                                    Spacer(minLength: 0)
-                                    Text("\(notes.count(in: category))").font(.caption.weight(.semibold))
-                                }.foregroundStyle(category.tint).padding(12).frame(maxWidth: .infinity, minHeight: 56)
-                                    .background(category.tint.opacity(0.07), in: RoundedRectangle(cornerRadius: 15))
-                            }.buttonStyle(.plain)
+                    VStack(spacing: 10) {
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10),
+                                                 count: typeSize.isAccessibilitySize ? 2 : 3), spacing: 10) {
+                            ForEach(NotebookCategory.allCases.filter { $0 != .confession }) { category in
+                                categoryButton(category)
+                            }
                         }
+                        categoryButton(.confession)
                     }.modifier(NotebookBrowserRow(isHeader: true))
                 } header: { sectionTitle("Κατηγορίες") }
 
@@ -728,7 +738,7 @@ struct NotebookHomeView: View {
                     }
                 } header: {
                     HStack { sectionTitle("Φάκελοι"); Spacer(); Button("Νέος", systemImage: "plus") { creation = .folder(parentID: nil, bookID: nil) }.labelStyle(.iconOnly) }
-                }
+                }.disabled(tour != nil)
 
                 Section {
                     if library.books.isEmpty {
@@ -741,7 +751,7 @@ struct NotebookHomeView: View {
                     }
                 } header: {
                     HStack { sectionTitle("Βιβλιοθήκη ανάγνωσης"); Spacer(); Button("Βιβλίο", systemImage: "plus") { creation = .book }.labelStyle(.iconOnly) }
-                }
+                }.disabled(tour != nil)
             }
 
             Section {
@@ -752,6 +762,7 @@ struct NotebookHomeView: View {
                         .modifier(NotebookBrowserRow(isHeader: true))
                 }
             } header: { sectionTitle(query.isEmpty ? "Χωρίς φάκελο" : "Αποτελέσματα") }
+                .disabled(tour != nil)
         }
         .modifier(NotebookBrowserStyle())
         .environment(\.editMode, $editMode)
@@ -763,48 +774,120 @@ struct NotebookHomeView: View {
                     withAnimation { editMode = editMode.isEditing ? .inactive : .active }
                 } label: {
                     Image(systemName: editMode.isEditing ? "checkmark" : "arrow.up.arrow.down")
-                }.accessibilityLabel(editMode.isEditing ? "Τέλος ταξινόμησης" : "Αλλαγή σειράς")
+                }.accessibilityLabel(LocalizedStringKey(editMode.isEditing ? "Τέλος ταξινόμησης" : "Αλλαγή σειράς"))
+                    .disabled(tour != nil)
 
                 Menu {
                     Button { creation = .note(folderID: nil, bookID: nil) } label: { Label("Νέα σημείωση", systemImage: "square.and.pencil") }
                     Button { creation = .folder(parentID: nil, bookID: nil) } label: { Label("Νέος φάκελος", systemImage: "folder.badge.plus") }
                     Button { creation = .book } label: { Label("Νέο βιβλίο", systemImage: "book.closed") }
-                } label: { Image(systemName: "ellipsis").foregroundStyle(Paper.ink) }
-                Button { creation = .note(folderID: nil, bookID: nil) } label: {
-                    Label("Νέα σημείωση", systemImage: "square.and.pencil")
-                }.tint(Gild.accentForeground)
+                } label: {
+                    Label("Δημιουργία", systemImage: "square.and.pencil")
+                }
+                .tint(Gild.accentForeground)
+                .accessibilityIdentifier("notebook.create")
+                .disabled(tour != nil)
             }
         }
         .sheet(item: $creation) { NotebookCreationSheet(creation: $0) }
     }
 
+    private func categoryButton(_ category: NotebookCategory) -> some View {
+        let featured = category == .confession
+        let isTarget = tour?.category == category
+        let example = isTarget && tour.map { notes.note(id: $0.note.id) == nil } == true
+        let count = notes.count(in: category) + (example ? 1 : 0)
+        let icon = Image(systemName: category.icon).foregroundStyle(category.tint)
+        let total = Text("\(count)").font(.system(.title3, design: .rounded).weight(.medium))
+            .monospacedDigit().foregroundStyle(Paper.inkMute)
+        return Button {
+            if let tour { tour.open() } else { selectedCategory = category }
+        } label: {
+            Group {
+                if featured {
+                    HStack(spacing: 13) {
+                        icon.font(.title2)
+                            .frame(width: 44, height: 44)
+                            .background(category.tint.opacity(0.10), in: Circle())
+                        Text(LocalizedStringKey(category.title)).font(.system(.headline, design: .serif))
+                            .foregroundStyle(Paper.ink).fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 0)
+                        total
+                    }
+                    .padding(.horizontal, 4)
+                } else {
+                    VStack(alignment: .leading, spacing: 14) {
+                        HStack {
+                            icon.font(.system(size: 20))
+                            Spacer(minLength: 2)
+                            total
+                        }
+                        Text(LocalizedStringKey(category.title)).font(.system(.footnote, design: .serif).weight(.semibold))
+                            .foregroundStyle(Paper.ink).lineLimit(2).frame(minHeight: 34, alignment: .bottom)
+                    }
+                }
+            }
+            .padding(13)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .modifier(YouCardSurface(cornerRadius: 20))
+            .contentShape(RoundedRectangle(cornerRadius: 20))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(locale.orthodox(category.title))
+        .accessibilityValue(locale.notebookCount(count))
+        .accessibilityIdentifier("notebook.category.\(category.rawValue)")
+        .allowsHitTesting(tour == nil || isTarget)
+        .guideFocus(isTarget)
+    }
+
     private func sectionTitle(_ title: String) -> some View {
-        Text(title).font(.system(size: 19, weight: .semibold, design: .serif))
+        Text(LocalizedStringKey(title)).font(.system(size: 20, weight: .semibold, design: .serif))
             .foregroundStyle(Paper.ink).textCase(nil)
     }
 }
 
-private struct NotebookCategoryPages: View {
+struct NotebookCategoryPages: View {
+    @Environment(\.locale) private var locale
     let category: NotebookCategory
+    var tour: NotebookTour?
     @ObservedObject private var notes = NotebookStore.shared
     @State private var query = ""
     @State private var creating = false
     var body: some View {
         List {
-            NotebookSearchField(text: $query).modifier(NotebookBrowserRow(isHeader: true))
+            VStack(alignment: .leading, spacing: 18) {
+                HStack(spacing: 14) {
+                    Image(systemName: category.icon).font(.system(size: 25)).foregroundStyle(category.tint)
+                        .frame(width: 54, height: 54).background(category.tint.opacity(0.09), in: RoundedRectangle(cornerRadius: 18))
+                    let exampleCount = tour.map { notes.note(id: $0.note.id) == nil } == true ? 1 : 0
+                    YouSectionHeading(title: locale.orthodox(category.title), subtitle: locale.notebookCount(notes.count(in: category) + exampleCount))
+                }
+                NotebookSearchField(text: $query)
+            }.modifier(NotebookBrowserRow(isHeader: true))
+                .allowsHitTesting(tour == nil)
             let pages = notes.notes(in: category).filter {
                 query.isEmpty || ([$0.title, $0.body] + $0.anchors.map(\.cleanExcerpt)).joined(separator: " ").localizedStandardContains(query)
             }
-            NotebookNotesCard(notes: pages, allowsReordering: false)
-            if pages.isEmpty {
+            if let tour {
+                Button(action: tour.open) { NotebookRowLabel(note: tour.note) }
+                    .buttonStyle(.plain)
+                    .contentShape(Rectangle())
+                    .accessibilityIdentifier("guide.notes.open")
+                    .guideFocus(true)
+                    .modifier(NotebookBrowserRow())
+            }
+            NotebookNotesCard(notes: pages.filter { $0.id != tour?.note.id }, allowsReordering: false)
+                .disabled(tour != nil)
+            if pages.isEmpty && tour == nil {
                 NotebookEmptyRow(icon: category.icon, text: "Δεν υπάρχουν σημειώσεις σε αυτή την κατηγορία ακόμη.")
                     .modifier(NotebookBrowserRow(isHeader: true))
             }
         }.modifier(NotebookBrowserStyle())
-            .navigationTitle(category.title).navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(locale.orthodox(category.title)).navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { creating = true } label: { Label("Νέα σημείωση", systemImage: "square.and.pencil") }
+                        .disabled(tour != nil)
                 }
             }
             .sheet(isPresented: $creating) {
@@ -844,6 +927,7 @@ private struct NotebookCreationSheet: View {
 // MARK: - Folder and book screens
 
 private struct NotebookFolderView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var notesStore = NotebookStore.shared
     @ObservedObject private var library = NotebookLibraryStore.shared
@@ -870,7 +954,7 @@ private struct NotebookFolderView: View {
                 List {
                     VStack(alignment: .leading, spacing: 12) {
                         Text(folder.name).font(.system(size: 30, weight: .semibold, design: .serif)).foregroundStyle(Paper.ink)
-                        Text("\(library.allNotes(in: folderID).count) σημειώσεις")
+                        Text(locale.notebookCount(library.allNotes(in: folderID).count))
                             .font(.subheadline).foregroundStyle(Paper.inkMute)
                         NotebookSearchField(text: $query)
                     }.modifier(NotebookBrowserRow(isHeader: true))
@@ -887,7 +971,7 @@ private struct NotebookFolderView: View {
                 }
                 .modifier(NotebookBrowserStyle())
         .environment(\.editMode, $editMode)
-                .navigationTitle(folder.bookID == nil ? "Φάκελος" : "Ενότητα βιβλίου")
+                .navigationTitle(LocalizedStringKey(folder.bookID == nil ? "Φάκελος" : "Ενότητα βιβλίου"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItemGroup(placement: .topBarTrailing) {
@@ -895,15 +979,15 @@ private struct NotebookFolderView: View {
                     withAnimation { editMode = editMode.isEditing ? .inactive : .active }
                 } label: {
                     Image(systemName: editMode.isEditing ? "checkmark" : "arrow.up.arrow.down")
-                }.accessibilityLabel(editMode.isEditing ? "Τέλος ταξινόμησης" : "Αλλαγή σειράς")
+                }.accessibilityLabel(LocalizedStringKey(editMode.isEditing ? "Τέλος ταξινόμησης" : "Αλλαγή σειράς"))
 
                         Menu {
                             Button { creation = .note(folderID: folderID, bookID: folder.bookID) } label: { Label("Νέα σημείωση", systemImage: "square.and.pencil") }
                             Button { creation = .folder(parentID: folderID, bookID: folder.bookID) } label: { Label("Νέος υποφάκελος", systemImage: "folder.badge.plus") }
                             Divider()
                             Button(role: .destructive) { confirmingDelete = true } label: { Label("Διαγραφή φακέλου", systemImage: "trash") }
-                        } label: { Image(systemName: "ellipsis.circle").foregroundStyle(Paper.gold) }
-                        Button { creation = .note(folderID: folderID, bookID: folder.bookID) } label: { Image(systemName: "square.and.pencil").foregroundStyle(Paper.gold) }
+                        } label: { Image(systemName: "ellipsis.circle").foregroundStyle(Gild.accentForeground) }
+                        Button { creation = .note(folderID: folderID, bookID: folder.bookID) } label: { Image(systemName: "square.and.pencil").foregroundStyle(Gild.accentForeground) }
                     }
                 }
                 .alert("Διαγραφή φακέλου;", isPresented: $confirmingDelete) {
@@ -917,6 +1001,7 @@ private struct NotebookFolderView: View {
 }
 
 private struct NotebookBookView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var library = NotebookLibraryStore.shared
     let bookID: UUID
@@ -937,7 +1022,7 @@ private struct NotebookBookView: View {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(book.title).font(.system(size: 26, weight: .semibold, design: .serif)).foregroundStyle(Paper.ink)
                             if !book.author.isEmpty { Text(book.author).font(.subheadline).foregroundStyle(Paper.inkMute) }
-                            Text("\(library.allNotes(inBook: bookID).count) σημειώσεις").font(.caption).foregroundStyle(Paper.inkMute)
+                            Text(locale.notebookCount(library.allNotes(inBook: bookID).count)).font(.caption).foregroundStyle(Paper.inkMute)
                         }
                     }.modifier(NotebookBrowserRow(isHeader: true))
                     ForEach(sections) { section in
@@ -959,7 +1044,7 @@ private struct NotebookBookView: View {
                     withAnimation { editMode = editMode.isEditing ? .inactive : .active }
                 } label: {
                     Image(systemName: editMode.isEditing ? "checkmark" : "arrow.up.arrow.down")
-                }.accessibilityLabel(editMode.isEditing ? "Τέλος ταξινόμησης" : "Αλλαγή σειράς")
+                }.accessibilityLabel(LocalizedStringKey(editMode.isEditing ? "Τέλος ταξινόμησης" : "Αλλαγή σειράς"))
 
                         Menu {
                             Button { creation = .note(folderID: nil, bookID: bookID) } label: { Label("Νέα σημείωση", systemImage: "square.and.pencil") }
@@ -967,8 +1052,8 @@ private struct NotebookBookView: View {
                             Button { editingBook = true } label: { Label("Επεξεργασία βιβλίου", systemImage: "pencil") }
                             Divider()
                             Button(role: .destructive) { confirmingDelete = true } label: { Label("Αφαίρεση βιβλίου", systemImage: "trash") }
-                        } label: { Image(systemName: "ellipsis.circle").foregroundStyle(Paper.gold) }
-                        Button { creation = .note(folderID: nil, bookID: bookID) } label: { Image(systemName: "square.and.pencil").foregroundStyle(Paper.gold) }
+                        } label: { Image(systemName: "ellipsis.circle").foregroundStyle(Gild.accentForeground) }
+                        Button { creation = .note(folderID: nil, bookID: bookID) } label: { Image(systemName: "square.and.pencil").foregroundStyle(Gild.accentForeground) }
                     }
                 }
                 .sheet(item: $creation) { NotebookCreationSheet(creation: $0) }
@@ -1028,13 +1113,20 @@ private struct NotebookRichEditor: View {
                             .padding(16).background(Paper.card.opacity(0.72), in: RoundedRectangle(cornerRadius: 18))
                     }
 
+                    NotebookFieldLabel("ΣΗΜΕΙΩΣΗ")
+                    TextEditor(text: $draft.body)
+                        .font(.system(size: 18, design: .serif))
+                        .scrollContentBackground(.hidden)
+                        .frame(minHeight: 230)
+                        .padding(12).background(Paper.card.opacity(0.72), in: RoundedRectangle(cornerRadius: 18))
+
                     HStack {
                         NotebookFieldLabel("ΣΥΝΔΕΔΕΜΕΝΕΣ ΠΗΓΕΣ")
                         Spacer()
                         Button { showingAnchorComposer = true } label: {
                             Label("Πηγή", systemImage: "plus").font(.system(size: 13, weight: .bold))
                         }
-                        .tint(Paper.gold)
+                        .tint(Gild.accentForeground)
                     }
                     if draft.anchors.isEmpty {
                         Button { showingAnchorComposer = true } label: {
@@ -1054,13 +1146,6 @@ private struct NotebookRichEditor: View {
                         }
                     }
 
-                    NotebookFieldLabel("ΣΗΜΕΙΩΣΗ")
-                    TextEditor(text: $draft.body)
-                        .font(.system(size: 18, design: .serif))
-                        .scrollContentBackground(.hidden)
-                        .frame(minHeight: 230)
-                        .padding(12).background(Paper.card.opacity(0.72), in: RoundedRectangle(cornerRadius: 18))
-
                     HStack {
                         NotebookFieldLabel("ΦΩΤΟΓΡΑΦΙΕΣ ΣΕΛΙΔΩΝ")
                         Spacer()
@@ -1070,7 +1155,7 @@ private struct NotebookRichEditor: View {
                                 Button { showingCamera = true } label: { Label("Λήψη φωτογραφίας", systemImage: "camera") }
                             }
                         } label: { Label("Προσθήκη", systemImage: "plus").font(.system(size: 13, weight: .bold)) }
-                        .tint(Paper.gold)
+                        .tint(Gild.accentForeground)
                     }
 
                     if pagePhotos.isEmpty {
@@ -1086,7 +1171,7 @@ private struct NotebookRichEditor: View {
                 }
                 .padding(20).padding(.bottom, 30)
             }
-            .background(AppAtmosphere().ignoresSafeArea())
+            .background(YouAtmosphere().ignoresSafeArea())
             .navigationTitle("Σημείωση")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -1132,11 +1217,13 @@ private struct NotebookRichEditor: View {
     }
 }
 
-private struct NotebookRichNoteDetail: View {
+struct NotebookRichNoteDetail: View {
+    @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var notes = NotebookStore.shared
     @ObservedObject private var library = NotebookLibraryStore.shared
     let noteID: UUID
+    var tourNote: NotebookNote?
     @State private var editing = false
     @State private var showingMove = false
     @State private var annotating: NotebookPagePhoto?
@@ -1144,16 +1231,16 @@ private struct NotebookRichNoteDetail: View {
 
     var body: some View {
         Group {
-            if let note = notes.note(id: noteID) {
+            if let note = tourNote ?? notes.note(id: noteID) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
                         Text(note.title).font(.system(size: 30, weight: .semibold, design: .serif)).foregroundStyle(Paper.ink)
                         if library.placement(for: noteID)?.bookID == nil, let category = note.category {
-                            Label(category.title, systemImage: category.icon)
+                            Label(LocalizedStringKey(category.title), systemImage: category.icon)
                                 .font(.system(size: 12, weight: .black)).foregroundStyle(category.tint)
                         }
                         HStack {
-                            Text(note.updatedAt.formatted(date: .abbreviated, time: .shortened))
+                            Text(note.updatedAt.formatted(.dateTime.day().month(.abbreviated).year().hour().minute().locale(locale)))
                             if let page = library.placement(for: noteID)?.pageReference { Label("Σελίδα \(page)", systemImage: "bookmark.fill") }
                         }.font(.system(size: 12, weight: .bold)).foregroundStyle(Paper.inkMute)
                         if !note.anchors.isEmpty {
@@ -1178,13 +1265,13 @@ private struct NotebookRichNoteDetail: View {
                         }
                     }.padding(.horizontal, KSpace.gutter).padding(.top, KSpace.lg).padding(.bottom, 80)
                 }
-                .background(AppAtmosphere().ignoresSafeArea())
+                .background(YouAtmosphere().ignoresSafeArea())
                 .navigationTitle("Σημείωση").navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItemGroup(placement: .topBarTrailing) {
                         Button(role: .destructive) { confirmingDelete = true } label: { Image(systemName: "trash") }
-                        Button { showingMove = true } label: { Image(systemName: "folder").foregroundStyle(Paper.gold) }
-                        Button { editing = true } label: { Image(systemName: "pencil").foregroundStyle(Paper.gold) }
+                        Button { showingMove = true } label: { Image(systemName: "folder").foregroundStyle(Gild.accentForeground) }
+                        Button { editing = true } label: { Image(systemName: "pencil").foregroundStyle(Gild.accentForeground) }
                     }
                 }
                 .sheet(isPresented: $editing) {
@@ -1203,6 +1290,7 @@ private struct NotebookRichNoteDetail: View {
 }
 
 private struct NotebookMoveNoteSheet: View {
+    @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var library = NotebookLibraryStore.shared
     let noteID: UUID
@@ -1213,7 +1301,7 @@ private struct NotebookMoveNoteSheet: View {
         NavigationStack {
             List {
                 Section("Σημειώσεις") {
-                    destinationRow(title: "Χωρίς φάκελο", icon: "tray", folderID: nil, bookID: nil, depth: 0)
+                    destinationRow(title: locale.orthodox("Χωρίς φάκελο"), icon: "tray", folderID: nil, bookID: nil, depth: 0)
                 }
 
                 if !generalFolders.isEmpty {
@@ -1226,7 +1314,7 @@ private struct NotebookMoveNoteSheet: View {
 
                 ForEach(library.orderedBooks) { book in
                     Section(book.title) {
-                        destinationRow(title: "Κύρια σελίδα βιβλίου", icon: "book.closed.fill", folderID: nil, bookID: book.id, depth: 0)
+                        destinationRow(title: locale.orthodox("Κύρια σελίδα βιβλίου"), icon: "book.closed.fill", folderID: nil, bookID: book.id, depth: 0)
                         ForEach(flattenedFolders(parentID: nil, bookID: book.id, depth: 0), id: \.0.id) { folder, depth in
                             destinationRow(title: folder.name, icon: "folder.fill", folderID: folder.id, bookID: book.id, depth: depth)
                         }
@@ -1234,7 +1322,7 @@ private struct NotebookMoveNoteSheet: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(AppAtmosphere().ignoresSafeArea())
+            .background(YouAtmosphere().ignoresSafeArea())
             .navigationTitle("Μετακίνηση σημείωσης")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Άκυρο") { dismiss() } } }
@@ -1250,11 +1338,11 @@ private struct NotebookMoveNoteSheet: View {
         } label: {
             HStack(spacing: 12) {
                 Color.clear.frame(width: CGFloat(depth) * 16, height: 1)
-                Image(systemName: icon).foregroundStyle(Paper.gold)
+                Image(systemName: icon).foregroundStyle(Gild.accentForeground)
                 Text(title).foregroundStyle(Paper.ink)
                 Spacer()
                 if current?.folderID == folderID && current?.bookID == bookID {
-                    Image(systemName: "checkmark").fontWeight(.bold).foregroundStyle(Paper.gold)
+                    Image(systemName: "checkmark").fontWeight(.bold).foregroundStyle(Gild.accentForeground)
                 }
             }
         }
@@ -1296,8 +1384,8 @@ private struct NotebookFolderEditor: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section(original == nil ? (bookID == nil ? "Νέος φάκελος" : "Νέα ενότητα βιβλίου") : "Όνομα") {
-                    TextField(bookID == nil ? "Όνομα φακέλου" : "π.χ. Κεφάλαιο 1 ή Σημαντικά χωρία", text: $name)
+                Section(LocalizedStringKey(original == nil ? (bookID == nil ? "Νέος φάκελος" : "Νέα ενότητα βιβλίου") : "Όνομα")) {
+                    TextField(LocalizedStringKey(bookID == nil ? "Όνομα φακέλου" : "π.χ. Κεφάλαιο 1 ή Σημαντικά χωρία"), text: $name)
                 }
                 if bookID == nil {
                     Section("Κατηγορία · Προαιρετική") {
@@ -1306,12 +1394,12 @@ private struct NotebookFolderEditor: View {
                     }
                 }
             }
-            .scrollContentBackground(.hidden).background(AppAtmosphere().ignoresSafeArea())
-            .navigationTitle(original == nil ? (bookID == nil ? "Φάκελος" : "Ενότητα") : "Επεξεργασία")
+            .scrollContentBackground(.hidden).background(YouAtmosphere().ignoresSafeArea())
+            .navigationTitle(LocalizedStringKey(original == nil ? (bookID == nil ? "Φάκελος" : "Ενότητα") : "Επεξεργασία"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Άκυρο") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(original == nil ? "Δημιουργία" : "Αποθήκευση") {
+                    Button(LocalizedStringKey(original == nil ? "Δημιουργία" : "Αποθήκευση")) {
                         var value = original ?? NotebookFolder(name: name, parentID: parentID, bookID: bookID)
                         value.name = name
                         value.category = bookID == nil ? category : nil
@@ -1343,7 +1431,7 @@ private struct NotebookBookEditor: View {
                         if let image = coverImage ?? NotebookLibraryStore.shared.image(filename: draft.coverFilename) {
                             Image(uiImage: image).resizable().scaledToFill()
                         } else {
-                            VStack(spacing: 10) { Image(systemName: "book.closed.fill").font(.system(size: 40)); Text("Εξώφυλλο").fontWeight(.bold) }.foregroundStyle(Paper.gold)
+                            VStack(spacing: 10) { Image(systemName: "book.closed.fill").font(.system(size: 40)); Text("Εξώφυλλο").fontWeight(.bold) }.foregroundStyle(Gild.accentForeground)
                         }
                     }.frame(width: 150, height: 210).clipShape(RoundedRectangle(cornerRadius: 20))
 
@@ -1353,7 +1441,7 @@ private struct NotebookBookEditor: View {
                             Button { showingCamera = true } label: { Label("Φωτογράφιση εξωφύλλου", systemImage: "camera") }
                         }
                     } label: { Label("Προσθήκη εξωφύλλου", systemImage: "camera.fill").font(.system(size: 15, weight: .bold)) }
-                    .tint(Paper.gold)
+                    .tint(Gild.accentForeground)
 
                     VStack(alignment: .leading, spacing: 14) {
                         NotebookFieldLabel("ΒΙΒΛΙΟ")
@@ -1361,8 +1449,8 @@ private struct NotebookBookEditor: View {
                         TextField("Συγγραφέας (προαιρετικά)", text: $draft.author).padding(15).background(Paper.card, in: RoundedRectangle(cornerRadius: 18))
                     }
                 }.padding(20)
-            }.background(AppAtmosphere().ignoresSafeArea())
-            .navigationTitle(draft.title.isEmpty ? "Νέο βιβλίο" : "Επεξεργασία")
+            }.background(YouAtmosphere().ignoresSafeArea())
+            .navigationTitle(LocalizedStringKey(draft.title.isEmpty ? "Νέο βιβλίο" : "Επεξεργασία"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Άκυρο") { dismiss() } }
@@ -1399,7 +1487,7 @@ private struct NotebookPhotoEditorCard: View {
                 Button(action: annotate) { Label("Επισήμανση", systemImage: "pencil.tip.crop.circle").font(.system(size: 13, weight: .bold)) }
                 Spacer()
                 Button(role: .destructive) { library.removePhoto(id: photo.id) } label: { Image(systemName: "trash") }
-            }.tint(Paper.gold)
+            }.tint(Gild.accentForeground)
             TextField("Σχόλιο κάτω από τη φωτογραφία…", text: $caption, axis: .vertical)
                 .font(.system(size: 15, weight: .semibold)).padding(13).background(Paper.bg.opacity(0.75), in: RoundedRectangle(cornerRadius: 14))
                 .onChange(of: caption) { _, value in library.updateCaption(photoID: photo.id, caption: value) }
@@ -1412,19 +1500,21 @@ private struct NotebookAnnotatedPhoto: View {
     let photo: NotebookPagePhoto
 
     var body: some View {
-        if let image = library.image(filename: photo.imageFilename) {
-            GeometryReader { proxy in
-                let fitted = aspectFit(image.size, in: proxy.size)
-                ZStack {
-                    Color.black.opacity(0.06)
-                    Image(uiImage: image).resizable().scaledToFit()
-                    if let data = library.drawingData(filename: photo.drawingFilename), let drawing = try? PKDrawing(data: data) {
-                        Image(uiImage: drawing.image(from: CGRect(origin: .zero, size: fitted), scale: UIScreen.main.scale))
-                            .resizable().frame(width: fitted.width, height: fitted.height)
+        NotebookLoadedImage(url: library.imageURL(filename: photo.imageFilename)) { prepared in
+            if let image = prepared {
+                GeometryReader { proxy in
+                    let fitted = aspectFit(image.size, in: proxy.size)
+                    ZStack {
+                        Color.black.opacity(0.06)
+                        Image(uiImage: image).resizable().scaledToFit()
+                        if let data = library.drawingData(filename: photo.drawingFilename), let drawing = try? PKDrawing(data: data) {
+                            Image(uiImage: drawing.image(from: CGRect(origin: .zero, size: fitted), scale: UIScreen.main.scale))
+                                .resizable().frame(width: fitted.width, height: fitted.height)
+                        }
                     }
-                }
-            }.aspectRatio(image.size.width / max(image.size.height, 1), contentMode: .fit)
-        } else { Color.secondary.opacity(0.15).overlay(Image(systemName: "photo")) }
+                }.aspectRatio(image.size.width / max(image.size.height, 1), contentMode: .fit)
+            } else { Color.secondary.opacity(0.15).overlay(Image(systemName: "photo")) }
+        }
     }
 
     private func aspectFit(_ source: CGSize, in bounds: CGSize) -> CGSize {
@@ -1535,7 +1625,7 @@ private struct NotebookSearchField: View {
 private struct NotebookBrowserStyle: ViewModifier {
     func body(content: Content) -> some View {
         content.listStyle(.plain).scrollContentBackground(.hidden)
-            .background(AppAtmosphere().ignoresSafeArea())
+            .background(YouAtmosphere().ignoresSafeArea()).tint(Gild.accentForeground)
     }
 }
 
@@ -1567,13 +1657,13 @@ private struct NotebookManagedFolderRow: View {
         }
         .swipeActions(edge: .leading, allowsFullSwipe: false) {
             Button { library.toggleFavorite(folderID: folder.id) } label: {
-                Label(folder.isFavorite == true ? "Αφαίρεση αγαπημένου" : "Αγαπημένο", systemImage: folder.isFavorite == true ? "star.slash" : "star")
+                Label(LocalizedStringKey(folder.isFavorite == true ? "Αφαίρεση αγαπημένου" : "Αγαπημένο"), systemImage: folder.isFavorite == true ? "star.slash" : "star")
             }.tint(Gild.accentForeground)
         }
         .contextMenu {
             Button { editingFolder = true } label: { Label("Επεξεργασία", systemImage: "pencil") }
             Button { library.toggleFavorite(folderID: folder.id) } label: {
-                Label(folder.isFavorite == true ? "Αφαίρεση από αγαπημένα" : "Αγαπημένο", systemImage: folder.isFavorite == true ? "star.slash" : "star")
+                Label(LocalizedStringKey(folder.isFavorite == true ? "Αφαίρεση από αγαπημένα" : "Αγαπημένο"), systemImage: folder.isFavorite == true ? "star.slash" : "star")
             }
             Button { library.moveFolder(folder.id, by: -1) } label: { Label("Μετακίνηση επάνω", systemImage: "arrow.up") }
             Button { library.moveFolder(folder.id, by: 1) } label: { Label("Μετακίνηση κάτω", systemImage: "arrow.down") }
@@ -1598,12 +1688,12 @@ private struct NotebookFolderRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(folder.name).font(.system(size: 16, weight: .semibold)).foregroundStyle(Paper.ink).lineLimit(2)
                 if let category = folder.category {
-                    Label(category.title, systemImage: category.icon)
+                    Label(LocalizedStringKey(category.title), systemImage: category.icon)
                         .font(.system(size: 10, weight: .bold)).foregroundStyle(category.tint)
                 }
             }
             Spacer()
-            if folder.isFavorite == true { Image(systemName: "star.fill").font(.system(size: 12, weight: .bold)).foregroundStyle(Paper.gold) }
+            if folder.isFavorite == true { Image(systemName: "star.fill").font(.system(size: 12, weight: .bold)).foregroundStyle(Gild.accentForeground) }
             Text("\(count)").font(.system(size: 15, weight: .bold)).foregroundStyle(Paper.inkMute)
         }.frame(minHeight: 48).contentShape(Rectangle())
     }
@@ -1613,7 +1703,7 @@ private struct NotebookEmptyRow: View {
     let icon: String
     let text: String
     var body: some View {
-        HStack(spacing: 13) { Image(systemName: icon).font(.system(size: 23)).foregroundStyle(Paper.gold); Text(text).font(.system(size: 15, weight: .semibold)).foregroundStyle(Paper.inkMute) }
+        HStack(spacing: 13) { Image(systemName: icon).font(.system(size: 23)).foregroundStyle(Gild.accentForeground); Text(LocalizedStringKey(text)).font(.system(size: 15, weight: .semibold)).foregroundStyle(Paper.inkMute) }
             .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 20)
     }
 }
@@ -1632,37 +1722,48 @@ private struct NotebookNotesCard: View {
     }
 }
 
+private struct NotebookRowLabel: View {
+    @Environment(\.locale) private var locale
+    let note: NotebookNote
+    @ObservedObject private var library = NotebookLibraryStore.shared
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 14) {
+            Image(systemName: note.category?.icon ?? "note.text")
+                .font(.system(size: 20, weight: .regular)).foregroundStyle(note.category?.tint ?? Gild.accentForeground)
+                .frame(width: 42, height: 48)
+                .background((note.category?.tint ?? Gild.accentForeground).opacity(0.07), in: RoundedRectangle(cornerRadius: 13))
+            VStack(alignment: .leading, spacing: 5) {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text(note.title).font(.system(size: 17, weight: .semibold)).foregroundStyle(Paper.ink).lineLimit(2)
+                    if library.placement(for: note.id)?.isFavorite == true {
+                        Image(systemName: "star.fill").font(.caption2).foregroundStyle(Gild.accentForeground)
+                    }
+                }
+                if !note.body.isEmpty {
+                    Text(note.body).font(.subheadline).foregroundStyle(Paper.inkSoft).lineLimit(2)
+                }
+                if let anchor = note.anchors.first {
+                    Label(anchor.cleanTitle, systemImage: anchor.kind.icon)
+                        .font(.caption).foregroundStyle(anchor.kind.tint).lineLimit(1)
+                }
+                HStack(spacing: 8) {
+                    Text(note.updatedAt.formatted(.dateTime.day().month(.abbreviated).year().locale(locale)))
+                    if let page = library.placement(for: note.id)?.pageReference { Text("Σελίδα \(page)") }
+                    if !library.photos(for: note.id).isEmpty { Label("\(library.photos(for: note.id).count)", systemImage: "photo") }
+                }.font(.caption).foregroundStyle(Paper.inkMute)
+            }.frame(maxWidth: .infinity, alignment: .leading)
+        }.padding(.vertical, 2)
+    }
+}
+
 private struct NotebookNoteRow: View {
     let note: NotebookNote
     let allowsReordering: Bool
     @ObservedObject private var library = NotebookLibraryStore.shared
     var body: some View {
             NavigationLink { NotebookRichNoteDetail(noteID: note.id) } label: {
-                HStack(alignment: .top, spacing: 14) {
-                    Image(systemName: note.category?.icon ?? "note.text")
-                        .font(.system(size: 20, weight: .regular)).foregroundStyle(note.category?.tint ?? Gild.accentForeground)
-                        .frame(width: 42, height: 48)
-                    VStack(alignment: .leading, spacing: 5) {
-                        HStack(alignment: .firstTextBaseline, spacing: 8) {
-                            Text(note.title).font(.system(size: 17, weight: .semibold)).foregroundStyle(Paper.ink).lineLimit(2)
-                            if library.placement(for: note.id)?.isFavorite == true {
-                                Image(systemName: "star.fill").font(.caption2).foregroundStyle(Gild.accentForeground)
-                            }
-                        }
-                        if !note.body.isEmpty {
-                            Text(note.body).font(.subheadline).foregroundStyle(Paper.inkSoft).lineLimit(2)
-                        }
-                        if let anchor = note.anchors.first {
-                            Label(anchor.cleanTitle, systemImage: anchor.kind.icon)
-                                .font(.caption).foregroundStyle(anchor.kind.tint).lineLimit(1)
-                        }
-                        HStack(spacing: 8) {
-                            Text(note.updatedAt.formatted(date: .abbreviated, time: .omitted))
-                            if let page = library.placement(for: note.id)?.pageReference { Text("Σελίδα \(page)") }
-                            if !library.photos(for: note.id).isEmpty { Label("\(library.photos(for: note.id).count)", systemImage: "photo") }
-                        }.font(.caption).foregroundStyle(Paper.inkMute)
-                    }.frame(maxWidth: .infinity, alignment: .leading)
-                }.padding(.vertical, 2)
+                NotebookRowLabel(note: note)
             }
             .modifier(NotebookBrowserRow())
             .swipeActions(edge: .trailing, allowsFullSwipe: false) {
@@ -1670,7 +1771,7 @@ private struct NotebookNoteRow: View {
             }
             .swipeActions(edge: .leading, allowsFullSwipe: false) {
                 Button { library.toggleFavorite(noteID: note.id) } label: {
-                    Label(library.placement(for: note.id)?.isFavorite == true ? "Αφαίρεση αγαπημένου" : "Αγαπημένο",
+                    Label(LocalizedStringKey(library.placement(for: note.id)?.isFavorite == true ? "Αφαίρεση αγαπημένου" : "Αγαπημένο"),
                           systemImage: library.placement(for: note.id)?.isFavorite == true ? "star.slash" : "star")
                 }.tint(Gild.accentForeground)
             }
@@ -1691,16 +1792,17 @@ private struct NotebookNoteRow: View {
 }
 
 private struct NotebookManagedBookRow: View {
+    @Environment(\.locale) private var locale
     @ObservedObject private var library = NotebookLibraryStore.shared
     let book: NotebookBook
     @State private var editing = false
     var body: some View {
         NavigationLink { NotebookBookView(bookID: book.id) } label: {
             HStack(spacing: 14) {
-                NotebookBookCover(book: book).frame(width: 42, height: 56)
+                NotebookBookCover(book: book, compact: true).frame(width: 42, height: 56)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(book.title).font(.system(size: 17, weight: .semibold)).foregroundStyle(Paper.ink).lineLimit(2)
-                    Text("\(library.allNotes(inBook: book.id).count) σημειώσεις").font(.subheadline).foregroundStyle(Paper.inkMute)
+                    Text(locale.notebookCount(library.allNotes(inBook: book.id).count)).font(.subheadline).foregroundStyle(Paper.inkMute)
                 }
                 Spacer(minLength: 4)
                 if book.isFavorite == true { Image(systemName: "star.fill").font(.caption2).foregroundStyle(Gild.accentForeground) }
@@ -1726,20 +1828,56 @@ private struct NotebookManagedBookRow: View {
     }
 }
 
+// Notebook filenames are immutable UUIDs; replacing a cover produces a new URL.
+// Grid and reader share a prepared image rather than reading it in every body.
+private struct NotebookLoadedImage<Content: View>: View {
+    let url: URL?
+    @ViewBuilder var content: (UIImage?) -> Content
+    @State private var image: UIImage?
+    @State private var loadedURL: URL?
+
+    init(url: URL?, @ViewBuilder content: @escaping (UIImage?) -> Content) {
+        self.url = url
+        self.content = content
+        _loadedURL = State(initialValue: url)
+        _image = State(initialValue: url.flatMap { CardArtworkCache.shared.images.object(forKey: $0.absoluteString as NSString) })
+    }
+    var body: some View {
+        content(loadedURL == url ? image : nil)
+            .task(id: url) {
+                let prepared: UIImage?
+                if let url { prepared = await CardArtworkLoader.shared.image(at: url) }
+                else { prepared = nil }
+                guard !Task.isCancelled else { return }
+                loadedURL = url
+                image = prepared
+            }
+    }
+}
+
 private struct NotebookBookCover: View {
     @ObservedObject private var library = NotebookLibraryStore.shared
     let book: NotebookBook
+    var compact = false
     var body: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 16).fill(LinearGradient(colors: [Paper.gold.opacity(0.82), Paper.gold.opacity(0.38)], startPoint: .topLeading, endPoint: .bottomTrailing))
-            if let image = library.image(filename: book.coverFilename) { Image(uiImage: image).resizable().scaledToFill() }
-            else { VStack(spacing: 8) { Image(systemName: "book.closed.fill").font(.system(size: 30)); Text(book.title).font(.system(size: 12, weight: .heavy, design: .serif)).multilineTextAlignment(.center).lineLimit(4).padding(8) }.foregroundStyle(.white) }
-        }.clipShape(RoundedRectangle(cornerRadius: 16)).overlay(RoundedRectangle(cornerRadius: 16).stroke(Paper.hairline))
+            RoundedRectangle(cornerRadius: compact ? 6 : 16).fill(LinearGradient(colors: [Paper.gold.opacity(0.82), Paper.gold.opacity(0.38)], startPoint: .topLeading, endPoint: .bottomTrailing))
+            NotebookLoadedImage(url: library.imageURL(filename: book.coverFilename)) { prepared in
+                if let image = prepared { Image(uiImage: image).resizable().scaledToFill() }
+                else {
+                    VStack(spacing: 8) {
+                        Image(systemName: "book.closed.fill").font(.system(size: compact ? 18 : 30))
+                        if !compact { Text(book.title).font(.system(size: 12, weight: .semibold, design: .serif)).multilineTextAlignment(.center).lineLimit(4).padding(8) }
+                    }.foregroundStyle(.white)
+                }
+            }
+        }.clipShape(RoundedRectangle(cornerRadius: compact ? 6 : 16))
+            .overlay(RoundedRectangle(cornerRadius: compact ? 6 : 16).stroke(Paper.hairline))
     }
 }
 
 private struct NotebookFieldLabel: View {
     let title: String
     init(_ title: String) { self.title = title }
-    var body: some View { Text(title).font(.system(size: 11, weight: .semibold)).tracking(1.1).foregroundStyle(Paper.inkMute) }
+    var body: some View { Text(LocalizedStringKey(title)).font(.system(size: 11, weight: .semibold)).tracking(1.1).foregroundStyle(Paper.inkMute) }
 }

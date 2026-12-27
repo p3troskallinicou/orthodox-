@@ -1,0 +1,176 @@
+{
+  "entries": [
+    {
+      "id": "manoyilek",
+      "art": "saint-manoyilek",
+      "imagePath": "Klimax/Assets.xcassets/saint-manoyilek.imageset/saint-manoyilek.png",
+      "source": "https://www.saint.gr/61/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part5-manoyilek.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0315/agiosmanouil02s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/61/saint.aspx",
+      "referenceSHA256": "3b09c4823db6cdb78e1d600ecd679d7373adba8ac024a0943dacd94752dc9fd1",
+      "referenceNote": "Manuel of Sfakia in Cretan dress after the individually named March 15 reference.",
+      "publishedChecksum": "51eaa165e49c8e16ae306d7fed2519e1e926122c8a0f48e55bdc1100c58c1d2e"
+    },
+    {
+      "id": "savinosaigyptios",
+      "art": "saint-savinosaigyptios",
+      "imagePath": "Klimax/Assets.xcassets/saint-savinosaigyptios.imageset/saint-savinosaigyptios.png",
+      "source": "https://www.saint.gr/3895/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part5-savinosaigyptios.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0316/AgiosSabinosAigiptios01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3895/saint.aspx",
+      "referenceSHA256": "965fb1770e1dd5050aaea61e124ba6b7feabc8f6a0ca4cda0f409c23c9144ec3",
+      "referenceNote": "Sabinus of Egypt after the named March 16 icon with a raised martyr cross.",
+      "publishedChecksum": "543b309f9a6e73cf06340dffd3f21bcf868592e5da9515e41e9b410aee0b970f"
+    },
+    {
+      "id": "patrikios",
+      "art": "saint-patrikios",
+      "imagePath": "Klimax/Assets.xcassets/saint-patrikios.imageset/saint-patrikios.png",
+      "source": "https://www.saint.gr/3914/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part5-patrikios.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0317/AgiosPatrickIreland01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3914/saint.aspx",
+      "referenceSHA256": "b7cca9086ac137c8ea5d613b7d5c984d34a7f1bfdd3c4e99c7c588ba3853045d",
+      "referenceNote": "Patrick, bishop of Ireland, after the March 17 icon with shamrock, Gospel and episcopal vestments.",
+      "publishedChecksum": "4f36a59aa58891095154b2e16da35a4790630dde34e185814a6165456c0083bb"
+    },
+    {
+      "id": "trofimoseykarpion",
+      "art": "saint-trofimoseykarpion",
+      "imagePath": "Klimax/Assets.xcassets/saint-trofimoseykarpion.imageset/saint-trofimoseykarpion.png",
+      "source": "https://www.saint.gr/2945/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part5-trofimoseykarpion.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/03-March/18MarEng.pdf",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/03-March/18MarEng.pdf",
+      "referenceSHA256": "c1290300d9fb24bbfb29ee3d9c56926f5f131c9ec747956a89ae79209c5b2709",
+      "referenceNote": "Trophimus from the upper-left portrait specifically labelled in the March 18 Iconological Synaxarion, page 1. Eucarpion from his individually labelled standing icon.",
+      "publishedChecksum": "b796870c96f072fbb0f06725da98217991834783c1e1fd7c93244f8164a7b965",
+      "additionalIdentityReferences": [
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part5-eucarpion.jpg",
+          "identityImageURL": "https://files.saint.gr/photos/standard/0318/AgiosEukarpion01.jpg",
+          "identitySourcePageUrl": "https://www.saint.gr/2945/saint.aspx",
+          "referenceSHA256": "9f2cce8ef3c6c7ef012d00cb49777eca645918533a3543481e7e92810cb64e5e"
+        }
+      ]
+    },
+    {
+      "id": "chrysanthosdareia",
+      "art": "saint-chrysanthosdareia",
+      "imagePath": "Klimax/Assets.xcassets/saint-chrysanthosdareia.imageset/saint-chrysanthosdareia.png",
+      "source": "https://www.saint.gr/3918/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part5-chrysanthosdareia.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/08/3918/photos/AgioiChrysanthosDareia02s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3918/saint.aspx",
+      "referenceSHA256": "64a63d156a64991e9580a76e82be4abb3b05e390bd9fab3c2d461f45ba4f52f2",
+      "referenceNote": "Paired full-length icon after the joint March 19 Synaxarion reference.",
+      "publishedChecksum": "510b0a2943ac5001da7727f0c28bdea4193d0027278d3c42f26f4bdf65e2ca24"
+    },
+    {
+      "id": "klaydiostrivoynos",
+      "art": "saint-klaydiostrivoynos",
+      "imagePath": "Klimax/Assets.xcassets/saint-klaydiostrivoynos.imageset/saint-klaydiostrivoynos.png",
+      "source": "https://www.saint.gr/3919/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part5-klaydiostrivoynos.jpg",
+      "identityImageURL": "https://antiochianprodsa.blob.core.windows.net/websiteattachments/March%2019%20-%20St.%20Hilaria%20and%20those%20with%20her%20at%20Rome.pdf",
+      "identitySourcePageUrl": "https://antiochianprodsa.blob.core.windows.net/websiteattachments/March%2019%20-%20St.%20Hilaria%20and%20those%20with%20her%20at%20Rome.pdf",
+      "referenceSHA256": "dec0859d74e96d77e3d5e25a295523185263c309c1ec37b260ee70c4407dd5b6",
+      "referenceNote": "Family of four after the icon reproduced on p. 1 of the Antiochian Orthodox Archdiocese March 19 life of Hilaria. The two sons are shown in front of their parents.",
+      "publishedChecksum": "6e912e237ec8d78377cf077da59191c45d167ccac27374fb703f7b38a7698d50"
+    },
+    {
+      "id": "avvadesmoni",
+      "art": "saint-avvadesmoni",
+      "imagePath": "Klimax/Assets.xcassets/saint-avvadesmoni.imageset/saint-avvadesmoni.png",
+      "source": "https://www.saint.gr/413/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part5-avvadesmoni.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0320/AgioiAbbades01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/413/saint.aspx",
+      "referenceSHA256": "64d1232dbf63911f8b1289b9b2751961ff5686449739ee1716c71be98c1e5e28",
+      "referenceNote": "Collective commemoration following the named Mar Saba icon of the monastic fathers with the elders in front and fellow monks behind.",
+      "publishedChecksum": "fa4735e4f3716d40bd4da1eaa2a13e888b45c4f20b29fcf8c7cab30c01dcdf7d"
+    },
+    {
+      "id": "eythymiospeloponnisios",
+      "art": "saint-eythymiospeloponnisios",
+      "imagePath": "Klimax/Assets.xcassets/saint-eythymiospeloponnisios.imageset/saint-eythymiospeloponnisios.png",
+      "source": "https://www.saint.gr/70/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part5-eythymiospeloponnisios.jpg",
+      "identityImageURL": "https://immspartis.gr/wp-content/uploads/2015/05/24-ΜΑΙΟΥ-2015-ΕΟΡΤΑΣΜΟΣ-ΑΓΙΟΥ-ΕΥΘΥΜΙΟΥ-ΕΙΣ-ΕΥΑΓΓΕΛΙΣΤΡΙΑ-023.jpg",
+      "identitySourcePageUrl": "https://immspartis.gr/%CE%B7-%CE%B5%CE%BF%CF%81%CF%84%CE%B7-%CF%84%CE%BF%CF%85-%CF%83%CF%85%CE%BB%CE%BB%CE%BF%CE%B3%CE%BF%CF%85-%CE%B3%CE%BF%CF%81%CF%84%CF%85%CE%BD%CE%B9%CF%89%CE%BD-%CF%83%CF%80%CE%B1%CF%81%CF%84%CE%B7/",
+      "referenceSHA256": "acc3744fcb74cd44bf9fc8583c02628e0c72b270cc4be74308a042dbf70ab5ed",
+      "referenceNote": "The icon painted in 1920 by the monk Markianos for the cathedral of the Annunciation in Sparta, photographed and identified by the Diocese of Monemvasia and Sparta.",
+      "publishedChecksum": "5422df78e12cf26e46768ebedbdaf99368476c62abbb26498e7e559a0afa0283"
+    },
+    {
+      "id": "loykasandrianoypolitis",
+      "art": "saint-loykasandrianoypolitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-loykasandrianoypolitis.imageset/saint-loykasandrianoypolitis.png",
+      "source": "https://www.saint.gr/75/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part5-loykasandrianoypolitis.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/01/0075/photos/AgiosLoukasMitilini01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/75/saint.aspx",
+      "referenceSHA256": "43176013808223695ec462e434d87a300e5b5cc053373be79142182bda69d943",
+      "referenceNote": "Luke of Adrianople after the March 23 icon showing his youthful face, cross, palm and violet mantle.",
+      "publishedChecksum": "795ea2b0d4718809007a1e4213b2680c772b9817296ba7bed6481c99a4efc3b0"
+    },
+    {
+      "id": "matronathessaloniki",
+      "art": "saint-matronathessaloniki",
+      "imagePath": "Klimax/Assets.xcassets/saint-matronathessaloniki.imageset/saint-matronathessaloniki.png",
+      "source": "https://www.saint.gr/1268/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part5-matronathessaloniki.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0327/AgiaMatrona01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1268/saint.aspx",
+      "referenceSHA256": "8f21402c0b2470fbd62e5684d8ac3474f3ae9d4b9ac15d4674d4fd93f29d0453",
+      "referenceNote": "Matrona of Thessalonica after the individually named March 27 icon with red mantle and pale veil.",
+      "publishedChecksum": "79f1829786a42e1ac1f93a005b0c0facad4298d5cdfc799e54c5edac1e6dc97c"
+    },
+    {
+      "id": "ionasvarachisios",
+      "art": "saint-ionasvarachisios",
+      "imagePath": "Klimax/Assets.xcassets/saint-ionasvarachisios.imageset/saint-ionasvarachisios.png",
+      "source": "https://www.saint.gr/103/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part5-ionasvarachisios.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0329/AgioiIonasVarahisios02.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/103/saint.aspx",
+      "referenceSHA256": "bb777babc6ed57c89eba8f6bb8ddf0e44cc457eecbcfe77de340de7940c1c5bb",
+      "referenceNote": "The March 29 reference is explicitly labelled Jonah and Barachisius. The portrait represents the two brothers. The nine companions are commemorated in the same catalogue entry.",
+      "publishedChecksum": "2abec9f0e166118dd521247c16deb0835f3e3b1f6ee083bf4719b157fbf34b3c"
+    },
+    {
+      "id": "aidesiosamfianos",
+      "art": "saint-aidesiosamfianos",
+      "imagePath": "Klimax/Assets.xcassets/saint-aidesiosamfianos.imageset/saint-aidesiosamfianos.png",
+      "source": "https://www.saint.gr/3353/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part5-aidesiosamfianos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0402/AgiosAmfianos01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3353/saint.aspx",
+      "referenceSHA256": "f3afb639ffc35769bce911e230f73dc81e927bdab2c8a9bb228de3a5fa4ca06a",
+      "referenceNote": "Joint image of the brothers from their individually labelled April 2 icons. Apphianus is the clean-shaven brother, Aedesius the bearded brother.",
+      "publishedChecksum": "4b8b689c5a7ae9754de0004939190a8d1de7d56d03c96a535d5df5984d884e6b",
+      "additionalIdentityReferences": [
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-10-part5-aedesius.jpg",
+          "identityImageURL": "https://files.saint.gr/photos/standard/0402/AgiosAidesios01.jpg",
+          "identitySourcePageUrl": "https://www.saint.gr/3353/saint.aspx",
+          "referenceSHA256": "3e3683496d5b1c1d62a454d8403ba42474828d7037f4f2a216427249bf0330fa"
+        }
+      ]
+    }
+  ]
+}

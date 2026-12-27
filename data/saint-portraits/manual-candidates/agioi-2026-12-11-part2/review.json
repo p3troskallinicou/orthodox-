@@ -1,0 +1,181 @@
+{
+  "entries": [
+    {
+      "id": "kyrillosmethodios",
+      "art": "saint-kyrillosmethodios",
+      "imagePath": "Klimax/Assets.xcassets/saint-kyrillosmethodios.imageset/saint-kyrillosmethodios.png",
+      "source": "https://www.saint.gr/405/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part2-kyrillosmethodios.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0511/AgiosKirilos01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/405/saint.aspx",
+      "referenceSHA256": "4048191e7d681640fd612d30d799aa2c65491618bd8881225b57e5f43a8e479c",
+      "referenceNote": "Separate named models from the same Greek gallery. Cyril holds a rolled scroll and Methodius holds the Gospel.",
+      "publishedChecksum": "21a2cc61f8d4d7a1d6601dbb5cc4276cdadbdf3bda2772f9aa528248452ff435",
+      "additionalIdentityReferences": [
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part2-methodios-model.jpg",
+          "identityImageURL": "https://files.saint.gr/photos/standard/0511/AgiosMethodios01.jpg",
+          "identitySourcePageUrl": "https://www.saint.gr/405/saint.aspx",
+          "referenceSHA256": "e417418c74c09f1b48779f0295790bec4cf57acf4c77fa8c2762e963eeca00e7"
+        }
+      ]
+    },
+    {
+      "id": "glykeria",
+      "art": "saint-glykeria",
+      "imagePath": "Klimax/Assets.xcassets/saint-glykeria.imageset/saint-glykeria.png",
+      "source": "https://www.saint.gr/1573/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part2-glykeria.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0513/AgiaGlykeria02.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1573/saint.aspx",
+      "referenceSHA256": "c9042b8a97398667029d4c24ea2557500dc3b4ff9fcef37424a5ffc88d2fd0d8",
+      "referenceNote": "Glyceria of Trajanopolis after her named May 13 icon, in a wine-red veil and holding the martyr’s cross.",
+      "publishedChecksum": "06af6aaddeb03f23f15acc8c7d3ce6e91850c2f1f170e6051a0d99b00d3ff765"
+    },
+    {
+      "id": "akoloythos",
+      "art": "saint-akoloythos",
+      "imagePath": "Klimax/Assets.xcassets/saint-akoloythos.imageset/saint-akoloythos.png",
+      "source": "https://www.saint.gr/1633/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part2-akoloythos.jpg",
+      "identityImageURL": "https://www.pravenc.ru/data/2015/03/18/1234040034/i400.jpg",
+      "identitySourcePageUrl": "https://pravenc.ru/text/1841814.html",
+      "referenceSHA256": "33dda586408356b692d83865f5447ef708ed36bb75bce4d6c73844903a6c9e3f",
+      "referenceNote": "Akolouthos (Colluthus), identified by name in the left position of the chapel painting from Antinoe as reproduced by the Orthodox Encyclopedia, which indexes the May 19 commemoration under both Greek names.",
+      "publishedChecksum": "317bcee90dcd8756cc80a3ed0c15ebc3bfdec41c4d394a6f161ec820fe1150dc"
+    },
+    {
+      "id": "thallelaiosanargyros",
+      "art": "saint-thallelaiosanargyros",
+      "imagePath": "Klimax/Assets.xcassets/saint-thallelaiosanargyros.imageset/saint-thallelaiosanargyros.png",
+      "source": "https://www.saint.gr/1670/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part2-thallelaiosanargyros.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/04/1670/photos/AgiosThaleleos02.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1670/saint.aspx",
+      "referenceSHA256": "c3afb6596e74052d0710547c471f943b76b21e9a90d88496a1ce14398befd922",
+      "referenceNote": "Thallelaios the unmercenary, after the individually identified May 20 medical saint with instrument and medicine chest.",
+      "publishedChecksum": "e34fad4b1202f8a1acf5ca3b78ed53348c41d77461e7d57cca6a28fa01c1cacd"
+    },
+    {
+      "id": "lydiafilippisia",
+      "art": "saint-lydiafilippisia",
+      "imagePath": "Klimax/Assets.xcassets/saint-lydiafilippisia.imageset/saint-lydiafilippisia.png",
+      "source": "https://www.saint.gr/1671/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part2-lydiafilippisia.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0520/AgiaLydia02.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1671/saint.aspx",
+      "referenceSHA256": "321a06c6f8fe9253ad0a1fe45b2d1b11aacc8acfb373e4d61b506469708c90c2",
+      "referenceNote": "Lydia of Philippi after the named icon with white veil and purple cloth.",
+      "publishedChecksum": "e35213d081621db353e97dc5da6450003dfce4cb59399bf0c979a7d799298257"
+    },
+    {
+      "id": "vasiliskos",
+      "art": "saint-vasiliskos",
+      "imagePath": "Klimax/Assets.xcassets/saint-vasiliskos.imageset/saint-vasiliskos.png",
+      "source": "https://www.saint.gr/1736/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part2-vasiliskos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0522/AgiosBasiliskos01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1736/saint.aspx",
+      "referenceSHA256": "256be10bdc40d1536103773aa629d1f7a62994ca7f09c4d0978bb74270ca62b9",
+      "referenceNote": "Basiliscus of Comana after his individually identified May 22 icon.",
+      "publishedChecksum": "40e151d5afc16917805874c5799cf5b10e66a6ad4de5ea603822641e7dd76eed"
+    },
+    {
+      "id": "mariaklopa",
+      "art": "saint-mariaklopa",
+      "imagePath": "Klimax/Assets.xcassets/saint-mariaklopa.imageset/saint-mariaklopa.png",
+      "source": "https://www.saint.gr/4048/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part2-mariaklopa.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/05-May/23MayEng.pdf",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/05-May/23MayEng.pdf",
+      "referenceSHA256": "d1c9f7774bed4bc1f31954605a104a955f2e7f0b91343210183f00c90150efc1",
+      "referenceNote": "Mary of Clopas. Isolated labelled icon with myrrh vessel from the May 23 illustrated synaxarion, page 1.",
+      "publishedChecksum": "ed7dcb86b82fc8fdcace2fa93281db8096a3b4ea25d572b8e5e6f852530dc5e1"
+    },
+    {
+      "id": "kelestinos",
+      "art": "saint-kelestinos",
+      "imagePath": "Klimax/Assets.xcassets/saint-kelestinos.imageset/saint-kelestinos.png",
+      "source": "https://www.saint.gr/1717/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "25 ΜΑΪΟΥ",
+      "displayTitle": "Άγιος Κελεστίνος",
+      "displayText": "Κήρυξε το Ευαγγέλιο και μαρτύρησε\nγια την πίστη του στον Χριστό.",
+      "referenceNote": "Gold Orthodox-cross commemoration of the May 25 martyr Celestine. Checked sources identify the martyr, but a named visual reference could not be established.",
+      "publishedChecksum": "e448912902a9617f2bcb3f947dddb3908061b60f01d53ee8a851f2b4d95f540d",
+      "sourcesChecked": [
+        "https://www.saint.gr/1717/saint.aspx",
+        "https://apostoliki-diakonia.gr/eortologio/may/25-may/",
+        "https://pravenc.ru/text/1684139.html",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/05-May/25MayEng.pdf"
+      ]
+    },
+    {
+      "id": "alexandrosthessaloniki",
+      "art": "saint-alexandrosthessaloniki",
+      "imagePath": "Klimax/Assets.xcassets/saint-alexandrosthessaloniki.imageset/saint-alexandrosthessaloniki.png",
+      "source": "https://www.saint.gr/3941/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part2-alexandrosthessaloniki.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0526/AgiosAlexandrosDervisis01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/3941/saint.aspx",
+      "referenceSHA256": "49e807f922c2690c8fcbd3bcf397e3f4da8aa1391e2119ead95afcea78e159a8",
+      "referenceNote": "The new martyr Alexander of Thessaloniki after his inscribed icon in the May 26 gallery.",
+      "publishedChecksum": "6acbe9b8cf9bb8b7a52d52aebe1a0da5085e164347e06bdccba9e61af4aaacaf"
+    },
+    {
+      "id": "elladios",
+      "art": "saint-elladios",
+      "imagePath": "Klimax/Assets.xcassets/saint-elladios.imageset/saint-elladios.png",
+      "source": "https://www.saint.gr/1776/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part2-elladios.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/05-May/27MayEng.pdf",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/05-May/27MayEng.pdf",
+      "referenceSHA256": "50466af600c1519c799b8122c4042ef02e742317150b8a375d0783671f52af4d",
+      "referenceNote": "Helladius the hieromartyr. Individually identified episcopal portrait in the May 27 illustrated synaxarion, page 1.",
+      "publishedChecksum": "0665d53d0719d6c159e3db20beac3ff438910b5f5939bc3b3e5d6a8c71d84e4d"
+    },
+    {
+      "id": "therapon",
+      "art": "saint-therapon",
+      "imagePath": "Klimax/Assets.xcassets/saint-therapon.imageset/saint-therapon.png",
+      "source": "https://www.saint.gr/1777/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part2-therapon.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/04/1777/photos/AgiosTheraponSardeon01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1777/saint.aspx",
+      "referenceSHA256": "b3894e31cf8fd5eb7b7e0fcf334e17093295f81e0fcf2389845f69104bbe58ac",
+      "referenceNote": "Therapon of Sardis after his identified episcopal icon in the May 27 gallery.",
+      "publishedChecksum": "77e7b43d57975765ec41242bf4938458fe4b2747df00f782c43a2bbff23e96b2"
+    },
+    {
+      "id": "elikonida",
+      "art": "saint-elikonida",
+      "imagePath": "Klimax/Assets.xcassets/saint-elikonida.imageset/saint-elikonida.png",
+      "source": "https://www.saint.gr/1761/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part2-elikonida.jpg",
+      "identityImageURL": "https://bg-patriarshia.bg/newspaper/1994-20.pdf",
+      "identitySourcePageUrl": "https://bg-patriarshia.bg/newspaper/1994-20.pdf",
+      "referenceSHA256": "c5b15232d23663e7135a1aa7cf0fcec81a0b7c35a5bc1bf5d297fe6ba5a63471",
+      "referenceNote": "Saint Heliconis, with the cross against her chest, after the individually captioned illustration in the Bulgarian Patriarchate newspaper, May 1994, issue 20, page 6. The white patterned veil and garment colours follow the Greek gallery.",
+      "publishedChecksum": "0b0d0875c66fca29dd86760c1e906e15eb0f1ed14943175798b3a97553e5c4e5",
+      "additionalIdentityReferences": [
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-11-part2-elikonida-colours.jpg",
+          "identityImageURL": "https://files.saint.gr/filesnew/04/1761/photos/AgiaElikonida01.jpg",
+          "identitySourcePageUrl": "https://www.saint.gr/1761/saint.aspx",
+          "referenceSHA256": "6de4c177aa611bd2bc17061bd0ef2207fc2e64e37d2e5a3c8ed732f8efb8dedf"
+        }
+      ]
+    }
+  ]
+}

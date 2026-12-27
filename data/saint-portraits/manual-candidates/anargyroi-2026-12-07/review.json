@@ -1,0 +1,35 @@
+{
+  "entries": [
+    {
+      "id": "kosmas-damianos",
+      "art": "saint-kosmas-damianos",
+      "imagePath": "Klimax/Assets.xcassets/saint-kosmas-damianos.imageset/saint-kosmas-damianos.png",
+      "source": "https://www.saint.gr/2859/saint.aspx",
+      "identitySourcePageUrl": "https://www.saint.gr/2859/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/anargyroi-2026-12-07-kosmas-damianos.jpg",
+      "referenceSHA256": "974c673d6bf84796e7106a7801226539424fd8aeef965037a59058652a0d8290",
+      "identityImageURL": "https://files.saint.gr/filesnew/06/2859/photos/AgioiKosmasDamianosAsias01.jpg",
+      "referenceNote": "November 1 brothers from Asia. Cosmas in blue and rose, Damian in red and ochre; the pair supports a single open medicine chest. Full-length figures following the named joint icon.",
+      "publishedChecksum": "8df96da6113483360a0938768c7a050a086b3fd9c65f31fb1aa51fda26651867"
+    },
+    {
+      "id": "kyros-ioannis",
+      "art": "saint-kyros-ioannis",
+      "imagePath": "Klimax/Assets.xcassets/saint-kyros-ioannis.imageset/saint-kyros-ioannis.png",
+      "source": "https://www.saint.gr/3576/saint.aspx",
+      "identitySourcePageUrl": "https://www.saint.gr/3576/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/anargyroi-2026-12-07-kyros-ioannis.jpg",
+      "referenceSHA256": "41ec5bfa317a4f930fd24bdab084fa9b65a8e658db4ac185e125ba8a18ce7ea5",
+      "identityImageURL": "https://files.saint.gr/filesnew/08/3576/photos/AgiosKyrosAnargyros02.jpg",
+      "referenceNote": "January 31 pair composed from two individually identified references in the same Synaxarion. Cyrus has grey hair, a long beard, a fastened mantle and a rolled scroll; John holds a medical instrument and open case. Standing lower bodies are adapted from the upper-body references.",
+      "publishedChecksum": "28ec60413449966bb6ade6e4cadadd832d1b6781464b41f6dc99c1f3d7450154",
+      "additionalIdentityReference": {
+        "path": "data/saint-portraits/identity-sources/anargyroi-2026-12-07-kyros-ioannis-ioannis.jpg",
+        "imageUrl": "https://files.saint.gr/filesnew/08/3576/photos/AgiosIoannisAnargyros02.jpg",
+        "sha256": "1945b20379351de6f6aef230c37c717b6066179ea9b32b2ac47c77e4895fc8a5"
+      }
+    }
+  ]
+}

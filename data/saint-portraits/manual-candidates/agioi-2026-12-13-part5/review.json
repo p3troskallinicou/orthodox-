@@ -1,0 +1,183 @@
+{
+  "entries": [
+    {
+      "id": "aytonomos",
+      "art": "saint-aytonomos",
+      "imagePath": "Klimax/Assets.xcassets/saint-aytonomos.imageset/saint-aytonomos.png",
+      "source": "https://www.saint.gr/2409/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part5-aytonomos.jpg",
+      "identityImageURL": "https://www.pigizois.gr/sinaxaristis/09/12.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2409/saint.aspx",
+      "referenceSHA256": "d543f7490319ee2956b9b51f1d74af157ae7fdf6be006429645199e97d6be91c",
+      "referenceNote": "Autonomos, hieromartyr, September 12. Silver hair, tapered beard, rose vestments, blessing and closed Gospel.",
+      "publishedChecksum": "1da96747e87efb62cc60ad28c1de38e85ece3e077edc9fc7f916c15d25ebdc38"
+    },
+    {
+      "id": "ioylianospresvyteros",
+      "art": "saint-ioylianospresvyteros",
+      "imagePath": "Klimax/Assets.xcassets/saint-ioylianospresvyteros.imageset/saint-ioylianospresvyteros.png",
+      "source": "https://www.saint.gr/2412/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part5-ioylianospresvyteros.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/12SeptEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/12SeptEng.pdf",
+      "referenceSHA256": "2c2aea22f48710a5754b448639870739e5581384b67c4a14e6ad48b0d8cfedc6",
+      "referenceNote": "Julian, presbyter of Ancyra, September 12. Lower right panel labelled Julian of Galatia. Short beard, purple vestment and a closed volume held with covered hands.",
+      "publishedChecksum": "501288f3c752529f126a321946260841e323533d89483f7bd6ce0bab720a99db"
+    },
+    {
+      "id": "korniliosekatontarchos",
+      "art": "saint-korniliosekatontarchos",
+      "imagePath": "Klimax/Assets.xcassets/saint-korniliosekatontarchos.imageset/saint-korniliosekatontarchos.png",
+      "source": "https://www.saint.gr/2420/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part5-korniliosekatontarchos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0913/AgiosKornilios03s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2420/saint.aspx",
+      "referenceSHA256": "bda94c348bbc5aef3c57166328cc5f7ca894dfa4f0ab8833701225d0d592efb5",
+      "referenceNote": "Cornelius the Centurion. Third named image, in Roman dress with shield, red mantle and silver hair.",
+      "publishedChecksum": "d99029f23c5736f3363f9baf259793c11700eefd762ee05ecf9b0bad45f13470"
+    },
+    {
+      "id": "aristeidis",
+      "art": "saint-aristeidis",
+      "imagePath": "Klimax/Assets.xcassets/saint-aristeidis.imageset/saint-aristeidis.png",
+      "source": "https://www.saint.gr/2426/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part5-aristeidis.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/05/2426/photos/AgiosAristidis04.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2426/saint.aspx",
+      "referenceSHA256": "597fbd074ce7a4d51bd3351958c100ab7422902c6056e7c8468f4436e89631a3",
+      "referenceNote": "Aristides of Athens, September 13. The fourth named portrait shows an orange mantle and closed letter bound with cord.",
+      "publishedChecksum": "82afac6472f64613fe6ba27ffb27f97716c902ebb182b6f489d4a383a3a17b84"
+    },
+    {
+      "id": "eyfimia",
+      "art": "saint-eyfimia",
+      "imagePath": "Klimax/Assets.xcassets/saint-eyfimia.imageset/saint-eyfimia.png",
+      "source": "https://www.saint.gr/2445/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part5-eyfimia.jpg",
+      "identityImageURL": "https://www.pigizois.gr/sinaxaristis/09/16.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2445/saint.aspx",
+      "referenceSHA256": "34376e970cc0738ba0904c8b4f52d612cae3ddea60553fda21d7572f760f9f71",
+      "referenceNote": "Euphemia of Chalcedon. The second named icon shows a white veil, red mantle, single-bar cross and closed book.",
+      "publishedChecksum": "7c8866a4c51bd7c777245d8b72753fe7aefd9d18d2e62e905404189444144ac3"
+    },
+    {
+      "id": "melitini",
+      "art": "saint-melitini",
+      "imagePath": "Klimax/Assets.xcassets/saint-melitini.imageset/saint-melitini.png",
+      "source": "https://www.saint.gr/2446/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part5-melitini.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/16SeptEng.pdf#page=2",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/16SeptEng.pdf",
+      "referenceSHA256": "d2994ce6f3ae3cc1a75a6adf5eae8736cf7ca89da0dde138ff59272cf5035c60",
+      "referenceNote": "Melitina of Marcianopolis. Upper left panel on September 16, page 2. Inclined face, white veil, red mantle, angled martyr cross and open hand.",
+      "publishedChecksum": "783e8d1d0cbbf4fca495f584194c60857005f9bc79ac490cb577f2005405f1a9"
+    },
+    {
+      "id": "sofiatreis",
+      "art": "saint-sofiatreis",
+      "imagePath": "Klimax/Assets.xcassets/saint-sofiatreis.imageset/saint-sofiatreis.png",
+      "source": "https://www.saint.gr/2452/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part5-sofiatreis.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/05/2452/photos/AgiesSofiaAgapiPistiElpida01s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2452/saint.aspx",
+      "referenceSHA256": "eb51150eeb7170e304af79ce8e39287a4bb6e73ede469ef39a17be2aded9531e",
+      "referenceNote": "Sophia, Faith, Hope and Love, September 17. Mother behind her three daughters after the second family icon.",
+      "publishedChecksum": "1fa86b4f7daa096339dcb2790a687df7e27518fe0e34fd81270f64ad954fe220"
+    },
+    {
+      "id": "ariadni",
+      "art": "saint-ariadni",
+      "imagePath": "Klimax/Assets.xcassets/saint-ariadni.imageset/saint-ariadni.png",
+      "source": "https://www.saint.gr/2475/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part5-ariadni.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0918/AgiaAriadini01s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2475/saint.aspx",
+      "referenceSHA256": "f50f839c96cb99aa8fc1bd2fba72a04113f0b6163090a93b260e4d50bc17d4bb",
+      "referenceNote": "Ariadne of Phrygia. The first named icon shows a striped head covering, braids, martyr cross and open palm.",
+      "publishedChecksum": "70359ddd401bffe6b5ecad65e982b86ca86a10e8802696a277a532374af1b6c4"
+    },
+    {
+      "id": "trofimossavvatios",
+      "art": "saint-trofimossavvatios",
+      "imagePath": "Klimax/Assets.xcassets/saint-trofimossavvatios.imageset/saint-trofimossavvatios.png",
+      "source": "https://www.saint.gr/987/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part5-trofimossavvatios.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0919/AgioiTrofimosSabbatiosDorymedon01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/987/saint.aspx",
+      "referenceSHA256": "ed2c0ad3003ffc3e46e21cb7dc17aedf14266eebd3262315733b1a6ac90f849d",
+      "referenceNote": "Trophimos, Sabbatios and Dorymedon. Three martyrs of September 19, after the first joint icon.",
+      "publishedChecksum": "31200d46cb3655465b65b8ae355c43f561712ad1d9688581f24d510ad8259ac9"
+    },
+    {
+      "id": "eystathiossynodeia",
+      "art": "saint-eystathiossynodeia",
+      "imagePath": "Klimax/Assets.xcassets/saint-eystathiossynodeia.imageset/saint-eystathiossynodeia.png",
+      "source": "https://www.saint.gr/985/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part5-eystathiossynodeia.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/20SeptEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/20SeptEng.pdf",
+      "referenceSHA256": "e5f3d1d225f1f5091ad1c852caea84ed829e07e3277c55aa9143e3a1f29d5fe2",
+      "referenceNote": "Eustathios and family. Lower panel of September 20. Inscribed figures from left to right are Eustathios, Theopistos, Agapios and Theopiste. The full-length composition extends the source below the waist.",
+      "publishedChecksum": "11d71d2f2ec60e80185e7f2d0487e43a28f9fffc2ce93b6a85b9112e3ed51a26",
+      "additionalIdentityReferences": [
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part5-eystathiossynodeia-greek.jpg",
+          "identityImageURL": "https://www.pigizois.gr/sinaxaristis/09/20.jpg",
+          "identitySourcePageUrl": "https://www.saint.gr/985/saint.aspx",
+          "referenceSHA256": "2db0905c928aa321213c71efd08322cfb16db59c3dc7a1186e50d9c6fbf8c2c5"
+        }
+      ]
+    },
+    {
+      "id": "fokaskipoyros",
+      "art": "saint-fokaskipoyros",
+      "imagePath": "Klimax/Assets.xcassets/saint-fokaskipoyros.imageset/saint-fokaskipoyros.png",
+      "source": "https://www.saint.gr/2483/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part5-fokaskipoyros.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/22SeptEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/22SeptEng.pdf",
+      "referenceSHA256": "e00a2a73d843d73707b5b3785fae18d1c9f3bc2a34720e64a1f467ba849322c0",
+      "referenceNote": "Phocas the Gardener. Lower left panel for September 22, also matching the first saint.gr image. Beardless youth in a pale green mantle. The bishop in the upper panel is a separate commemoration.",
+      "publishedChecksum": "3224f672ff65f8d43bc6216e1ec48cd71067af976d48b07545f4d8a6ae95c05e",
+      "additionalIdentityReferences": [
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part5-fokaskipoyros-greek.jpg",
+          "identityImageURL": "https://1.bp.blogspot.com/-mbl6MenX2DA/Twnq-pWPW-I/AAAAAAAACSI/ox7un2yklXs/s1600/%25CE%2586%25CE%25B3%25CE%25B9%25CE%25BF%25CF%2582-%25CE%259C%25CE%25AC%25CF%2581%25CF%2584%25CF%2585%25CF%2582-%25CE%25A6%25CF%2589%25CE%25BA%25CE%25AC%25CF%2582-%25CE%25BF-%25CE%259A%25CE%25B7%25CF%2580%25CE%25BF%25CF%2585%25CF%2581.jpg",
+          "identitySourcePageUrl": "https://www.saint.gr/2483/saint.aspx",
+          "referenceSHA256": "ab075026f675632a080247dec0e0ffe4703e3828fc0ad5bc4fc9b170335fc01d"
+        }
+      ]
+    },
+    {
+      "id": "paylostatti",
+      "art": "saint-paylostatti",
+      "imagePath": "Klimax/Assets.xcassets/saint-paylostatti.imageset/saint-paylostatti.png",
+      "source": "https://www.saint.gr/2514/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "25 ΣΕΠΤΕΜΒΡΙΟΥ",
+      "displayTitle": "Παύλος και Ταττή\nκαι τα παιδιά τους",
+      "displayText": "Σαβινιανός, Μάξιμος, Ρούφος και Ευγένιος.\nΗ οικογένεια καταγόταν από τη Δαμασκό.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified.",
+      "publishedChecksum": "fbed80c4e706ad153cb422ab284ae0075b64bc50d0ea26b4323b7f4bf79611a8",
+      "sourcesChecked": [
+        "https://www.saint.gr/2514/saint.aspx",
+        "https://www.agioskosmas.gr/calendar.asp?cal_id=2585",
+        "https://pravenc.ru/text/2663444.html",
+        "https://sinaxarion.ro/en/saints/tatta-of-damascus",
+        "https://sinaxarion.ro/en/saints/paul-of-damascus",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/25SeptEng.pdf"
+      ]
+    }
+  ]
+}

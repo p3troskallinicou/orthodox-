@@ -1,0 +1,180 @@
+{
+  "entries": [
+    {
+      "id": "iosifarimathaias",
+      "art": "saint-iosifarimathaias",
+      "imagePath": "Klimax/Assets.xcassets/saint-iosifarimathaias.imageset/saint-iosifarimathaias.png",
+      "source": "https://www.saint.gr/2133/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part2-iosifarimathaias.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0731/AgiosIosif03s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2133/saint.aspx",
+      "referenceSHA256": "f9ea10eae246021fc892a8dddd5ee12c4844a52ad90b5c67d2470c7a3b309174",
+      "referenceNote": "Joseph of Arimathea in blue and red with burial linen held in both hands.",
+      "publishedChecksum": "0cc8762d8262a50c3b90233b3ade7c0ab8d0099578f4f3cd2c82dfc4205dde81"
+    },
+    {
+      "id": "eptamakkavaioi",
+      "art": "saint-eptamakkavaioi",
+      "imagePath": "Klimax/Assets.xcassets/saint-eptamakkavaioi.imageset/saint-eptamakkavaioi.png",
+      "source": "https://www.saint.gr/2180/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part2-eptamakkavaioi.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0801/EptaMakabaioi01s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2180/saint.aspx",
+      "referenceSHA256": "53103707afb5c92061eaa41cb5613a0f8ae192c1f9a5d01f77fd9a6f157779de",
+      "referenceNote": "The seven Maccabees with Solomonia and Eleazar. Five in back, four in front, after the first group icon.",
+      "publishedChecksum": "652265594929b7d4dca1aca5f8502dc9913709ef241699e9d8f8ee8be89c3332"
+    },
+    {
+      "id": "salomimyroforos",
+      "art": "saint-salomimyroforos",
+      "imagePath": "Klimax/Assets.xcassets/saint-salomimyroforos.imageset/saint-salomimyroforos.png",
+      "source": "https://www.saint.gr/2202/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part2-salomimyroforos.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/05/2202/photos/AgiaSalomi01s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2202/saint.aspx",
+      "referenceSHA256": "da530b261803cbe42122b3631f381e00074362e7bacdacad1c35967d62580e20",
+      "referenceNote": "Salome the Myrrhbearer, following the first icon with ivory head covering, teal robe and vessel.",
+      "publishedChecksum": "210a182740d48594aefcbfd8ff1e8e346417f22ac8fdbc91019754eb62ab780f"
+    },
+    {
+      "id": "eptapaides",
+      "art": "saint-eptapaides",
+      "imagePath": "Klimax/Assets.xcassets/saint-eptapaides.imageset/saint-eptapaides.png",
+      "source": "https://www.saint.gr/2218/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part2-eptapaides.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/05/2218/photos/EptaPedesEfeso06s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2218/saint.aspx",
+      "referenceSHA256": "1d15214eb614a51bef29ae747a36f96d0085787cc7e877453a7ff2525a68b0be",
+      "referenceNote": "The Seven Sleepers of Ephesus, reclining in a group inside the cave, based on the first icon.",
+      "publishedChecksum": "62822e809d4e7ed4a1851dfc2c459877c6a9be9c989967ac1bdff02b265adcff"
+    },
+    {
+      "id": "eysignios",
+      "art": "saint-eysignios",
+      "imagePath": "Klimax/Assets.xcassets/saint-eysignios.imageset/saint-eysignios.png",
+      "source": "https://www.saint.gr/2225/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part2-eysignios.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0805/AgiosEusignios01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2225/saint.aspx",
+      "referenceSHA256": "a3c5d07f4d8d3ab505b282c734b123f2906067d38120ab57b65e54498a42b46a",
+      "referenceNote": "Eusignius of Antioch, with white hair and short beard, pale blue tunic, dark mantle and cross.",
+      "publishedChecksum": "c628ef5234f793ea05e95597a8ca9d9fa384345700116fe73942ef9193b0590e"
+    },
+    {
+      "id": "nonna",
+      "art": "saint-nonna",
+      "imagePath": "Klimax/Assets.xcassets/saint-nonna.imageset/saint-nonna.png",
+      "source": "https://www.saint.gr/2227/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part2-nonna.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0805/AgiaNonna02.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2227/saint.aspx",
+      "referenceSHA256": "b1416ed072f28f3744bcfdcc540522a0794d368e5a5f0ed8a45a8b5c4b1df004",
+      "referenceNote": "Nonna, mother of Gregory the Theologian. Ivory veil, dark blue mantle, open palm and patterned garment from the second image.",
+      "publishedChecksum": "5fd4294f0f83c2bd06ffec35d79013b10ec83190bad3e74eb0fe467af03a8080"
+    },
+    {
+      "id": "dometiospersis",
+      "art": "saint-dometiospersis",
+      "imagePath": "Klimax/Assets.xcassets/saint-dometiospersis.imageset/saint-dometiospersis.png",
+      "source": "https://www.saint.gr/768/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "7 ΑΥΓΟΥΣΤΟΥ",
+      "displayTitle": "Δομέτιος ο Πέρσης\nκαι οι δύο μαθητές του",
+      "displayText": "Μαρτύρησαν μαζί στο σπήλαιο\nόπου έψελναν.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified.",
+      "publishedChecksum": "3737795237ad78b01b41e3bcb19dfa0c6e2f8bd0d823d2cace07d4d7cb3f273a",
+      "sourcesChecked": [
+        "https://www.saint.gr/768/saint.aspx",
+        "https://www.oca.org/saints/lives/2021/08/07/102217-martyr-dometius-of-persia-and-his-two-disciples",
+        "https://www.pravenc.ru/text/178835.html",
+        "https://www.diakonima.gr/pdf.php?id=350859",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/08-August/07AugEng.pdf",
+        "https://www.diakonima.gr/pdf.php?id=308628"
+      ]
+    },
+    {
+      "id": "myron",
+      "art": "saint-myron",
+      "imagePath": "Klimax/Assets.xcassets/saint-myron.imageset/saint-myron.png",
+      "source": "https://www.saint.gr/2234/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part2-myron.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/05/2234/photos/AgiosMyron02.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2234/saint.aspx",
+      "referenceSHA256": "d38a6397537cd8367e89c0785e363a3a243237fdc7d8061579ad8b17ae34b03b",
+      "referenceNote": "Myron, bishop of Crete, after the icon with tapering white beard, checkered vestments and closed Gospel.",
+      "publishedChecksum": "d7e72d759ea0751a7b4089197977237b3f5b5bbaf6433d5377d98da8570bbeb2"
+    },
+    {
+      "id": "triantafylloszagora",
+      "art": "saint-triantafylloszagora",
+      "imagePath": "Klimax/Assets.xcassets/saint-triantafylloszagora.imageset/saint-triantafylloszagora.png",
+      "source": "https://www.saint.gr/2242/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part2-triantafylloszagora.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0808/AgiosTriantafyllos04.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2242/saint.aspx",
+      "referenceSHA256": "0b56be81ec79214a8be463807e91bce407b9ca2adb8d8fe821d72e6ef9caf419",
+      "referenceNote": "Triantafyllos the sailor from Zagora in traditional red clothing and cap, with a slender cross held in both hands.",
+      "publishedChecksum": "f46189cc3897d5ffa0256c6a8cf118b76437609053117616da2524c16b38d043"
+    },
+    {
+      "id": "fotiosanikitos",
+      "art": "saint-fotiosanikitos",
+      "imagePath": "Klimax/Assets.xcassets/saint-fotiosanikitos.imageset/saint-fotiosanikitos.png",
+      "source": "https://www.saint.gr/791/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part2-fotiosanikitos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0812/AgiosFotios01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/791/saint.aspx",
+      "referenceSHA256": "252674dd5f5425d668b5e4cb97d20a3a19a6b9c5e3b420a82a67e837bc977693",
+      "referenceNote": "Photios and his uncle Anicetus of Nicomedia. Two individually named icons from the same Greek entry, preserving their distinct ages, clothing and gestures.",
+      "publishedChecksum": "60e47dee5e7b821cf8873ecce9d884c7f6e351165843635f91b37e019691d4b6",
+      "additionalIdentityReferences": [
+        {
+          "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part2-anikitos-nicomedia.jpg",
+          "identityImageURL": "https://files.saint.gr/photos/standard/0812/AgiosAnikitos01.jpg",
+          "identitySourcePageUrl": "https://www.saint.gr/791/saint.aspx",
+          "referenceSHA256": "d963af720e34048e083ddada8454e45f2097b570524c293e175245faa05ba901"
+        }
+      ]
+    },
+    {
+      "id": "pamfiloskapiton",
+      "art": "saint-pamfiloskapiton",
+      "imagePath": "Klimax/Assets.xcassets/saint-pamfiloskapiton.imageset/saint-pamfiloskapiton.png",
+      "source": "https://www.saint.gr/787/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "12 ΑΥΓΟΥΣΤΟΥ",
+      "displayTitle": "Πάμφιλος\nκαι Καπίτων",
+      "displayText": "Οι δύο άγιοι μαρτύρησαν\nδιά ξίφους.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified.",
+      "publishedChecksum": "226619b833249d43ede013ddcf39c01d9180fdc7260856799f044ec82173ec4d",
+      "sourcesChecked": [
+        "https://www.saint.gr/787/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/08-August/12AugEng.pdf",
+        "https://dcs.goarch.org/goa_2026/dcs/h/s/2026/08/12/h91/gr-en/index.html",
+        "https://www.saint.ge/el/saints/pamphilus-and-capiton"
+      ]
+    },
+    {
+      "id": "eydokiavasilissa",
+      "art": "saint-eydokiavasilissa",
+      "imagePath": "Klimax/Assets.xcassets/saint-eydokiavasilissa.imageset/saint-eydokiavasilissa.png",
+      "source": "https://www.saint.gr/969/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part2-eydokiavasilissa.jpg",
+      "identityImageURL": "https://www.diakonima.gr/pdf.php?id=450688",
+      "identitySourcePageUrl": "https://www.diakonima.gr/pdf.php?id=450688",
+      "referenceSHA256": "6a63ee3e02239d839e0ccd52b6f29c650f6e1a22356b5885c317c13078b6c796",
+      "referenceNote": "Empress Eudocia Athenais, after the orans portrait accompanying the August 13 Greek biography identifying her as the daughter of Leontius, page 1.",
+      "publishedChecksum": "25b444091708396cd9a3b970b757483369f825e2803c0cfadd15497d3195d71c"
+    }
+  ]
+}

@@ -1,0 +1,2930 @@
+[
+  {
+    "_id": "homily.PAML1000--02",
+    "audioUrl": "https://caveat.myhideout.online/files/1000B_TI_EINAI_H_AMARTIA.m4a",
+    "durationSeconds": 3214,
+    "episodeNumber": null,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Τι είναι η αμαρτία",
+    "topic": "Θεολογία & ἀνθρωπολογία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1000A-04",
+    "audioUrl": "https://caveat.myhideout.online/files/1000A_TO_IATREIO_POY_LEGETAI_EKKLHSIA.mp3",
+    "durationSeconds": 3056,
+    "episodeNumber": null,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Το Ιατρείο που λέγεται Εκκλησία",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1000C-02",
+    "audioUrl": "https://caveat.myhideout.online/files/1000C_H_HREMIA_POY_PROSFEREI_H_EKKLHSIA.m4a",
+    "durationSeconds": 2444,
+    "episodeNumber": null,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η ηρεμία που προσφέρει η Εκκλησία",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1001",
+    "audioUrl": "https://caveat.myhideout.online/files/1001_PERI_DAIMONION.m4a",
+    "durationSeconds": 3718,
+    "episodeNumber": 1001,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Περί Δαιμονίων",
+    "topic": "Πνευματικὸς πόλεμος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1002-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1002_TO_NOHMA_TON_XRISTOUGENNON.m4a",
+    "durationSeconds": 3180,
+    "episodeNumber": 1002,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Το νόημα των Χριστουγέννων",
+    "topic": "Δεσποτικὲς ἑορτὲς & Τριῴδιο",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1003-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1003_OI_3_PEIRASMOI_TOY_IHSOY.m4a",
+    "durationSeconds": 3600,
+    "episodeNumber": 1003,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Οι 3 πειρασμοί του Ιησού",
+    "topic": "Δεσποτικὲς ἑορτὲς & Τριῴδιο",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1004-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1004_KARDIAN_KATHARAN.mp3",
+    "durationSeconds": 3540,
+    "episodeNumber": 1004,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Καρδίαν Καθαράν",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1005-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1005_MONAXIKES_EMPEIRIES.m4a",
+    "durationSeconds": 3699,
+    "episodeNumber": 1005,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Μοναχικές εμπειρίες",
+    "topic": "Παναγία, Ἅγιοι & βίοι",
+    "speakers": [
+      "π. Αθανάσιος Σιμωνοπετρίτης"
+    ]
+  },
+  {
+    "_id": "homily.PAML1005-C59",
+    "audioUrl": "https://caveat.myhideout.online/files/1005_MONAXIKES_EMPEIRIES-clip-59.mp3",
+    "durationSeconds": 94,
+    "episodeNumber": 1005,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Μ’ έπιασε στα πράσα",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "π. Αθανάσιος Σιμωνοπετρίτης"
+    ]
+  },
+  {
+    "_id": "homily.PAML1006-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1006_PNEYMATIKES_NOYTHESIES.m4a",
+    "durationSeconds": 2927,
+    "episodeNumber": 1006,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Πνευματικές νουθεσίες",
+    "topic": "Πνευματικὴ ζωὴ & ἀγώνας",
+    "speakers": [
+      "Γέροντας Εφραίμ Βατοπαιδινός"
+    ]
+  },
+  {
+    "_id": "homily.PAML1007-002",
+    "audioUrl": "https://caveat.myhideout.online/files/1007_LOGISMOI_KAI_ANTIMETOPISH_TOYS.m4a",
+    "durationSeconds": 3589,
+    "episodeNumber": 1007,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Λογισμοί και αντιμετώπισή τους",
+    "topic": "Πάθη & λογισμοί",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1008-004",
+    "audioUrl": "https://caveat.myhideout.online/files/1008_PERI_PROSEYXHS.m4a",
+    "durationSeconds": 3815,
+    "episodeNumber": 1008,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Περί Προσευχής",
+    "topic": "Προσευχή",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1009-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1009_MEGALH_EBDOMADA.m4a",
+    "durationSeconds": 3851,
+    "episodeNumber": 1009,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Μεγάλη Εβδομάδα",
+    "topic": "Δεσποτικὲς ἑορτὲς & Τριῴδιο",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1010-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1010_EIMETHA_PRAGMATIKOI_XRISTIANOI.m4a",
+    "durationSeconds": 3700,
+    "episodeNumber": 1010,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Είμεθα πραγματικοί χριστιανοί;",
+    "topic": "Σύγχρονος κόσμος & κοινωνία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1010-C57",
+    "audioUrl": "https://caveat.myhideout.online/files/1010_EIMETHA_PRAGMATIKOI_XRISTIANOI-clip-57.mp3",
+    "durationSeconds": 102,
+    "episodeNumber": 1010,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Εδώ σε θέλω",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1011-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1011_PERI_ENTOLON.m4a",
+    "durationSeconds": 4339,
+    "episodeNumber": 1011,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Περί Εντολών",
+    "topic": "Οἱ Δέκα Ἐντολές",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1012-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1012_AGAPA_TON_THEON_SOY.m4a",
+    "durationSeconds": 4796,
+    "episodeNumber": 1012,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Αγάπα τον Θεόν σου",
+    "topic": "Οἱ Δέκα Ἐντολές",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1013-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1013_PERI_OMOFYLOFILIAS.m4a",
+    "durationSeconds": 4739,
+    "episodeNumber": 1013,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Περί Ομοφυλοφιλίας",
+    "topic": "Σύγχρονος κόσμος & κοινωνία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1014-002",
+    "audioUrl": "https://caveat.myhideout.online/files/1014_OY_POIHSEIS_SEAYTO_EIDOLO.m4a",
+    "durationSeconds": 4312,
+    "episodeNumber": 1014,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ου ποιήσεις σ’ εαυτόν είδωλο",
+    "topic": "Οἱ Δέκα Ἐντολές",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1015-002",
+    "audioUrl": "https://caveat.myhideout.online/files/1015_TA_SYGXRONA_EIDOLA.m4a",
+    "durationSeconds": 4440,
+    "episodeNumber": 1015,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Τα σύγχρονα είδωλα",
+    "topic": "Οἱ Δέκα Ἐντολές",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1016-002",
+    "audioUrl": "https://caveat.myhideout.online/files/1016_OY_LHPSEI_TO_ONOMA_KYRIOY_EPI_MATAIO.m4a",
+    "durationSeconds": 4532,
+    "episodeNumber": 1016,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ου λήψει το όνομα Κυρίου επί ματαίω",
+    "topic": "Οἱ Δέκα Ἐντολές",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1017-002",
+    "audioUrl": "https://caveat.myhideout.online/files/1017_PNEYMATIKH_EGRHGORSH.m4a",
+    "durationSeconds": 4690,
+    "episodeNumber": 1017,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Πνευματική Εγρήγορση",
+    "topic": "Πνευματικὴ ζωὴ & ἀγώνας",
+    "speakers": [
+      "π. Ζαχαρίας του Έσσεξ"
+    ]
+  },
+  {
+    "_id": "homily.PAML1018-002",
+    "audioUrl": "https://caveat.myhideout.online/files/1018_ENTHYMOY_THN_HMERA.m4a",
+    "durationSeconds": 3970,
+    "episodeNumber": 1018,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ενθυμού την ημέρα",
+    "topic": "Οἱ Δέκα Ἐντολές",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1019-004",
+    "audioUrl": "https://caveat.myhideout.online/files/1019_OI_SYGXRONES_IDEOLOGIES.m4a",
+    "durationSeconds": 4661,
+    "episodeNumber": 1019,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Οι Σύγχρονες Ιδεολογίες",
+    "topic": "Σύγχρονος κόσμος & κοινωνία",
+    "speakers": [
+      "Νικόλαος Π. Βασιλειάδης"
+    ]
+  },
+  {
+    "_id": "homily.PAML1020-002",
+    "audioUrl": "https://caveat.myhideout.online/files/1020_TIMA_TON_PATERA_SOY.m4a",
+    "durationSeconds": 4130,
+    "episodeNumber": 1020,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Τίμα τον πατέρα σου...",
+    "topic": "Οἱ Δέκα Ἐντολές",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1021-003",
+    "audioUrl": "https://caveat.myhideout.online/files/1021_GONEIS_KAI_PAIDIA.m4a",
+    "durationSeconds": 3935,
+    "episodeNumber": 1021,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Γονείς και παιδιά",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1021-C59",
+    "audioUrl": "https://caveat.myhideout.online/files/1021_GONEIS_KAI_PAIDIA-clip-59-%CE%9F%20%CE%B4%CE%B9%CE%B1%CE%BA%CF%81%CE%B9%CF%84%CE%B9%CE%BA%CF%8C%CF%82%20%CE%BC%CE%BF%CE%BD%CE%B1%CF%87%CF%8C%CF%82.mp3",
+    "durationSeconds": 154,
+    "episodeNumber": 1021,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ο διακριτικός μοναχός",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1022-004",
+    "audioUrl": "https://caveat.myhideout.online/files/6191_OY_FONEYSEIS.m4a",
+    "durationSeconds": 3332,
+    "episodeNumber": null,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ου φονεύσεις",
+    "topic": "Οἱ Δέκα Ἐντολές",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1023-004",
+    "audioUrl": "https://caveat.myhideout.online/files/1023_OU_MOIXEYSEIS.m4a",
+    "durationSeconds": 4280,
+    "episodeNumber": 1023,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ου μοιχεύσεις",
+    "topic": "Οἱ Δέκα Ἐντολές",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1024-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1024_GAMOS_H_MONAXISMOS.m4a",
+    "durationSeconds": 3392,
+    "episodeNumber": 1024,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Γάμος ή μοναχισμός",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1025-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1025_OU_PSEBDOMARTYRHSEIS.m4a",
+    "durationSeconds": 3931,
+    "episodeNumber": 1025,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ου ψευδομαρτυρήσεις",
+    "topic": "Οἱ Δέκα Ἐντολές",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1026-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1026_ORTHODOKSIA_KAI_AIRESEIS.m4a",
+    "durationSeconds": 4256,
+    "episodeNumber": 1026,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ορθοδοξία και αιρέσεις",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "π. Βαρνάβας (Ι.Μ. Προφήτη Ηλία)",
+      "π. Αρσένιος (Ι.Μ. Οσίου Αρσενίου)"
+    ]
+  },
+  {
+    "_id": "homily.PAML1027-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1027_OU_KLEPSEIS.m4a",
+    "durationSeconds": 2999,
+    "episodeNumber": 1027,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ου κλέψεις ή επιθυμήσεις",
+    "topic": "Οἱ Δέκα Ἐντολές",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1028-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1028_H_SHMASIA_THS_AYTOGNOSIAS.m4a",
+    "durationSeconds": 3847,
+    "episodeNumber": 1028,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η σημασία της αυτογνωσίας",
+    "topic": "Αὐτογνωσία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1029-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1029_MAKARIOI_OI_PTOXOI_TO_PNEYMATI.m4a",
+    "durationSeconds": 3755,
+    "episodeNumber": 1029,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Μακάριοι οι πτωχοί τω πνεύματι",
+    "topic": "Οἱ Μακαρισμοί",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1030-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1030_H_SHMASIA_THS_TAPEINOFROSYNHS.m4a",
+    "durationSeconds": 3269,
+    "episodeNumber": 1030,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η σημασία της ταπεινοφροσύνης",
+    "topic": "Μετάνοια, πένθος & ταπείνωση",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1031-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1031_MAKARIOI_OI_PENTHOYNTES.m4a",
+    "durationSeconds": 3772,
+    "episodeNumber": 1031,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Μακάριοι οι πενθούντες...",
+    "topic": "Οἱ Μακαρισμοί",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1032-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1032_TO_KATA_THEON_PENTHOS.m4a",
+    "durationSeconds": 3641,
+    "episodeNumber": 1032,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Το κατά Θεόν πένθος",
+    "topic": "Μετάνοια, πένθος & ταπείνωση",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1033-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1033_TA_KATA_THEON_DAKRYA.m4a",
+    "durationSeconds": 3563,
+    "episodeNumber": 1033,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Τα κατά Θεόν δάκρυα",
+    "topic": "Μετάνοια, πένθος & ταπείνωση",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1034-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1034_MAKARIOI_OI_PRAEIS.m4a",
+    "durationSeconds": 4002,
+    "episodeNumber": 1034,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Μακάριοι οι πραείς…",
+    "topic": "Οἱ Μακαρισμοί",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1034-C59",
+    "audioUrl": "https://caveat.myhideout.online/files/1034_MAKARIOI_OI_PRAEIS-clip-59.mp3",
+    "durationSeconds": 107,
+    "episodeNumber": 1034,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Συγνώμη",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1035-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1035_MAKROTHYMIA_KAI_YPOMONH.m4a",
+    "durationSeconds": 3503,
+    "episodeNumber": 1035,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Μακροθυμία και υπομονή",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1035-C36",
+    "audioUrl": "https://caveat.myhideout.online/files/1035_MAKROTHYMIA_KAI_YPOMONH-clip-36.mp3",
+    "durationSeconds": 99,
+    "episodeNumber": 1035,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ο τσακωμός",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1036-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1036_H_APLOTHTA.m4a",
+    "durationSeconds": 3988,
+    "episodeNumber": 1036,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η Απλότητα",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1036-C60",
+    "audioUrl": "https://caveat.myhideout.online/files/1036_H_APLOTHTA-clip-60.mp3",
+    "durationSeconds": 221,
+    "episodeNumber": 1036,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η σιωπή διδάσκει",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1037-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1037_EYTHYTHTA_KAI_PONHRIA.m4a",
+    "durationSeconds": 3555,
+    "episodeNumber": 1037,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ευθύτητα και πονηρία",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1037-C41",
+    "audioUrl": "https://caveat.myhideout.online/files/1037_EYTHYTHTA_KAI_PONHRIA-clip-41.mp3",
+    "durationSeconds": 156,
+    "episodeNumber": 1037,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ξύπνα!",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1038-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1038_MAKARIOI_OI_PEINONTES.m4a",
+    "durationSeconds": 3274,
+    "episodeNumber": 1038,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Μακάριοι οι πεινώντες…",
+    "topic": "Οἱ Μακαρισμοί",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1039-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1039_H_PNEYMATIKH_ZOH.m4a",
+    "durationSeconds": 3095,
+    "episodeNumber": 1039,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "H Πνευματική ζωή",
+    "topic": "Πνευματικὴ ζωὴ & ἀγώνας",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1040-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1040_THEIA_KAI_ANTHROPINH_DIKAIOSYNH.m4a",
+    "durationSeconds": 3224,
+    "episodeNumber": 1040,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Θεία και ανθρώπινη δικαιοσύνη",
+    "topic": "Θεολογία & ἀνθρωπολογία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1041-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1041_PNEYMATIKH_PEINA_KAI_DIPSA.m4a",
+    "durationSeconds": 3652,
+    "episodeNumber": 1041,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Πνευματική πείνα και δίψα",
+    "topic": "Πνευματικὴ ζωὴ & ἀγώνας",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1042-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1042_MAKARIOI_OI_ELEHMONES.m4a",
+    "durationSeconds": 3730,
+    "episodeNumber": 1042,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Μακάριοι οι ελεήμονες",
+    "topic": "Οἱ Μακαρισμοί",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1043-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1043_OI_PROGAMIAIES_SXESEIS.mp3",
+    "durationSeconds": 3824,
+    "episodeNumber": 1043,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Οι προγαμιαίες σχέσεις",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1044-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1044_MAKARIOI_OI_KATHAROI_TH_KARDIA.mp3",
+    "durationSeconds": 4276,
+    "episodeNumber": 1044,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Μακάριοι οι καθαροί τη καρδία",
+    "topic": "Οἱ Μακαρισμοί",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1045-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1045_OI_ASTHENEIES_THS_KARDIAS.mp3",
+    "durationSeconds": 4235,
+    "episodeNumber": 1045,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Οι ασθένειες της καρδίας",
+    "topic": "Πάθη & λογισμοί",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1046-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1046_MAKARIOI_OI_EIRHNOPOIOI.mp3",
+    "durationSeconds": 3550,
+    "episodeNumber": 1046,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Μακάριοι οι ειρηνοποιοί",
+    "topic": "Οἱ Μακαρισμοί",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1047-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1047_H_PRAGMATIKH_EIRHNH.mp3",
+    "durationSeconds": 3543,
+    "episodeNumber": 1047,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η πραγματική ειρήνη",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1048-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1048_MAKARIOI_OI_DEDIOGMENOI.mp3",
+    "durationSeconds": 3444,
+    "episodeNumber": 1048,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Μακάριοι οι δεδιωγμένοι",
+    "topic": "Οἱ Μακαρισμοί",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1049-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1049_DIA_POLLON_THLIPSEON.mp3",
+    "durationSeconds": 3792,
+    "episodeNumber": 1049,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Δια πολλών θλίψεων",
+    "topic": "Θλίψεις & δοκιμασίες",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1049-C31",
+    "audioUrl": "https://caveat.myhideout.online/files/1049_DIA_POLLON_THLIPSEON-clip-31.mp3",
+    "durationSeconds": 136,
+    "episodeNumber": 1049,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Πως αλλάζουν οι λέξεις",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1050-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1050_TA_AGIA_PATHI.mp3",
+    "durationSeconds": 3704,
+    "episodeNumber": 1050,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Τα Άγια Πάθη",
+    "topic": "Δεσποτικὲς ἑορτὲς & Τριῴδιο",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1051-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1051_H_AGNOTHTA_A'.mp3",
+    "durationSeconds": 3846,
+    "episodeNumber": 1051,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η Αγνότητα (A')",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "π. Φιλόθεος Γρηγοριάτης",
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1052-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1052_H_AGNOTHTA_B'.mp3",
+    "durationSeconds": 4505,
+    "episodeNumber": 1052,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η Αγνότητα (B’)",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "π. Φιλόθεος Γρηγοριάτης"
+    ]
+  },
+  {
+    "_id": "homily.PAML1053-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1053_TA_MYSTHRIA_THS_EKKLHSIAS.mp3",
+    "durationSeconds": 3393,
+    "episodeNumber": 1053,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Τα μυστήρια της Εκκλησίας",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1053-C36",
+    "audioUrl": "https://caveat.myhideout.online/files/1053_TA_MYSTHRIA_THS_EKKLHSIAS-clip-36.mp3",
+    "durationSeconds": 93,
+    "episodeNumber": 1053,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Τα έξι μυστήρια",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1054-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1054_OI_LOGISMOI_STH_ZOH_MAS.mp3",
+    "durationSeconds": 4010,
+    "episodeNumber": 1054,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Οι λογισμοί στη ζωή μας",
+    "topic": "Πάθη & λογισμοί",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1055-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1055_TO_AGIO_BAPTISMA.mp3",
+    "durationSeconds": 4002,
+    "episodeNumber": 1055,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "To Άγιο Βάπτισμα",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1055-C61",
+    "audioUrl": "https://caveat.myhideout.online/files/1055_TO_AGIO_BAPTISMA-clip-61.mp3",
+    "durationSeconds": 95,
+    "episodeNumber": 1055,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Όνος",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1056-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1056_H_SHMASIA_TOY_AGIOY_BAPTISMATOS.mp3",
+    "durationSeconds": 3914,
+    "episodeNumber": 1056,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η σημασία του Αγίου Βαπτίσματος",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1056-C55",
+    "audioUrl": "https://caveat.myhideout.online/files/1056_H_SHMASIA_TOY_AGIOY_BAPTISMATOS-clip-55.mp3",
+    "durationSeconds": 152,
+    "episodeNumber": 1056,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Λεβέντισσα",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1057-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1057_EISXORHSH_STO_XORO_TOY_THEOY.mp3",
+    "durationSeconds": 3627,
+    "episodeNumber": 1057,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Εισχώρηση στο χώρο του Θεού",
+    "topic": "Θεολογία & ἀνθρωπολογία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1058-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1058_EREYNA_KAI_PISTH_STO_THEO.mp3",
+    "durationSeconds": 3648,
+    "episodeNumber": 1058,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Έρευνα και πίστη προς τον Θεό",
+    "topic": "Θεολογία & ἀνθρωπολογία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1058-C33",
+    "audioUrl": "https://caveat.myhideout.online/files/1058_EREYNA_KAI_PISTH_STO_THEO-clip-33-%ce%93%ce%b9%ce%b1%cf%84%ce%af%20%ce%ba%ce%bb%ce%b1%ce%af%cf%82%20%ce%b3%ce%b9%ce%b1%ce%b3%ce%b9%ce%ac.mp3",
+    "durationSeconds": 140,
+    "episodeNumber": 1058,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Γιατί κλαίς γιαγιά",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1059-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1059_SOSTH_PROSEGKISH_STHN_PNEYMATIKH_ZOH.mp3",
+    "durationSeconds": 3484,
+    "episodeNumber": 1059,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Σωστή προσέγγιση στην πνευματική ζωή",
+    "topic": "Πνευματικὴ ζωὴ & ἀγώνας",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1059-C23",
+    "audioUrl": "https://caveat.myhideout.online/files/1059_SOSTH_PROSEGKISH_STHN_PNEYMATIKH_ZOH-clip23-%CE%97%20%CF%81%CE%AD%CE%B3%CE%B3%CE%B1.mp3",
+    "durationSeconds": 80,
+    "episodeNumber": 1059,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η ρέγγα",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1060-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1060_OI_ENERGEIES_THS_THEIAS_XARITOS.mp3",
+    "durationSeconds": 3890,
+    "episodeNumber": 1060,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Οι ενέργειες της Θείας Χάρητος",
+    "topic": "Θεολογία & ἀνθρωπολογία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1061-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1061_O_AGIASMOS_TOY_ANTHROPOY.mp3",
+    "durationSeconds": 3690,
+    "episodeNumber": 1061,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ο αγιασμός του ανθρώπου από την Εκκλησία",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1061-C26",
+    "audioUrl": "https://caveat.myhideout.online/files/1061_O_AGIASMOS_TOY_ANTHROPOY-clip-26-%CE%A4%CF%81%CE%B1%CE%B3%CE%BF%CF%8D%CE%B4%CE%B9%20%CE%BC%CE%BF%CE%BD%CE%B1%CE%BE%CE%B9%CE%AC%CF%82.mp3",
+    "durationSeconds": 105,
+    "episodeNumber": 1061,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Τραγούδι μοναξιάς",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1062-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1062_MONAKSIA_KAI_ELPIDA_PROS_TO_THEO.mp3",
+    "durationSeconds": 3411,
+    "episodeNumber": 1062,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Μοναξιά και ελπίδα προς το Θεό",
+    "topic": "Θεολογία & ἀνθρωπολογία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1062-C23",
+    "audioUrl": "https://caveat.myhideout.online/files/1062_MONAKSIA_KAI_ELPIDA_PROS_TO_THEO-clip-23-%CE%A4%CE%B9%20%CE%B8%CE%B5%CF%82%20%CE%BD%CE%B1%20%CE%B3%CE%AF%CE%BD%CE%B5%CE%B9%CF%82%3B%20%CE%9C%CE%BF%CE%BD%CE%B1%CF%87%CF%8C%CF%82%3B.mp3",
+    "durationSeconds": 221,
+    "episodeNumber": 1062,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Τι θες να γίνεις; Μοναχός;",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1063-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1063_H_OYSIA_THS_IERAS_EKSOMOLOGISEOS.mp3",
+    "durationSeconds": 3505,
+    "episodeNumber": 1063,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η Ουσία της Ιεράς Εξομολογήσεως",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1063-C47",
+    "audioUrl": "https://caveat.myhideout.online/files/1063_H_OYSIA_THS_IERAS_EKSOMOLOGISEOS-clip-47-%CE%9C%CE%B9%CE%B1%20%CE%BC%CE%AD%CF%81%CE%B1%20%CF%87%CE%AF%CE%BB%CE%B9%CE%B1%20%CE%AD%CF%84%CE%B7.mp3",
+    "durationSeconds": 31,
+    "episodeNumber": 1063,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Μια μέρα χίλια έτη",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1064-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1064_PISTH_KAI_PNEYMATIKH_ZOH.mp3",
+    "durationSeconds": 3375,
+    "episodeNumber": 1064,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Πίστη και πνευματική ζωή",
+    "topic": "Πνευματικὴ ζωὴ & ἀγώνας",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1064-C29",
+    "audioUrl": "https://caveat.myhideout.online/files/1064_PISTH_KAI_PNEYMATIKH_ZOH-clip-29-%CE%8C%CF%84%CE%B1%CE%BD%20%CE%AE%CE%BC%CE%BF%CF%85%CE%BD%20%CE%A6%CE%B1%CF%81%CE%B1%CF%8E.mp3",
+    "durationSeconds": 123,
+    "episodeNumber": 1064,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Όταν ήμουν Φαραώ",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1065-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1065_OI_NEANIKES_SXESEIS.mp3",
+    "durationSeconds": 3007,
+    "episodeNumber": 1065,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Oι νεανικές σχέσεις",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1065-C28",
+    "audioUrl": "https://caveat.myhideout.online/files/1065_OI_NEANIKES_SXESEIS-clip-28-%CE%95%CE%BE%CE%BA%CE%B9%CE%BF%CF%8D%CF%83%CE%BC%CE%B9.mp3",
+    "durationSeconds": 42,
+    "episodeNumber": 1065,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Εξκιούσμι",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1066-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1066_H_SXESH_TOY_ANTHROPOY_ME_TO_THEO.mp3",
+    "durationSeconds": 3113,
+    "episodeNumber": 1066,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η σχέση του ανθρώπου με τον Θεό",
+    "topic": "Θεολογία & ἀνθρωπολογία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1066-C37",
+    "audioUrl": "https://caveat.myhideout.online/files/1066_H_SXESH_TOY_ANTHROPOY_ME_TO_THEO-clip-37-%CE%A4%CE%B1%20%CE%BC%CF%80%CE%B1%CF%81%20%CF%84%CE%B7%CF%82%20%CE%BC%CE%B7%CF%84%CF%81%CF%8C%CF%80%CE%BF%CE%BB%CE%B7%CF%82.mp3",
+    "durationSeconds": 205,
+    "episodeNumber": 1066,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Τα μπαρ της μητρόπολης",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1067-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1067_H_DYNAMH_THS_SYNHTHEIAS.mp3",
+    "durationSeconds": 3089,
+    "episodeNumber": 1067,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η δύναμη της συνήθειας",
+    "topic": "Πάθη & λογισμοί",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1067-C04",
+    "audioUrl": "https://caveat.myhideout.online/files/1067_H_DYNAMH_THS_SYNHTHEIAS-clip-04-O%20%CE%B5%CF%87%CE%B8%CF%81%CF%8C%CF%82%20%CF%84%CE%BF%CF%85%20%CE%BC%CF%80%CE%B5%CE%BA%CF%81%CE%AE.mp3",
+    "durationSeconds": 35,
+    "episodeNumber": 1067,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ο εχθρός του μπεκρή",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1068-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1068_TO_MEGALEIO_THS_EKKLHSIAS.mp3",
+    "durationSeconds": 2739,
+    "episodeNumber": 1068,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Το μεγαλείο της Εκκλησίας",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1068-C20",
+    "audioUrl": "https://caveat.myhideout.online/files/1068_TO_MEGALEIO_THS_EKKLHSIAS-clip-20-%CE%9F%20%CE%86%CE%B3%CE%B3%CE%BB%CE%BF%CF%82%20%CF%83%CF%84%CE%B7%CE%BD%20%CE%BA%CE%B1%CF%84%CE%B1%CF%83%CE%BA%CE%AE%CE%BD%CF%89%CF%83%CE%B7.mp3",
+    "durationSeconds": 130,
+    "episodeNumber": 1068,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ο Άγγλος στην κατασκήνωση",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1069-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1069_OI_PATERES_THS_EKKLHSIAS_MAS.mp3",
+    "durationSeconds": 3060,
+    "episodeNumber": 1069,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Οι Πατέρες της Εκκλησίας μας",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "Νίκος Νικολαΐδης"
+    ]
+  },
+  {
+    "_id": "homily.PAML1070-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1070_TO_MYSTHRIO_TOY_GAMOY.mp3",
+    "durationSeconds": 3648,
+    "episodeNumber": 1070,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Το μυστήριο του γάμου",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1071-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1071_H_ARNHSH_TOY_THELHMATOS_MESA_STO_GAMO.mp3",
+    "durationSeconds": 3463,
+    "episodeNumber": 1071,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "H άρνηση του θελήματος μέσα στο γάμο",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1071-C18",
+    "audioUrl": "https://caveat.myhideout.online/files/1071_H_ARNHSH_TOY_THELHMATOS_MESA_STO_GAMO-clip-18-%CE%A4%CE%BF%20%CE%BC%CF%89%CF%81%CF%8C%20%CF%80%CE%BF%CF%85%20%CE%BA%CE%BB%CF%8E%CF%84%CF%83%CE%B1%CE%B3%CE%B5.mp3",
+    "durationSeconds": 93,
+    "episodeNumber": 1071,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Το μωρό που κλώτσαγε",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1072-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1072_H_TASH_THS_PSYXHS_PROS_TO_DHMIOYRGO_THS.mp3",
+    "durationSeconds": 3868,
+    "episodeNumber": 1072,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "H τάση της ψυχής προς το δημιουργό της",
+    "topic": "Θεολογία & ἀνθρωπολογία",
+    "speakers": [
+      "π. Αθανάσιος Σιμωνοπετρίτης"
+    ]
+  },
+  {
+    "_id": "homily.PAML1072-C58",
+    "audioUrl": "https://caveat.myhideout.online/files/1072_H_TASH_THS_PSYXHS_PROS_TO_DHMIOYRGO_THS-clip-58-%CE%97%20%CE%B3%CE%BB%CF%8E%CF%83%CF%83%CE%B1%20%CF%84%CE%BF%CF%85%20%CE%98%CE%B5%CE%BF%CF%8D.mp3",
+    "durationSeconds": 43,
+    "episodeNumber": 1072,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η γλώσσα του Θεού",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "π. Αθανάσιος Σιμωνοπετρίτης"
+    ]
+  },
+  {
+    "_id": "homily.PAML1073-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1073_ANEKTIKOTHTA_KAI_TIMIOTHTA_MESA_STO_GAMO.mp3",
+    "durationSeconds": 3454,
+    "episodeNumber": 1073,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ανεκτικότητα και τιμιότητα μέσα στο γάμο",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1073-C42",
+    "audioUrl": "https://caveat.myhideout.online/files/1073_ANEKTIKOTHTA_KAI_TIMIOTHTA_MESA_STO_GAMO-clip-42-%CE%88%CE%B4%CE%B5%CF%81%CE%BD%CE%B5%20%CE%B4%CE%B1%CF%83%CE%BA%CE%AC%CE%BB%CE%BF%CF%85%CF%82.mp3",
+    "durationSeconds": 177,
+    "episodeNumber": 1073,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Έδερνε δασκάλους",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1074-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1074_H_PANAGIA_KAI_H_GENNHSH_TOY_XRISTOY.mp3",
+    "durationSeconds": 3048,
+    "episodeNumber": 1074,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η Παναγία και η γέννηση του Χριστού",
+    "topic": "Παναγία, Ἅγιοι & βίοι",
+    "speakers": [
+      "Νίκος Νικολαΐδης"
+    ]
+  },
+  {
+    "_id": "homily.PAML1075-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1075_H_DIASPASH_TOY_ANTHROPINOY_PROSOPOY.mp3",
+    "durationSeconds": 3829,
+    "episodeNumber": 1075,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η διάσπαση του ανθρωπίνου προσώπου",
+    "topic": "Αὐτογνωσία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1076-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1076_EPIKOINONIA_KAI_ENOTHTA_MESA_STO_GAMO.mp3",
+    "durationSeconds": 3557,
+    "episodeNumber": 1076,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Επικοινωνία και ενότητα μέσα στο γάμο",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1076-C43",
+    "audioUrl": "https://caveat.myhideout.online/files/1076_EPIKOINONIA_KAI_ENOTHTA_MESA_STO_GAMO-clip-43-%CE%A4%CE%B7%CE%BB%CE%AD%CF%86%CF%89%CE%BD%CE%B1%20%CE%BA%CE%B1%CE%B9%20%CE%B7%20%CF%83%CF%85%CE%BC%CF%80%CE%B5%CF%81%CE%B9%CF%86%CE%BF%CF%81%CE%AC%20%CE%BC%CE%B1%CF%82.mp3",
+    "durationSeconds": 84,
+    "episodeNumber": 1076,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Τηλέφωνα και η συμπεριφορά μας",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1077-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1077_O_SKOPOS_TOY_GAMOY.mp3",
+    "durationSeconds": 3276,
+    "episodeNumber": 1077,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ο σκοπός του γάμου",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1077-C19",
+    "audioUrl": "https://caveat.myhideout.online/files/1077_O_SKOPOS_TOY_GAMOY-clip-19-%CE%94%CE%B5%CE%BD%20%CF%80%CE%B1%CE%BD%CF%84%CF%81%CE%B5%CF%8D%CF%84%CE%B7%CE%BA%CE%B1.mp3",
+    "durationSeconds": 30,
+    "episodeNumber": 1077,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Δεν παντρεύτηκα",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1078-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1078_LEPTOTHTA_KAI_ARXONTIA_MESA_STO_GAMO.mp3",
+    "durationSeconds": 3025,
+    "episodeNumber": 1078,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Λεπτότητα και αρχοντιά μέσα στο γάμο",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1079-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1079_THYSIA_KAI_EPIKOINONIA_MESA_STO_GAMO.mp3",
+    "durationSeconds": 2995,
+    "episodeNumber": 1079,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Θυσία και επικοινωνία μέσα στο γάμο",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1079-C13",
+    "audioUrl": "https://caveat.myhideout.online/files/1079_THYSIA_KAI_EPIKOINONIA_MESA_STO_GAMO-clip-13-%CE%9F%20%CE%B8%CE%B7%CF%81%CE%B9%CE%BF%CE%B4%CE%B1%CE%BC%CE%B1%CF%83%CF%84%CE%AE%CF%82.mp3",
+    "durationSeconds": 103,
+    "episodeNumber": 1079,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ο θηριοδαμαστής",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1080-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1080_TA_PATHI_TA_SEPTA.mp3",
+    "durationSeconds": 4391,
+    "episodeNumber": 1080,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Τα Πάθη τα σεπτά",
+    "topic": "Δεσποτικὲς ἑορτὲς & Τριῴδιο",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1081-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1081_YPOMONH_KAI_TAPEINOSH_MESA_STO_GAMO.mp3",
+    "durationSeconds": 2824,
+    "episodeNumber": 1081,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Υπομονή και ταπείνωση μέσα στο γάμο",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1082-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1082_TO_NOHMA_TOY_ARRABONA_KAI_TOY_GAMOY.mp3",
+    "durationSeconds": 4098,
+    "episodeNumber": 1082,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "To νόημα του αρραβώνα και του γάμου",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1083-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1083_STHRIGMA_TOY_GAMOY_H_ALHTHEIA.mp3",
+    "durationSeconds": 3101,
+    "episodeNumber": 1083,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Στήριγμα του γάμου η αλήθεια",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1083-C6",
+    "audioUrl": "https://caveat.myhideout.online/files/1083_STHRIGMA_TOY_GAMOY_H_ALHTHEIA-clip-6-%CE%9C%CE%B9%CE%BA%CF%81%CF%8C%CF%82%20%CF%84%CF%8C%CF%80%CE%BF%CF%82%20%CE%B7%20%CE%9A%CF%8D%CF%80%CF%81%CE%BF%CF%82.mp3",
+    "durationSeconds": 112,
+    "episodeNumber": 1083,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Μικρός τόπος η Κύπρος",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1084-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1084_PROYPOTHESEIS_GIA_ENA_EPITYXHMENO_GAMO.mp3",
+    "durationSeconds": 3489,
+    "episodeNumber": 1084,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Προϋποθέσεις για ένα επιτυχημένο γάμο",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1085-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1085_OI_ARETES_OS_MESO_THEOSEOS.mp3",
+    "durationSeconds": 2816,
+    "episodeNumber": 1085,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Οι αρετές ως μέσο θεώσεως",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Σάββας Αλεξάνδρου"
+    ]
+  },
+  {
+    "_id": "homily.PAML1086-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1086_EPILYSH_PROBLHMATON_MESA_STO_GAMO.mp3",
+    "durationSeconds": 3912,
+    "episodeNumber": 1086,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Επίλυση προβλημάτων μέσα στο γάμο",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1087-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1087_BIA_STHN_OIKOGENEIA.mp3",
+    "durationSeconds": 3577,
+    "episodeNumber": 1087,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Βία στην οικογένεια",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1087-C51",
+    "audioUrl": "https://caveat.myhideout.online/files/1087_BIA_STHN_OIKOGENEIA-clip-51-%CE%9A%CE%AC%CE%BA%CE%B7%20%CE%AE%20%CE%BA%CE%B1%CE%BB%CE%AE%20%CF%83%CF%8D%CE%B6%CF%85%CE%B3%CE%BF%3B.mp3",
+    "durationSeconds": 61,
+    "episodeNumber": 1087,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Κάκη ή καλή σύζυγο;",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1088-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1088_IERAPOSTOLH_STHN_INDIA.mp3",
+    "durationSeconds": 3830,
+    "episodeNumber": 1088,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ιεραποστολή στην Ινδία",
+    "topic": "Παναγία, Ἅγιοι & βίοι",
+    "speakers": [
+      "π. Ιγνάτιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1089-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1089_H_SOFROSYNH.mp3",
+    "durationSeconds": 3837,
+    "episodeNumber": 1089,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η σωφροσύνη",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1090-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1090_H_DEYTERA_PAROYSIA.mp3",
+    "durationSeconds": 2989,
+    "episodeNumber": 1090,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "H Δευτέρα Παρουσία",
+    "topic": "Δεσποτικὲς ἑορτὲς & Τριῴδιο",
+    "speakers": [
+      "Νίκος Νικολαΐδης"
+    ]
+  },
+  {
+    "_id": "homily.PAML1091-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1091_H_TEKNOGONIA.mp3",
+    "durationSeconds": 3721,
+    "episodeNumber": 1091,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "H Τεκνογονία",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1092-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1092_ANOTEROTHTA_KAI_SEBASMOS_MESA_STO_GAMO.mp3",
+    "durationSeconds": 3970,
+    "episodeNumber": 1092,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ανωτερότητα και σεβασμός μέσα στο γάμο",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1093-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1093_EIRHNH_KAI_SOFROSYNH.mp3",
+    "durationSeconds": 3149,
+    "episodeNumber": 1093,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ειρήνη και σωφροσύνη",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1093-C30",
+    "audioUrl": "https://caveat.myhideout.online/files/1093_EIRHNH_KAI_SOFROSYNH-clip-30-%CE%A4%CE%BF%20%CF%84%CE%B6%CE%AD%CE%BB%CE%B9.mp3",
+    "durationSeconds": 92,
+    "episodeNumber": 1093,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Το τζέλι",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1094-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1094_H_SOSTH_SXESH_MESA_STH_SYZYGIA.mp3",
+    "durationSeconds": 2509,
+    "episodeNumber": 1094,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η Σωστή σχέση στη συζυγία",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1095-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1095_AKSIOPOIHSH_TON_DYSKOLON_KATASTASEON.mp3",
+    "durationSeconds": 3637,
+    "episodeNumber": 1095,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Αξιοποίηση των δύσκολων καταστάσεων",
+    "topic": "Θλίψεις & δοκιμασίες",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1096-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1096_METANOIA_KAI_TAPEINOSH.mp3",
+    "durationSeconds": 3353,
+    "episodeNumber": 1096,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Μετάνοια και ταπείνωση",
+    "topic": "Μετάνοια, πένθος & ταπείνωση",
+    "speakers": [
+      "Αρχιμανδρίτης Βασίλειος Γοντικάκης"
+    ]
+  },
+  {
+    "_id": "homily.PAML1097-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1097_H_PSYXIKH_ENOSH_TON_SYZYGON.mp3",
+    "durationSeconds": 3274,
+    "episodeNumber": 1097,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η ψυχική ένωση των συζύγων",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1097-C50",
+    "audioUrl": "https://caveat.myhideout.online/files/1097_H_PSYXIKH_ENOSH_TON_SYZYGON-clip-50-%CE%94%CF%8E%CF%83%CE%B5%20%CF%83%CE%B7%CE%BC%CE%B1%CF%83%CE%AF%CE%B1.mp3",
+    "durationSeconds": 61,
+    "episodeNumber": 1097,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Δώσε σημασία",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1098-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1098_ELLEIPSH_EPIKOINONIAS_KAI_DIAZYGIO.mp3",
+    "durationSeconds": 4268,
+    "episodeNumber": 1098,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Έλλειψη επικοινωνίας και διαζύγιο",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1099-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1099_EYLOGIA_KAI_ARMONIA_MESA_STO_GAMO.mp3",
+    "durationSeconds": 3024,
+    "episodeNumber": 1099,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ευλογία και αρμονία μέσα στο γάμο",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1099-C16",
+    "audioUrl": "https://caveat.myhideout.online/files/1099_EYLOGIA_KAI_ARMONIA_MESA_STO_GAMO-clip-16-%CE%A6%CF%89%CE%BD%CE%AC%CE%BE%CF%84%CE%B5%20%CF%84%CE%BF%20100!.mp3",
+    "durationSeconds": 97,
+    "episodeNumber": 1099,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Φωνάξτε το 100!",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1100-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1100_GENNAIOTHTA_KAI_ARXONTIA_MESA_STO_GAMO.mp3",
+    "durationSeconds": 3076,
+    "episodeNumber": 1100,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Γενναιότητα και αρχοντιά μέσα στο γάμο",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1100-C42",
+    "audioUrl": "https://caveat.myhideout.online/files/1100_GENNAIOTHTA_KAI_ARXONTIA_MESA_STO_GAMO-clip-42-%CE%A4%CE%BF%20%CF%83%CF%85%CE%BD%CE%BF%CE%B9%CE%BA%CE%AD%CF%83%CE%B9%CE%BF.mp3",
+    "durationSeconds": 86,
+    "episodeNumber": 1100,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Το συνοικέσιο",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1101-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1101_H_SHMASIA_TOY_STEFANOMATOS.mp3",
+    "durationSeconds": 3616,
+    "episodeNumber": 1101,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η Σημασία του στεφανώματος",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1101-C53",
+    "audioUrl": "https://caveat.myhideout.online/files/1101_H_SHMASIA_TOY_STEFANOMATOS-clip-53-%CE%9C%CF%89%CF%81%CF%8C%20%CE%B5%CE%AF%CE%BD%CE%B1%CE%B9.mp3",
+    "durationSeconds": 74,
+    "episodeNumber": 1101,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Μωρό είναι",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1102-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1102_H_SHMASIA_THS_EPIKOINONIAS.mp3",
+    "durationSeconds": 3310,
+    "episodeNumber": 1102,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η Σημασία της επικοινωνίας",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1103-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1103_H_IEROTHTA_TOY_GAMOY.mp3",
+    "durationSeconds": 3307,
+    "episodeNumber": 1103,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η Ιερότητα του γάμου",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1104-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1104_H_TIMIOTHTA_TOY_GAMOY.mp3",
+    "durationSeconds": 3084,
+    "episodeNumber": 1104,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η Τιμιότητα του γάμου",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1105-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1105_H_SHMASIA_TOY_MYSTHRIOY_TOY_GAMOY.mp3",
+    "durationSeconds": 3526,
+    "episodeNumber": 1105,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η Σημασία του μυστηρίου του γάμου",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1105-C32",
+    "audioUrl": "https://caveat.myhideout.online/files/1105_H_SHMASIA_TOY_MYSTHRIOY_TOY_GAMOY-clip-32-%CE%9A%CE%B1%CF%84%CE%B1%CE%B8%CE%BB%CE%B9%CF%80%CF%84%CE%B9%CE%BA%CE%AC%20%CF%80%CF%81%CF%8C%CF%83%CF%89%CF%80%CE%B1.mp3",
+    "durationSeconds": 76,
+    "episodeNumber": 1105,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Καταθλιπτικά πρόσωπα",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1106-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1106_AGAPH_KAI_DIAKRISH.mp3",
+    "durationSeconds": 3220,
+    "episodeNumber": 1106,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Αγάπη και διάκριση",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1107-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1107_PNEYMATIKH_AKSIOPOIHSH_TOY_GAMOY.mp3",
+    "durationSeconds": 2811,
+    "episodeNumber": 1107,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Πνευματική αξιοποίηση του γάμου",
+    "topic": "Γάμος & οἰκογένεια",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1108-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1108_PTOSH_TON_PROTOPLASTON_KAI_THANATOS.mp3",
+    "durationSeconds": 3305,
+    "episodeNumber": 1108,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Πτώση των πρωτοπλάστων και θάνατος",
+    "topic": "Θεολογία & ἀνθρωπολογία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1109-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1109_TA_STADIA_TOY_THANATOY.mp3",
+    "durationSeconds": 3529,
+    "episodeNumber": 1109,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Τα στάδια του θανάτου (+ Γκαγκαουζία)",
+    "topic": "Θεολογία & ἀνθρωπολογία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1110-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1110_O_DYSKOLOS_DROMOS_POY_BASIZEI_H_EKKLHSIA.mp3",
+    "durationSeconds": 2961,
+    "episodeNumber": 1110,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ο δύσκολος δρόμος που βαδίζει η Εκκλησία",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1111-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1111_O_KARPOS_THS_PNEYMATIKHS_ZOHS.mp3",
+    "durationSeconds": 3202,
+    "episodeNumber": 1111,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ο καρπός της πνευματικής ζωής",
+    "topic": "Πνευματικὴ ζωὴ & ἀγώνας",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1111-C49",
+    "audioUrl": "https://caveat.myhideout.online/files/1111_O_KARPOS_THS_PNEYMATIKHS_ZOHS-clip-49-%CE%A0%CF%89%CF%82%20%CE%B8%CE%B1%20'%CE%BD%CE%B1%CE%B9%20%CE%BF%20%CF%80%CE%B1%CF%81%CE%AC%CE%B4%CE%B5%CE%B9%CF%83%CE%BF%CF%82%3B.mp3",
+    "durationSeconds": 56,
+    "episodeNumber": 1111,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Πως θα 'ναι ο παράδεισος;",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1112-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1112_TA_TRIA_EIDH_THS_PISTEOS.mp3",
+    "durationSeconds": 1969,
+    "episodeNumber": 1112,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Τα τρία είδη της πίστεως",
+    "topic": "Θεολογία & ἀνθρωπολογία",
+    "speakers": [
+      "π. Ζαχαρίας του Έσσεξ"
+    ]
+  },
+  {
+    "_id": "homily.PAML1113-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1113_O_PLOYTOS_THS_EKKLHSIAS.mp3",
+    "durationSeconds": 3274,
+    "episodeNumber": 1113,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ο πλούτος της Εκκλησίας",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1113-C45",
+    "audioUrl": "https://caveat.myhideout.online/files/1113_O_PLOYTOS_THS_EKKLHSIAS-clip-45-%CE%86%CE%B3%CE%B9%CE%B5%20%CE%9D%CE%B9%CE%BA%CF%8C%CE%BB%CE%B1%CE%B5,%20%CE%BC%CE%B1%CE%B6%CE%AD%CF%88%CE%BF%CF%85!.mp3",
+    "durationSeconds": 78,
+    "episodeNumber": 1113,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Άγιε Νικόλαε, μαζέψου!",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1114-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1114_H_POREIA_PROS_THN_TELEIA_TAPEINOSH.mp3",
+    "durationSeconds": 3310,
+    "episodeNumber": 1114,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η πορεία προς την τέλεια ταπείνωση",
+    "topic": "Μετάνοια, πένθος & ταπείνωση",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1115-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1115_H_PLATEIA_KARDIA_THS_ORTHODOKSIAS.mp3",
+    "durationSeconds": 2801,
+    "episodeNumber": 1115,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η πλατειά καρδιά της Ορθοδοξίας",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1116-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1116_H_EKSOMOLOGHSH.mp3",
+    "durationSeconds": 3338,
+    "episodeNumber": 1116,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η Εξομολόγηση",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1116-C38",
+    "audioUrl": "https://caveat.myhideout.online/files/1116_H_EKSOMOLOGHSH-clip-38-%CE%A0%CF%81%CF%8E%CF%84%CE%B7%20%CE%B5%CF%80%CE%AF%CF%83%CE%BA%CE%B5%CF%88%CE%B7%20%CF%83%CF%84%CE%BF%CE%BD%20%CE%B3.%20%CE%A0%CE%B1%CE%90%CF%83%CE%B9%CE%BF.mp3",
+    "durationSeconds": 92,
+    "episodeNumber": 1116,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Πρώτη επίσκεψη στον γ. Παΐσιο",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1117-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1117_PISTH_KAI_EKSOMOLOGHSH.mp3",
+    "durationSeconds": 3478,
+    "episodeNumber": 1117,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Πίστη και εξομολόγηση",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1117-C11",
+    "audioUrl": "https://caveat.myhideout.online/files/1117_PISTH_KAI_EKSOMOLOGHSH-clip-11-%CE%A5%CF%80%CE%AC%CF%81%CF%87%CE%BF%CF%85%CE%BD%20%CE%9A%CE%B1%CE%B9%20%CE%8C%CF%81%CE%B9%CE%B1.mp3",
+    "durationSeconds": 67,
+    "episodeNumber": 1117,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Υπάρχουν Και Όρια",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1118-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1118_ORTHODOKSIA_EKKLHSIA_H_THRYSKEIA.mp3",
+    "durationSeconds": 3198,
+    "episodeNumber": 1118,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ορθοδοξία, Εκκλησία ή Θρησκεία;",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1119-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1119_H_THESI_THS_GYNAIKAS_STHN_ORTHODOKSIA.mp3",
+    "durationSeconds": 3852,
+    "episodeNumber": 1119,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η Θέση της Γυναίκας στην Ορθοδοξία",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "Σάββας Αλεξάνδρου"
+    ]
+  },
+  {
+    "_id": "homily.PAML1120-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1120_H_POLYPLOKOTHTA_TOY_ANTHROPOY.mp3",
+    "durationSeconds": 2682,
+    "episodeNumber": 1120,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η Πολυπλοκότητα του Ανθρώπου",
+    "topic": "Αὐτογνωσία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1120-C07",
+    "audioUrl": "https://caveat.myhideout.online/files/1120_H_POLYPLOKOTHTA_TOY_ANTHROPOY-clip-07-%CE%A4%CE%B1%20%CF%80%CE%B1%CE%B9%CE%B4%CE%B9%CE%AC%20%CF%84%CE%BF%CF%85%20%CE%98%CE%B5%CE%BF%CF%8D.mp3",
+    "durationSeconds": 90,
+    "episodeNumber": 1120,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Τα παιδιά του Θεού",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1121-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1121_O_AGIOS_EPIFANIOS.mp3",
+    "durationSeconds": 2364,
+    "episodeNumber": 1121,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ο Άγιος Επιφάνιος",
+    "topic": "Παναγία, Ἅγιοι & βίοι",
+    "speakers": [
+      "Νίκος Νικολαΐδης"
+    ]
+  },
+  {
+    "_id": "homily.PAML1122-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1122_H_POREIA_TON_MELON_THS_EKKLHSIAS.mp3",
+    "durationSeconds": 2388,
+    "episodeNumber": 1122,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η Πορεία των μελών της Εκκλησίας",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1123-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1123_EKKLHSIA_KAI_ANTROPOS.mp3",
+    "durationSeconds": 3314,
+    "episodeNumber": 1123,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Εκκλησία και άνθρωπος",
+    "topic": "Μυστήρια & Ἐκκλησία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1124-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1124_H_PNEYMATIKH_ZOH.mp3",
+    "durationSeconds": 2034,
+    "episodeNumber": 1124,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η πνευματική ζωή",
+    "topic": "Πνευματικὴ ζωὴ & ἀγώνας",
+    "speakers": [
+      "Γέροντας Εφραίμ Βατοπαιδινός"
+    ]
+  },
+  {
+    "_id": "homily.PAML1125-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1125_DHMIOYRGIA_TOY_KOSMOY_KAI_ANTHROPOS.mp3",
+    "durationSeconds": 3407,
+    "episodeNumber": 1125,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Δημιουργία του Κόσμου και Άνθρωπος",
+    "topic": "Θεολογία & ἀνθρωπολογία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1125-C43",
+    "audioUrl": "https://caveat.myhideout.online/files/1125_DHMIOYRGIA_TOY_KOSMOY_KAI_ANTHROPOS-clip-43-%CE%9F%20%CF%83%CE%B5%CE%B9%CF%83%CE%BC%CF%8C%CF%82.mp3",
+    "durationSeconds": 151,
+    "episodeNumber": 1125,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ο σεισμός",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1126-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1126_PROPATORIKO_AMARTHMA_KAI_THERAPEIA.mp3",
+    "durationSeconds": 3578,
+    "episodeNumber": 1126,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Προπατορικό Αμάρτημα και Θεραπεία",
+    "topic": "Θεολογία & ἀνθρωπολογία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1127-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1127_TA_ANTIDOTA_TON_PATHON.mp3",
+    "durationSeconds": 3445,
+    "episodeNumber": 1127,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Τα αντίδοτα των παθών",
+    "topic": "Πάθη & λογισμοί",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1128-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1128_H_SXESH_MAS_ME_TO_THEO.mp3",
+    "durationSeconds": 3083,
+    "episodeNumber": 1128,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η Σχέση μας με τον Θεό",
+    "topic": "Θεολογία & ἀνθρωπολογία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1129-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1129_EIS_EAYTON_DE_ELTHON.mp3",
+    "durationSeconds": 3572,
+    "episodeNumber": 1129,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Εις εαυτόν δε ελθών…",
+    "topic": "Αὐτογνωσία",
+    "speakers": [
+      "Ιωάννης Κορναράκης"
+    ]
+  },
+  {
+    "_id": "homily.PAML1130-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1130_TO_NOHMA_THS_PERIODOY_TOY_TRIODIOY.mp3",
+    "durationSeconds": 2783,
+    "episodeNumber": 1130,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Το νόημα της περιόδου του Τριωδίου",
+    "topic": "Δεσποτικὲς ἑορτὲς & Τριῴδιο",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1131-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1131_NEOI_KAI_ANTIKOINONIKH_SYMPERIFORA.mp3",
+    "durationSeconds": 4255,
+    "episodeNumber": 1131,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Νέοι και αντικοινωνική συμπεριφορά",
+    "topic": "Σύγχρονος κόσμος & κοινωνία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος",
+      "Δρ. Παύλος Κυμίσης"
+    ]
+  },
+  {
+    "_id": "homily.PAML1132-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1132_O_TIMIOS_STAYROS.mp3",
+    "durationSeconds": 3205,
+    "episodeNumber": 1132,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ο Τίμιος Σταυρός",
+    "topic": "Δεσποτικὲς ἑορτὲς & Τριῴδιο",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1133-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1133_FANATISMOS_KAI_FANTAMENTALISMOS.mp3",
+    "durationSeconds": 3088,
+    "episodeNumber": 1133,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Φανατισμός και φανταμενταλισμός",
+    "topic": "Σύγχρονος κόσμος & κοινωνία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1134-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1134_TO_NOHMA_TON_PATHON_KAI_THS_ANASTASEOS.mp3",
+    "durationSeconds": 3019,
+    "episodeNumber": 1134,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "To Νόημα των Παθών και της Αναστάσεως",
+    "topic": "Δεσποτικὲς ἑορτὲς & Τριῴδιο",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1134-C29",
+    "audioUrl": "https://caveat.myhideout.online/files/1134_TO_NOHMA_TON_PATHON_KAI_THS_ANASTASEOS-clip-29-%CE%A6%CF%84%CE%B1%CE%B9%CF%82%20%CE%BA%CE%B1%CE%B9%20%CE%B5%CF%83%CF%8D.mp3",
+    "durationSeconds": 97,
+    "episodeNumber": 1134,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Φταις και εσύ",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1135-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1135_PNEYMATIKOS_AGONAS_KAI_YPOMONH.mp3",
+    "durationSeconds": 2972,
+    "episodeNumber": 1135,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Πνευματικός αγώνας και υπομονή",
+    "topic": "Πνευματικὴ ζωὴ & ἀγώνας",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1136-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1136_H_XARIS_TOY_AGIOY_PNEYMATOS.mp3",
+    "durationSeconds": 1834,
+    "episodeNumber": 1136,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η Χάρης του Αγίου Πνεύματος",
+    "topic": "Θεολογία & ἀνθρωπολογία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1137-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1137_TA_AITIA_THS_PNEYMATIKHS_AKARPIAS.mp3",
+    "durationSeconds": 3496,
+    "episodeNumber": 1137,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Τα αίτια της πνευματικής ακαρπίας",
+    "topic": "Πνευματικὴ ζωὴ & ἀγώνας",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1138-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1138_H_EGKRATEIA.mp3",
+    "durationSeconds": 3024,
+    "episodeNumber": 1138,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η εγκράτεια",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1138-C13",
+    "audioUrl": "https://caveat.myhideout.online/files/1138_H_EGKRATEIA-clip-13-%CE%A4%CE%B1%20%CF%86%CE%B9%CF%83%CF%84%CE%AF%CE%BA%CE%B9%CE%B1%20%CF%84%CE%BF%CF%85%20%CE%93%CE%BA%CE%BF%CF%8D%CF%86%CF%85.mp3",
+    "durationSeconds": 47,
+    "episodeNumber": 1138,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Τα φιστίκια του Γκούφυ",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1139-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1139_EGKRATEIA_KAI_PRAOTHTA.mp3",
+    "durationSeconds": 3441,
+    "episodeNumber": 1139,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Εγκράτεια και πραότητα",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1139-C45",
+    "audioUrl": "https://caveat.myhideout.online/files/1139_EGKRATEIA_KAI_PRAOTHTA-clip-45-%CE%9F%20%CE%9C%CE%B7%CF%84%CF%81%CE%BF%CF%80%CE%BF%CE%BB%CE%AF%CF%84%CE%B7%CF%82%20%CE%BA%E2%80%99%20%CE%B7%20%CE%A7%CE%BF%CF%8D%CE%BD%CF%84%CE%B1.mp3",
+    "durationSeconds": 130,
+    "episodeNumber": 1139,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ο Μητροπολίτης κ’ η Χούντα",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1140-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1140_PRAOTHTA_KAI_PISTH.mp3",
+    "durationSeconds": 2934,
+    "episodeNumber": 1140,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Πραότητα και πίστη",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1141-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1141_PISTH_KAI_AGATHOSYNH.mp3",
+    "durationSeconds": 2520,
+    "episodeNumber": 1141,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Πίστη και αγαθοσύνη",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1142-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1142_H_XRHSTOTHTA.mp3",
+    "durationSeconds": 3291,
+    "episodeNumber": 1142,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η χρηστότητα",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1143-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1143_H_MAKROTHYMIA.mp3",
+    "durationSeconds": 3361,
+    "episodeNumber": 1143,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η μακροθυμία",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1143-C42",
+    "audioUrl": "https://caveat.myhideout.online/files/1143_H_MAKROTHYMIA-clip-42-%CE%97%20%CE%B4%CE%B9%CE%B1%CF%86%CE%AE%CE%BC%CE%B9%CF%83%CE%B7%20%CF%84%CE%B7%CF%82%20%CF%84%CF%81%CE%AC%CF%80%CE%B5%CE%B6%CE%B1%CF%82.mp3",
+    "durationSeconds": 63,
+    "episodeNumber": 1143,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η διαφήμιση της τράπεζας",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1144-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1144_H_EIRHNH.mp3",
+    "durationSeconds": 3069,
+    "episodeNumber": 1144,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η ειρήνη",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1145-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1145_H_EIRHNH_TOY_THEOY.mp3",
+    "durationSeconds": 2382,
+    "episodeNumber": 1145,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η ειρήνη του Θεού",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1146-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1146_H_XARA.mp3",
+    "durationSeconds": 2532,
+    "episodeNumber": 1146,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η χαρά",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1146-C33",
+    "audioUrl": "https://caveat.myhideout.online/files/1146_H_XARA-clip-33-%CE%9F%20%CF%83%CE%BF%CF%85%CE%BB%CF%84%CE%AC%CE%BD%CE%BF%CF%82%20%CE%BA%CE%B1%CE%B9%20%CF%84%CE%BF%20%CF%87%CE%B1%CE%BB%CE%AF.mp3",
+    "durationSeconds": 122,
+    "episodeNumber": 1146,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ο σουλτάνος και το χαλί",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1147-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1147_H_XARA_TOY_THEOY.mp3",
+    "durationSeconds": 2211,
+    "episodeNumber": 1147,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η χαρά του Θεού",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1148-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1148_H_AGAPH.mp3",
+    "durationSeconds": 2736,
+    "episodeNumber": 1148,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η αγάπη",
+    "topic": "Ἀρετὲς & καρποὶ τοῦ Πνεύματος",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1149-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1149_AYTOGNOSIA_KAI_THEOGNOSIA.mp3",
+    "durationSeconds": 2431,
+    "episodeNumber": 1149,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Αυτογνωσία και θεογνωσία",
+    "topic": "Αὐτογνωσία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1150-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1150_H_AYTOGNOSIA.mp3",
+    "durationSeconds": 2950,
+    "episodeNumber": 1150,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η αυτογνωσία",
+    "topic": "Αὐτογνωσία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1151-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1151_GNOSH_SE_BATHOS_TOY_EAYTOY_MAS.mp3",
+    "durationSeconds": 3079,
+    "episodeNumber": 1151,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Γνώση σε βάθος του εαυτού μας",
+    "topic": "Αὐτογνωσία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1151-C26",
+    "audioUrl": "https://caveat.myhideout.online/files/1151_GNOSH_SE_BATHOS_TOY_EAYTOY_MAS-clip-26-%CE%A3%CE%B1%CE%BD%20%CE%B5%CE%BC%CE%AD%CE%BD%CE%B1.mp3",
+    "durationSeconds": 53,
+    "episodeNumber": 1151,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Σαν εμένα",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1152-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1152_O_AFTHENTIKOS_ANTHROPOS.mp3",
+    "durationSeconds": 2921,
+    "episodeNumber": 1152,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ο αυθεντικός άνθρωπος",
+    "topic": "Αὐτογνωσία",
+    "speakers": [
+      "Σάββας Αλεξάνδρου"
+    ]
+  },
+  {
+    "_id": "homily.PAML1153-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1153_ANAISTHISIA_KAI_YPEREYAISTHISIA.mp3",
+    "durationSeconds": 3144,
+    "episodeNumber": 1153,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Αναισθησία και υπερευαισθησία",
+    "topic": "Αὐτογνωσία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1154-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1154_H_PRAGMATIKH_EIKONA_TOY_EAYTOY_MAS.mp3",
+    "durationSeconds": 2750,
+    "episodeNumber": 1154,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η πραγματική εικόνα του εαυτού μας",
+    "topic": "Αὐτογνωσία",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1155-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1155_TO_PATHOS_THS_FILHDONIAS.mp3",
+    "durationSeconds": 3185,
+    "episodeNumber": 1155,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "To πάθος της φιληδονίας",
+    "topic": "Πάθη & λογισμοί",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1156-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1156_TO_PATHOS_THS_FILARGYRIAS.mp3",
+    "durationSeconds": 2752,
+    "episodeNumber": 1156,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "To πάθος της φιλαργυρίας",
+    "topic": "Πάθη & λογισμοί",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1156-C40",
+    "audioUrl": "https://caveat.myhideout.online/files/1156_TO_PATHOS_THS_FILARGYRIAS-clip-40-%CE%A0%CE%B1%CE%BB%CE%AC%CF%84%CE%B9%CE%B1.mp3",
+    "durationSeconds": 64,
+    "episodeNumber": 1156,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Παλάτια",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1157-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1157_TO_PATHOS_THS_YPERHFANEIAS.mp3",
+    "durationSeconds": 3013,
+    "episodeNumber": 1157,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "To πάθος της υπερηφάνειας",
+    "topic": "Πάθη & λογισμοί",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1157-C22",
+    "audioUrl": "https://caveat.myhideout.online/files/1157_TO_PATHOS_THS_YPERHFANEIAS-clip-22-%CE%97%20%CE%BF%CE%BC%CF%80%CF%81%CE%AD%CE%BB%CE%B1.mp3",
+    "durationSeconds": 104,
+    "episodeNumber": 1157,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Η ομπρέλα",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1158-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1158_TA_GNORISMATA_THS_YPERHFANEIAS.mp3",
+    "durationSeconds": 3168,
+    "episodeNumber": 1158,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Tα γνωρίσματα της υπερηφάνειας",
+    "topic": "Πάθη & λογισμοί",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1158-C43",
+    "audioUrl": "https://caveat.myhideout.online/files/1158_TA_GNORISMATA_THS_YPERHFANEIAS-clip-43-%CE%9F%20%CF%86%CE%B8%CF%8C%CE%BD%CE%BF%CF%82.mp3",
+    "durationSeconds": 104,
+    "episodeNumber": 1158,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Ο φθόνος",
+    "topic": "Πάθη & λογισμοί",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML1159-001",
+    "audioUrl": "https://caveat.myhideout.online/files/1159_TI_PROSDOKOYME_APO_TIS_EORTES+message.mp3",
+    "durationSeconds": 2858,
+    "episodeNumber": 1159,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Τι προσδοκούμε από τις εορτές",
+    "topic": "Δεσποτικὲς ἑορτὲς & Τριῴδιο",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML5198-001",
+    "audioUrl": "https://caveat.myhideout.online/files/5198_H_APOKALYPSH_TOY_IOANNH.mp3",
+    "durationSeconds": 3153,
+    "episodeNumber": 2,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Β΄ — Μητροπολίτου Λεμεσού Ἀθανασίου",
+    "title": "Αποκάλυψη (Εισαγωγή)",
+    "topic": "Ἑρμηνεία τῆς Ἀποκαλύψεως",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML5198-C04",
+    "audioUrl": "https://caveat.myhideout.online/files/5198_H_APOKALYPSH_TOY_IOANNH-clip-04-Excerpt+message.mp3",
+    "durationSeconds": 131,
+    "episodeNumber": null,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "(Απόσπασμα) Η Αποκάλυψη του Ιωάννη",
+    "topic": "Ἑρμηνεία τῆς Ἀποκαλύψεως",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML5198-C13",
+    "audioUrl": "https://caveat.myhideout.online/files/5198_H_APOKALYPSH_TOY_IOANNH-clip-13-%CE%A4%CE%BF%20%CE%B3%CF%81%CE%AC%CE%BC%CE%BC%CE%B1%20%CF%84%CE%BF%CF%85%20%CE%B3.%20%CE%A0%CE%B1%CF%8A%CF%83%CE%AF%CE%BF%CF%85.mp3",
+    "durationSeconds": 138,
+    "episodeNumber": 2,
+    "isShort": true,
+    "seriesTitle": "Ομιλίες Β΄ — Μητροπολίτου Λεμεσού Ἀθανασίου",
+    "title": "Το γράμμα του γ. Παϊσίου",
+    "topic": "Χιοῦμορ (σύντομα κλιπ)",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML5199-001",
+    "audioUrl": "https://caveat.myhideout.online/files/5199_GIATI_O_THEOS_EDOSE_THN_APOKALYPSH_STON_ANTHROPO.mp3",
+    "durationSeconds": 2501,
+    "episodeNumber": 3,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Β΄ — Μητροπολίτου Λεμεσού Ἀθανασίου",
+    "title": "Αποκάλυψη (Στίχοι 1:1 – 1:3)",
+    "topic": "Ἑρμηνεία τῆς Ἀποκαλύψεως",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML5200-001",
+    "audioUrl": "https://caveat.myhideout.online/files/5200_O_THEOS_H_ARXH_KAI_TO_TELOS_PANTON.mp3",
+    "durationSeconds": 2566,
+    "episodeNumber": 4,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Β΄ — Μητροπολίτου Λεμεσού Ἀθανασίου",
+    "title": "Αποκάλυψη (Στίχοι 1:4 – 1:8)",
+    "topic": "Ἑρμηνεία τῆς Ἀποκαλύψεως",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML5201-001",
+    "audioUrl": "https://caveat.myhideout.online/files/5201_H_LYXNIA_THS_EFESOY.mp3",
+    "durationSeconds": 3267,
+    "episodeNumber": 5,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Β΄ — Μητροπολίτου Λεμεσού Ἀθανασίου",
+    "title": "Αποκάλυψη (Στίχοι 1:9 – 2:7)",
+    "topic": "Ἑρμηνεία τῆς Ἀποκαλύψεως",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML5202-001",
+    "audioUrl": "https://caveat.myhideout.online/files/5202_GINOY_PISTOS_AXRI_THANATOY.mp3",
+    "durationSeconds": 3374,
+    "episodeNumber": 6,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Β΄ — Μητροπολίτου Λεμεσού Ἀθανασίου",
+    "title": "Αποκάλυψη (Στίχοι 2:8 – 2:17)",
+    "topic": "Ἑρμηνεία τῆς Ἀποκαλύψεως",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML5203-001",
+    "audioUrl": "https://caveat.myhideout.online/files/5203_H_EYTHITHTA_THS_EKKLHSIAS_9dek09.mp3",
+    "durationSeconds": 2596,
+    "episodeNumber": 7,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Β΄ — Μητροπολίτου Λεμεσού Ἀθανασίου",
+    "title": "Αποκάλυψη (Στίχοι 2:18 – 3:6)",
+    "topic": "Ἑρμηνεία τῆς Ἀποκαλύψεως",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML5204-001",
+    "audioUrl": "https://caveat.myhideout.online/files/5204_EMPISTOSYNH_STHN_PRONOIA_TOY_THEOY_13IAN2010.mp3",
+    "durationSeconds": 3084,
+    "episodeNumber": 8,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Β΄ — Μητροπολίτου Λεμεσού Ἀθανασίου",
+    "title": "Αποκάλυψη (Στίχοι 3:7 – 3:22)",
+    "topic": "Ἑρμηνεία τῆς Ἀποκαλύψεως",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML5205-001",
+    "audioUrl": "https://caveat.myhideout.online/files/5205_OI_SFRAGIDES_THS_APOKALYPSEOS_27IAN2010.mp3",
+    "durationSeconds": 4091,
+    "episodeNumber": 9,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Β΄ — Μητροπολίτου Λεμεσού Ἀθανασίου",
+    "title": "Αποκάλυψη (Στίχοι 4:1 – 6:17)",
+    "topic": "Ἑρμηνεία τῆς Ἀποκαλύψεως",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML6003-001",
+    "audioUrl": "https://caveat.myhideout.online/files/6003_EMPEIRIES_ME_TON_GERONTA_PORFYRIO.mp3",
+    "durationSeconds": 3549,
+    "episodeNumber": 1,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Β΄ — Μητροπολίτου Λεμεσού Ἀθανασίου",
+    "title": "Εμπειρίες με τον Γέροντα Πορφύριο",
+    "topic": "Παναγία, Ἅγιοι & βίοι",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML6003-C28",
+    "audioUrl": "https://caveat.myhideout.online/files/6003_EMPEIRIES_ME_TON_GERONTA_PORFYRIO-clip-28-Excerpt+message.mp3",
+    "durationSeconds": 354,
+    "episodeNumber": null,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "(Απόσπασμα) Εμπειρίες με τον Γέροντα Πορφύριο",
+    "topic": "Παναγία, Ἅγιοι & βίοι",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  },
+  {
+    "_id": "homily.PAML6172-001",
+    "audioUrl": "https://caveat.myhideout.online/files/6172_MAKARIOI_OI_ELEHMONES.m4a",
+    "durationSeconds": 2174,
+    "episodeNumber": 6172,
+    "isShort": false,
+    "seriesTitle": "Ομιλίες Α΄ — Πανεπιστήμιο Κύπρου (1994–2006)",
+    "title": "Μακάριοι οι ελεήμονες…",
+    "topic": "Οἱ Μακαρισμοί",
+    "speakers": [
+      "Μητροπολίτης Λεμεσού Αθανάσιος"
+    ]
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "entries": [
+    {
+      "id": "eystratiosthaymatoyrgos",
+      "art": "saint-eystratiosthaymatoyrgos",
+      "imagePath": "Klimax/Assets.xcassets/saint-eystratiosthaymatoyrgos.imageset/saint-eystratiosthaymatoyrgos.png",
+      "source": "https://www.saint.gr/1102/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part2-eystratiosthaymatoyrgos.jpg",
+      "referenceSHA256": "978fe9b33345e621f5344d1f4ca2a8b7f1ad4ddc5616af4d97c3f978044cf4f0",
+      "identityImageURL": "https://files.saint.gr/filesnew/03/1102/photos/OsiosEfstratiosThaumatourgos01s.jpg",
+      "referenceNote": "Pointed hood and short white beard. The saint holds a panel depicting the Mother of God and Christ Child with both hands.",
+      "publishedChecksum": "f13bc94021b017b3d3a8b6880e7ef335453c9a8d211c572eb9cdc88ccd2fe360"
+    },
+    {
+      "id": "theodosioskoinoviarchis",
+      "art": "saint-theodosioskoinoviarchis",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodosioskoinoviarchis.imageset/saint-theodosioskoinoviarchis.png",
+      "source": "https://www.saint.gr/1091/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part2-theodosioskoinoviarchis.jpg",
+      "referenceSHA256": "4223772abe4d629cac19b80ecee8ce97e65b43378427994ee4fc9252911d1a06",
+      "identityImageURL": "https://files.saint.gr/filesnew/03/1091/photos/OsiosTheodosiosCenobiarch03.jpg",
+      "referenceNote": "Black cowl, dark wine garment, long white beard and blessing hand after the single-figure icon.",
+      "publishedChecksum": "450632cf44658432b98b2e0525a2692603e63c1d917387dc138ffc88d12e777f"
+    },
+    {
+      "id": "maximoskaysokalyvitis",
+      "art": "saint-maximoskaysokalyvitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-maximoskaysokalyvitis.imageset/saint-maximoskaysokalyvitis.png",
+      "source": "https://www.saint.gr/1416/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part2-maximoskaysokalyvitis.jpg",
+      "referenceSHA256": "b719b2c8407369d42f95b6f65a11312d650e33fd5f1efb8b831245c7b7d87d8c",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0113/OsiosMaximos01s.jpg",
+      "referenceNote": "Three-quarter pose and hand gathering the mantle follow the monochrome drawing. Muted olive and brown garment colors are an artistic choice.",
+      "publishedChecksum": "f8aee13e3c3b4f7b730402b215dbc971bb5e69b9994e44007f19857406954b14"
+    },
+    {
+      "id": "paylosthivaios",
+      "art": "saint-paylosthivaios",
+      "imagePath": "Klimax/Assets.xcassets/saint-paylosthivaios.imageset/saint-paylosthivaios.png",
+      "source": "https://www.saint.gr/23/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part2-paylosthivaios.jpg",
+      "referenceSHA256": "367fada9e8ea29fa3b2e70b81d83ee3adcb791d722e721948ef591decff8121b",
+      "identityImageURL": "https://files.saint.gr/filesnew/01/0024/photos/OsiosIoannisKalivitisOsiosPaulosThivaios01s.jpg",
+      "referenceNote": "The elderly praying figure on the right of the joint icon with John the Hut-Dweller. Shown individually in his ochre tunic with cord belt.",
+      "publishedChecksum": "d67b0b79188e505ae60307ce722b10a58f403c9f8c08fa96ef765297d79c8a1a"
+    },
+    {
+      "id": "ioanniskalyvitis",
+      "art": "saint-ioanniskalyvitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-ioanniskalyvitis.imageset/saint-ioanniskalyvitis.png",
+      "source": "https://www.saint.gr/24/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part2-ioanniskalyvitis.jpg",
+      "referenceSHA256": "90632eb1b264c2deaaac6600a4d9f958335efa9ad3a8e4e76e8931eb36b42ae5",
+      "identityImageURL": "https://files.saint.gr/filesnew/01/0024/photos/OsiosIoannis01.jpg",
+      "referenceNote": "Youthful beardless monk in a reddish mantle over a blue habit, holding a small cross and a closed Gospel.",
+      "publishedChecksum": "18e2032c55fb874a8ece59c43d117359e04e871a55a01a982585d98e8f8fa25e"
+    },
+    {
+      "id": "antoniosneos",
+      "art": "saint-antoniosneos",
+      "imagePath": "Klimax/Assets.xcassets/saint-antoniosneos.imageset/saint-antoniosneos.png",
+      "source": "https://www.saint.gr/1119/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part2-antoniosneos.jpg",
+      "referenceSHA256": "87a7233af012a6df4b0bea5fd3eb5c445c6a953977e8c4e95598bc2007ba9761",
+      "identityImageURL": "https://files.saint.gr/filesnew/03/1119/photos/OsiosAntoniosVerias01s.jpg",
+      "referenceNote": "Anthony of Veria, shown blessing and holding a model church with a red dome, following the named parish-style icon.",
+      "publishedChecksum": "d928bf023bf50ce136aa79cec94ffa6da04da0e659e796b47568edc460e22f03"
+    }
+  ]
+}

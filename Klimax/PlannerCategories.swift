@@ -9,7 +9,7 @@ struct PlannerCategory: Identifiable, Codable, Hashable {
     var emoji: String = ""
     var colorID: String = "burgundy"
 
-    var tint: Color { PlannerPalette.tint(for: colorID) }
+    var tint: Color { Paper.inkMute }
 
     /// Character, rather than Unicode-scalar, truncation preserves joined emoji
     /// such as a family, a flag, or a person with a skin-tone modifier.
@@ -126,6 +126,7 @@ struct PlannerCategoryGlyph: View {
 }
 
 struct PlannerCategoryEditor: View {
+    @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject private var store = PlannerCategoryStore.shared
@@ -194,7 +195,7 @@ struct PlannerCategoryEditor: View {
 
     private var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var chosenEmoji: String { glyphMode == .emoji ? PlannerCategory.singleEmoji(from: emoji) : "" }
-    private var tint: Color { PlannerPalette.tint(for: colorID) }
+    private var tint: Color { Paper.inkMute }
     private var duplicateName: Bool { store.hasDuplicateName(trimmedName, excluding: categoryID) }
     private var canSave: Bool {
         !saving && !trimmedName.isEmpty && trimmedName.count <= 40 && !duplicateName
@@ -218,7 +219,6 @@ struct PlannerCategoryEditor: View {
                 preview
                 nameField
                 symbolPicker
-                colorPicker
                 if isEditing {
                     Text("Η αλλαγή θα φανεί σε όλα τα βήματα αυτής της κατηγορίας.")
                         .font(.system(size: 12))
@@ -231,7 +231,7 @@ struct PlannerCategoryEditor: View {
         .scrollIndicators(.hidden)
         .safeAreaInset(edge: .bottom, spacing: 0) { saveBar }
         .background(AppAtmosphere().ignoresSafeArea())
-        .navigationTitle(isEditing ? "Επεξεργασία κατηγορίας" : "Νέα κατηγορία")
+        .navigationTitle(LocalizedStringKey(isEditing ? "Επεξεργασία κατηγορίας" : "Νέα κατηγορία"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -254,7 +254,7 @@ struct PlannerCategoryEditor: View {
                 .overlay(Circle().stroke(tint.opacity(0.25), lineWidth: 1))
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(trimmedName.isEmpty ? "Η ΚΑΤΗΓΟΡΙΑ ΣΟΥ" : trimmedName.uppercased(with: Locale(identifier: "el_GR")))
+                    Text(trimmedName.isEmpty ? locale.orthodox("Η ΚΑΤΗΓΟΡΙΑ ΣΟΥ") : trimmedName.uppercased(with: locale))
                         .font(.system(size: 10, weight: .bold))
                         .tracking(1.1)
                         .foregroundStyle(tint)
@@ -284,7 +284,7 @@ struct PlannerCategoryEditor: View {
         }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.18), value: colorID)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Προεπισκόπηση: \(trimmedName.isEmpty ? "Νέα κατηγορία" : trimmedName)")
+        .accessibilityLabel("Προεπισκόπηση: \(trimmedName.isEmpty ? locale.orthodox("Νέα κατηγορία") : trimmedName)")
     }
 
     private var nameField: some View {
@@ -324,7 +324,7 @@ struct PlannerCategoryEditor: View {
                             focusedField = nil
                             glyphMode = mode
                         } label: {
-                            Text(mode.title)
+                            Text(LocalizedStringKey(mode.title))
                                 .font(.system(size: 12, weight: .semibold))
                                 .foregroundStyle(glyphMode == mode ? Paper.ink : Paper.inkMute)
                                 .frame(maxWidth: .infinity, minHeight: 44)
@@ -346,7 +346,7 @@ struct PlannerCategoryEditor: View {
             if glyphMode == .symbol {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 44), spacing: 8)], spacing: 8) {
                     ForEach(Self.symbols) { option in
-                        glyphButton(symbol: option.id, emoji: "", label: option.name,
+                        glyphButton(symbol: option.id, emoji: "", label: locale.orthodox(option.name),
                                     selected: symbol == option.id) {
                             focusedField = nil
                             symbol = option.id
@@ -434,7 +434,7 @@ struct PlannerCategoryEditor: View {
                                 }
                                 .padding(4)
                                 .overlay(Circle().stroke(colorID == option.id ? option.tint : .clear, lineWidth: 1.5))
-                            Text(option.name)
+                            Text(LocalizedStringKey(option.name))
                                 .font(.system(size: 10, weight: colorID == option.id ? .semibold : .regular))
                                 .foregroundStyle(Paper.inkSoft)
                                 .lineLimit(1)
@@ -444,7 +444,7 @@ struct PlannerCategoryEditor: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Χρώμα \(option.name)")
+                    .accessibilityLabel("Χρώμα \(locale.orthodox(option.name))")
                     .accessibilityAddTraits(colorID == option.id ? .isSelected : [])
                     .accessibilityIdentifier("plannerCategory.color.\(option.id)")
                 }
@@ -453,7 +453,7 @@ struct PlannerCategoryEditor: View {
     }
 
     private func sectionTitle(_ title: String) -> some View {
-        Text(title)
+        Text(LocalizedStringKey(title))
             .font(.system(size: 14, weight: .semibold))
             .foregroundStyle(Paper.ink)
     }
@@ -473,7 +473,7 @@ struct PlannerCategoryEditor: View {
                 saving = false
             }
         } label: {
-            Label(isEditing ? "Αποθήκευση αλλαγών" : "Δημιουργία κατηγορίας",
+            Label(LocalizedStringKey(isEditing ? "Αποθήκευση αλλαγών" : "Δημιουργία κατηγορίας"),
                   systemImage: isEditing ? "checkmark" : "plus")
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(canSave ? Paper.card : Paper.inkMute)

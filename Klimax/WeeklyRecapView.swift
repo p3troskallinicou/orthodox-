@@ -150,7 +150,7 @@ private struct TileLabel: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 8) {
-            Text(text)
+            Text(LocalizedStringKey(text))
                 .font(KType.label(12))
                 .foregroundStyle(Paper.inkMute)
                 .lineSpacing(2)
@@ -177,7 +177,7 @@ private struct BigNumber: View {
 private struct TileDetail: View {
     let text: String
     var body: some View {
-        Text(text)
+        Text(LocalizedStringKey(text))
             .font(.system(size: 12, weight: .medium))
             .foregroundStyle(Paper.inkMute)
             .lineSpacing(2)
@@ -218,7 +218,7 @@ private struct HeroTile: View {
             Spacer(minLength: 8)
             HStack(spacing: 4) {
                 Image(systemName: trend.icon ?? "minus").font(.system(size: 12, weight: .semibold))
-                Text(delta).font(.system(size: 11, weight: .medium))
+                Text(LocalizedStringKey(delta)).font(.system(size: 11, weight: .medium))
             }
             .foregroundStyle(trend.glowColor ?? Gild.gold)
         }
@@ -243,10 +243,10 @@ private struct RungTile: View {
         VStack(alignment: .leading, spacing: 0) {
             TileLabel(text: "Πού βρίσκεσαι", reserveTwoLines: false, trend: trend)
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(numeral)
+                Text(LocalizedStringKey(numeral))
                     .font(.system(size: 38, weight: .heavy))
                     .foregroundStyle(Paper.ink)
-                Text(name)
+                Text(LocalizedStringKey(name))
                     .font(.system(size: 17, weight: .bold))
                     .foregroundStyle(Paper.ink)
             }

@@ -1,0 +1,111 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/saint-potheinos-lougdounou.imageset/saint-potheinos-lougdounou.png",
+  "visualReview": "Reviewed individual and group portraits against their named references and inspected faces enlarged for artificial forehead arcs or abrupt patches. Checked the count of the seven Carthaginian martyrs, seven women of Ancyra, two siblings of Ptolemais and Domnina with her two daughters. The other four images depict individual representatives of a shared feast.",
+  "entries": [
+    {
+      "id": "paylosioyliani",
+      "art": "saint-paylosioyliani",
+      "referenceNote": "Two sibling martyrs as represented at Dionysiou monastery, 1547. Paint them both alive and whole in prayer, the dark-haired short-bearded Paul kneeling or inclining with both hands uplifted, in pale tunic and mauve cloak; Juliana in her red mantle and light veil beside him standing slightly behind, modest dress. Omit the armed executioner and any injuries. Subtle stone gate recalls the fresco. Exactly two saints, head to foot.",
+      "source": "https://www.pravmir.ru/pravoslavnyj-kalendar/svyat1/mar04-pavel-iulianiya.html",
+      "prompt": "New 3:4 portrait Orthodox icon for a saint card. Two sibling martyrs as represented at Dionysiou monastery, 1547. Paint them both alive and whole in prayer, the dark-haired short-bearded Paul kneeling or inclining with both hands uplifted, in pale tunic and mauve cloak; Juliana in her red mantle and light veil beside him standing slightly behind, modest dress. Omit the armed executioner and any injuries. Subtle stone gate recalls the fresco. Exactly two saints, head to foot. First image(s) are subject identification references. The very last reference is a paint and palette benchmark only. Follow the reference garments and pose of the named subject, not the style saint's likeness. Warm naturally continuous flesh tones, clear kind eyes, a single natural brow on each side, softly blended skin between brow and hairline. Avoid any decorative circles, streaks, little arcs, doubled eyebrows, hard white highlights or discolored skin patches on faces. Smooth hand-painted tempera on luminous warm gold with a fine single halo rim. For individual saint crop below the waist with fabric crossing the bottom edge; for groups show full figures and natural spacing. No captions, letters, added inscriptions, margins or frames.",
+      "imagePath": "Klimax/Assets.xcassets/saint-paylosioyliani.imageset/saint-paylosioyliani.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part4-paylosioyliani.jpg",
+      "referenceSHA256": "67ae6fdefd74539836bcdb031c5f21b52f77747dcb04ea6ede26665235c2c5a8",
+      "identityImageURL": "https://www.pravmir.ru/pravoslavnyj-kalendar/icons-MDA/%7B1L1EFI1-JJ9G04DS52FT5-927OM01%7D/IMG_01.jpg"
+    },
+    {
+      "id": "filitossygklitikos",
+      "art": "saint-filitossygklitikos",
+      "referenceNote": "Waist-up representative portrait of Lydia for the family feast of Philetus, after the named mural at the Bussy convent. Center the mature woman in her close white wimple above a deep rose mantle. Keep the simple cross upright in her right hand and the other palm laid on her chest, gold bracelets. A gently turned face as in the reference.",
+      "source": "https://www.pravmir.ru/pravoslavnyj-kalendar/svyat1/mar23-filit.html",
+      "prompt": "New 3:4 portrait Orthodox icon for a saint card. Waist-up representative portrait of Lydia for the family feast of Philetus, after the named mural at the Bussy convent. Center the mature woman in her close white wimple above a deep rose mantle. Keep the simple cross upright in her right hand and the other palm laid on her chest, gold bracelets. A gently turned face as in the reference. First image(s) are subject identification references. The very last reference is a paint and palette benchmark only. Follow the reference garments and pose of the named subject, not the style saint's likeness. Warm naturally continuous flesh tones, clear kind eyes, a single natural brow on each side, softly blended skin between brow and hairline. Avoid any decorative circles, streaks, little arcs, doubled eyebrows, hard white highlights or discolored skin patches on faces. Smooth hand-painted tempera on luminous warm gold with a fine single halo rim. For individual saint crop below the waist with fabric crossing the bottom edge; for groups show full figures and natural spacing. No captions, letters, added inscriptions, margins or frames.",
+      "imagePath": "Klimax/Assets.xcassets/saint-filitossygklitikos.imageset/saint-filitossygklitikos.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part4-filitossygklitikos.jpg",
+      "referenceSHA256": "df6f0660f0eede1c915af2b0de66eb19b43090dfffb375c306fd97a62d233c23",
+      "identityImageURL": "https://www.pravmir.ru/pravoslavnyj-kalendar/icons-MDA/%7B3F5PQ50-BIJ289HENTG97-6JUQI61%7D/IMG_02.jpg"
+    },
+    {
+      "id": "symeonepiskopos",
+      "art": "saint-symeonepiskopos",
+      "referenceNote": "Single waist-up portrait of the Persian hieromartyr Shemon Bar Sabbae for the common feast. Preserve his dark hair, beard, slender face, the white omophorion with black crosses over his rose vestments, right hand blessing and closed red Gospel held against his left side. Match the directions of his hands in the reference.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/04-April/17AprEng.pdf#page=1",
+      "prompt": "New 3:4 portrait Orthodox icon for a saint card. Single waist-up portrait of the Persian hieromartyr Shemon Bar Sabbae for the common feast. Preserve his dark hair, beard, slender face, the white omophorion with black crosses over his rose vestments, right hand blessing and closed red Gospel held against his left side. Match the directions of his hands in the reference. First image(s) are subject identification references. The very last reference is a paint and palette benchmark only. Follow the reference garments and pose of the named subject, not the style saint's likeness. Warm naturally continuous flesh tones, clear kind eyes, a single natural brow on each side, softly blended skin between brow and hairline. Avoid any decorative circles, streaks, little arcs, doubled eyebrows, hard white highlights or discolored skin patches on faces. Smooth hand-painted tempera on luminous warm gold with a fine single halo rim. For individual saint crop below the waist with fabric crossing the bottom edge; for groups show full figures and natural spacing. No captions, letters, added inscriptions, margins or frames.",
+      "imagePath": "Klimax/Assets.xcassets/saint-symeonepiskopos.imageset/saint-symeonepiskopos.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part4-symeonepiskopos.jpg",
+      "referenceSHA256": "a697df2938f31bd924d35a1edf12c4f6d98d3fabc197dfb5c8fa56556c4007dd",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/04-April/17AprEng.pdf"
+    },
+    {
+      "id": "olympiaeyfrosyni",
+      "art": "saint-olympiaeyfrosyni",
+      "referenceNote": "Single waist-up portrait of Abbess Olympia for her shared commemoration with Euphrosyne. Face turned slightly as in the named icon from the Lesbos shrine, dark blue head covering, dark monastic mantle, small plain dark cross held tilted up in her right hand and open left hand at her waist; restrained, quiet colors. Remove reflections in the glass and the picture frame.",
+      "source": "https://www.saint.gr/400/saint.aspx",
+      "prompt": "New 3:4 portrait Orthodox icon for a saint card. Single waist-up portrait of Abbess Olympia for her shared commemoration with Euphrosyne. Face turned slightly as in the named icon from the Lesbos shrine, dark blue head covering, dark monastic mantle, small plain dark cross held tilted up in her right hand and open left hand at her waist; restrained, quiet colors. Remove reflections in the glass and the picture frame. First image(s) are subject identification references. The very last reference is a paint and palette benchmark only. Follow the reference garments and pose of the named subject, not the style saint's likeness. Warm naturally continuous flesh tones, clear kind eyes, a single natural brow on each side, softly blended skin between brow and hairline. Avoid any decorative circles, streaks, little arcs, doubled eyebrows, hard white highlights or discolored skin patches on faces. Smooth hand-painted tempera on luminous warm gold with a fine single halo rim. For individual saint crop below the waist with fabric crossing the bottom edge; for groups show full figures and natural spacing. No captions, letters, added inscriptions, margins or frames.",
+      "imagePath": "Klimax/Assets.xcassets/saint-olympiaeyfrosyni.imageset/saint-olympiaeyfrosyni.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part4-olympiaeyfrosyni.jpg",
+      "referenceSHA256": "7ad139f9073ac3cca0b1efcbf5dcc4c4feab98c9c987285b5bdb9c5eb2609937",
+      "identityImageURL": "https://files.saint.gr/filesnew/01/0400/photos/AgiaOlympia01.jpg"
+    },
+    {
+      "id": "paramonostriakosioi",
+      "art": "saint-paramonostriakosioi",
+      "referenceNote": "Single waist-up portrait of youthful clean-shaven Paramon. Maintain the source's head tilt to his left, dark wavy short hair, slim cross held high on viewer left, his other raised open palm, and the richly edged red tunic with a deep blue-green cloak fastened by a small brooch. Cover for the feast with the 370 martyrs.",
+      "source": "https://www.saint.gr/3121/saint.aspx",
+      "prompt": "New 3:4 portrait Orthodox icon for a saint card. Single waist-up portrait of youthful clean-shaven Paramon. Maintain the source's head tilt to his left, dark wavy short hair, slim cross held high on viewer left, his other raised open palm, and the richly edged red tunic with a deep blue-green cloak fastened by a small brooch. Cover for the feast with the 370 martyrs. First image(s) are subject identification references. The very last reference is a paint and palette benchmark only. Follow the reference garments and pose of the named subject, not the style saint's likeness. Warm naturally continuous flesh tones, clear kind eyes, a single natural brow on each side, softly blended skin between brow and hairline. Avoid any decorative circles, streaks, little arcs, doubled eyebrows, hard white highlights or discolored skin patches on faces. Smooth hand-painted tempera on luminous warm gold with a fine single halo rim. For individual saint crop below the waist with fabric crossing the bottom edge; for groups show full figures and natural spacing. No captions, letters, added inscriptions, margins or frames.",
+      "imagePath": "Klimax/Assets.xcassets/saint-paramonostriakosioi.imageset/saint-paramonostriakosioi.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part4-paramonostriakosioi.jpg",
+      "referenceSHA256": "5fc0809be0d99749e9538132c5da898277a5899c4c85258da5b3ad9e380ee478",
+      "identityImageURL": "https://files.saint.gr/filesnew/07/3121/photos/AgiosParamonos01.jpg"
+    },
+    {
+      "id": "afrikanostheodoros",
+      "art": "saint-afrikanostheodoros",
+      "referenceNote": "The seven named Carthaginian martyrs in this miniature, a representative group for the feast. EXACTLY SEVEN men. Keep the seven distinct pairs of cloak and tunic colors in the source and comparable directions of heads and cross-bearing hands. Arrange four across the rear and three in front, visibly staggered, with ground and front figures shoes. Different ages, beard shapes and expressions faithful to the reference. Small simple martyr crosses.",
+      "source": "https://azbyka.ru/days/svv-terentij-pompij-publij-afrikan-afrikanskie-karfagenskie-petrijskie",
+      "prompt": "New 3:4 portrait Orthodox icon for a saint card. The seven named Carthaginian martyrs in this miniature, a representative group for the feast. EXACTLY SEVEN men. Keep the seven distinct pairs of cloak and tunic colors in the source and comparable directions of heads and cross-bearing hands. Arrange four across the rear and three in front, visibly staggered, with ground and front figures shoes. Different ages, beard shapes and expressions faithful to the reference. Small simple martyr crosses. First image(s) are subject identification references. The very last reference is a paint and palette benchmark only. Follow the reference garments and pose of the named subject, not the style saint's likeness. Warm naturally continuous flesh tones, clear kind eyes, a single natural brow on each side, softly blended skin between brow and hairline. Avoid any decorative circles, streaks, little arcs, doubled eyebrows, hard white highlights or discolored skin patches on faces. Smooth hand-painted tempera on luminous warm gold with a fine single halo rim. For individual saint crop below the waist with fabric crossing the bottom edge; for groups show full figures and natural spacing. No captions, letters, added inscriptions, margins or frames.",
+      "imagePath": "Klimax/Assets.xcassets/saint-afrikanostheodoros.imageset/saint-afrikanostheodoros.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part4-afrikanostheodoros.jpg",
+      "referenceSHA256": "a85987cafbe0dfc67ec1e85e5bce2fc64272a230cead30c5e733859710eef42c",
+      "identityImageURL": "https://azbyka.ru/days/storage/images/icons-of-saints/3352/624eb9f30de31876537305.jpg"
+    },
+    {
+      "id": "tekoysaalexandria",
+      "art": "saint-tekoysaalexandria",
+      "referenceNote": "Exactly seven women of Ancyra, as in the labeled drawing, the older women in long veils, prayerful gestures, four women behind and three standing fully visible with their feet resting on the ground in front. Center the elder Tekusa. Render their fabrics in muted russet, blue-grey, ochre and cream. Preserve ages and arrangements. This plate depicts the seven virgins venerated alongside Theodotus.",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_%281903-1911%29_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_09182_7_%D0%B4%D0%B5%D0%B2.png",
+      "prompt": "New 3:4 portrait Orthodox icon for a saint card. Exactly seven women of Ancyra, as in the labeled drawing, the older women in long veils, prayerful gestures, four women behind and three standing fully visible with their feet resting on the ground in front. Center the elder Tekusa. Render their fabrics in muted russet, blue-grey, ochre and cream. Preserve ages and arrangements. This plate depicts the seven virgins venerated alongside Theodotus. First image(s) are subject identification references. The very last reference is a paint and palette benchmark only. Follow the reference garments and pose of the named subject, not the style saint's likeness. Warm naturally continuous flesh tones, clear kind eyes, a single natural brow on each side, softly blended skin between brow and hairline. Avoid any decorative circles, streaks, little arcs, doubled eyebrows, hard white highlights or discolored skin patches on faces. Smooth hand-painted tempera on luminous warm gold with a fine single halo rim. For individual saint crop below the waist with fabric crossing the bottom edge; for groups show full figures and natural spacing. No captions, letters, added inscriptions, margins or frames.",
+      "imagePath": "Klimax/Assets.xcassets/saint-tekoysaalexandria.imageset/saint-tekoysaalexandria.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part4-tekoysaalexandria.png",
+      "referenceSHA256": "c7058658a95c58aadc0b413e128b84e27323f85a42b4290a7c428b82f45c273e",
+      "identityImageURL": "https://upload.wikimedia.org/wikipedia/commons/b/b9/%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_%281903-1911%29_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_09182_7_%D0%B4%D0%B5%D0%B2.png"
+    },
+    {
+      "id": "martyrasdomnini",
+      "art": "saint-martyrasdomnini",
+      "referenceNote": "Exactly three women of Antioch together before the river. First subject reference is mother Domnina, in center, with a red mantle, teal inner veil, tilted dark cross and open palm. Second subject reference is daughter Berenice with dark hair, decorated red robe and hands held prayerfully over her chest. Third is daughter Prosdoce in white headcovering and red over blue garments with cross. Preserve the distinctive face, colors and gesture from each source. Show three complete figures, one in front, two slightly farther back. Subtle narrow blue riverbank beneath their feet.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/04OctEng.pdf#page=1",
+      "prompt": "New 3:4 portrait Orthodox icon for a saint card. Exactly three women of Antioch together before the river. First subject reference is mother Domnina, in center, with a red mantle, teal inner veil, tilted dark cross and open palm. Second subject reference is daughter Berenice with dark hair, decorated red robe and hands held prayerfully over her chest. Third is daughter Prosdoce in white headcovering and red over blue garments with cross. Preserve the distinctive face, colors and gesture from each source. Show three complete figures, one in front, two slightly farther back. Subtle narrow blue riverbank beneath their feet. First image(s) are subject identification references. The very last reference is a paint and palette benchmark only. Follow the reference garments and pose of the named subject, not the style saint's likeness. Warm naturally continuous flesh tones, clear kind eyes, a single natural brow on each side, softly blended skin between brow and hairline. Avoid any decorative circles, streaks, little arcs, doubled eyebrows, hard white highlights or discolored skin patches on faces. Smooth hand-painted tempera on luminous warm gold with a fine single halo rim. For individual saint crop below the waist with fabric crossing the bottom edge; for groups show full figures and natural spacing. No captions, letters, added inscriptions, margins or frames.",
+      "imagePath": "Klimax/Assets.xcassets/saint-martyrasdomnini.imageset/saint-martyrasdomnini.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part4-martyrasdomnini.jpg",
+      "referenceSHA256": "3d81719198286456c0771f5187d1db6c5728a07df43fa038283912b98c822c75",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/04OctEng.pdf",
+      "additionalIdentityReferences": [
+        {
+          "person": "berenice",
+          "source": "https://www.johnsanidopoulos.com/2020/10/synaxarion-of-holy-martyrs-domnina.html",
+          "identityImageURL": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjF3o_i7CybO_PgH8OUrIptw9oQNTl70BJ0hWO7mcwqeGt-RSzSGLj05cOiygJXxrEZDAcgdxhVGhj5FPlPxTgMmWm3SgnmE6JNh8YE493Q6r2VYh878mLx-ZbuXHxboGsd1QQW62_d0Rp7/s512/bernike.jpg",
+          "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part4-martyrasdomnini-berenice.jpg",
+          "referenceSHA256": "2f192ad5f5f3fbe107e91fc9332b4a87af65a0ce317aaaee5c7a28e7e844a3dd"
+        },
+        {
+          "person": "prosdoce",
+          "source": "https://azbyka.ru/days/svv-domnina-edesskaja-virineja-veronika-edesskaja-proskudija-prosdoka-edesskaja",
+          "identityImageURL": "https://azbyka.ru/days/storage/images/icons-of-saints/5704/639b322cad1da579027723.jpg",
+          "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part4-martyrasdomnini-prosdoce.jpg",
+          "referenceSHA256": "8eb2494d55f252ecafc41554221d7ad6cda2cc9ab89e029e4ece8c50bf6fbe3d"
+        }
+      ]
+    }
+  ]
+}

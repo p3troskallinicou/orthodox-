@@ -12,9 +12,17 @@
 import SwiftUI
 
 struct OrthodoxFeastCalendarView: View {
+    @Environment(\.locale) private var locale
     let service: OrthodoxFeastCalendarService
-    @State private var displayedMonth = CalendarMonthLayout.start(of: Date(), calendar: OrthodoxFeastCalendarService.calendar)
-    @State private var selectedDate = OrthodoxFeastCalendarService.calendar.startOfDay(for: Date())
+    @State private var displayedMonth: Date
+    @State private var selectedDate: Date
+
+    init(service: OrthodoxFeastCalendarService, initialDate: Date = Date()) {
+        self.service = service
+        let calendar = OrthodoxFeastCalendarService.calendar
+        _displayedMonth = State(initialValue: CalendarMonthLayout.start(of: initialDate, calendar: calendar))
+        _selectedDate = State(initialValue: calendar.startOfDay(for: initialDate))
+    }
     private var selectedDay: OrthodoxCalendarDay? { service.day(for: selectedDate) }
     @State private var query = ""
     @State private var showsSearch = false
@@ -32,34 +40,16 @@ struct OrthodoxFeastCalendarView: View {
             } else {
                 ScrollView {
                     VStack(spacing: 24) {
-                        Group {
-                            LiturgicalMonthCalendar(month: $displayedMonth, selected: $selectedDate, calendar: OrthodoxFeastCalendarService.calendar) { date in
-                                guard let day = service.day(for: date) else { return [] }
-                                var marks: [CalendarDayIndicator] = []
-                                if day.majorFeast != nil {
-                                    marks.append(CalendarDayIndicator(color: Paper.gold, label: "Εορτή / μνήμη"))
-                                }
-                                if day.feasts.contains(where: { !$0.namesCelebrated.isEmpty }) {
-                                    marks.append(CalendarDayIndicator(color: .teal, label: "Ονομαστικές γιορτές"))
-                                }
-                                return marks
-                            }
-                            if let selectedDay { dayDetails(selectedDay) }
-                            HStack(spacing: 18) {
-                                Label {
-                                    Text("Εορτή / μνήμη")
-                                } icon: {
-                                    Circle().fill(Paper.gold).frame(width: 5, height: 5)
-                                }
-                                Label {
-                                    Text("Ονομαστικές γιορτές")
-                                } icon: {
-                                    Circle().fill(.teal).frame(width: 5, height: 5)
-                                }
-                            }
-                            .font(.caption).foregroundStyle(Paper.inkSoft)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                        LiturgicalMonthCalendar(month: $displayedMonth, selected: $selectedDate,
+                                                calendar: OrthodoxFeastCalendarService.calendar,
+                                                indicators: dayMarkers)
+                        if let selectedDay { dayDetails(selectedDay) }
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: 18) { calendarKey }
+                            VStack(alignment: .leading, spacing: 10) { calendarKey }
                         }
+                        .font(.caption).foregroundStyle(Paper.inkSoft)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 32)
                     .frame(maxWidth: 680).frame(maxWidth: .infinity)
@@ -109,11 +99,36 @@ struct OrthodoxFeastCalendarView: View {
         }
     }
 
+    private func dayMarkers(_ date: Date) -> [CalendarDayIndicator] {
+        guard let day = service.day(for: date) else { return [] }
+        var marks: [CalendarDayIndicator] = []
+        if day.majorFeast != nil {
+            marks.append(CalendarDayIndicator(color: PlannerPaper.accentText, label: locale.orthodox("Εορτή / μνήμη")))
+        }
+        if day.feasts.contains(where: { !$0.namesCelebrated.isEmpty }) {
+            marks.append(CalendarDayIndicator(color: .teal, label: locale.orthodox("Ονομαστικές γιορτές")))
+        }
+        return marks
+    }
+
+    @ViewBuilder private var calendarKey: some View {
+        Label {
+            Text("Εορτή / μνήμη")
+        } icon: {
+            Capsule().fill(PlannerPaper.accentText).frame(width: 12, height: 3)
+        }
+        Label {
+            Text("Ονομαστικές γιορτές")
+        } icon: {
+            Capsule().fill(.teal).frame(width: 12, height: 3)
+        }
+    }
+
     private var feastSearchResults: some View {
         let results = service.searchFeasts(query)
         let isEmptyQuery = query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         return VStack(alignment: .leading, spacing: 10) {
-            Text(isEmptyQuery ? "ΑΝΑΖΗΤΗΣΗ" : "ΑΠΟΤΕΛΕΣΜΑΤΑ")
+            Text(locale.orthodox(isEmptyQuery ? "ΑΝΑΖΗΤΗΣΗ" : "ΑΠΟΤΕΛΕΣΜΑΤΑ"))
                 .font(.system(size: 10, weight: .semibold)).tracking(2.5)
                 .foregroundStyle(Paper.gold)
                 .padding(.horizontal, 4)
@@ -123,10 +138,10 @@ struct OrthodoxFeastCalendarView: View {
                     Image(systemName: "magnifyingglass")
                         .font(.system(size: 24, weight: .semibold))
                         .foregroundStyle(Paper.gold.opacity(0.9))
-                    Text(isEmptyQuery ? "Βρες μια γιορτή" : "Δεν βρέθηκε γιορτή")
+                    Text(locale.orthodox(isEmptyQuery ? "Βρες μια γιορτή" : "Δεν βρέθηκε γιορτή"))
                         .font(.system(size: 18, weight: .regular, design: .serif))
                         .foregroundStyle(Paper.ink)
-                    Text(isEmptyQuery ? "Πληκτρολόγησε μια γιορτή ή το όνομα ενός αγίου." : "Δοκίμασε με λιγότερες λέξεις ή χωρίς τόνους.")
+                    Text(locale.orthodox(isEmptyQuery ? "Πληκτρολόγησε μια γιορτή ή το όνομα ενός αγίου." : "Δοκίμασε με λιγότερες λέξεις ή χωρίς τόνους."))
                         .font(.system(size: 12))
                         .foregroundStyle(Paper.inkMute)
                 }
@@ -158,7 +173,7 @@ struct OrthodoxFeastCalendarView: View {
                 .font(.system(size: 11, weight: .semibold))
                 .tracking(1.2)
                 .foregroundStyle(Paper.gold)
-            Text(day.feasts.prefix(2).map(\.title).joined(separator: ", "))
+            Text(day.feasts.prefix(2).map { locale.orthodox($0.title) }.joined(separator: ", "))
                 .font(.system(size: 18, weight: .regular, design: .serif))
                 .foregroundStyle(Paper.ink)
                 .lineLimit(2)
@@ -184,7 +199,7 @@ struct OrthodoxFeastCalendarView: View {
                     .font(.subheadline).foregroundStyle(Paper.inkSoft)
             } else {
                 ForEach(day.feasts) { feast in
-                    CalendarAgendaRow(tint: feast.namesCelebrated.isEmpty ? Paper.gold : .teal) {
+                    CalendarAgendaRow(tint: feast.namesCelebrated.isEmpty ? PlannerPaper.accentText : .teal) {
                         if let saint = resolvedSaint(for: feast) {
                             Button { selectedSaint = saint } label: {
                                 feastBlock(feast, tappable: true)
@@ -194,7 +209,7 @@ struct OrthodoxFeastCalendarView: View {
                         }
                     }
                     if feast.id != day.feasts.last?.id {
-                        Divider().overlay(Paper.hairline).padding(.leading, 61)
+                        Divider().padding(.leading, 13)
                     }
                 }
             }
@@ -206,14 +221,15 @@ struct OrthodoxFeastCalendarView: View {
     @ViewBuilder private func feastBlock(_ feast: OrthodoxFeast, tappable: Bool) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             HStack(alignment: .firstTextBaseline) {
-                Text(feast.title.interfaceGreek).font(.system(size: 17, weight: .semibold)).foregroundStyle(Paper.ink)
+                Text(locale.orthodox(feast.title.interfaceGreek))
+                    .font(.system(.headline, design: .serif, weight: .semibold)).foregroundStyle(Paper.ink)
                     .multilineTextAlignment(.leading)
                 Spacer()
                 if tappable {
                     Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold))
                         .foregroundStyle(Paper.gold.opacity(0.7))
                 } else {
-                    Text(feast.kind == .movable ? "ΚΙΝΗΤΗ" : "ΣΤΑΘΕΡΗ")
+                    Text(locale.orthodox(feast.kind == .movable ? "ΚΙΝΗΤΗ" : "ΣΤΑΘΕΡΗ"))
                         .font(.system(size: 9, weight: .bold)).tracking(1).foregroundStyle(Paper.gold)
                 }
             }
@@ -225,12 +241,13 @@ struct OrthodoxFeastCalendarView: View {
                     .multilineTextAlignment(.leading)
             }
             if !feast.namesCelebrated.isEmpty {
-                Text("Εορτάζουν: \(feast.namesCelebrated.joined(separator: ", "))")
-                    .font(.system(size: 13)).foregroundStyle(Paper.inkMute)
+                Text("\(Text("Εορτάζουν").fontWeight(.semibold)) \(feast.namesCelebrated.joined(separator: ", "))")
+                    .font(.subheadline).foregroundStyle(Paper.inkSoft)
                     .multilineTextAlignment(.leading)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
         .contentShape(Rectangle())
     }
 
@@ -243,6 +260,6 @@ struct OrthodoxFeastCalendarView: View {
 
     private func detailDate(_ day: OrthodoxCalendarDay) -> String {
         guard let date = service.date(for: day) else { return day.date }
-        return CalendarMonthLayout.label(date, format: "EEEE, d MMMM yyyy", calendar: OrthodoxFeastCalendarService.calendar).capitalized
+        return CalendarMonthLayout.label(date, format: "EEEE, d MMMM yyyy", calendar: OrthodoxFeastCalendarService.calendar, locale: locale).capitalized
     }
 }

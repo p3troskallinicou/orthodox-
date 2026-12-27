@@ -8,6 +8,8 @@ let files = try FileManager.default.contentsOfDirectory(at: folder, includingPro
     .sorted { $0.lastPathComponent < $1.lastPathComponent }
 precondition(files.count == 8, "Review the photo manifest before adding new photographs")
 for (index, file) in files.enumerated() {
+    // Keep the remaining asset numbers stable and omit the 181 × 278 thumbnail.
+    guard index != 3 else { continue }
     let asset = String(format: "SaintSayingPaisios%02d", index + 1)
     let directory = URL(fileURLWithPath: "Klimax/Assets.xcassets/\(asset).imageset")
     try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)

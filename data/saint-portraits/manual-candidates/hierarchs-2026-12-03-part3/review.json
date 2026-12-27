@@ -1,0 +1,149 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/saint-kyrosarchiepiskopos.imageset/saint-kyrosarchiepiskopos.png",
+  "visualReview": "Compared with the named source artwork for the sitter, vestments, gestures and framing. Solo figures use waist-up portraits, group figures stand together full length.",
+  "entries": [
+    {
+      "id": "markellos-sikelias",
+      "art": "saint-markellos-sikelias",
+      "source": "https://www.saint.gr/3630/saint.aspx",
+      "prompt": "Paint ONE new Orthodox+ Byzantine tempera icon on a 3:4 rectangular portrait canvas. Image 1 supplies only the APPROVED painting style, with gently modelled matte warm flesh across the brow and cheeks, natural eyebrows and eyes. Absolutely no etched crescent marks, doubled eyebrows, rings on the scalp, crosshatching on the face or shiny bronze skin. Image 2 alone supplies this particular saint's likeness, position, apparel, gesture and identifying objects. Keep their own face shape and age, not the face of reference 1. A warm ochre-gold field, thin complete outlined halo around each head. End single saints at the waist with their robes going through the bottom edge; for groups show the full figures and feet together, no grid. No inscriptions, lettering, captions, border, shiny frame, other people or watermark. Marcellus Bishop of Sicily. Only the foreground full figure from the source, not the figure behind. He has short close parted grey hair, long narrow pointed grey beard, episcopal polystavrion with dark purple crosses, pale omophorion, closed ornate squared Gospel, right-hand blessing as in the reference. Waist-up.",
+      "imagePath": "Klimax/Assets.xcassets/saint-markellos-sikelias.imageset/saint-markellos-sikelias.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part3-markellos-sikelias.jpg",
+      "referenceSHA256": "f0f96a7a6e9fb176b90363af0e7b055ba61596558c9c2e2fcbf6f91c1b60c1ee",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0209/AgiosMarkellos01.jpg",
+      "facialCorrection": "Forehead and brow highlights repainted locally and inspected at native resolution."
+    },
+    {
+      "id": "filagrios-kyprou",
+      "art": "saint-filagrios-kyprou",
+      "source": "https://www.saint.gr/3630/saint.aspx",
+      "prompt": "Paint ONE new Orthodox+ Byzantine tempera icon on a 3:4 rectangular portrait canvas. Image 1 supplies only the APPROVED painting style, with gently modelled matte warm flesh across the brow and cheeks, natural eyebrows and eyes. Absolutely no etched crescent marks, doubled eyebrows, rings on the scalp, crosshatching on the face or shiny bronze skin. Image 2 alone supplies this particular saint's likeness, position, apparel, gesture and identifying objects. Keep their own face shape and age, not the face of reference 1. A warm ochre-gold field, thin complete outlined halo around each head. End single saints at the waist with their robes going through the bottom edge; for groups show the full figures and feet together, no grid. No inscriptions, lettering, captions, border, shiny frame, other people or watermark. Philagrius Bishop of Cyprus. Only the foreground person; preserve his very high receding hairline with a tiny forelock, tawny grey divided beard, gaze and head angle, pinkish vestments bearing dark crosses, broad light omophorion, right hand raised and closed gold Gospel on the other side. Waist-up.",
+      "imagePath": "Klimax/Assets.xcassets/saint-filagrios-kyprou.imageset/saint-filagrios-kyprou.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part3-filagrios-kyprou.jpg",
+      "referenceSHA256": "db4f38092978cd858cd86701d2533a081448554d9215727edb82e63607fa1304",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0209/AgiosFilagrios01.jpg",
+      "facialCorrection": "Forehead and brow highlights repainted locally and inspected at native resolution."
+    },
+    {
+      "id": "ioannis-maximovitch",
+      "art": "saint-ioannis-maximovitch",
+      "source": "https://www.saint.gr/4109/saint.aspx",
+      "prompt": "Paint ONE new Orthodox+ Byzantine tempera icon on a 3:4 rectangular portrait canvas. Image 1 supplies only the APPROVED painting style, with gently modelled matte warm flesh across the brow and cheeks, natural eyebrows and eyes. Absolutely no etched crescent marks, doubled eyebrows, rings on the scalp, crosshatching on the face or shiny bronze skin. Image 2 alone supplies this particular saint's likeness, position, apparel, gesture and identifying objects. Keep their own face shape and age, not the face of reference 1. A warm ochre-gold field, thin complete outlined halo around each head. End single saints at the waist with their robes going through the bottom edge; for groups show the full figures and feet together, no grid. No inscriptions, lettering, captions, border, shiny frame, other people or watermark. John Maximovitch (Shanghai and San Francisco). Portray the distinct face of Saint John from the named icon, long grey hair visible flanking his rounded greying beard, long black klobuk with its veil, purple mantle with red-white episcopal bands, panagia and right hand blessing, supporting a small model of the onion-domed cathedral in his left arm. Close waist-up.",
+      "imagePath": "Klimax/Assets.xcassets/saint-ioannis-maximovitch.imageset/saint-ioannis-maximovitch.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part3-ioannis-maximovitch.jpg",
+      "referenceSHA256": "2670fbf2f19baba5a7bd87c9ce76d418c914f630eded016172064bba33c045cb",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0702/AgiosIoannisMaximovitch24.jpg"
+    },
+    {
+      "id": "loukas-krimaias",
+      "art": "saint-loukas-krimaias",
+      "source": "https://www.saint.gr/1972/saint.aspx",
+      "prompt": "Paint ONE new Orthodox+ Byzantine tempera icon on a 3:4 rectangular portrait canvas. Image 1 supplies only the APPROVED painting style, with gently modelled matte warm flesh across the brow and cheeks, natural eyebrows and eyes. Absolutely no etched crescent marks, doubled eyebrows, rings on the scalp, crosshatching on the face or shiny bronze skin. Image 2 alone supplies this particular saint's likeness, position, apparel, gesture and identifying objects. Keep their own face shape and age, not the face of reference 1. A warm ochre-gold field, thin complete outlined halo around each head. End single saints at the waist with their robes going through the bottom edge; for groups show the full figures and feet together, no grid. No inscriptions, lettering, captions, border, shiny frame, other people or watermark. Luke the Physician of Crimea, with BLACK cylindrical monastic headgear and long dark veil, silver grey beard, frontal gaze, deep burgundy fabric, clockwork of gold episcopal cords and pectoral medallion, dark stole with gold borders and crosses. Blesses with right hand and holds upright crozier in left as in image 2. Waist-up.",
+      "imagePath": "Klimax/Assets.xcassets/saint-loukas-krimaias.imageset/saint-loukas-krimaias.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part3-loukas-krimaias.jpg",
+      "referenceSHA256": "054bacf6d17436fadfa13fa6ee2524f847cfb60bc30e07b8c01e8b132cc3736e",
+      "identityImageURL": "https://files.saint.gr/filesnew/04/1972/photos/AgiosLoukas09.jpg"
+    },
+    {
+      "id": "tikhon-moschas",
+      "art": "saint-tikhon-moschas",
+      "source": "https://www.saint.gr/97/saint.aspx",
+      "prompt": "Paint ONE new Orthodox+ Byzantine tempera icon on a 3:4 rectangular portrait canvas. Image 1 supplies only the APPROVED painting style, with gently modelled matte warm flesh across the brow and cheeks, natural eyebrows and eyes. Absolutely no etched crescent marks, doubled eyebrows, rings on the scalp, crosshatching on the face or shiny bronze skin. Image 2 alone supplies this particular saint's likeness, position, apparel, gesture and identifying objects. Keep their own face shape and age, not the face of reference 1. A warm ochre-gold field, thin complete outlined halo around each head. End single saints at the waist with their robes going through the bottom edge; for groups show the full figures and feet together, no grid. No inscriptions, lettering, captions, border, shiny frame, other people or watermark. Patriarch Tikhon of Moscow. Follow actual named icon: mature rounded face, full short grey-brown beard, WHITE patriarchal koukoulion with small sunlike ornament and long white strips, olive-green mantle, orange/ochre robe and episcopal insignia, right hand raised blessing and left holds the dark patriarchal staff. Waist-up.",
+      "imagePath": "Klimax/Assets.xcassets/saint-tikhon-moschas.imageset/saint-tikhon-moschas.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part3-tikhon-moschas.jpg",
+      "referenceSHA256": "bdcaa6ece42d9cf833a41e0ca125bfbaceeac992fba774d56a2c707e7e2ca4dc",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0407/AgiosTikhon03.jpg"
+    },
+    {
+      "id": "layrentiosarchidiakonos",
+      "art": "saint-layrentiosarchidiakonos",
+      "source": "https://www.saint.gr/776/saint.aspx",
+      "prompt": "Paint ONE new Orthodox+ Byzantine tempera icon on a 3:4 rectangular portrait canvas. Image 1 supplies only the APPROVED painting style, with gently modelled matte warm flesh across the brow and cheeks, natural eyebrows and eyes. Absolutely no etched crescent marks, doubled eyebrows, rings on the scalp, crosshatching on the face or shiny bronze skin. Image 2 alone supplies this particular saint's likeness, position, apparel, gesture and identifying objects. Keep their own face shape and age, not the face of reference 1. A warm ochre-gold field, thin complete outlined halo around each head. End single saints at the waist with their robes going through the bottom edge; for groups show the full figures and feet together, no grid. No inscriptions, lettering, captions, border, shiny frame, other people or watermark. Three martyr saints of Rome, FULL LENGTH side by side, explicitly include all three pairs of feet and complete halos on one gold field. Copy their distinctive order from the source: left Lawrence the young clean-shaven archdeacon in white deacon's sticharion and red orarion holding censer; center elderly Pope Sixtus II with grey beard, black and white cross vestments and gold Gospel; right bearded Hippolytus in a brown cloak over pale blue dress holding a small cross. One unified standing group.",
+      "imagePath": "Klimax/Assets.xcassets/saint-layrentiosarchidiakonos.imageset/saint-layrentiosarchidiakonos.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part3-layrentiosarchidiakonos.jpg",
+      "referenceSHA256": "527c432effbf1f42316d73c7795847a0b3b2aff992863ef19678f287476773fa",
+      "identityImageURL": "https://www.pigizois.gr/sinaxaristis/08/10.jpg"
+    },
+    {
+      "id": "alexandrosioannis",
+      "art": "saint-alexandrosioannis",
+      "source": "https://www.oca.org/saints/lives/2026/08/30",
+      "prompt": "Paint ONE new Orthodox+ Byzantine tempera icon on a 3:4 rectangular portrait canvas. Image 1 supplies only the APPROVED painting style, with gently modelled matte warm flesh across the brow and cheeks, natural eyebrows and eyes. Absolutely no etched crescent marks, doubled eyebrows, rings on the scalp, crosshatching on the face or shiny bronze skin. Image 2 alone supplies this particular saint's likeness, position, apparel, gesture and identifying objects. Keep their own face shape and age, not the face of reference 1. A warm ochre-gold field, thin complete outlined halo around each head. End single saints at the waist with their robes going through the bottom edge; for groups show the full figures and feet together, no grid. No inscriptions, lettering, captions, border, shiny frame, other people or watermark. Saints Alexander, John and Paul the New, Patriarchs of Constantinople. All THREE standing together side by side with their feet and complete halos visible, slightly turned as in the icon. Use their individually different ages/hair and beards from reference 2, white omophoria with crosses, red phelonia, green underlying hems, small closed Gospels in front of them. Gold only; no banner across their heads.",
+      "imagePath": "Klimax/Assets.xcassets/saint-alexandrosioannis.imageset/saint-alexandrosioannis.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part3-alexandrosioannis.jpg",
+      "referenceSHA256": "2a4aa426e415ca73f0ec83412e1fdc0164b145f2bb2f084d08859f92d421a03d",
+      "identityImageURL": "https://images.oca.org/icons/lg/august/0830.alexander.john.paul.jpg"
+    },
+    {
+      "id": "kyrillospatriarchis",
+      "art": "saint-kyrillospatriarchis",
+      "source": "https://www.oca.org/saints/lives/2026/06/09",
+      "prompt": "Paint ONE new Orthodox+ Byzantine tempera icon on a 3:4 rectangular portrait canvas. Image 1 supplies only the APPROVED painting style, with gently modelled matte warm flesh across the brow and cheeks, natural eyebrows and eyes. Absolutely no etched crescent marks, doubled eyebrows, rings on the scalp, crosshatching on the face or shiny bronze skin. Image 2 alone supplies this particular saint's likeness, position, apparel, gesture and identifying objects. Keep their own face shape and age, not the face of reference 1. A warm ochre-gold field, thin complete outlined halo around each head. End single saints at the waist with their robes going through the bottom edge; for groups show the full figures and feet together, no grid. No inscriptions, lettering, captions, border, shiny frame, other people or watermark. Cyril of Alexandria; travel to the exact historic image: three-quarter PROFILE turned toward viewer's right, distinctive pale hood with small dark crosses, grey beard, dark red phelonion, pale omophorion with black crosses. His rightward palm is opened in prayer, one arm cradles upright closed red Gospel. Preserve raised prayerful gaze. Enlarge the saint to waist-up and omit the small corner devotional inset.",
+      "imagePath": "Klimax/Assets.xcassets/saint-kyrillospatriarchis.imageset/saint-kyrillospatriarchis.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part3-kyrillospatriarchis.jpg",
+      "referenceSHA256": "c86adc341a3fcf402147d53b26500647a23cf99b8dae0a759a1ea081ebc68237",
+      "identityImageURL": "https://images.oca.org/icons/lg/june/0609.cyril-alexandria.jpg"
+    },
+    {
+      "id": "nikandrosepiskopos",
+      "art": "saint-nikandrosepiskopos",
+      "source": "https://www.oca.org/saints/lives/2026/11/04",
+      "prompt": "Paint ONE new Orthodox+ Byzantine tempera icon on a 3:4 rectangular portrait canvas. Image 1 supplies only the APPROVED painting style, with gently modelled matte warm flesh across the brow and cheeks, natural eyebrows and eyes. Absolutely no etched crescent marks, doubled eyebrows, rings on the scalp, crosshatching on the face or shiny bronze skin. Image 2 alone supplies this particular saint's likeness, position, apparel, gesture and identifying objects. Keep their own face shape and age, not the face of reference 1. A warm ochre-gold field, thin complete outlined halo around each head. End single saints at the waist with their robes going through the bottom edge; for groups show the full figures and feet together, no grid. No inscriptions, lettering, captions, border, shiny frame, other people or watermark. TWO saints in a single full-length group, same ground line, both pairs of feet, no stacking. Viewer LEFT Hermas the presbyter, mature, short beard, curly brown-grey hair, red sacerdotal cloak trimmed with pale gold neckline over green, holding a small martyr's cross. Viewer RIGHT Nicander Bishop of Myra, longer brown-grey beard, pink outer vestments over green, broad white episcopal omophorion and closed golden Gospel. The labelled source is cropped at left: show both whole figures with room around them. Halos separate or minimally touching.",
+      "imagePath": "Klimax/Assets.xcassets/saint-nikandrosepiskopos.imageset/saint-nikandrosepiskopos.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part3-nikandrosepiskopos.jpg",
+      "referenceSHA256": "a89e03178869a0634138297f3842a9ade1ba04aedad3b5aaa1a15fad5685e4b0",
+      "identityImageURL": "https://images.oca.org/icons/lg/november/1104.nicander.hermas.jpg"
+    },
+    {
+      "id": "nikolaos-zitsis",
+      "art": "saint-nikolaos-zitsis",
+      "source": "https://www.oca.org/saints/lives/2026/03/18",
+      "prompt": "Paint ONE new Orthodox+ Byzantine tempera icon on a 3:4 rectangular portrait canvas. Image 1 supplies only the APPROVED painting style, with gently modelled matte warm flesh across the brow and cheeks, natural eyebrows and eyes. Absolutely no etched crescent marks, doubled eyebrows, rings on the scalp, crosshatching on the face or shiny bronze skin. Image 2 alone supplies this particular saint's likeness, position, apparel, gesture and identifying objects. Keep their own face shape and age, not the face of reference 1. A warm ochre-gold field, thin complete outlined halo around each head. End single saints at the waist with their robes going through the bottom edge; for groups show the full figures and feet together, no grid. No inscriptions, lettering, captions, border, shiny frame, other people or watermark. Bishop Nikolai Velimirovich of Zhicha. Preserve his elderly angular face, long tapered white beard, recognizable red jewelled mitre, dark blue-white checked vestments and cream omophorion with burgundy crosses, right hand blessing and red closed Gospel in left arm. Waist-up.",
+      "imagePath": "Klimax/Assets.xcassets/saint-nikolaos-zitsis.imageset/saint-nikolaos-zitsis.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part3-nikolaos-zitsis.jpg",
+      "referenceSHA256": "304423d4d7a783244217318d23511b36332a147da22ca0712f4a5cb37480010e",
+      "identityImageURL": "https://images.oca.org/icons/lg/march/0305nicholai.zicha02.jpg"
+    },
+    {
+      "id": "agathonpapas",
+      "art": "saint-agathonpapas",
+      "source": "https://www.oca.org/saints/lives/2026/02/20",
+      "prompt": "Paint ONE new Orthodox+ Byzantine tempera icon on a 3:4 rectangular portrait canvas. Image 1 supplies only the APPROVED painting style, with gently modelled matte warm flesh across the brow and cheeks, natural eyebrows and eyes. Absolutely no etched crescent marks, doubled eyebrows, rings on the scalp, crosshatching on the face or shiny bronze skin. Image 2 alone supplies this particular saint's likeness, position, apparel, gesture and identifying objects. Keep their own face shape and age, not the face of reference 1. A warm ochre-gold field, thin complete outlined halo around each head. End single saints at the waist with their robes going through the bottom edge; for groups show the full figures and feet together, no grid. No inscriptions, lettering, captions, border, shiny frame, other people or watermark. Agathon, Pope of Rome. Named old Orthodox calendar miniature controls appearance. Short rounded dusky-brown-grey hair, short full rounded beard, green phelonion with small gold motifs, white omophorion with fine gold crosses, red underrobe. Slight three-quarter orientation to viewer right, right hand forward in blessing, left carries small closed gilt Gospel; no mitre. Close waist-up.",
+      "imagePath": "Klimax/Assets.xcassets/saint-agathonpapas.imageset/saint-agathonpapas.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part3-agathonpapas.jpg",
+      "referenceSHA256": "f11b4dbbfc284682bbcc7cc60d4523bce7e16ceac5a21ea5ef2c845eec8376e2",
+      "identityImageURL": "https://images.oca.org/icons/lg/february/0220agathonrome.jpg"
+    },
+    {
+      "id": "rafael-brooklyn",
+      "art": "saint-rafael-brooklyn",
+      "source": "https://www.oca.org/saints/lives/2026/02/27",
+      "prompt": "Paint ONE new Orthodox+ Byzantine tempera icon on a 3:4 rectangular portrait canvas. Image 1 supplies only the APPROVED painting style, with gently modelled matte warm flesh across the brow and cheeks, natural eyebrows and eyes. Absolutely no etched crescent marks, doubled eyebrows, rings on the scalp, crosshatching on the face or shiny bronze skin. Image 2 alone supplies this particular saint's likeness, position, apparel, gesture and identifying objects. Keep their own face shape and age, not the face of reference 1. A warm ochre-gold field, thin complete outlined halo around each head. End single saints at the waist with their robes going through the bottom edge; for groups show the full figures and feet together, no grid. No inscriptions, lettering, captions, border, shiny frame, other people or watermark. Raphael Hawaweeny of Brooklyn. Copy the distinctive eyes, Levantine face, cheeks, salt-and-pepper short full beard, frontal attitude and black monastic hat with long black veil. Purple episcopal vesture with red and white bands, white stole with dark crosses, pectoral cross and panagia; right hand blessing, left supports a decorated upright closed Gospel. Waist-up.",
+      "imagePath": "Klimax/Assets.xcassets/saint-rafael-brooklyn.imageset/saint-rafael-brooklyn.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part3-rafael-brooklyn.jpg",
+      "referenceSHA256": "20a031f45787be5e97635f7a0bbd5bf1f9ebb83443450b0dadeed3b019020e96",
+      "identityImageURL": "https://images.oca.org/icons/lg/february/0227raphaelofbrooklyn.jpg"
+    },
+    {
+      "id": "vasileiosa",
+      "art": "saint-vasileiosa",
+      "source": "https://www.pemptousia.gr/2026/02/agios-vasileios-a-o-omologitis-archiepiskopos-thessalonikis/",
+      "prompt": "Paint ONE new Orthodox+ Byzantine tempera icon on a 3:4 rectangular portrait canvas. Image 1 supplies only the APPROVED painting style, with gently modelled matte warm flesh across the brow and cheeks, natural eyebrows and eyes. Absolutely no etched crescent marks, doubled eyebrows, rings on the scalp, crosshatching on the face or shiny bronze skin. Image 2 alone supplies this particular saint's likeness, position, apparel, gesture and identifying objects. Keep their own face shape and age, not the face of reference 1. A warm ochre-gold field, thin complete outlined halo around each head. End single saints at the waist with their robes going through the bottom edge; for groups show the full figures and feet together, no grid. No inscriptions, lettering, captions, border, shiny frame, other people or watermark.  Basil I of Thessaloniki as the inscribed 14th-century Vatopedi fresco in reference 2. Features: full medium brown hair falling straight at sides near ear and neck, central strand over forehead, long dark divided beard with greying light strands, slim long nose, front-facing icon. Calmly lifts right hand in small blessing, left holds upright tall plain ochre-brown Gospel, pale sea-green and ivory vestments, pale omophorion with muted dark crosses and gold hem. Close waist-up.",
+      "imagePath": "Klimax/Assets.xcassets/saint-vasileiosa.imageset/saint-vasileiosa.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part3-vasileiosa.jpg",
+      "referenceSHA256": "78f7317a6e7543eebceff847465f21e04583e1376bfab9fcff417dc862b53785",
+      "identityImageURL": "https://www.pemptousia.gr/wp-content/uploads/2026/02/AGIOS-VASILEIOS-A-ARHIEPISKOPOS-THESSALONIKIS-O-OMOLOGITIS-234123123123-e1769958361768.jpg"
+    },
+    {
+      "id": "polyeyktospatriarchis",
+      "art": "saint-polyeyktospatriarchis",
+      "source": "https://www.pravenc.ru/text/2580958.html",
+      "prompt": "Paint ONE new Orthodox+ Byzantine tempera icon on a 3:4 rectangular portrait canvas. Image 1 supplies only the APPROVED painting style, with gently modelled matte warm flesh across the brow and cheeks, natural eyebrows and eyes. Absolutely no etched crescent marks, doubled eyebrows, rings on the scalp, crosshatching on the face or shiny bronze skin. Image 2 alone supplies this particular saint's likeness, position, apparel, gesture and identifying objects. Keep their own face shape and age, not the face of reference 1. A warm ochre-gold field, thin complete outlined halo around each head. End single saints at the waist with their robes going through the bottom edge; for groups show the full figures and feet together, no grid. No inscriptions, lettering, captions, border, shiny frame, other people or watermark.  Isolate ONLY Polyeuktos, the bare-headed bearded bishop IN THE WHITE CROSS-MARKED OMOPHORION AND RED MANTLE, standing IMMEDIATELY RIGHT of the crowned emperor at the centre of reference 2. Close waist-up three-quarter portrait turned to viewer LEFT, his hands gently presenting a small Byzantine imperial crown in the characteristic coronation gesture shown in the Skylitzes manuscript. Mature dark short beard, cropped dark hair. No crown on his own head. Omit emperor, all attendants and architecture. Match his posture and red episcopal mantle with white cross-marked omophorion.",
+      "imagePath": "Klimax/Assets.xcassets/saint-polyeyktospatriarchis.imageset/saint-polyeyktospatriarchis.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part3-polyeyktospatriarchis.jpg",
+      "referenceSHA256": "cbdc224a1d1847f8e7927c9d112ee7235cd508252ce0d37c39f850aa0372191f",
+      "identityImageURL": "https://www.pravenc.ru/data/2020/06/29/1236359441/i400.jpg"
+    }
+  ]
+}

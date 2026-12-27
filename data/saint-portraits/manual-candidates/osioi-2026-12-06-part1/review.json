@@ -1,0 +1,124 @@
+{
+  "entries": [
+    {
+      "id": "mariametonomastheis",
+      "art": "saint-mariametonomastheis",
+      "imagePath": "Klimax/Assets.xcassets/saint-mariametonomastheis.imageset/saint-mariametonomastheis.png",
+      "source": "https://www.familyofsaintsharbel.org/our-news/saint-marina-nun-of-qannoubine",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part1-mariametonomastheis.jpg",
+      "referenceSHA256": "7382e7e615e068e120554964a2fc71330015a90dd41fe6ef96510373977ee5b7",
+      "identityImageURL": "https://www.familyofsaintsharbel.org/uploads/1/2/4/2/124289884/editor/maronite-icon-of-st-marina.jpeg?1626506149",
+      "referenceNote": "Mary called Marinus. The standing monastic figure from the captioned Maronite icon, depicted individually with hand on chest. Identity cross-checked against the joint OCA commemoration with Eugene.",
+      "publishedChecksum": "2820a347b487e6b6299f97779e4c770c3578aebb5cc5419416ff6855f990653c"
+    },
+    {
+      "id": "martinianos",
+      "art": "saint-martinianos",
+      "imagePath": "Klimax/Assets.xcassets/saint-martinianos.imageset/saint-martinianos.png",
+      "source": "https://www.oca.org/saints/lives/2026/02/13/100513-saints-martinian-zoe-and-photina-of-caesarea-in-palestine",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part1-martinianos.jpg",
+      "referenceSHA256": "18baf2c08c656aac670fa824b585e946ab5180708e64ab1c97c0bce8cf0ff51e",
+      "identityImageURL": "https://images.oca.org/icons/lg/february/0213martiniancaesarea.jpg",
+      "referenceNote": "Maroon mantle, ochre sleeves, uncovered grey hair and crossed hands follow the individual figure on the OCA commemoration page.",
+      "publishedChecksum": "cb9a07bc189831bcff39b315fb91e81d1bb6fc38514a19fc452241bd9bcdbd96"
+    },
+    {
+      "id": "ayxentiosto",
+      "art": "saint-ayxentiosto",
+      "imagePath": "Klimax/Assets.xcassets/saint-ayxentiosto.imageset/saint-ayxentiosto.png",
+      "source": "https://www.saint.gr/3697/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part1-ayxentiosto.jpg",
+      "referenceSHA256": "8f08ad2e6d9de23d5ee22304e35067ba9cc64c76cb3c7fed22d246264f8808b5",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0214/AgiosAuxentios02.jpg",
+      "referenceNote": "Inclined head, reddish-brown mantle, lowered hood, white beard and upright scroll follow the Bithynian reference. The English inscription was transcribed from this specific icon.",
+      "publishedChecksum": "3dc0dacedb900f1f2af8b12dd6061eb455598fcf3620236850bd9966712d2311"
+    },
+    {
+      "id": "maron",
+      "art": "saint-maron",
+      "imagePath": "Klimax/Assets.xcassets/saint-maron.imageset/saint-maron.png",
+      "source": "https://www.saint.gr/3698/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part1-maron.jpg",
+      "referenceSHA256": "1fd4873f3768384fb942feccb793a740b96f510319f22cdec2d6f0e49b446134",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0214/OsiosMaron01.jpg",
+      "referenceNote": "Three-quarter raised face, hood and open hands follow the kneeling monk's prayer pose in the named icon, framed at the waist.",
+      "publishedChecksum": "aed426e7da59f4d9838add5769c620aca78ad7ef831e18718409ec8aac06ca63"
+    },
+    {
+      "id": "timotheossymvolois",
+      "art": "saint-timotheossymvolois",
+      "imagePath": "Klimax/Assets.xcassets/saint-timotheossymvolois.imageset/saint-timotheossymvolois.png",
+      "source": "https://www.saint.gr/3742/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part1-timotheossymvolois.jpg",
+      "referenceSHA256": "d593afce19e159f5a4b360e7492e6f6cea2391c0fd41d5ce798e3dc2a6f388ba",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0221/AgiosTimotheos01.jpg",
+      "referenceNote": "Blue hood and schema, small cross, grey forked beard and scroll. Inscription from the source: ΠΟΘΟΣ ΘΕΟΥ ΕΣΒΥΣΕΝ ΠΟΘΟΝ ΓΟΝΕΩΝ.",
+      "publishedChecksum": "668437fcbc614be93d3722e0e7d53679184cfd2752b0fb3b5f8b2d352135d6d0"
+    },
+    {
+      "id": "prokopiosdekapolitis",
+      "art": "saint-prokopiosdekapolitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-prokopiosdekapolitis.imageset/saint-prokopiosdekapolitis.png",
+      "source": "https://www.saint.gr/3589/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part1-prokopiosdekapolitis.jpg",
+      "referenceSHA256": "1ba4068f1bca543c66c36fae7197dcae95727d7308830489c65261ca6cf6380f",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0227/OsiosProkopios01.jpg",
+      "referenceNote": "Grey hair, charcoal mantle and cross after the named Decapolite icon. The scroll carries ΤΗΝ ΑΧΡΑΝΤΟΝ ΕΙΚΟΝΑ ΣΟΥ ΠΡΟΣΚΥΝΟΥΜΕΝ ΑΓΑΘΕ.",
+      "publishedChecksum": "bdabf090b6bae00e240b2eaa4f3281e3358ca29f4cfd787f256286eefdbd9574"
+    },
+    {
+      "id": "kassianosromaios",
+      "art": "saint-kassianosromaios",
+      "imagePath": "Klimax/Assets.xcassets/saint-kassianosromaios.imageset/saint-kassianosromaios.png",
+      "source": "https://www.saint.gr/1939/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part1-kassianosromaios.jpg",
+      "referenceSHA256": "ab0bcc513cfadfc7965f179f8ba971b844ee625fff947a94af7199c90c878913",
+      "identityImageURL": "https://files.saint.gr/filesnew/04/1939/photos/OsiosKassianos01s.jpg",
+      "referenceNote": "Hooded monk with grey divided beard, extended right hand and decorated closed book.",
+      "publishedChecksum": "7a51202a83a54940119dc0e0567415c293839fa07fd6107f8179ab8672310729"
+    },
+    {
+      "id": "vasileiosomologitis",
+      "art": "saint-vasileiosomologitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-vasileiosomologitis.imageset/saint-vasileiosomologitis.png",
+      "source": "https://www.saint.gr/1923/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part1-vasileiosomologitis.jpg",
+      "referenceSHA256": "84dacaca82bde092c50ab9aa6f235f05f8c08d445b2d851897e9f37d5d215de9",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0228/OsiosVasileios02s.jpg",
+      "referenceNote": "Curly grey hair, russet mantle and small panel with the Holy Face after the monastic reference, distinct from Basil of Caesarea.",
+      "publishedChecksum": "00161424070ad7446843b34a23f97bb6bd4685d32d3d2e5018c2044e61f5e96d"
+    },
+    {
+      "id": "athanasiosomologitis",
+      "art": "saint-athanasiosomologitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-athanasiosomologitis.imageset/saint-athanasiosomologitis.png",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/02-February/22febEng.pdf",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part1-athanasiosomologitis.jpg",
+      "referenceSHA256": "67049f120fa2dbf6a94bb36bfcb52564bf1337df22a3a1ce29a4ba4622436055",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/02-February/22febEng.pdf",
+      "referenceNote": "The 22 February iconological synaxarion identifies Athanasios as the figure on the left. The cropped reference preserves his upward gaze, close beard and uplifted hands.",
+      "publishedChecksum": "fee7f121b3bdb7e46e8e9efe46cac1953bc5b276453435964b071ed0fcf59370"
+    },
+    {
+      "id": "vissarion",
+      "art": "saint-vissarion",
+      "imagePath": "Klimax/Assets.xcassets/saint-vissarion.imageset/saint-vissarion.png",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/02-February/20febEng.pdf",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-06-part1-vissarion.jpg",
+      "referenceSHA256": "b790df3871da04f251e5e7bb348d225504aef7da0ca675bc34a5677ff6bc2254",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/02-February/20febEng.pdf",
+      "referenceNote": "The 20 February iconological synaxarion identifies Bessarion the Great of Egypt. Receding hair, narrow grey beard and vertical scroll follow this reference. The scroll reads ΩΣ Ο ΝΑΥΤΗΣ ΕΝ ΤΗ ΘΑΛΑΣΣΗ ΟΥΤΩ ΚΑΙ Ο ΜΟΝΑΧΟΣ ΕΝ ΤΗ ΕΡΗΜΩ.",
+      "publishedChecksum": "3fa90e33e4c5ffc22eea115d5046b95070e8840ddc2605ed9bd36e44abf24d06"
+    }
+  ]
+}

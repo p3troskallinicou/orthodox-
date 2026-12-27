@@ -1,0 +1,1001 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-02T22:41:48.460881+00:00",
+  "generator": "Built-in ImageGen",
+  "scope": "Apostles only: 20 later illustrations facial rendering and 8 later individual illustrations bottom-edge framing. Original 17 assets preserved byte-for-byte. Other sections not corrected in this pass.",
+  "styleReferences": [
+    "Klimax/Assets.xcassets/petros.imageset/petros.png",
+    "Klimax/Assets.xcassets/thomas.imageset/thomas.png"
+  ],
+  "userApprovedFinalImages": false,
+  "entries": [
+    {
+      "id": "akylaspriskilla",
+      "prompt": "Correct ONLY the skin painting of the saints in IMAGE 1. Keep every person's distinct identity, apparent age, face shape, hair, beard, gaze and order; keep exactly the same number of people. Keep all robes, hands, objects, poses, halos, gold field and bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the foreheads, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, naturally unlined foreheads and single dark eyebrows. Remove decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep the older facial shapes and grey beards so elders still read as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. Preserve all visible feet and all figures. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-akylaspriskilla.imageset/saint-akylaspriskilla.png",
+      "scope": "facial-rendering",
+      "previousPrompt": "Use case: identity-preserve. Correct the facial rendering of the saint icon in IMAGE 1. IMAGE 2 is the ORIGINAL APPROVED app style, Apostle Peter, for rendering only. Repaint the faces in image 1 with broad smooth colour planes matching that original illustration. Keep each saint's individual face shape, apparent age, hair, beard, gaze, head tilt and expression. The forehead and brow area should have restrained ordinary skin shading: remove decorative white eyebrow-like arcs, white forehead stripes, concentric rings, circles and densely etched cheek wrinkles. One natural dark eyebrow per eye. No glossy metallic skin or frightened staring eyes. Do not turn it into a realistic oil painting; preserve the crisp illustrated icon character of the original approved image 2. Keep image 1's distinct identities, number of people, order, gestures, held objects, clothing, colours, thin halos, gold background and existing composition. Do not copy Peter's face onto anyone. This is a GROUP icon. Keep exactly the existing people in the same order. Keep all feet if visible in the input. Where the input is half-length, continue the robes through the bottom canvas edge with no gold strip beneath the bodies. No added text, border or framing. Portrait 3:4.",
+      "imagePath": "Klimax/Assets.xcassets/saint-akylaspriskilla.imageset/saint-akylaspriskilla.png",
+      "beforeSHA256": "17298b8520903e186289672e549e9c5943fca984ef3337c4ad1578fa47266de7",
+      "afterSHA256": "c5a647eefcd0fa78a5a80b14991698c58e1dabeded03843b797daccac51c050a",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-11-28/review.json",
+        "source": "https://www.saint.gr/709/saint.aspx",
+        "references": [
+          "data/saint-portraits/identity-sources/apostles-2026-11-28-akylaspriskilla-0.jpg",
+          "data/saint-portraits/identity-sources/apostles-2026-11-28-akylaspriskilla-1.jpg"
+        ],
+        "identityDetails": "Both named saints, verified pair. Aquila elderly white long beard, Priscilla red veil.",
+        "previousPrompt": ""
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "ermisapostolos",
+      "prompt": "Correct the skin painting of the elderly saint in IMAGE 1. Keep his identity, age, white hair and beard, face proportions, forward gaze, red and grey robes, scroll, pose, halo, gold field and edge-to-edge bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the forehead, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, a naturally unlined forehead and single dark eyebrows. Remove the decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep his elderly face shape and beard so he still reads as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-ermisapostolos.imageset/saint-ermisapostolos.png",
+      "previousPrompt": "Create a NEW individual Orthodox+ icon. IMAGE 1 is the approved original app style (Peter); IMAGE 2 is only a subject identity guide. Only Hermes, middle of the RIGHT column, labelled Holy Apostle Hermes: older man, swept centre-parted white hair, long grey-white beard, grey tunic and brick-red mantle, pale scroll in left hand, right hand at chest. Match image 1's clean smooth icon illustration, warm gold field, dark circular halo and crisp robe folds. Close waist-up, robe extends beyond the bottom canvas edge, no gap underneath. The face must be serene, proportional and simply shaded with broad smooth warm skin tones. Eyebrows are single natural dark shapes. The forehead is softly shaded skin WITHOUT drawn white lines, rings or extra brow shapes. No etched cheek lines, no shiny relief skin. Do not import facial highlight strokes from the identity reference. Keep traditional hair, beard, clothing, objects and individual gesture. Do not copy Peter's face. No photorealism or oil-paint texture; retain original app illustration. No text or border. Portrait 3:4.",
+      "scope": "facial-rendering-and-bottom-edge",
+      "imagePath": "Klimax/Assets.xcassets/saint-ermisapostolos.imageset/saint-ermisapostolos.png",
+      "beforeSHA256": "b5cf74bf53247edf10c3a08286355457f4893cbc0c5ba19506f19e3de83c9092",
+      "afterSHA256": "dc6587006ebe9b55405de2928af81917d7f6d0eac887fb9746c115f17d442b84",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-12-01/review.json",
+        "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/03-March/08MarEng.pdf",
+        "references": [],
+        "identityDetails": "",
+        "previousPrompt": "New 3:4 Orthodox+ catalogue illustration. First reference is style only: reproduce the luminous gold field, thin oxblood circular halo outlines, crisp sculpted Byzantine facial planes, garment folds and restrained warm modeling of our Peter portrait. The second reference supplies identities. Golden ground edge to edge, upright half-length figures, readable at thumbnail size, complete halos, no border, no inscriptions or other lettering. Only the Apostle Hermes (middle of RIGHT column in the dated March 8 sheet, identified by ΕΡΜΗΣ), older noble face, thick grey-white swept hair parted centrally, long full flowing grey beard tapering to point, warm grey tunic and brick red mantle over his left shoulder, small closed pale scroll in left hand, right hand at chest. No other figure or lettering."
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "irodionapostolos",
+      "prompt": "Correct ONLY the skin painting of the saint in IMAGE 1. Keep his distinct identity, age, face proportions, hair, beard and gaze. Keep all robes, hands, objects, poses, halos, gold field and bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the foreheads, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, naturally unlined foreheads and single dark eyebrows. Remove decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep the older facial shapes and grey beards so elders still read as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. Robes continue through the bottom edge, no gap under the body. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-irodionapostolos.imageset/saint-irodionapostolos.png",
+      "identityRef": "data/saint-portraits/identity-sources/apostles-2026-11-28-irodionapostolos-0.jpg",
+      "previousPrompt": "Create a NEW individual Orthodox+ icon. IMAGE 1 is the approved original app style (Peter); IMAGE 2 is only a subject identity guide. Herodion: older balding man, small grey tuft and grey side hair, narrow curling grey beard, blue tunic, ochre mantle, right hand blessing and left holding thin gold cross. Keep his face recognisable but omit all decorative white curves on his forehead and above his eyebrows. Match image 1's clean smooth icon illustration, warm gold field, dark circular halo and crisp robe folds. Close waist-up, robe extends beyond the bottom canvas edge, no gap underneath. The face must be serene, proportional and simply shaded with broad smooth warm skin tones. Eyebrows are single natural dark shapes. The forehead is softly shaded skin WITHOUT drawn white lines, rings or extra brow shapes. No etched cheek lines, no shiny relief skin. Do not import facial highlight strokes from the identity reference. Keep traditional hair, beard, clothing, objects and individual gesture. Do not copy Peter's face. No photorealism or oil-paint texture; retain original app illustration. No text or border. Portrait 3:4.",
+      "imagePath": "Klimax/Assets.xcassets/saint-irodionapostolos.imageset/saint-irodionapostolos.png",
+      "beforeSHA256": "fad1b6cd71aa51f037964a63abbcb4bd1ae226b5515532f529c167c4118cdb3e",
+      "afterSHA256": "c255b5255896b71637639abb7bf5dc2d9dab2a8ecdc46b4f76bf723e1dfede1b",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-11-28/review.json",
+        "source": "https://www.saint.gr/2634/saint.aspx",
+        "references": [
+          "data/saint-portraits/identity-sources/apostles-2026-11-28-irodionapostolos-0.jpg"
+        ],
+        "identityDetails": "Saint Herodion, Apostle of the Seventy. Elderly balding man, high rounded forehead, short gray-brown hair at sides, gray curling medium pointed beard. Deep dark blue tunic, copper/ochre mantle. Right hand blessing; left hand holds the thin small gold martyr cross visible in identity reference. One figure only.",
+        "previousPrompt": ""
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "agavosroyfos",
+      "prompt": "Correct ONLY the skin painting of the saints in IMAGE 1. Keep every person's distinct identity, apparent age, face shape, hair, beard, gaze and order; keep exactly the same number of people. Keep all robes, hands, objects, poses, halos, gold field and bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the foreheads, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, naturally unlined foreheads and single dark eyebrows. Remove decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep the older facial shapes and grey beards so elders still read as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. Preserve all visible feet and all figures. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-agavosroyfos.imageset/saint-agavosroyfos.png",
+      "scope": "facial-rendering",
+      "previousPrompt": "Use case: identity-preserve. Correct the facial rendering of the saint icon in IMAGE 1. IMAGE 2 is the ORIGINAL APPROVED app style, Apostle Peter, for rendering only. Repaint the faces in image 1 with broad smooth colour planes matching that original illustration. Keep each saint's individual face shape, apparent age, hair, beard, gaze, head tilt and expression. The forehead and brow area should have restrained ordinary skin shading: remove decorative white eyebrow-like arcs, white forehead stripes, concentric rings, circles and densely etched cheek wrinkles. One natural dark eyebrow per eye. No glossy metallic skin or frightened staring eyes. Do not turn it into a realistic oil painting; preserve the crisp illustrated icon character of the original approved image 2. Keep image 1's distinct identities, number of people, order, gestures, held objects, clothing, colours, thin halos, gold background and existing composition. Do not copy Peter's face onto anyone. This is a GROUP icon. Keep exactly the existing people in the same order. Keep all feet if visible in the input. Where the input is half-length, continue the robes through the bottom canvas edge with no gold strip beneath the bodies. No added text, border or framing. Portrait 3:4.",
+      "imagePath": "Klimax/Assets.xcassets/saint-agavosroyfos.imageset/saint-agavosroyfos.png",
+      "beforeSHA256": "d8a2fa312f51cc1145523afd4e5e78fef9a236897d8964833673fcbdead4fdc0",
+      "afterSHA256": "da7d9c89a66ceb97c9128b88e2377ccd23ca4f899f1b4d8ac93c1375058acddb",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-12-01/review.json",
+        "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/04-April/08AprEng.pdf",
+        "references": [],
+        "identityDetails": "",
+        "previousPrompt": "Recompose the four saints from the first image into one Orthodox+ icon. Single 3:4 vertical panel: exactly FOUR standing figures shoulder to shoulder in ONE horizontal row on a common ground line. Four faces equally scaled, every pair of eyes at the same height near the upper third of the panel; four separate heads, all four visible within the center square crop of the vertical panel. Bring their bodies close, drapery and shoulder edges naturally overlapping, gently turning inward as one assembly; show long draped garments down to shins or ankles to fill the vertical panel. Full heads and halos with a little breathing room on both sides. No divisions, no montage, no floating torsos, no second rank of faces. Gold field edge to edge. In the exact order of the Greek catalogue entry from viewer left to right: Agabus, Rufus, Phlegon, Asyncritus. Reference 2 is the NAMED identity source on April 8; take Agabus from lower-left icon's rightmost man (older, receding grey hair, pointed grey beard, salmon tunic with warm russet mantle, UNROLLED prophet's scroll shown vertically); Rufus from that icon's leftmost man (dark wavy hair and dark beard, blue tunic with plum mantle, rolled scroll); Phlegon from the isolated bottommost right icon (young, clean shaven, short brown hair, muted violet tunic, draped blue mantle); Asyncritus from standalone middle right portrait (older, white hair, longer parted white beard, blue tunic, cool grey mantle). Omit the other figures of this reference sheet. Image 3 (Peter) is exclusively for the golden field, thin russet halo rings, warm sculpted facial planes and folds. Preserve this catalogue style with four distinct faces, hands anatomically clear, restrained gestures. No letters, ornamented frame or added scenery."
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "aristarchospoydis",
+      "prompt": "Correct ONLY the skin painting of the saints in IMAGE 1. Keep every person's distinct identity, apparent age, face shape, hair, beard, gaze and order; keep exactly the same number of people. Keep all robes, hands, objects, poses, halos, gold field and bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the foreheads, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, naturally unlined foreheads and single dark eyebrows. Remove decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep the older facial shapes and grey beards so elders still read as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. Preserve all visible feet and all figures. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-aristarchospoydis.imageset/saint-aristarchospoydis.png",
+      "scope": "facial-rendering",
+      "previousPrompt": "Use case: identity-preserve. Correct the facial rendering of the saint icon in IMAGE 1. IMAGE 2 is the ORIGINAL APPROVED app style, Apostle Peter, for rendering only. Repaint the faces in image 1 with broad smooth colour planes matching that original illustration. Keep each saint's individual face shape, apparent age, hair, beard, gaze, head tilt and expression. The forehead and brow area should have restrained ordinary skin shading: remove decorative white eyebrow-like arcs, white forehead stripes, concentric rings, circles and densely etched cheek wrinkles. One natural dark eyebrow per eye. No glossy metallic skin or frightened staring eyes. Do not turn it into a realistic oil painting; preserve the crisp illustrated icon character of the original approved image 2. Keep image 1's distinct identities, number of people, order, gestures, held objects, clothing, colours, thin halos, gold background and existing composition. Do not copy Peter's face onto anyone. This is a GROUP icon. Keep exactly the existing people in the same order. Keep all feet if visible in the input. Where the input is half-length, continue the robes through the bottom canvas edge with no gold strip beneath the bodies. No added text, border or framing. Portrait 3:4.",
+      "imagePath": "Klimax/Assets.xcassets/saint-aristarchospoydis.imageset/saint-aristarchospoydis.png",
+      "beforeSHA256": "2cd8b532e976486c9b0e7f749c72c188bb4aa9480dd967189791b5ff42905bff",
+      "afterSHA256": "4652389919073917ae620e22ed2bf3b1bf616a0e36d2ab34bc43eab07d029efa",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-12-01/review.json",
+        "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/04-April/14AprEng.pdf",
+        "references": [],
+        "identityDetails": "",
+        "previousPrompt": "New 3:4 Orthodox+ catalogue illustration. First reference is style only: reproduce the luminous gold field, thin oxblood circular halo outlines, crisp sculpted Byzantine facial planes, garment folds and restrained warm modeling of our Peter portrait. The second reference supplies identities. Golden ground edge to edge, upright half-length figures, readable at thumbnail size, complete halos, no border, no inscriptions or other lettering. Exactly three saints, the three portraits on the RIGHT of the dated identity reference sheet only. Group the three together in ONE coherent half-length composition. In the centre Aristarchus (top right reference): high bald crown with small forelock and white side hair, short broad white beard, bishop's white omophorion with dark crosses. On viewer's left Pudens (bottom right reference): dark wavy brown hair, compact brown beard, muted red tunic and pale earth mantle. On viewer's right Trophimus (middle right reference): receding hairline, longer dark pointed beard, rose tunic and dusty blue mantle. Keep three heads distinct, each with separate outlined halo and ample space around the group. Do not include the Theotokos, child, or female martyr from the sheet."
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "zakchaiosapostolos",
+      "prompt": "Correct ONLY the skin painting of the saint in IMAGE 1. Keep his distinct identity, age, face proportions, hair, beard and gaze. Keep all robes, hands, objects, poses, halos, gold field and bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the foreheads, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, naturally unlined foreheads and single dark eyebrows. Remove decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep the older facial shapes and grey beards so elders still read as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. Robes continue through the bottom edge, no gap under the body. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-zakchaiosapostolos.imageset/saint-zakchaiosapostolos.png",
+      "scope": "facial-rendering-and-bottom-edge",
+      "previousPrompt": "Use case: identity-preserve. Correct the facial rendering of the saint icon in IMAGE 1. IMAGE 2 is the ORIGINAL APPROVED app style, Apostle Peter, for rendering only. Repaint the faces in image 1 with broad smooth colour planes matching that original illustration. Keep each saint's individual face shape, apparent age, hair, beard, gaze, head tilt and expression. The forehead and brow area should have restrained ordinary skin shading: remove decorative white eyebrow-like arcs, white forehead stripes, concentric rings, circles and densely etched cheek wrinkles. One natural dark eyebrow per eye. No glossy metallic skin or frightened staring eyes. Do not turn it into a realistic oil painting; preserve the crisp illustrated icon character of the original approved image 2. Keep image 1's distinct identities, number of people, order, gestures, held objects, clothing, colours, thin halos, gold background and existing composition. Do not copy Peter's face onto anyone. Individual half-length portrait: extend robes through the bottom canvas edge, no gold strip under a truncated torso. Keep both hands and all held objects visible. No added text, border or framing. Portrait 3:4.",
+      "imagePath": "Klimax/Assets.xcassets/saint-zakchaiosapostolos.imageset/saint-zakchaiosapostolos.png",
+      "beforeSHA256": "9f1d57d8e7fc96d9fb3648b8f2707b0c4b3ca27e4d15abd4fc92215b462570dd",
+      "afterSHA256": "383e9b15b3aa5e869cd6f9ed5b1eecc23511b774f6a27ba1e3fbd7086860e174",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-11-28/review.json",
+        "source": "https://www.saint.gr/313/saint.aspx",
+        "references": [
+          "data/saint-portraits/identity-sources/apostles-2026-11-28-zakchaiosapostolos-0.jpg"
+        ],
+        "identityDetails": "Saint Zacchaeus the Apostle. Elderly short silver-haired man with rounded receding hairline and medium full silver beard. Ivory inner tunic and deep burgundy-brown mantle. Gently raised open left hand and small pale rolled scroll in right, as identity reference. Slight three-quarter head orientation. One figure only.",
+        "previousPrompt": ""
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "iasonassosipatros",
+      "prompt": "Correct ONLY the skin painting of the saints in IMAGE 1. Keep every person's distinct identity, apparent age, face shape, hair, beard, gaze and order; keep exactly the same number of people. Keep all robes, hands, objects, poses, halos, gold field and bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the foreheads, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, naturally unlined foreheads and single dark eyebrows. Remove decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep the older facial shapes and grey beards so elders still read as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. Preserve all visible feet and all figures. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-iasonassosipatros.imageset/saint-iasonassosipatros.png",
+      "scope": "facial-rendering",
+      "previousPrompt": "Use case: identity-preserve. Correct the facial rendering of the saint icon in IMAGE 1. IMAGE 2 is the ORIGINAL APPROVED app style, Apostle Peter, for rendering only. Repaint the faces in image 1 with broad smooth colour planes matching that original illustration. Keep each saint's individual face shape, apparent age, hair, beard, gaze, head tilt and expression. The forehead and brow area should have restrained ordinary skin shading: remove decorative white eyebrow-like arcs, white forehead stripes, concentric rings, circles and densely etched cheek wrinkles. One natural dark eyebrow per eye. No glossy metallic skin or frightened staring eyes. Do not turn it into a realistic oil painting; preserve the crisp illustrated icon character of the original approved image 2. Keep image 1's distinct identities, number of people, order, gestures, held objects, clothing, colours, thin halos, gold background and existing composition. Do not copy Peter's face onto anyone. This is a GROUP icon. Keep exactly the existing people in the same order. Keep all feet if visible in the input. Where the input is half-length, continue the robes through the bottom canvas edge with no gold strip beneath the bodies. No added text, border or framing. Portrait 3:4.",
+      "imagePath": "Klimax/Assets.xcassets/saint-iasonassosipatros.imageset/saint-iasonassosipatros.png",
+      "beforeSHA256": "fd33b5cb9676b970c9b627ec9acb667fb381bd590d05509b16e03c46e675086c",
+      "afterSHA256": "30d4f847cfa46ce6c9d2c52f4464cd98848bdb7fc8a02b0b4a8cf91afafc2c21",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-11-28/review.json",
+        "source": "https://www.oca.org/saints/lives/2025/04/28",
+        "references": [
+          "data/saint-portraits/identity-sources/apostles-2026-11-28-jason-oca.jpg"
+        ],
+        "identityDetails": "BOTH Saint Jason and Saint Sosipater, apostles, two equal half-length figures together with complete separate outlined halos. Preserve identity image3 positional mapping: Jason on left, shorter dark wavy hair and compact rounded dark beard, slate-blue mantle over deep muted plum tunic, holding small rolled pale scroll. Sosipater on right, dark hair and longer pointed dark beard, muted light ivory/copper inner tunic and deep blue mantle, rolled pale scroll. Slight three-quarter inward orientation. Only these two saints, no third figure, no scene, no lettering.",
+        "previousPrompt": ""
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "andronikosioynia",
+      "prompt": "Correct ONLY the skin painting of the saints in IMAGE 1. Keep every person's distinct identity, apparent age, face shape, hair, beard, gaze and order; keep exactly the same number of people. Keep all robes, hands, objects, poses, halos, gold field and bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the foreheads, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, naturally unlined foreheads and single dark eyebrows. Remove decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep the older facial shapes and grey beards so elders still read as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. Preserve all visible feet and all figures. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-andronikosioynia.imageset/saint-andronikosioynia.png",
+      "scope": "facial-rendering",
+      "previousPrompt": "Use case: identity-preserve. Correct the facial rendering of the saint icon in IMAGE 1. IMAGE 2 is the ORIGINAL APPROVED app style, Apostle Peter, for rendering only. Repaint the faces in image 1 with broad smooth colour planes matching that original illustration. Keep each saint's individual face shape, apparent age, hair, beard, gaze, head tilt and expression. The forehead and brow area should have restrained ordinary skin shading: remove decorative white eyebrow-like arcs, white forehead stripes, concentric rings, circles and densely etched cheek wrinkles. One natural dark eyebrow per eye. No glossy metallic skin or frightened staring eyes. Do not turn it into a realistic oil painting; preserve the crisp illustrated icon character of the original approved image 2. Keep image 1's distinct identities, number of people, order, gestures, held objects, clothing, colours, thin halos, gold background and existing composition. Do not copy Peter's face onto anyone. This is a GROUP icon. Keep exactly the existing people in the same order. Keep all feet if visible in the input. Where the input is half-length, continue the robes through the bottom canvas edge with no gold strip beneath the bodies. No added text, border or framing. Portrait 3:4.",
+      "imagePath": "Klimax/Assets.xcassets/saint-andronikosioynia.imageset/saint-andronikosioynia.png",
+      "beforeSHA256": "4c0da22f7febb1c0141e06e4b925ae19a764621ad9d5e3f5f95aec9d24f89437",
+      "afterSHA256": "64189c42c47ed2147bff402caaa200e6590cf491201b53e1f5b494a47532bccd",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-11-28/review.json",
+        "source": "https://www.saint.gr/1616/saint.aspx",
+        "references": [
+          "data/saint-portraits/identity-sources/apostles-2026-11-28-andronikosioynia-0.jpg",
+          "data/saint-portraits/identity-sources/apostles-2026-11-28-andronikosioynia-2.jpg"
+        ],
+        "identityDetails": "BOTH Saints Andronicus and Junia, Apostles, as a paired portrait of two equal half-length figures, complete separate halos. Andronicus left: adult male, swept wavy brown hair, short pointed dark brown beard, ivory tunic and deep burgundy mantle, holds small rolled pale scroll. Junia right: adult female with ivory veil and matching pale head covering framing her face, muted slate-blue outer robe over terracotta red garment; holds small plain wooden martyr cross in left hand and raises right palm. Match distinct named identity references 3 and 4; do not substitute other apostle faces. No text.",
+        "previousPrompt": ""
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "akylaspaylos",
+      "prompt": "Correct ONLY the skin painting of the saints in IMAGE 1. Keep every person's distinct identity, apparent age, face shape, hair, beard, gaze and order; keep exactly the same number of people. Keep all robes, hands, objects, poses, halos, gold field and bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the foreheads, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, naturally unlined foreheads and single dark eyebrows. Remove decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep the older facial shapes and grey beards so elders still read as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. Preserve all visible feet and all figures. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-akylaspaylos.imageset/saint-akylaspaylos.png",
+      "scope": "facial-rendering",
+      "previousPrompt": "Use case: identity-preserve. Correct the facial rendering of the saint icon in IMAGE 1. IMAGE 2 is the ORIGINAL APPROVED app style, Apostle Peter, for rendering only. Repaint the faces in image 1 with broad smooth colour planes matching that original illustration. Keep each saint's individual face shape, apparent age, hair, beard, gaze, head tilt and expression. The forehead and brow area should have restrained ordinary skin shading: remove decorative white eyebrow-like arcs, white forehead stripes, concentric rings, circles and densely etched cheek wrinkles. One natural dark eyebrow per eye. No glossy metallic skin or frightened staring eyes. Do not turn it into a realistic oil painting; preserve the crisp illustrated icon character of the original approved image 2. Keep image 1's distinct identities, number of people, order, gestures, held objects, clothing, colours, thin halos, gold background and existing composition. Do not copy Peter's face onto anyone. This is a GROUP icon. Keep exactly the existing people in the same order. Keep all feet if visible in the input. Where the input is half-length, continue the robes through the bottom canvas edge with no gold strip beneath the bodies. No added text, border or framing. Portrait 3:4.",
+      "imagePath": "Klimax/Assets.xcassets/saint-akylaspaylos.imageset/saint-akylaspaylos.png",
+      "beforeSHA256": "3f757e8c942a36d85b31d1cc2c5216c869214933d77218ec8adfe5a4e9c8b631",
+      "afterSHA256": "2299ce7f5755468092e2b6e0087170c1aad6e1e593b6c800e7f0a150ba5062d2",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-12-01-completion/review.json",
+        "source": null,
+        "references": [],
+        "identityDetails": "",
+        "previousPrompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. Show ONLY the four saints of the local commemoration of Lefkada: reproduce the three apostolic figures standing immediately at the viewer's left of Mary's throne in the source (brown-haired apostle with ochre drapery over pale blue holding a scroll; apostle with red mantle; Apostle Paul with high receding hairline and pointed beard, in teal and violet). Beside them show Sosion, the first bishop of Lefkada, the grey-haired bowing bishop nearest the throne at viewer's right wearing the blue patterned phelonion, crossed omophorion and red undergarment with Gospel. Place them in ONE group on level ground, 4 in all. No throne or other saints. Preserve named local icon's facial types."
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "silassiloyanos",
+      "prompt": "Correct ONLY the skin painting of the saints in IMAGE 1. Keep every person's distinct identity, apparent age, face shape, hair, beard, gaze and order; keep exactly the same number of people. Keep all robes, hands, objects, poses, halos, gold field and bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the foreheads, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, naturally unlined foreheads and single dark eyebrows. Remove decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep the older facial shapes and grey beards so elders still read as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. Preserve all visible feet and all figures. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-silassiloyanos.imageset/saint-silassiloyanos.png",
+      "scope": "facial-rendering",
+      "previousPrompt": "Use case: identity-preserve. Correct the facial rendering of the saint icon in IMAGE 1. IMAGE 2 is the ORIGINAL APPROVED app style, Apostle Peter, for rendering only. Repaint the faces in image 1 with broad smooth colour planes matching that original illustration. Keep each saint's individual face shape, apparent age, hair, beard, gaze, head tilt and expression. The forehead and brow area should have restrained ordinary skin shading: remove decorative white eyebrow-like arcs, white forehead stripes, concentric rings, circles and densely etched cheek wrinkles. One natural dark eyebrow per eye. No glossy metallic skin or frightened staring eyes. Do not turn it into a realistic oil painting; preserve the crisp illustrated icon character of the original approved image 2. Keep image 1's distinct identities, number of people, order, gestures, held objects, clothing, colours, thin halos, gold background and existing composition. Do not copy Peter's face onto anyone. This is a GROUP icon. Keep exactly the existing people in the same order. Keep all feet if visible in the input. Where the input is half-length, continue the robes through the bottom canvas edge with no gold strip beneath the bodies. No added text, border or framing. Portrait 3:4.",
+      "imagePath": "Klimax/Assets.xcassets/saint-silassiloyanos.imageset/saint-silassiloyanos.png",
+      "beforeSHA256": "dc1f5b3a539f4e8438b0679b5f036b745b2c770732be679d4689a409400d9015",
+      "afterSHA256": "84dfffafe842e051bb645e0269896d22319583ccc7ba6c9a0eb7c87e993d0a4c",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-12-01-completion/review.json",
+        "source": null,
+        "references": [],
+        "identityDetails": "",
+        "previousPrompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. Five figures. Left to right Silas white-haired white-bearded bishop in sage with Gospel, Silouanos high/receding forehead gray beard bishop in peach holding Gospel, Epenetos dark longer beard blue-gray mantle from lower RIGHT, Crescens older white hair and pointed white beard brick mantle from bottom center, Andronicos short brown hair and short beard lavender over teal from lower LEFT."
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "titosapostolos",
+      "prompt": "Correct ONLY the skin painting of the saint in IMAGE 1. Keep his distinct identity, age, face proportions, hair, beard and gaze. Keep all robes, hands, objects, poses, halos, gold field and bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the foreheads, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, naturally unlined foreheads and single dark eyebrows. Remove decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep the older facial shapes and grey beards so elders still read as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. Robes continue through the bottom edge, no gap under the body. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-titosapostolos.imageset/saint-titosapostolos.png",
+      "scope": "facial-rendering-and-bottom-edge",
+      "previousPrompt": "Use case: identity-preserve. Correct the facial rendering of the saint icon in IMAGE 1. IMAGE 2 is the ORIGINAL APPROVED app style, Apostle Peter, for rendering only. Repaint the faces in image 1 with broad smooth colour planes matching that original illustration. Keep each saint's individual face shape, apparent age, hair, beard, gaze, head tilt and expression. The forehead and brow area should have restrained ordinary skin shading: remove decorative white eyebrow-like arcs, white forehead stripes, concentric rings, circles and densely etched cheek wrinkles. One natural dark eyebrow per eye. No glossy metallic skin or frightened staring eyes. Do not turn it into a realistic oil painting; preserve the crisp illustrated icon character of the original approved image 2. Keep image 1's distinct identities, number of people, order, gestures, held objects, clothing, colours, thin halos, gold background and existing composition. Do not copy Peter's face onto anyone. Individual half-length portrait: extend robes through the bottom canvas edge, no gold strip under a truncated torso. Keep both hands and all held objects visible. No added text, border or framing. Portrait 3:4.",
+      "imagePath": "Klimax/Assets.xcassets/saint-titosapostolos.imageset/saint-titosapostolos.png",
+      "beforeSHA256": "4bff69a38ca3b9d3ec721243cadfa1bef29b1e97ea525c39226444268bb1c498",
+      "afterSHA256": "c97f6dfadb234897c9cf786971ca2657629dee9b346abe5ce60c7fd07f9c478f",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-11-28/review.json",
+        "source": "https://www.oca.org/saints/lives/2026/08/25",
+        "references": [
+          "data/saint-portraits/identity-sources/apostles-2026-11-28-titos-oca.jpg"
+        ],
+        "identityDetails": "Saint Titus, Apostle and Bishop of Crete. Mature elderly man with short gray hair, long divided gray-white pointed beard. Hierarch vestments exactly as named reference: dusty purple/pink phelonion, white omophorion with large dark crosses, holds red-gold Gospel in left hand, right hand blessing. Bare head, no mitre. One figure only.",
+        "previousPrompt": ""
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "kodratosapostolos",
+      "prompt": "Correct ONLY the skin painting of the saint in IMAGE 1. Keep his distinct identity, age, face proportions, hair, beard and gaze. Keep all robes, hands, objects, poses, halos, gold field and bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the foreheads, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, naturally unlined foreheads and single dark eyebrows. Remove decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep the older facial shapes and grey beards so elders still read as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. Robes continue through the bottom edge, no gap under the body. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-kodratosapostolos.imageset/saint-kodratosapostolos.png",
+      "scope": "facial-rendering-and-bottom-edge",
+      "previousPrompt": "Use case: identity-preserve. Correct the facial rendering of the saint icon in IMAGE 1. IMAGE 2 is the ORIGINAL APPROVED app style, Apostle Peter, for rendering only. Repaint the faces in image 1 with broad smooth colour planes matching that original illustration. Keep each saint's individual face shape, apparent age, hair, beard, gaze, head tilt and expression. The forehead and brow area should have restrained ordinary skin shading: remove decorative white eyebrow-like arcs, white forehead stripes, concentric rings, circles and densely etched cheek wrinkles. One natural dark eyebrow per eye. No glossy metallic skin or frightened staring eyes. Do not turn it into a realistic oil painting; preserve the crisp illustrated icon character of the original approved image 2. Keep image 1's distinct identities, number of people, order, gestures, held objects, clothing, colours, thin halos, gold background and existing composition. Do not copy Peter's face onto anyone. Individual half-length portrait: extend robes through the bottom canvas edge, no gold strip under a truncated torso. Keep both hands and all held objects visible. No added text, border or framing. Portrait 3:4.",
+      "imagePath": "Klimax/Assets.xcassets/saint-kodratosapostolos.imageset/saint-kodratosapostolos.png",
+      "beforeSHA256": "4f4914fc3005fbb07f45620e5bbb3a7d4db5e8e1e1b12c22bb508a7a4630d204",
+      "afterSHA256": "070c892786fd6244dc4c694f4ac9fab19b3713d7e643b64fbfe898fd574ab492",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-11-28/review.json",
+        "source": "https://www.saint.gr/1012/saint.aspx",
+        "references": [
+          "data/saint-portraits/identity-sources/apostles-2026-11-28-kodratosapostolos-0.jpg"
+        ],
+        "identityDetails": "Saint Quadratus of Magnesia, Apostle. Elderly bishop with high forehead, short receding silver hair and long tapered silver beard, pale blue/lavender inner vestments, white bishop mantle with large black crosses and white omophorion with dark crosses. Right hand blessing, left hand holds closed red-gold Gospel. No mitre. Keep iconographic identity as named reference. One figure only.",
+        "previousPrompt": ""
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "markosaristarchos",
+      "prompt": "Correct ONLY the skin painting of the saints in IMAGE 1. Keep every person's distinct identity, apparent age, face shape, hair, beard, gaze and order; keep exactly the same number of people. Keep all robes, hands, objects, poses, halos, gold field and bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the foreheads, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, naturally unlined foreheads and single dark eyebrows. Remove decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep the older facial shapes and grey beards so elders still read as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. Preserve all visible feet and all figures. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-markosaristarchos.imageset/saint-markosaristarchos.png",
+      "scope": "facial-rendering",
+      "previousPrompt": "Use case: identity-preserve. Correct the facial rendering of the saint icon in IMAGE 1. IMAGE 2 is the ORIGINAL APPROVED app style, Apostle Peter, for rendering only. Repaint the faces in image 1 with broad smooth colour planes matching that original illustration. Keep each saint's individual face shape, apparent age, hair, beard, gaze, head tilt and expression. The forehead and brow area should have restrained ordinary skin shading: remove decorative white eyebrow-like arcs, white forehead stripes, concentric rings, circles and densely etched cheek wrinkles. One natural dark eyebrow per eye. No glossy metallic skin or frightened staring eyes. Do not turn it into a realistic oil painting; preserve the crisp illustrated icon character of the original approved image 2. Keep image 1's distinct identities, number of people, order, gestures, held objects, clothing, colours, thin halos, gold background and existing composition. Do not copy Peter's face onto anyone. This is a GROUP icon. Keep exactly the existing people in the same order. Keep all feet if visible in the input. Where the input is half-length, continue the robes through the bottom canvas edge with no gold strip beneath the bodies. No added text, border or framing. Portrait 3:4.",
+      "imagePath": "Klimax/Assets.xcassets/saint-markosaristarchos.imageset/saint-markosaristarchos.png",
+      "beforeSHA256": "5de82b512e2b7bcac2ac0805c088eb9c03c7da1bda4f6418ef8df9d836660b27",
+      "afterSHA256": "d3a0d801210f6b45900cbd3d874bec5d50808161ec8710066cd856a3364b1057",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-12-01-completion/review.json",
+        "source": null,
+        "references": [],
+        "identityDetails": "",
+        "previousPrompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. Three saints only: Saints Mark of the Seventy, Aristarchus and Zenas. Translate the three figures of the named printed group icon in exactly its left to right order, preserving faces, hands, books and cross-marked bishop stoles. Add harmonious muted garment colours in the app style. Feet visible."
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "ananiasapostolos",
+      "prompt": "Correct ONLY the skin painting of the saint in IMAGE 1. Keep his distinct identity, age, face proportions, hair, beard and gaze. Keep all robes, hands, objects, poses, halos, gold field and bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the foreheads, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, naturally unlined foreheads and single dark eyebrows. Remove decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep the older facial shapes and grey beards so elders still read as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. Robes continue through the bottom edge, no gap under the body. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-ananiasapostolos.imageset/saint-ananiasapostolos.png",
+      "scope": "facial-rendering-and-bottom-edge",
+      "previousPrompt": "Use case: identity-preserve. Correct the facial rendering of the saint icon in IMAGE 1. IMAGE 2 is the ORIGINAL APPROVED app style, Apostle Peter, for rendering only. Repaint the faces in image 1 with broad smooth colour planes matching that original illustration. Keep each saint's individual face shape, apparent age, hair, beard, gaze, head tilt and expression. The forehead and brow area should have restrained ordinary skin shading: remove decorative white eyebrow-like arcs, white forehead stripes, concentric rings, circles and densely etched cheek wrinkles. One natural dark eyebrow per eye. No glossy metallic skin or frightened staring eyes. Do not turn it into a realistic oil painting; preserve the crisp illustrated icon character of the original approved image 2. Keep image 1's distinct identities, number of people, order, gestures, held objects, clothing, colours, thin halos, gold background and existing composition. Do not copy Peter's face onto anyone. Individual half-length portrait: extend robes through the bottom canvas edge, no gold strip under a truncated torso. Keep both hands and all held objects visible. No added text, border or framing. Portrait 3:4.",
+      "imagePath": "Klimax/Assets.xcassets/saint-ananiasapostolos.imageset/saint-ananiasapostolos.png",
+      "beforeSHA256": "30c73d874f8cfd3fa74d3a8758e66b5dced79fde585669102ae5eaa5d8709ea5",
+      "afterSHA256": "2d6be80d1e24d72df3688e58260f504a07b5d854a607a3ddee11730b2beae591",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-11-28/review.json",
+        "source": "https://www.saint.gr/2572/saint.aspx",
+        "references": [
+          "data/saint-portraits/identity-sources/apostles-2026-11-28-ananiasapostolos-0.jpg"
+        ],
+        "identityDetails": "Saint Ananias the Apostle of Damascus, NOT the Ananias of the Three Youths. Mature man, thick wavy gray-brown hair swept away from forehead, medium softly pointed gray-brown beard; near-black deep blue tunic, warm ochre-copper mantle. Right hand blessing, left hand holds small pale rolled scroll. Named identity reference has no episcopal clothing, retain simple apostolic garments. One figure only.",
+        "previousPrompt": ""
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "iakovosapostolos_2",
+      "prompt": "Correct ONLY the skin painting of the saint in IMAGE 1. Keep his distinct identity, age, face proportions, hair, beard and gaze. Keep all robes, hands, objects, poses, halos, gold field and bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the foreheads, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, naturally unlined foreheads and single dark eyebrows. Remove decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep the older facial shapes and grey beards so elders still read as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. Robes continue through the bottom edge, no gap under the body. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-iakovosapostolos_2.imageset/saint-iakovosapostolos_2.png",
+      "scope": "facial-rendering-and-bottom-edge",
+      "previousPrompt": "Use case: identity-preserve. Correct the facial rendering of the saint icon in IMAGE 1. IMAGE 2 is the ORIGINAL APPROVED app style, Apostle Peter, for rendering only. Repaint the faces in image 1 with broad smooth colour planes matching that original illustration. Keep each saint's individual face shape, apparent age, hair, beard, gaze, head tilt and expression. The forehead and brow area should have restrained ordinary skin shading: remove decorative white eyebrow-like arcs, white forehead stripes, concentric rings, circles and densely etched cheek wrinkles. One natural dark eyebrow per eye. No glossy metallic skin or frightened staring eyes. Do not turn it into a realistic oil painting; preserve the crisp illustrated icon character of the original approved image 2. Keep image 1's distinct identities, number of people, order, gestures, held objects, clothing, colours, thin halos, gold background and existing composition. Do not copy Peter's face onto anyone. Individual half-length portrait: extend robes through the bottom canvas edge, no gold strip under a truncated torso. Keep both hands and all held objects visible. No added text, border or framing. Portrait 3:4.",
+      "imagePath": "Klimax/Assets.xcassets/saint-iakovosapostolos_2.imageset/saint-iakovosapostolos_2.png",
+      "beforeSHA256": "067165bde8ea18e97fa126ddaa902fffb91d719bfbbc3ffdb6898c6f0ac7efae",
+      "afterSHA256": "f773f6bea4c474c5ba8f99cfe751f04a610d3e72ae214339f7b208bc639a439b",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-11-28/review.json",
+        "source": "https://www.oca.org/saints/lives/2026/10/23/103039-apostle-james-the-brother-of-the-lord",
+        "references": [
+          "data/saint-portraits/identity-sources/apostles-2026-11-28-james-oca.jpg"
+        ],
+        "identityDetails": "Saint James the Brother of the Lord, first Bishop of Jerusalem, NOT either James son of Zebedee or Alphaeus. Mature/elderly man with short wavy gray hair, very long narrow divided gray-brown beard. White hierarch vestments with bold dark crosses, broad white omophorion with dark red crosses. Right hand blessing at chest, left supports closed red Gospel with gold decoration. Bare head, no mitre. Preserve the distinctive beard and identity of image3. One figure only.",
+        "previousPrompt": ""
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "stachysapellis",
+      "prompt": "Correct ONLY the skin painting of the saints in IMAGE 1. Keep every person's distinct identity, apparent age, face shape, hair, beard, gaze and order; keep exactly the same number of people. Keep all robes, hands, objects, poses, halos, gold field and bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the foreheads, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, naturally unlined foreheads and single dark eyebrows. Remove decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep the older facial shapes and grey beards so elders still read as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. Preserve all visible feet and all figures. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-stachysapellis.imageset/saint-stachysapellis.png",
+      "scope": "facial-rendering",
+      "previousPrompt": "Use case: identity-preserve. Correct the facial rendering of the saint icon in IMAGE 1. IMAGE 2 is the ORIGINAL APPROVED app style, Apostle Peter, for rendering only. Repaint the faces in image 1 with broad smooth colour planes matching that original illustration. Keep each saint's individual face shape, apparent age, hair, beard, gaze, head tilt and expression. The forehead and brow area should have restrained ordinary skin shading: remove decorative white eyebrow-like arcs, white forehead stripes, concentric rings, circles and densely etched cheek wrinkles. One natural dark eyebrow per eye. No glossy metallic skin or frightened staring eyes. Do not turn it into a realistic oil painting; preserve the crisp illustrated icon character of the original approved image 2. Keep image 1's distinct identities, number of people, order, gestures, held objects, clothing, colours, thin halos, gold background and existing composition. Do not copy Peter's face onto anyone. This is a GROUP icon. Keep exactly the existing people in the same order. Keep all feet if visible in the input. Where the input is half-length, continue the robes through the bottom canvas edge with no gold strip beneath the bodies. No added text, border or framing. Portrait 3:4.",
+      "imagePath": "Klimax/Assets.xcassets/saint-stachysapellis.imageset/saint-stachysapellis.png",
+      "beforeSHA256": "77d88a61e876c8f05d86733a60234a151c4ed0f360ce22399eeb33f797462827",
+      "afterSHA256": "96b78a4e817450bbe94c21b129ec71e1a9b279ac2d65bbe12746d2536f0ee486",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-12-01-completion/review.json",
+        "source": null,
+        "references": [],
+        "identityDetails": "",
+        "previousPrompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. Exactly SIX bishops, same ground level. From October sheet: Stachys (top right of the small four-person icon), Apelles (lower left), Amplias (lower right), Urban (upper left), Narcissus (top right individual portrait on sheet with brown hair and short brown beard), then Aristobulus (March sheet top right elderly bald high forehead and long white beard). Preserve each one’s characteristic beard shape and hair as portrayed, polystavrion and omophorion with crosses, appropriate books. Greek icon style. No other figures, all six from halo to shoes."
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "ermaspatrovas",
+      "prompt": "Correct ONLY the skin painting of the saints in IMAGE 1. Keep every person's distinct identity, apparent age, face shape, hair, beard, gaze and order; keep exactly the same number of people. Keep all robes, hands, objects, poses, halos, gold field and bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the foreheads, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, naturally unlined foreheads and single dark eyebrows. Remove decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep the older facial shapes and grey beards so elders still read as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. Preserve all visible feet and all figures. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-ermaspatrovas.imageset/saint-ermaspatrovas.png",
+      "scope": "facial-rendering",
+      "previousPrompt": "Use case: identity-preserve. Correct the facial rendering of the saint icon in IMAGE 1. IMAGE 2 is the ORIGINAL APPROVED app style, Apostle Peter, for rendering only. Repaint the faces in image 1 with broad smooth colour planes matching that original illustration. Keep each saint's individual face shape, apparent age, hair, beard, gaze, head tilt and expression. The forehead and brow area should have restrained ordinary skin shading: remove decorative white eyebrow-like arcs, white forehead stripes, concentric rings, circles and densely etched cheek wrinkles. One natural dark eyebrow per eye. No glossy metallic skin or frightened staring eyes. Do not turn it into a realistic oil painting; preserve the crisp illustrated icon character of the original approved image 2. Keep image 1's distinct identities, number of people, order, gestures, held objects, clothing, colours, thin halos, gold background and existing composition. Do not copy Peter's face onto anyone. This is a GROUP icon. Keep exactly the existing people in the same order. Keep all feet if visible in the input. Where the input is half-length, continue the robes through the bottom canvas edge with no gold strip beneath the bodies. No added text, border or framing. Portrait 3:4.",
+      "imagePath": "Klimax/Assets.xcassets/saint-ermaspatrovas.imageset/saint-ermaspatrovas.png",
+      "beforeSHA256": "ad2a1bcc82f44842cb7f203052c3db248477390145616cc294230f0bfb34a7c4",
+      "afterSHA256": "a052f4bfde3747aeae1228205c9b4f36c828bc2423050d1059ab51b815dc5a31",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-12-01-completion/review.json",
+        "source": null,
+        "references": [],
+        "identityDetails": "",
+        "previousPrompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. Five bishops ONLY from BOTTOM group of identity sheet (ignore upper half), recreate exact lineup, pose, hair, beard, vestments and books: Hermas, Patrobas, Linus, Gaius, Philologus. No additional saint."
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "olympasirodion",
+      "prompt": "Correct ONLY the skin painting of the saints in IMAGE 1. Keep every person's distinct identity, apparent age, face shape, hair, beard, gaze and order; keep exactly the same number of people. Keep all robes, hands, objects, poses, halos, gold field and bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the foreheads, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, naturally unlined foreheads and single dark eyebrows. Remove decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep the older facial shapes and grey beards so elders still read as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. Preserve all visible feet and all figures. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-olympasirodion.imageset/saint-olympasirodion.png",
+      "scope": "facial-rendering",
+      "previousPrompt": "Use case: identity-preserve. Correct the facial rendering of the saint icon in IMAGE 1. IMAGE 2 is the ORIGINAL APPROVED app style, Apostle Peter, for rendering only. Repaint the faces in image 1 with broad smooth colour planes matching that original illustration. Keep each saint's individual face shape, apparent age, hair, beard, gaze, head tilt and expression. The forehead and brow area should have restrained ordinary skin shading: remove decorative white eyebrow-like arcs, white forehead stripes, concentric rings, circles and densely etched cheek wrinkles. One natural dark eyebrow per eye. No glossy metallic skin or frightened staring eyes. Do not turn it into a realistic oil painting; preserve the crisp illustrated icon character of the original approved image 2. Keep image 1's distinct identities, number of people, order, gestures, held objects, clothing, colours, thin halos, gold background and existing composition. Do not copy Peter's face onto anyone. This is a GROUP icon. Keep exactly the existing people in the same order. Keep all feet if visible in the input. Where the input is half-length, continue the robes through the bottom canvas edge with no gold strip beneath the bodies. No added text, border or framing. Portrait 3:4.",
+      "imagePath": "Klimax/Assets.xcassets/saint-olympasirodion.imageset/saint-olympasirodion.png",
+      "beforeSHA256": "0c6ab6daa88251d00705ae8515352d3bfb25dd044c14fad1663b786ab3aca914",
+      "afterSHA256": "f8df17c406696cf8b5018a2aae44ae832f73ebb150bf5aa3c468256a9b25b8ad",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-12-01-completion/review.json",
+        "source": null,
+        "references": [],
+        "identityDetails": "",
+        "previousPrompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. Five only, in this order: Olympas (top left first identity sheet) with silver hair and beard and blue mantle; Rodion (middle left) young beardless in pale blue; Erastos (middle right) dark beard with ochre and sky blue; Sosipater (RIGHT person of two-person third image) dark hair, long pointed beard, dark blue mantle over cream; Quartos (top right identity sheet) grey hair and pointed grey beard in muted plum. No Hieromartyr Milos, Jason, or Theocteristos."
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "filimonapostolos",
+      "prompt": "Correct ONLY the skin painting of the saints in IMAGE 1. Keep every person's distinct identity, apparent age, face shape, hair, beard, gaze and order; keep exactly the same number of people. Keep all robes, hands, objects, poses, halos, gold field and bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the foreheads, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, naturally unlined foreheads and single dark eyebrows. Remove decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep the older facial shapes and grey beards so elders still read as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. Preserve all visible feet and all figures. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-filimonapostolos.imageset/saint-filimonapostolos.png",
+      "scope": "facial-rendering",
+      "previousPrompt": "Use case: identity-preserve. Correct the facial rendering of the saint icon in IMAGE 1. IMAGE 2 is the ORIGINAL APPROVED app style, Apostle Peter, for rendering only. Repaint the faces in image 1 with broad smooth colour planes matching that original illustration. Keep each saint's individual face shape, apparent age, hair, beard, gaze, head tilt and expression. The forehead and brow area should have restrained ordinary skin shading: remove decorative white eyebrow-like arcs, white forehead stripes, concentric rings, circles and densely etched cheek wrinkles. One natural dark eyebrow per eye. No glossy metallic skin or frightened staring eyes. Do not turn it into a realistic oil painting; preserve the crisp illustrated icon character of the original approved image 2. Keep image 1's distinct identities, number of people, order, gestures, held objects, clothing, colours, thin halos, gold background and existing composition. Do not copy Peter's face onto anyone. This is a GROUP icon. Keep exactly the existing people in the same order. Keep all feet if visible in the input. Where the input is half-length, continue the robes through the bottom canvas edge with no gold strip beneath the bodies. No added text, border or framing. Portrait 3:4.",
+      "imagePath": "Klimax/Assets.xcassets/saint-filimonapostolos.imageset/saint-filimonapostolos.png",
+      "beforeSHA256": "558e3606a8c4561e464c7d1a21a5547a7e37b79707130c0b8b267c85ebcb4be5",
+      "afterSHA256": "8d29b09e8c76bb06e500ba899e8454a6acc730e585f6e5b2534545d45ea22167",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-12-01-completion/review.json",
+        "source": null,
+        "references": [],
+        "identityDetails": "",
+        "previousPrompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. Four only: faithfully retain the three inscribed figures of the second reference as a family group: silver-haired, short-bearded Philemon with Gospel in violet, Apphia with lavender head covering and red mantle over pale green dress, youthful Archippus with short dark hair, blue mantle and rose tunic with scroll. Add the fourth, Onesimus, as a distinct fourth standing saint to their right, short brown beard and hair, red mantle over teal as in reference three. Exactly three men and one woman, full figures, all feet visible."
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "sostheniskifas",
+      "prompt": "Correct ONLY the skin painting of the saints in IMAGE 1. Keep every person's distinct identity, apparent age, face shape, hair, beard, gaze and order; keep exactly the same number of people. Keep all robes, hands, objects, poses, halos, gold field and bottom framing. IMAGE 2 is one of the original approved app illustrations: copy ONLY its restrained skin painting, never its young subject or pose. Repaint the foreheads, brow ridges and cheeks in simple continuous warm olive-ochre planes with softly blended transitions, naturally unlined foreheads and single dark eyebrows. Remove decorative arcs, bands, bullseye-like patches and line clusters currently painted on the skin. Keep the older facial shapes and grey beards so elders still read as elderly. Retain clean Orthodox icon illustration, not realism. Clothing, hair, beard and composition remain as image 1. Preserve all visible feet and all figures. 3:4 portrait.",
+      "path": "Klimax/Assets.xcassets/saint-sostheniskifas.imageset/saint-sostheniskifas.png",
+      "scope": "facial-rendering",
+      "previousPrompt": "Use case: identity-preserve. Correct the facial rendering of the saint icon in IMAGE 1. IMAGE 2 is the ORIGINAL APPROVED app style, Apostle Peter, for rendering only. Repaint the faces in image 1 with broad smooth colour planes matching that original illustration. Keep each saint's individual face shape, apparent age, hair, beard, gaze, head tilt and expression. The forehead and brow area should have restrained ordinary skin shading: remove decorative white eyebrow-like arcs, white forehead stripes, concentric rings, circles and densely etched cheek wrinkles. One natural dark eyebrow per eye. No glossy metallic skin or frightened staring eyes. Do not turn it into a realistic oil painting; preserve the crisp illustrated icon character of the original approved image 2. Keep image 1's distinct identities, number of people, order, gestures, held objects, clothing, colours, thin halos, gold background and existing composition. Do not copy Peter's face onto anyone. This is a GROUP icon. Keep exactly the existing people in the same order. Keep all feet if visible in the input. Where the input is half-length, continue the robes through the bottom canvas edge with no gold strip beneath the bodies. No added text, border or framing. Portrait 3:4.",
+      "imagePath": "Klimax/Assets.xcassets/saint-sostheniskifas.imageset/saint-sostheniskifas.png",
+      "beforeSHA256": "023cc91cbf8b46b539313bc395a0812c23056bd7720d02622f535afeec337a24",
+      "afterSHA256": "b6bb455a56cc86cf56d677dc6617c538c4095ca071f8091b4197948bba8e8f59",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-12-01-completion/review.json",
+        "source": null,
+        "references": [],
+        "identityDetails": "",
+        "previousPrompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. Exactly SIX apostles from TOP group of dated December reference: follow left-to-right visual sequence of the first SIX there (Sosthenes, Apollos, Cephas, Tychicus, Caesar, Epaphroditus); omit rightmost seventh figure Onesiphorus and all the unrelated saints from the lower page. Use source age, beard, apostolic cloaks and poses, all standing shoulder to shoulder in one row."
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "archipposapostolos",
+      "prompt": "Use case: precise-object-edit. Fix only the bottom edge of this existing app saint icon. The body currently ends above the canvas bottom, leaving a gold margin. Extend the existing robe fabric and its folds downward through the lower edge so the torso continues outside the card. No horizontal gold strip under the figure and no cut-off silhouette. Preserve the entire face, eyebrows, skin shading, hairstyle, beard if present, pose, hands, symbols, colours, halo, gold background and illustration style exactly as in the input. Do not redesign, repaint or beautify the face. Keep the full halo and current head scale. No added text or frame. Portrait 3:4.",
+      "path": "Klimax/Assets.xcassets/saint-archipposapostolos.imageset/saint-archipposapostolos.png",
+      "scope": "bottom-edge-only",
+      "imagePath": "Klimax/Assets.xcassets/saint-archipposapostolos.imageset/saint-archipposapostolos.png",
+      "beforeSHA256": "00da39b85a43c3e7fe9f48535a82e94badca66ead1327993d13a8729dfdfe0c7",
+      "afterSHA256": "8cbc5f75e15d2f718158f7247acf871ded7b5eb9989f5426ceee875744f31872",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-11-28/review.json",
+        "source": "https://www.saint.gr/3058/saint.aspx",
+        "references": [
+          "data/saint-portraits/identity-sources/apostles-2026-11-28-filimonapostolos-1.jpg"
+        ],
+        "identityDetails": "Saint Archippus, Apostle of the Seventy. Youthful clean-shaven man, short parted smooth dark brown hair, elongated composed face. Muted red inner tunic, slate-blue draped mantle, pale small rolled scroll held in left hand. One figure only. No beard, no mitre. Source figure at right of a group is explicitly labelled Archippus.",
+        "previousPrompt": ""
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "nathanailapostolos",
+      "prompt": "Use case: precise-object-edit. Fix only the bottom edge of this existing app saint icon. The body currently ends above the canvas bottom, leaving a gold margin. Extend the existing robe fabric and its folds downward through the lower edge so the torso continues outside the card. No horizontal gold strip under the figure and no cut-off silhouette. Preserve the entire face, eyebrows, skin shading, hairstyle, beard if present, pose, hands, symbols, colours, halo, gold background and illustration style exactly as in the input. Do not redesign, repaint or beautify the face. Keep the full halo and current head scale. No added text or frame. Portrait 3:4.",
+      "path": "Klimax/Assets.xcassets/saint-nathanailapostolos.imageset/saint-nathanailapostolos.png",
+      "scope": "bottom-edge-only",
+      "imagePath": "Klimax/Assets.xcassets/saint-nathanailapostolos.imageset/saint-nathanailapostolos.png",
+      "beforeSHA256": "e30514562a37dbc6d52ae9ab757e09d3bca1fc5c798ea09eab549679caac1a65",
+      "afterSHA256": "fe23d11e4833a8b2a60a6e78b1bbb4320156b504ec71353df2d9cf4e4498b860",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-12-01-completion/review.json",
+        "source": null,
+        "references": [],
+        "identityDetails": "",
+        "previousPrompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. Only ONE standing saint. Recreate Nathanael on the RIGHT under the fig tree in the Greek-inscribed reference, with short combed brown hair, short brown beard, deep indigo tunic, sage-green mantle, small closed red book held to the chest, bare feet. Individual portrait, no tree or Christ. Name for source review Nathanael of John 1."
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "karposapostolos",
+      "prompt": "Use case: precise-object-edit. Fix only the bottom edge of this existing app saint icon. The body currently ends above the canvas bottom, leaving a gold margin. Extend the existing robe fabric and its folds downward through the lower edge so the torso continues outside the card. No horizontal gold strip under the figure and no cut-off silhouette. Preserve the entire face, eyebrows, skin shading, hairstyle, beard if present, pose, hands, symbols, colours, halo, gold background and illustration style exactly as in the input. Do not redesign, repaint or beautify the face. Keep the full halo and current head scale. No added text or frame. Portrait 3:4.",
+      "path": "Klimax/Assets.xcassets/saint-karposapostolos.imageset/saint-karposapostolos.png",
+      "scope": "bottom-edge-only",
+      "imagePath": "Klimax/Assets.xcassets/saint-karposapostolos.imageset/saint-karposapostolos.png",
+      "beforeSHA256": "972382df55dae6fb3367300375385911bccc5ac592322cb094d56dde0ffddff0",
+      "afterSHA256": "7f985cf9cc54574b276b9e5529411f8f8365c3d35ea7b627caae24cad6d48238",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-11-28/review.json",
+        "source": "https://www.saint.gr/3936/saint.aspx",
+        "references": [
+          "data/saint-portraits/identity-sources/apostles-2026-11-28-karposapostolos-0.jpg"
+        ],
+        "identityDetails": "Saint Carpus, Apostle of the Seventy. One adult male, short dark hair with slight silver highlights, SHORT closely trimmed beard, calm face. Deep slate-blue tunic and muted dusty mauve mantle, pale small rolled scroll in left hand, right hand gently at chest. Preserve the proportions and distinct features of named identity image3. No long beard or episcopal mitre.",
+        "previousPrompt": ""
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "alfaiosapostolos",
+      "prompt": "Use case: precise-object-edit. Fix only the bottom edge of this existing app saint icon. The body currently ends above the canvas bottom, leaving a gold margin. Extend the existing robe fabric and its folds downward through the lower edge so the torso continues outside the card. No horizontal gold strip under the figure and no cut-off silhouette. Preserve the entire face, eyebrows, skin shading, hairstyle, beard if present, pose, hands, symbols, colours, halo, gold background and illustration style exactly as in the input. Do not redesign, repaint or beautify the face. Keep the full halo and current head scale. No added text or frame. Portrait 3:4.",
+      "path": "Klimax/Assets.xcassets/saint-alfaiosapostolos.imageset/saint-alfaiosapostolos.png",
+      "scope": "bottom-edge-only",
+      "imagePath": "Klimax/Assets.xcassets/saint-alfaiosapostolos.imageset/saint-alfaiosapostolos.png",
+      "beforeSHA256": "8183660cf9f0bd99e3422f35ffb0de60cf031e8c533ada72b32dfe8c3d607986",
+      "afterSHA256": "08bf6932ff0fd2b823448fb658b13d6d1a3d6fffd894cf1f86305eca8e1ee9a6",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-11-28/review.json",
+        "source": "https://www.saint.gr/3937/saint.aspx",
+        "references": [
+          "data/saint-portraits/identity-sources/apostles-2026-11-28-alfaiosapostolos-0.jpg"
+        ],
+        "identityDetails": "Saint Alphaeus the Apostle. One youthful clean-shaven male, short softly waved brown hair, no beard, calm long oval face. Muted dark sage-green inner tunic and peach-copper mantle draped with restrained folds. Holds small pale rolled scroll in left hand, right hand raised gently at chest. Preserve the named identity image3. Do NOT substitute James son of Alphaeus, no episcopal garments.",
+        "previousPrompt": ""
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "apostolosneos",
+      "prompt": "Use case: precise-object-edit. Fix only the bottom edge of this existing app saint icon. The body currently ends above the canvas bottom, leaving a gold margin. Extend the existing robe fabric and its folds downward through the lower edge so the torso continues outside the card. No horizontal gold strip under the figure and no cut-off silhouette. Preserve the entire face, eyebrows, skin shading, hairstyle, beard if present, pose, hands, symbols, colours, halo, gold background and illustration style exactly as in the input. Do not redesign, repaint or beautify the face. Keep the full halo and current head scale. No added text or frame. Portrait 3:4.",
+      "path": "Klimax/Assets.xcassets/saint-apostolosneos.imageset/saint-apostolosneos.png",
+      "scope": "bottom-edge-only",
+      "imagePath": "Klimax/Assets.xcassets/saint-apostolosneos.imageset/saint-apostolosneos.png",
+      "beforeSHA256": "226a5ba617144c10b232cbb88d29eca2ada87c26c4790e9632d5544bdb2321e2",
+      "afterSHA256": "5b05f7af125a940a22a8fedadbc50a49cfd38255137a52959bca62016ed04f49",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-12-01/review.json",
+        "source": "https://www.tezaurliturgic.ro/wp-content/uploads/2022/07/VIATA-2-GR-VOLOS1998.pdf",
+        "references": [],
+        "identityDetails": "",
+        "previousPrompt": "New 3:4 Orthodox+ catalogue illustration. First reference is style only: reproduce the luminous gold field, thin oxblood circular halo outlines, crisp sculpted Byzantine facial planes, garment folds and restrained warm modeling of our Peter portrait. The second reference supplies identities. Golden ground edge to edge, upright half-length figures, readable at thumbnail size, complete halos, no border, no inscriptions or other lettering. One young beardless Saint Apostolos the New Martyr of Pelion, following the ICON ON THE LEFT of the Volos chapel reference page. Frontal youthful face, dark curls around ears, small dark cap, long dark warm-toned secular coat with distinctive pale fur trim along opening and cuffs. Martyr's slender upright hand cross in his right hand, pale unlettered scroll in left. Preserve these identifiers in a waist-up composition. No episcopal vestments."
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "thaddaiosapostolos",
+      "prompt": "Use case: precise-object-edit. Fix only the bottom edge of this existing app saint icon. The body currently ends above the canvas bottom, leaving a gold margin. Extend the existing robe fabric and its folds downward through the lower edge so the torso continues outside the card. No horizontal gold strip under the figure and no cut-off silhouette. Preserve the entire face, eyebrows, skin shading, hairstyle, beard if present, pose, hands, symbols, colours, halo, gold background and illustration style exactly as in the input. Do not redesign, repaint or beautify the face. Keep the full halo and current head scale. No added text or frame. Portrait 3:4.",
+      "path": "Klimax/Assets.xcassets/saint-thaddaiosapostolos.imageset/saint-thaddaiosapostolos.png",
+      "scope": "bottom-edge-only",
+      "imagePath": "Klimax/Assets.xcassets/saint-thaddaiosapostolos.imageset/saint-thaddaiosapostolos.png",
+      "beforeSHA256": "db0b11ca92ada6f2b6d31d76af1eb8b2a721f92616918f764a8d824f080789c2",
+      "afterSHA256": "d7d074157ef705bb5cc268348987f2f168db6f7de28bd283cb29019a3e14e65f",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-12-01-completion/review.json",
+        "source": null,
+        "references": [],
+        "identityDetails": "",
+        "previousPrompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. ONE saint only: Thaddeus preaching to Abgar at Edessa, the young short dark-haired figure seated in ivory-white draped garments in the UPPER LEFT panel of St Catherine's Sinai reference; show the same youthful face, hair, pale tunic with ivory cloak, bare feet, teaching hand, now standing. No beard beyond a trace if any. No king, throne, mandylion or other person."
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "ermionikori",
+      "prompt": "Use case: precise-object-edit. Fix only the bottom edge of this existing app saint icon. The body currently ends above the canvas bottom, leaving a gold margin. Extend the existing robe fabric and its folds downward through the lower edge so the torso continues outside the card. No horizontal gold strip under the figure and no cut-off silhouette. Preserve the entire face, eyebrows, skin shading, hairstyle, beard if present, pose, hands, symbols, colours, halo, gold background and illustration style exactly as in the input. Do not redesign, repaint or beautify the face. Keep the full halo and current head scale. No added text or frame. Portrait 3:4.",
+      "path": "Klimax/Assets.xcassets/saint-ermionikori.imageset/saint-ermionikori.png",
+      "scope": "bottom-edge-only",
+      "imagePath": "Klimax/Assets.xcassets/saint-ermionikori.imageset/saint-ermionikori.png",
+      "beforeSHA256": "6182cd6ddde5671bc26d9ed3925e224ca2dcd696c60af43d1cee0d564efab3ce",
+      "afterSHA256": "57c3ca681318b945cd5a47d9fa97b78b23562157a2db9b65015d47569d444837",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-11-28/review.json",
+        "source": "https://www.saint.gr/2342/saint.aspx",
+        "references": [
+          "data/saint-portraits/identity-sources/apostles-2026-11-28-ermionikori-0.jpg"
+        ],
+        "identityDetails": "Saint Hermione, daughter of Philip, the physician martyr. Adult woman with pale rose head veil over dark close head covering, crimson outer cloak and deep slate-blue tunic. Named identity reference shows a slim medical spoon in her right hand, a small narrow wooden medicine case in left hand: preserve these healer attributes, do not replace with book or scroll. Calm composed three-quarter face. One figure only.",
+        "previousPrompt": ""
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    },
+    {
+      "id": "filipposapostolos",
+      "prompt": "Use case: precise-object-edit. Fix only the bottom edge of this existing app saint icon. The body currently ends above the canvas bottom, leaving a gold margin. Extend the existing robe fabric and its folds downward through the lower edge so the torso continues outside the card. No horizontal gold strip under the figure and no cut-off silhouette. Preserve the entire face, eyebrows, skin shading, hairstyle, beard if present, pose, hands, symbols, colours, halo, gold background and illustration style exactly as in the input. Do not redesign, repaint or beautify the face. Keep the full halo and current head scale. No added text or frame. Portrait 3:4.",
+      "path": "Klimax/Assets.xcassets/saint-filipposapostolos.imageset/saint-filipposapostolos.png",
+      "scope": "bottom-edge-only",
+      "imagePath": "Klimax/Assets.xcassets/saint-filipposapostolos.imageset/saint-filipposapostolos.png",
+      "beforeSHA256": "a5a0f53e8c5abf383490124a0163846a97b9593af6a4c117f5a496d78ef85403",
+      "afterSHA256": "8ae1d7658b5175ff28b0350dbc9b7ccc4c8645bae71293354cc30d4a2f61eabe",
+      "priorProvenance": {
+        "previousReview": "data/saint-portraits/manual-candidates/apostles-2026-11-28/review.json",
+        "source": "https://goarchdiocese.ca/holy-apostle-philip-of-the-seventy-one-of-the-seven-deacons/",
+        "references": [
+          "data/saint-portraits/identity-sources/apostles-2026-11-28-philip-canada.jpg"
+        ],
+        "identityDetails": "Saint Philip the Evangelist, Apostle of the Seventy and one of the Seven Deacons, NOT the Philip of the Twelve. Young adult beardless man, short swept dark brown hair, contemplative three-quarter face looking to viewer's left. Olive green inner tunic, dark muted plum-brown mantle, narrow red-gold shoulder stripe as identity reference. Right hand gently blessing, left holds small white rolled scroll. Keep simple apostolic clothes as reference, no censer or invented episcopal vestments. One figure only.",
+        "previousPrompt": ""
+      },
+      "visualReview": "Assistant inspected generated artwork for restrained facial rendering, preserved composition and bottom framing; not user approval or new identity verification."
+    }
+  ],
+  "audit": [
+    {
+      "id": "petros",
+      "name": "Ἀπόστολος Πέτρος",
+      "icon": "petros",
+      "path": "Klimax/Assets.xcassets/petros.imageset/petros.png",
+      "beforeSHA256": "226f85cabf0cf0afb71f2385ab033eba54ea6ec7a07004b99a0ee77b673b6f17",
+      "preserveOriginal": true,
+      "action": "preserved",
+      "afterSHA256": "226f85cabf0cf0afb71f2385ab033eba54ea6ec7a07004b99a0ee77b673b6f17"
+    },
+    {
+      "id": "andreas",
+      "name": "Ἀπόστολος Ἀνδρέας ὁ Πρωτόκλητος",
+      "icon": "andreas",
+      "path": "Klimax/Assets.xcassets/andreas.imageset/andreas.png",
+      "beforeSHA256": "73f9eabdfb7545eedfa21864bd97e7d84783cc3afede6f90ababfc547800c4da",
+      "preserveOriginal": true,
+      "action": "preserved",
+      "afterSHA256": "73f9eabdfb7545eedfa21864bd97e7d84783cc3afede6f90ababfc547800c4da"
+    },
+    {
+      "id": "iakovos-zevedaiou",
+      "name": "Ἀπόστολος Ἰάκωβος ὁ τοῦ Ζεβεδαίου",
+      "icon": "iakovos-zevedaiou",
+      "path": "Klimax/Assets.xcassets/iakovos-zevedaiou.imageset/iakovos-zevedaiou.png",
+      "beforeSHA256": "31dcf495a16c405626a1d11a0cfd96559dbaf118e7fc5e9a73e51170eaf9d1e5",
+      "preserveOriginal": true,
+      "action": "preserved",
+      "afterSHA256": "31dcf495a16c405626a1d11a0cfd96559dbaf118e7fc5e9a73e51170eaf9d1e5"
+    },
+    {
+      "id": "ioannis-theologos",
+      "name": "Ἀπόστολος Ἰωάννης ὁ Θεολόγος",
+      "icon": "ioannis-theologos",
+      "path": "Klimax/Assets.xcassets/ioannis-theologos.imageset/ioannis-theologos.png",
+      "beforeSHA256": "f2418c3a8015f5de4a1bbecc475d8fc67394970638e090c69fe74ac2d91bcef7",
+      "preserveOriginal": true,
+      "action": "preserved",
+      "afterSHA256": "f2418c3a8015f5de4a1bbecc475d8fc67394970638e090c69fe74ac2d91bcef7"
+    },
+    {
+      "id": "filippos",
+      "name": "Ἀπόστολος Φίλιππος",
+      "icon": "filippos",
+      "path": "Klimax/Assets.xcassets/filippos.imageset/filippos.png",
+      "beforeSHA256": "a2b26ffbc25b7364026a9de30280b93b2d838ba6b7cee5062414b4a49d410d5a",
+      "preserveOriginal": true,
+      "action": "preserved",
+      "afterSHA256": "a2b26ffbc25b7364026a9de30280b93b2d838ba6b7cee5062414b4a49d410d5a"
+    },
+    {
+      "id": "bartholomaios",
+      "name": "Ἀπόστολος Βαρθολομαῖος (Ναθαναήλ)",
+      "icon": "bartholomaios",
+      "path": "Klimax/Assets.xcassets/bartholomaios.imageset/bartholomaios.png",
+      "beforeSHA256": "9c9e950e03934b4109e4445fdbf672a517bb5d8e8b60983002d3cec3adad285e",
+      "preserveOriginal": true,
+      "action": "preserved",
+      "afterSHA256": "9c9e950e03934b4109e4445fdbf672a517bb5d8e8b60983002d3cec3adad285e"
+    },
+    {
+      "id": "thomas",
+      "name": "Ἀπόστολος Θωμᾶς",
+      "icon": "thomas",
+      "path": "Klimax/Assets.xcassets/thomas.imageset/thomas.png",
+      "beforeSHA256": "a6025d7d9deb65358e4bb1c5d75f9dd21031febce3c5c08701cc42a8e6904349",
+      "preserveOriginal": true,
+      "action": "preserved",
+      "afterSHA256": "a6025d7d9deb65358e4bb1c5d75f9dd21031febce3c5c08701cc42a8e6904349"
+    },
+    {
+      "id": "matthaios",
+      "name": "Ἀπόστολος Ματθαῖος ὁ Εὐαγγελιστής",
+      "icon": "matthaios",
+      "path": "Klimax/Assets.xcassets/matthaios.imageset/matthaios.png",
+      "beforeSHA256": "2cf10c289b15ad11ec2810cd5d1df6c511692338c046a7e48dde2835e5b8d1e6",
+      "preserveOriginal": true,
+      "action": "preserved",
+      "afterSHA256": "2cf10c289b15ad11ec2810cd5d1df6c511692338c046a7e48dde2835e5b8d1e6"
+    },
+    {
+      "id": "iakovos-alfaiou",
+      "name": "Ἀπόστολος Ἰάκωβος ὁ τοῦ Ἀλφαίου",
+      "icon": "iakovos-alfaiou",
+      "path": "Klimax/Assets.xcassets/iakovos-alfaiou.imageset/iakovos-alfaiou.png",
+      "beforeSHA256": "17378047c504693fca1ea6e7bc62028dbf92423a8c58e60c97e01937c2f70c8f",
+      "preserveOriginal": true,
+      "action": "preserved",
+      "afterSHA256": "17378047c504693fca1ea6e7bc62028dbf92423a8c58e60c97e01937c2f70c8f"
+    },
+    {
+      "id": "ioudas-thaddaios",
+      "name": "Ἀπόστολος Ἰούδας ὁ Θαδδαῖος",
+      "icon": "ioudas-thaddaios",
+      "path": "Klimax/Assets.xcassets/ioudas-thaddaios.imageset/ioudas-thaddaios.png",
+      "beforeSHA256": "6584323564f345730d768d6afc2ee0b5e629f36b90b7a6ad8b78c6870cdd2cb3",
+      "preserveOriginal": true,
+      "action": "preserved",
+      "afterSHA256": "6584323564f345730d768d6afc2ee0b5e629f36b90b7a6ad8b78c6870cdd2cb3"
+    },
+    {
+      "id": "simon-zilotis",
+      "name": "Ἀπόστολος Σίμων ὁ Ζηλωτής",
+      "icon": "simon-zilotis",
+      "path": "Klimax/Assets.xcassets/simon-zilotis.imageset/simon-zilotis.png",
+      "beforeSHA256": "5b2a0ffe0c71811d00aa1e503c2e2c0a24b23a3b62b9145897a0eb9671a0a03e",
+      "preserveOriginal": true,
+      "action": "preserved",
+      "afterSHA256": "5b2a0ffe0c71811d00aa1e503c2e2c0a24b23a3b62b9145897a0eb9671a0a03e"
+    },
+    {
+      "id": "matthias",
+      "name": "Ἀπόστολος Ματθίας",
+      "icon": "matthias",
+      "path": "Klimax/Assets.xcassets/matthias.imageset/matthias.png",
+      "beforeSHA256": "cd73593bef20170de3334662642edc8978cced0c9b0e055d2890bf99c25ec42c",
+      "preserveOriginal": true,
+      "action": "preserved",
+      "afterSHA256": "cd73593bef20170de3334662642edc8978cced0c9b0e055d2890bf99c25ec42c"
+    },
+    {
+      "id": "paulos",
+      "name": "Ἀπόστολος Παῦλος",
+      "icon": "paulos",
+      "path": "Klimax/Assets.xcassets/paulos.imageset/paulos.png",
+      "beforeSHA256": "6252869e0ff0ae76165231102cc51fb49bd64f208cf10fc54beb5f0f061238cc",
+      "preserveOriginal": true,
+      "action": "preserved",
+      "afterSHA256": "6252869e0ff0ae76165231102cc51fb49bd64f208cf10fc54beb5f0f061238cc"
+    },
+    {
+      "id": "loukas",
+      "name": "Ἀπόστολος Λουκᾶς ὁ Εὐαγγελιστής",
+      "icon": "loukas",
+      "path": "Klimax/Assets.xcassets/loukas.imageset/loukas.png",
+      "beforeSHA256": "0f30785eec47a989ed62ba7dac26709e2f9969d5cdd669b6ea4dbc83cd370401",
+      "preserveOriginal": true,
+      "action": "preserved",
+      "afterSHA256": "0f30785eec47a989ed62ba7dac26709e2f9969d5cdd669b6ea4dbc83cd370401"
+    },
+    {
+      "id": "markos",
+      "name": "Ἀπόστολος Μᾶρκος ὁ Εὐαγγελιστής",
+      "icon": "markos",
+      "path": "Klimax/Assets.xcassets/markos.imageset/markos.png",
+      "beforeSHA256": "4732ae9ba3916689175ccb57d14bfd77cdb3118eb8d8ba7d6131377ba1a74a9d",
+      "preserveOriginal": true,
+      "action": "preserved",
+      "afterSHA256": "4732ae9ba3916689175ccb57d14bfd77cdb3118eb8d8ba7d6131377ba1a74a9d"
+    },
+    {
+      "id": "timotheosapostolos",
+      "name": "Άγιος Τιμόθεος ο Απόστολος",
+      "icon": "saint-timotheosapostolos",
+      "path": "Klimax/Assets.xcassets/saint-timotheosapostolos.imageset/saint-timotheosapostolos.png",
+      "beforeSHA256": "db50999aee211074b3e8106b85c6d832d95a7108f5d231d5a07018fd5485e7b2",
+      "preserveOriginal": true,
+      "action": "preserved",
+      "afterSHA256": "db50999aee211074b3e8106b85c6d832d95a7108f5d231d5a07018fd5485e7b2"
+    },
+    {
+      "id": "akylaspriskilla",
+      "name": "Άγιοι Ακύλας και Πρίσκιλλα οι Απόστολοι",
+      "icon": "saint-akylaspriskilla",
+      "path": "Klimax/Assets.xcassets/saint-akylaspriskilla.imageset/saint-akylaspriskilla.png",
+      "beforeSHA256": "17298b8520903e186289672e549e9c5943fca984ef3337c4ad1578fa47266de7",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "c5a647eefcd0fa78a5a80b14991698c58e1dabeded03843b797daccac51c050a"
+    },
+    {
+      "id": "onisimosapostolos",
+      "name": "Άγιος Ονήσιμος ο Απόστολος",
+      "icon": "saint-onisimosapostolos",
+      "path": "Klimax/Assets.xcassets/saint-onisimosapostolos.imageset/saint-onisimosapostolos.png",
+      "beforeSHA256": "0999fd83fc7aeb4aef71146017beef8b41a171cb220fbb7c4b338744bcf03823",
+      "preserveOriginal": true,
+      "action": "preserved",
+      "afterSHA256": "0999fd83fc7aeb4aef71146017beef8b41a171cb220fbb7c4b338744bcf03823"
+    },
+    {
+      "id": "archipposapostolos",
+      "name": "Άγιος Άρχιππος ο Απόστολος",
+      "icon": "saint-archipposapostolos",
+      "path": "Klimax/Assets.xcassets/saint-archipposapostolos.imageset/saint-archipposapostolos.png",
+      "beforeSHA256": "00da39b85a43c3e7fe9f48535a82e94badca66ead1327993d13a8729dfdfe0c7",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "8cbc5f75e15d2f718158f7247acf871ded7b5eb9989f5426ceee875744f31872"
+    },
+    {
+      "id": "ermisapostolos",
+      "name": "Άγιος Ερμής ο Απόστολος",
+      "icon": "saint-ermisapostolos",
+      "path": "Klimax/Assets.xcassets/saint-ermisapostolos.imageset/saint-ermisapostolos.png",
+      "beforeSHA256": "b5cf74bf53247edf10c3a08286355457f4893cbc0c5ba19506f19e3de83c9092",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "dc6587006ebe9b55405de2928af81917d7f6d0eac887fb9746c115f17d442b84"
+    },
+    {
+      "id": "irodionapostolos",
+      "name": "Άγιος Ηρωδίων ο Απόστολος",
+      "icon": "saint-irodionapostolos",
+      "path": "Klimax/Assets.xcassets/saint-irodionapostolos.imageset/saint-irodionapostolos.png",
+      "beforeSHA256": "fad1b6cd71aa51f037964a63abbcb4bd1ae226b5515532f529c167c4118cdb3e",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "c255b5255896b71637639abb7bf5dc2d9dab2a8ecdc46b4f76bf723e1dfede1b"
+    },
+    {
+      "id": "agavosroyfos",
+      "name": "Άγιοι Άγαβος, Ρούφος, Φλέγων και Ασύγκριτος από τους 70 Αποστόλους",
+      "icon": "saint-agavosroyfos",
+      "path": "Klimax/Assets.xcassets/saint-agavosroyfos.imageset/saint-agavosroyfos.png",
+      "beforeSHA256": "d8a2fa312f51cc1145523afd4e5e78fef9a236897d8964833673fcbdead4fdc0",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "da7d9c89a66ceb97c9128b88e2377ccd23ca4f899f1b4d8ac93c1375058acddb"
+    },
+    {
+      "id": "aristarchospoydis",
+      "name": "Άγιοι Αρίσταρχος, Πούδης και Τρόφιμος Απόστολοι από τους εβδομήντα",
+      "icon": "saint-aristarchospoydis",
+      "path": "Klimax/Assets.xcassets/saint-aristarchospoydis.imageset/saint-aristarchospoydis.png",
+      "beforeSHA256": "2cd8b532e976486c9b0e7f749c72c188bb4aa9480dd967189791b5ff42905bff",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "4652389919073917ae620e22ed2bf3b1bf616a0e36d2ab34bc43eab07d029efa"
+    },
+    {
+      "id": "zakchaiosapostolos",
+      "name": "Άγιος Ζακχαίος ο Απόστολος",
+      "icon": "saint-zakchaiosapostolos",
+      "path": "Klimax/Assets.xcassets/saint-zakchaiosapostolos.imageset/saint-zakchaiosapostolos.png",
+      "beforeSHA256": "9f1d57d8e7fc96d9fb3648b8f2707b0c4b3ca27e4d15abd4fc92215b462570dd",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "383e9b15b3aa5e869cd6f9ed5b1eecc23511b774f6a27ba1e3fbd7086860e174"
+    },
+    {
+      "id": "nathanailapostolos",
+      "name": "Άγιος Ναθαναήλ ο Απόστολος",
+      "icon": "saint-nathanailapostolos",
+      "path": "Klimax/Assets.xcassets/saint-nathanailapostolos.imageset/saint-nathanailapostolos.png",
+      "beforeSHA256": "e30514562a37dbc6d52ae9ab757e09d3bca1fc5c798ea09eab549679caac1a65",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "fe23d11e4833a8b2a60a6e78b1bbb4320156b504ec71353df2d9cf4e4498b860"
+    },
+    {
+      "id": "iasonassosipatros",
+      "name": "Άγιοι Ιάσονας και Σωσίπατρος οι Απόστολοι",
+      "icon": "saint-iasonassosipatros",
+      "path": "Klimax/Assets.xcassets/saint-iasonassosipatros.imageset/saint-iasonassosipatros.png",
+      "beforeSHA256": "fd33b5cb9676b970c9b627ec9acb667fb381bd590d05509b16e03c46e675086c",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "30d4f847cfa46ce6c9d2c52f4464cd98848bdb7fc8a02b0b4a8cf91afafc2c21"
+    },
+    {
+      "id": "andronikosioynia",
+      "name": "Άγιοι Ανδρόνικος και Ιουνία οι Απόστολοι",
+      "icon": "saint-andronikosioynia",
+      "path": "Klimax/Assets.xcassets/saint-andronikosioynia.imageset/saint-andronikosioynia.png",
+      "beforeSHA256": "4c0da22f7febb1c0141e06e4b925ae19a764621ad9d5e3f5f95aec9d24f89437",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "64189c42c47ed2147bff402caaa200e6590cf491201b53e1f5b494a47532bccd"
+    },
+    {
+      "id": "karposapostolos",
+      "name": "Άγιος Κάρπος ο Απόστολος από τους Εβδομήκοντα",
+      "icon": "saint-karposapostolos",
+      "path": "Klimax/Assets.xcassets/saint-karposapostolos.imageset/saint-karposapostolos.png",
+      "beforeSHA256": "972382df55dae6fb3367300375385911bccc5ac592322cb094d56dde0ffddff0",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "7f985cf9cc54574b276b9e5529411f8f8365c3d35ea7b627caae24cad6d48238"
+    },
+    {
+      "id": "alfaiosapostolos",
+      "name": "Άγιος Αλφαίος ο Απόστολος",
+      "icon": "saint-alfaiosapostolos",
+      "path": "Klimax/Assets.xcassets/saint-alfaiosapostolos.imageset/saint-alfaiosapostolos.png",
+      "beforeSHA256": "8183660cf9f0bd99e3422f35ffb0de60cf031e8c533ada72b32dfe8c3d607986",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "08bf6932ff0fd2b823448fb658b13d6d1a3d6fffd894cf1f86305eca8e1ee9a6"
+    },
+    {
+      "id": "akylaspaylos",
+      "name": "Άγιοι Ακύλας, Παύλος, Ηρωδίων οι Απόστολοι και Άγιος Σωσίων πρώτος Επίσκοπος Λευκάδος",
+      "icon": "saint-akylaspaylos",
+      "path": "Klimax/Assets.xcassets/saint-akylaspaylos.imageset/saint-akylaspaylos.png",
+      "beforeSHA256": "3f757e8c942a36d85b31d1cc2c5216c869214933d77218ec8adfe5a4e9c8b631",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "2299ce7f5755468092e2b6e0087170c1aad6e1e593b6c800e7f0a150ba5062d2"
+    },
+    {
+      "id": "prochorosnikanor",
+      "name": "Άγιοι Πρόχορος, Νικάνωρ, Τίμων και Παρμένας οι Απόστολοι και Διάκονοι",
+      "icon": "saint-prochorosnikanor",
+      "path": "Klimax/Assets.xcassets/saint-prochorosnikanor.imageset/saint-prochorosnikanor.png",
+      "beforeSHA256": "fc391792725b281ff7cb472a94eafa0f7352c6001a7c00f14905182846250b83",
+      "preserveOriginal": false,
+      "action": "preserved",
+      "afterSHA256": "fc391792725b281ff7cb472a94eafa0f7352c6001a7c00f14905182846250b83"
+    },
+    {
+      "id": "silassiloyanos",
+      "name": "Άγιοι Σίλας, Σιλουανός, Επαινετός, Κρήσκης και Ανδρόνικος οι Απόστολοι",
+      "icon": "saint-silassiloyanos",
+      "path": "Klimax/Assets.xcassets/saint-silassiloyanos.imageset/saint-silassiloyanos.png",
+      "beforeSHA256": "dc1f5b3a539f4e8438b0679b5f036b745b2c770732be679d4689a409400d9015",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "84dfffafe842e051bb645e0269896d22319583ccc7ba6c9a0eb7c87e993d0a4c"
+    },
+    {
+      "id": "apostolosneos",
+      "name": "Άγιος Απόστολος ο Νέος",
+      "icon": "saint-apostolosneos",
+      "path": "Klimax/Assets.xcassets/saint-apostolosneos.imageset/saint-apostolosneos.png",
+      "beforeSHA256": "226a5ba617144c10b232cbb88d29eca2ada87c26c4790e9632d5544bdb2321e2",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "5b05f7af125a940a22a8fedadbc50a49cfd38255137a52959bca62016ed04f49"
+    },
+    {
+      "id": "thaddaiosapostolos",
+      "name": "Άγιος Θαδδαίος ο Απόστολος",
+      "icon": "saint-thaddaiosapostolos",
+      "path": "Klimax/Assets.xcassets/saint-thaddaiosapostolos.imageset/saint-thaddaiosapostolos.png",
+      "beforeSHA256": "db0b11ca92ada6f2b6d31d76af1eb8b2a721f92616918f764a8d824f080789c2",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "d7d074157ef705bb5cc268348987f2f168db6f7de28bd283cb29019a3e14e65f"
+    },
+    {
+      "id": "titosapostolos",
+      "name": "Άγιος Τίτος ο Απόστολος",
+      "icon": "saint-titosapostolos",
+      "path": "Klimax/Assets.xcassets/saint-titosapostolos.imageset/saint-titosapostolos.png",
+      "beforeSHA256": "4bff69a38ca3b9d3ec721243cadfa1bef29b1e97ea525c39226444268bb1c498",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "c97f6dfadb234897c9cf786971ca2657629dee9b346abe5ce60c7fd07f9c478f"
+    },
+    {
+      "id": "ermionikori",
+      "name": "Αγία Ερμιόνη κόρη του αποστόλου Φιλίππου",
+      "icon": "saint-ermionikori",
+      "path": "Klimax/Assets.xcassets/saint-ermionikori.imageset/saint-ermionikori.png",
+      "beforeSHA256": "6182cd6ddde5671bc26d9ed3925e224ca2dcd696c60af43d1cee0d564efab3ce",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "57c3ca681318b945cd5a47d9fa97b78b23562157a2db9b65015d47569d444837"
+    },
+    {
+      "id": "kodratosapostolos",
+      "name": "Άγιος Κοδράτος ο Απόστολος ο εν Μαγνησία",
+      "icon": "saint-kodratosapostolos",
+      "path": "Klimax/Assets.xcassets/saint-kodratosapostolos.imageset/saint-kodratosapostolos.png",
+      "beforeSHA256": "4f4914fc3005fbb07f45620e5bbb3a7d4db5e8e1e1b12c22bb508a7a4630d204",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "070c892786fd6244dc4c694f4ac9fab19b3713d7e643b64fbfe898fd574ab492"
+    },
+    {
+      "id": "markosaristarchos",
+      "name": "Άγιοι Μάρκος, Αρίσταρχος και Ζήνων οι Απόστολοι από τους Εβδομήκοντα",
+      "icon": "saint-markosaristarchos",
+      "path": "Klimax/Assets.xcassets/saint-markosaristarchos.imageset/saint-markosaristarchos.png",
+      "beforeSHA256": "5de82b512e2b7bcac2ac0805c088eb9c03c7da1bda4f6418ef8df9d836660b27",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "d3a0d801210f6b45900cbd3d874bec5d50808161ec8710066cd856a3364b1057"
+    },
+    {
+      "id": "ananiasapostolos",
+      "name": "Άγιος Ανανίας ο Απόστολος",
+      "icon": "saint-ananiasapostolos",
+      "path": "Klimax/Assets.xcassets/saint-ananiasapostolos.imageset/saint-ananiasapostolos.png",
+      "beforeSHA256": "30c73d874f8cfd3fa74d3a8758e66b5dced79fde585669102ae5eaa5d8709ea5",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "2d6be80d1e24d72df3688e58260f504a07b5d854a607a3ddee11730b2beae591"
+    },
+    {
+      "id": "filipposapostolos",
+      "name": "Άγιος Φίλιππος ο Απόστολος ένας από τους επτά Διακόνους",
+      "icon": "saint-filipposapostolos",
+      "path": "Klimax/Assets.xcassets/saint-filipposapostolos.imageset/saint-filipposapostolos.png",
+      "beforeSHA256": "a5a0f53e8c5abf383490124a0163846a97b9593af6a4c117f5a496d78ef85403",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "8ae1d7658b5175ff28b0350dbc9b7ccc4c8645bae71293354cc30d4a2f61eabe"
+    },
+    {
+      "id": "iakovosapostolos_2",
+      "name": "Άγιος Ιάκωβος ο Απόστολος και Αδελφόθεος πρώτος επίσκοπος Ιεροσολύμων",
+      "icon": "saint-iakovosapostolos_2",
+      "path": "Klimax/Assets.xcassets/saint-iakovosapostolos_2.imageset/saint-iakovosapostolos_2.png",
+      "beforeSHA256": "067165bde8ea18e97fa126ddaa902fffb91d719bfbbc3ffdb6898c6f0ac7efae",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "f773f6bea4c474c5ba8f99cfe751f04a610d3e72ae214339f7b208bc639a439b"
+    },
+    {
+      "id": "stachysapellis",
+      "name": "Άγιοι Στάχυς, Απελλής, Αμπλίας, Ουρβανός, Νάρκισσος και Αριστόβουλος οι Απόστολοι από τους Εβδομήκοντα",
+      "icon": "saint-stachysapellis",
+      "path": "Klimax/Assets.xcassets/saint-stachysapellis.imageset/saint-stachysapellis.png",
+      "beforeSHA256": "77d88a61e876c8f05d86733a60234a151c4ed0f360ce22399eeb33f797462827",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "96b78a4e817450bbe94c21b129ec71e1a9b279ac2d65bbe12746d2536f0ee486"
+    },
+    {
+      "id": "ermaspatrovas",
+      "name": "Άγιοι Ερμάς, Πατρόβας, Λίνος, Γάιος και Φιλόλογος Απόστολοι από τους Εβδομήκοντα",
+      "icon": "saint-ermaspatrovas",
+      "path": "Klimax/Assets.xcassets/saint-ermaspatrovas.imageset/saint-ermaspatrovas.png",
+      "beforeSHA256": "ad2a1bcc82f44842cb7f203052c3db248477390145616cc294230f0bfb34a7c4",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "a052f4bfde3747aeae1228205c9b4f36c828bc2423050d1059ab51b815dc5a31"
+    },
+    {
+      "id": "olympasirodion",
+      "name": "Άγιοι Ολυμπάς, Ηρωδίων, Έραστος, Σωσίπατρος και Κουάρτος οι Απόστολοι από τους Εβδομήκοντα",
+      "icon": "saint-olympasirodion",
+      "path": "Klimax/Assets.xcassets/saint-olympasirodion.imageset/saint-olympasirodion.png",
+      "beforeSHA256": "0c6ab6daa88251d00705ae8515352d3bfb25dd044c14fad1663b786ab3aca914",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "f8df17c406696cf8b5018a2aae44ae832f73ebb150bf5aa3c468256a9b25b8ad"
+    },
+    {
+      "id": "filimonapostolos",
+      "name": "Άγιοι Φιλήμων ο Απόστολος, Άρχιππος, Ονήσιμος και Απφία",
+      "icon": "saint-filimonapostolos",
+      "path": "Klimax/Assets.xcassets/saint-filimonapostolos.imageset/saint-filimonapostolos.png",
+      "beforeSHA256": "558e3606a8c4561e464c7d1a21a5547a7e37b79707130c0b8b267c85ebcb4be5",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "8d29b09e8c76bb06e500ba899e8454a6acc730e585f6e5b2534545d45ea22167"
+    },
+    {
+      "id": "sostheniskifas",
+      "name": "Άγιοι Σωσθένης, Κηφάς, Απολλώς, Τυχικός, Καίσαρ και Επαφρόδιτος οι Απόστολοι εκ των Εβδομήκοντα",
+      "icon": "saint-sostheniskifas",
+      "path": "Klimax/Assets.xcassets/saint-sostheniskifas.imageset/saint-sostheniskifas.png",
+      "beforeSHA256": "023cc91cbf8b46b539313bc395a0812c23056bd7720d02622f535afeec337a24",
+      "preserveOriginal": false,
+      "action": "replaced",
+      "afterSHA256": "b6bb455a56cc86cf56d677dc6617c538c4095ca071f8091b4197948bba8e8f59"
+    }
+  ]
+}

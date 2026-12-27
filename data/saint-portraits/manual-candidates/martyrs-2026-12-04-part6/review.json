@@ -1,0 +1,40 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/saint-potheinos-lougdounou.imageset/saint-potheinos-lougdounou.png",
+  "visualReview": "Reviewed against named sources at card size and inspected enlarged faces. Alexios represents the Ten of Chalke, as identified on the August 9 iconographic calendar.",
+  "entries": [
+    {
+      "id": "eirinaios-lougdounou",
+      "art": "saint-eirinaios-lougdounou",
+      "referenceNote": "OCA August 23 icon. Three-quarter gaze toward the viewer's right, parted brown hair, medium tapering beard. Crimson phelonion with gold embroidered edges, long white omophorion with fine red crosses, green underrobe. Blessing hand near breast and closed gilt Gospel at chest.",
+      "source": "https://www.oca.org/saints/lives/2026/08/23/102379-hieromartyr-irenaeus-bishop-of-lyons",
+      "prompt": "Create one 3:4 vertical Orthodox icon of Irenaeus of Lyon. OCA August 23 icon. Three-quarter gaze toward the viewer's right, parted brown hair, medium tapering beard. Crimson phelonion with gold embroidered edges, long white omophorion with fine red crosses, green underrobe. Blessing hand near breast and closed gilt Gospel at chest. First reference identifies this individual. Second is the paint-style benchmark only. Waist-up portrait, garments extend solidly through lower edge. Keep facial planes softly modeled in continuous warm flesh tones. Natural single eyebrows and restrained cheek shadows. Keep the forehead smooth, without ringlike marks, extra arches, decorative highlights or changes in skin colour. Quiet expression, subtly textured warm gold ground, one fine halo behind head, no title lettering, framing or margins.",
+      "imagePath": "Klimax/Assets.xcassets/saint-eirinaios-lougdounou.imageset/saint-eirinaios-lougdounou.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part6-eirinaios-lougdounou.jpg",
+      "referenceSHA256": "d0b6d08ac9b5bb7a1b06a013301d4186aade947df4699a1bdb4ff7471a421f1a",
+      "identityImageURL": "https://images.oca.org/icons/lg/august/0823.irenaeus-lyons.jpg"
+    },
+    {
+      "id": "dekamartyres",
+      "art": "saint-dekamartyres",
+      "referenceNote": "The named martyr Alexios, representing the Ten of Chalke as on the August 9 synaxarion page. Frontal, neat short brown beard, small deep-red round cap, gold mantle with a ruby-red jeweled collar. He holds his slim dark martyr's cross vertically with a single hand at his breast; his other hand is covered by the wrap. Preserve those Byzantine garment details.",
+      "source": "https://www.imoph.org/pdfs/IconologicalSynaxarion/08-August/09AugEng.pdf#page=1",
+      "prompt": "Create one 3:4 vertical Orthodox icon of Alexios of Chalke. The named martyr Alexios, representing the Ten of Chalke as on the August 9 synaxarion page. Frontal, neat short brown beard, small deep-red round cap, gold mantle with a ruby-red jeweled collar. He holds his slim dark martyr's cross vertically with a single hand at his breast; his other hand is covered by the wrap. Preserve those Byzantine garment details. First reference identifies this individual. Second is the paint-style benchmark only. Waist-up portrait, garments extend solidly through lower edge. Keep facial planes softly modeled in continuous warm flesh tones. Natural single eyebrows and restrained cheek shadows. Keep the forehead smooth, without ringlike marks, extra arches, decorative highlights or changes in skin colour. Quiet expression, subtly textured warm gold ground, one fine halo behind head, no title lettering, framing or margins.",
+      "imagePath": "Klimax/Assets.xcassets/saint-dekamartyres.imageset/saint-dekamartyres.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part6-dekamartyres.png",
+      "referenceSHA256": "08b034fc4ae8098a66cb15ff1aeea35c33893c31e57dc7bc0d50f432bb950093",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/08-August/09AugEng.pdf"
+    },
+    {
+      "id": "narkissosieromartyras",
+      "art": "saint-narkissosieromartyras",
+      "referenceNote": "Portrait following the named Saint-Barthélemy window in Bénévent-l’Abbaye, translated into painted icon technique. Keep its long narrow mature face, forked silver beard, gold episcopal headdress, burgundy robes with narrow gold embroidery, gilded crozier in his left hand with the small bronze oil lamp hanging in front, right hand raised in blessing. Use natural flesh tones for his hands. Eliminate the window's lead strips and architecture. Reference photo GFreihalter, via Wikimedia Commons. Source photograph by GFreihalter, cropped by Marium Alberto. Painted adaptation and source image licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/).",
+      "source": "https://commons.wikimedia.org/wiki/File:B%C3%A9n%C3%A9vent-l%E2%80%99Abbaye_Saint-Barth%C3%A9l%C3%A9my_Vitrail_Narcissus_of_Jerusalem_(cropped).jpg",
+      "prompt": "Create one 3:4 vertical Orthodox icon of Narcissus of Jerusalem. Portrait following the named Saint-Barthélemy window in Bénévent-l’Abbaye, translated into painted icon technique. Keep its long narrow mature face, forked silver beard, gold episcopal headdress, burgundy robes with narrow gold embroidery, gilded crozier in his left hand with the small bronze oil lamp hanging in front, right hand raised in blessing. Use natural flesh tones for his hands. Eliminate the window's lead strips and architecture. Reference photo GFreihalter, via Wikimedia Commons. First reference identifies this individual. Second is the paint-style benchmark only. Waist-up portrait, garments extend solidly through lower edge. Keep facial planes softly modeled in continuous warm flesh tones. Natural single eyebrows and restrained cheek shadows. Keep the forehead smooth, without ringlike marks, extra arches, decorative highlights or changes in skin colour. Quiet expression, subtly textured warm gold ground, one fine halo behind head, no title lettering, framing or margins.",
+      "imagePath": "Klimax/Assets.xcassets/saint-narkissosieromartyras.imageset/saint-narkissosieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-04-part6-narkissosieromartyras.jpg",
+      "referenceSHA256": "8110dade184482deae9116d7d6ee79b3b0e7b3b4ba5b2d13ca89bbca098c3543",
+      "identityImageURL": "https://upload.wikimedia.org/wikipedia/commons/c/c8/B%C3%A9n%C3%A9vent-l%E2%80%99Abbaye_Saint-Barth%C3%A9l%C3%A9my_Vitrail_Narcissus_of_Jerusalem_%28cropped%29.jpg"
+    }
+  ]
+}

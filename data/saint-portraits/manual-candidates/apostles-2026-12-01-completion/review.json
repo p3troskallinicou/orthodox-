@@ -1,0 +1,119 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/saint-agavosroyfos.imageset/saint-agavosroyfos.png",
+  "visualReview": "Individual portraits use close half-length framing. Group portraits use complete standing figures on one level. Each named source supplies the individual facial type, garments, posture, gestures and identifying objects.",
+  "entries": [
+    {
+      "id": "nathanailapostolos",
+      "prompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. Only ONE standing saint. Recreate Nathanael on the RIGHT under the fig tree in the Greek-inscribed reference, with short combed brown hair, short brown beard, deep indigo tunic, sage-green mantle, small closed red book held to the chest, bare feet. Individual portrait, no tree or Christ. Name for source review Nathanael of John 1.",
+      "sources": [
+        "https://icones.benedictinesmontdesoliviers.org/icones/nathanael-sous-le-figuier-avec-le-seigneur",
+        "https://www.saint.gr/1350/saint.aspx"
+      ],
+      "catalogueSource": "https://www.saint.gr/1350/saint.aspx",
+      "art": "saint-nathanailapostolos",
+      "halfLengthCorrectionPrompt": "Repaint the saint from reference 2 as a CLOSE HALF-LENGTH Byzantine icon matching reference 1 (John) in framing, figure scale, restrained warm gold texture and fine painterly modelling. Reference 1 is composition/style only; reference 2 is the subject whose exact facial identity, age, hair, beard, clothing colours, distinctive headwear and held objects must be retained. Portrait 3:4. Show from full halo down to waist/hips only. The head is large and readable, about 25 percent of canvas height, the halo completely contained near the upper edge with 5 percent top margin. Shoulders and torso fill most of the width. Hands and scroll/book visible in the lower half; robes continue beyond the bottom of the canvas. Match John's intimate half-length crop and muted, aged ochre gold background, not bright yellow. No legs, no feet, no distant full body. Do not turn the subject into John or introduce his book. Blank scrolls stay blank, rolled scrolls remain rolled. Preserve the subject's gestures with hands within the frame. No added lettering, frame or scenery.",
+      "framing": "Close half-length individual portrait matching John the Theologian, preserving individual gestures and body angle."
+    },
+    {
+      "id": "akylaspaylos",
+      "prompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. Show ONLY the four saints of the local commemoration of Lefkada: reproduce the three apostolic figures standing immediately at the viewer's left of Mary's throne in the source (brown-haired apostle with ochre drapery over pale blue holding a scroll; apostle with red mantle; Apostle Paul with high receding hairline and pointed beard, in teal and violet). Beside them show Sosion, the first bishop of Lefkada, the grey-haired bowing bishop nearest the throne at viewer's right wearing the blue patterned phelonion, crossed omophorion and red undergarment with Gospel. Place them in ONE group on level ground, 4 in all. No throne or other saints. Preserve named local icon's facial types.",
+      "sources": [
+        "https://imli.gr/hagiology/saint_paulo/",
+        "https://synodoiporia.blogspot.com/2011/07/blog-post_6396.html",
+        "https://www.saint.gr/4152/saint.aspx"
+      ],
+      "catalogueSource": "https://www.saint.gr/708/saint.aspx",
+      "art": "saint-akylaspaylos"
+    },
+    {
+      "id": "prochorosnikanor",
+      "prompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. Four deacons full length, viewer order: Prochoros youthful curly hair, sea-green mantle over blue, pen and paper; Nicanor from middle right, white deacon robe and orarion, golden vessel; Timon from lower right, blue-green over muted violet, scroll; Parmenas from lower left, violet mantle over teal, scroll. Use the four individually labelled portraits only. Omit Irene.",
+      "sources": [
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/07-July/28JulyEng.pdf"
+      ],
+      "catalogueSource": "https://www.saint.gr/2145/saint.aspx",
+      "art": "saint-prochorosnikanor"
+    },
+    {
+      "id": "silassiloyanos",
+      "prompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. Five figures. Left to right Silas white-haired white-bearded bishop in sage with Gospel, Silouanos high/receding forehead gray beard bishop in peach holding Gospel, Epenetos dark longer beard blue-gray mantle from lower RIGHT, Crescens older white hair and pointed white beard brick mantle from bottom center, Andronicos short brown hair and short beard lavender over teal from lower LEFT.",
+      "sources": [
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/07-July/30JulyEng.pdf"
+      ],
+      "catalogueSource": "https://www.saint.gr/746/saint.aspx",
+      "art": "saint-silassiloyanos"
+    },
+    {
+      "id": "thaddaiosapostolos",
+      "prompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. ONE saint only: Thaddeus preaching to Abgar at Edessa, the young short dark-haired figure seated in ivory-white draped garments in the UPPER LEFT panel of St Catherine's Sinai reference; show the same youthful face, hair, pale tunic with ivory cloak, bare feet, teaching hand, now standing. No beard beyond a trace if any. No king, throne, mandylion or other person.",
+      "sources": [
+        "https://mused.com/items/146887/scene-from-the-story-of-king-abgar-and-full-body-saints/",
+        "https://www.oca.org/saints/lives/2026/08/21/102355-apostle-thaddeus-of-the-seventy"
+      ],
+      "catalogueSource": "https://www.saint.gr/827/saint.aspx",
+      "art": "saint-thaddaiosapostolos",
+      "halfLengthCorrectionPrompt": "Repaint the saint from reference 2 as a CLOSE HALF-LENGTH Byzantine icon matching reference 1 (John) in framing, figure scale, restrained warm gold texture and fine painterly modelling. Reference 1 is composition/style only; reference 2 is the subject whose exact facial identity, age, hair, beard, clothing colours, distinctive headwear and held objects must be retained. Portrait 3:4. Show from full halo down to waist/hips only. The head is large and readable, about 25 percent of canvas height, the halo completely contained near the upper edge with 5 percent top margin. Shoulders and torso fill most of the width. Hands and scroll/book visible in the lower half; robes continue beyond the bottom of the canvas. Match John's intimate half-length crop and muted, aged ochre gold background, not bright yellow. No legs, no feet, no distant full body. Do not turn the subject into John or introduce his book. Blank scrolls stay blank, rolled scrolls remain rolled. Preserve the subject's gestures with hands within the frame. No added lettering, frame or scenery.",
+      "framing": "Close half-length individual portrait matching John the Theologian, preserving individual gestures and body angle."
+    },
+    {
+      "id": "markosaristarchos",
+      "prompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. Three saints only: Saints Mark of the Seventy, Aristarchus and Zenas. Translate the three figures of the named printed group icon in exactly its left to right order, preserving faces, hands, books and cross-marked bishop stoles. Add harmonious muted garment colours in the app style. Feet visible.",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/Special:Redirect/page/82885965",
+        "https://www.synaxarion.gr/gr/sid/745/sxsaintinfo.aspx"
+      ],
+      "catalogueSource": "https://www.saint.gr/2520/saint.aspx",
+      "art": "saint-markosaristarchos"
+    },
+    {
+      "id": "stachysapellis",
+      "prompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. Exactly SIX bishops, same ground level. From October sheet: Stachys (top right of the small four-person icon), Apelles (lower left), Amplias (lower right), Urban (upper left), Narcissus (top right individual portrait on sheet with brown hair and short brown beard), then Aristobulus (March sheet top right elderly bald high forehead and long white beard). Preserve each one’s characteristic beard shape and hair as portrayed, polystavrion and omophorion with crosses, appropriate books. Greek icon style. No other figures, all six from halo to shoes.",
+      "sources": [
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/31OctEng.pdf",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/03-March/15MarEng.pdf"
+      ],
+      "catalogueSource": "https://www.saint.gr/1048/saint.aspx",
+      "art": "saint-stachysapellis"
+    },
+    {
+      "id": "ermaspatrovas",
+      "prompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. Five bishops ONLY from BOTTOM group of identity sheet (ignore upper half), recreate exact lineup, pose, hair, beard, vestments and books: Hermas, Patrobas, Linus, Gaius, Philologus. No additional saint.",
+      "sources": [
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/05novEng.pdf"
+      ],
+      "catalogueSource": "https://www.saint.gr/2889/saint.aspx",
+      "art": "saint-ermaspatrovas"
+    },
+    {
+      "id": "olympasirodion",
+      "prompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. Five only, in this order: Olympas (top left first identity sheet) with silver hair and beard and blue mantle; Rodion (middle left) young beardless in pale blue; Erastos (middle right) dark beard with ochre and sky blue; Sosipater (RIGHT person of two-person third image) dark hair, long pointed beard, dark blue mantle over cream; Quartos (top right identity sheet) grey hair and pointed grey beard in muted plum. No Hieromartyr Milos, Jason, or Theocteristos.",
+      "sources": [
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/10novEng.pdf",
+        "https://www.oca.org/saints/lives/2025/04/28"
+      ],
+      "catalogueSource": "https://www.saint.gr/2963/saint.aspx",
+      "art": "saint-olympasirodion"
+    },
+    {
+      "id": "filimonapostolos",
+      "prompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. Four only: faithfully retain the three inscribed figures of the second reference as a family group: silver-haired, short-bearded Philemon with Gospel in violet, Apphia with lavender head covering and red mantle over pale green dress, youthful Archippus with short dark hair, blue mantle and rose tunic with scroll. Add the fourth, Onesimus, as a distinct fourth standing saint to their right, short brown beard and hair, red mantle over teal as in reference three. Exactly three men and one woman, full figures, all feet visible.",
+      "sources": [
+        "https://pravoslavie.press/ikony/apfiya-appiya-kolosskaya-ravnoap-mts/",
+        "https://pravoslavie.press/wp-content/uploads/icons/gallery/p1246_28510.jpg",
+        "https://www.goarch.org/chapel/saints?contentid=302&language=en"
+      ],
+      "catalogueSource": "https://www.saint.gr/3058/saint.aspx",
+      "art": "saint-filimonapostolos"
+    },
+    {
+      "id": "sostheniskifas",
+      "prompt": "Create a newly painted Orthodox+ catalog icon. Vertical 3:4 panel. The FIRST input (April 8 portrait) is STYLE AND COMPOSITION ONLY. Use its luminous golden background, subtle grain, fine oxblood halos and carefully modelled Byzantine faces and folds. Show all named saints standing shoulder-to-shoulder in one compact row at the SAME eye level and common ground, gently turned inward, every halo, head and both feet in the frame, with slim breathing room all around. Identifiable faces and clothes must come from the subsequent labelled identity reference(s). No text, decorations, composite tiers, labels or extra figures. Exactly SIX apostles from TOP group of dated December reference: follow left-to-right visual sequence of the first SIX there (Sosthenes, Apollos, Cephas, Tychicus, Caesar, Epaphroditus); omit rightmost seventh figure Onesiphorus and all the unrelated saints from the lower page. Use source age, beard, apostolic cloaks and poses, all standing shoulder to shoulder in one row.",
+      "sources": [
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/12-December/08decEng.pdf"
+      ],
+      "catalogueSource": "https://www.saint.gr/3203/saint.aspx",
+      "art": "saint-sostheniskifas"
+    }
+  ]
+}

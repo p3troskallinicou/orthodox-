@@ -1,0 +1,95 @@
+{
+  "entries": [
+    {
+      "id": "ninaisapostolos",
+      "art": "saint-ninaisapostolos",
+      "imagePath": "Klimax/Assets.xcassets/saint-ninaisapostolos.imageset/saint-ninaisapostolos.png",
+      "source": "https://www.saint.gr/225/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/isapostoloi-2026-12-15-ninaisapostolos.jpg",
+      "identityImageURL": "https://vatopaidi.files.wordpress.com/2010/01/st-nino.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/225/saint.aspx",
+      "referenceSHA256": "48f12f61237b8d310af3d1c324bfd99d171539a3960f34281a4bf2d3ce18c088",
+      "referenceNote": "Nina, enlightener of Georgia. White veil, dark locks and grapevine cross with descending arms, holding a closed Gospel.",
+      "publishedChecksum": "140793259c6e210a35b6393f76600074ca853d5c05e5d9aa515b001730ebcba5"
+    },
+    {
+      "id": "konstantinoseleni",
+      "art": "saint-konstantinoseleni",
+      "imagePath": "Klimax/Assets.xcassets/saint-konstantinoseleni.imageset/saint-konstantinoseleni.png",
+      "source": "https://www.saint.gr/1685/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/isapostoloi-2026-12-15-konstantinoseleni.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/04/1685/photos/AgioiKonstantinosEleni03.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/1685/saint.aspx",
+      "referenceSHA256": "b9999fcb5d66c8d224b6370dd33edc5a32d015f314f662961c2cb57911dd3b34",
+      "referenceNote": "Constantine and Helen. The two crowned figures flank one wooden cross, Constantine at the left and Helen in a white veil on the right.",
+      "publishedChecksum": "6c6af81eefef784099f9220313ffe4a00823c9ebdfa778cd6caaa407da529baa"
+    },
+    {
+      "id": "isapostolosolga",
+      "art": "saint-isapostolosolga",
+      "imagePath": "Klimax/Assets.xcassets/saint-isapostolosolga.imageset/saint-isapostolosolga.png",
+      "source": "https://www.saint.gr/2127/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/isapostoloi-2026-12-15-isapostolosolga.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0711/AgiaOlga02.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2127/saint.aspx",
+      "referenceSHA256": "58f082270cbe3dcbcefd1e3f3028a7f52c3cae0ebbb5ffe3f28df16a8889154f",
+      "referenceNote": "Olga, baptised Helena. Fur-trimmed cap over a white veil, green cloak, cross and model church.",
+      "publishedChecksum": "f833efdb5d53ed8f4544802757b824d356a74f23f5eb9aa6823a0a4027067ed0"
+    },
+    {
+      "id": "vladimirosisapostolos",
+      "art": "saint-vladimirosisapostolos",
+      "imagePath": "Klimax/Assets.xcassets/saint-vladimirosisapostolos.imageset/saint-vladimirosisapostolos.png",
+      "source": "https://www.saint.gr/2175/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/isapostoloi-2026-12-15-vladimirosisapostolos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0715/AgiosVladimir01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2175/saint.aspx",
+      "referenceSHA256": "9aa9d78cecd25d96458d649e815124780b347a2ac517b6161e81d0907e72f6a3",
+      "referenceNote": "Vladimir. The crowned elder has a divided grey beard, a fur-trimmed cloak and a slanted Orthodox cross.",
+      "publishedChecksum": "0b13708630001feb83747fa79cd0891c639757159e61448b99c132cbd6b0117d"
+    },
+    {
+      "id": "mariamagdalini",
+      "art": "saint-mariamagdalini",
+      "imagePath": "Klimax/Assets.xcassets/saint-mariamagdalini.imageset/saint-mariamagdalini.png",
+      "source": "https://www.saint.gr/734/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/isapostoloi-2026-12-15-mariamagdalini.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0734/photos/AgiaMariaMagdalini07.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/734/saint.aspx",
+      "referenceSHA256": "bb12f17a45cf3912ee9b7ce82e5dbe20f782628dd673c8a9d7ba437057b48fcd",
+      "referenceNote": "Mary Magdalene, myrrh-bearer. Olive mantle, red garment, open right palm and lidded myrrh vessel in her left hand.",
+      "publishedChecksum": "6d34918811ef532e52ddaa51537e39fae73ba47e9650e8b124c1e13f55d0fc4d"
+    },
+    {
+      "id": "theklaisapostolos",
+      "art": "saint-theklaisapostolos",
+      "imagePath": "Klimax/Assets.xcassets/saint-theklaisapostolos.imageset/saint-theklaisapostolos.png",
+      "source": "https://www.saint.gr/2489/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/isapostoloi-2026-12-15-theklaisapostolos.jpg",
+      "identityImageURL": "https://www.pigizois.gr/sinaxaristis/09/24_thekla.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2489/saint.aspx",
+      "referenceSHA256": "9c28b0aed2434ea268346e79adc4e834b875bedf0c071d4ef166c9442568cf53",
+      "referenceNote": "Thekla of Iconium. White head covering and two braids, pink and blue garments, slender cross and closed book.",
+      "publishedChecksum": "f36057f4a0e8f6b293d41c83e7ee681e649f021af6bb5875517b7bd3323e4002"
+    },
+    {
+      "id": "averkiosisapostolos",
+      "art": "saint-averkiosisapostolos",
+      "imagePath": "Klimax/Assets.xcassets/saint-averkiosisapostolos.imageset/saint-averkiosisapostolos.png",
+      "source": "https://www.saint.gr/2777/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/isapostoloi-2026-12-15-averkiosisapostolos.jpg",
+      "identityImageURL": "https://www.pigizois.gr/sinaxaristis/10/22.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2777/saint.aspx",
+      "referenceSHA256": "062f8bfc29cd983a14a3dadd1e254ec0b33c312f9d6f5c637e4464a3db1b7752",
+      "referenceNote": "Abercius of Hierapolis. The first Greek reference shows a high bald head, tapering beard, cross-patterned episcopal vestments, a blessing hand and closed Gospel.",
+      "publishedChecksum": "5f4729d6c7b7cc6adc9aab532b46e964b3a64ae7a595cd8d541cd043f4a8ccc0"
+    }
+  ]
+}

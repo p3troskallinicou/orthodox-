@@ -4,7 +4,8 @@ import UIKit
 private struct PrayerInvitation: Identifiable {
     let id = UUID()
     let kind: PrayerInvitationKind
-    let imageName: String
+    let presentedAt: Date
+    var imageName: String { kind.imageName(at: presentedAt) }
     let prayer: Prayer
     let categories: [PrayerCategory]
     let isPreview: Bool
@@ -33,6 +34,7 @@ struct PrayerInvitationCardLayout {
 /// Snoozes are in-app reminders: while active, or on the next eligible opening.
 struct PrayerEntryPresentation: ViewModifier {
     var isBlocked: Bool
+    var widgetVisitID: UUID? = nil
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var invitation: PrayerInvitation?
@@ -42,7 +44,10 @@ struct PrayerEntryPresentation: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .fullScreenCover(item: $invitation, onDismiss: { wake += 1 }) { item in
+            .fullScreenCover(item: $invitation, onDismiss: {
+                StreakCelebrationCenter.shared.didDismiss(.prayer)
+                wake += 1
+            }) { item in
                 // A transparent modal has no native glass sheet behind our card.
                 // Read safe areas before extending the canvas; otherwise the
                 // top inset is lost and the card jumps upwards.
@@ -73,7 +78,13 @@ struct PrayerEntryPresentation: ViewModifier {
             .onChange(of: scenePhase) { _, phase in
                 if phase == .background { entryPending = true }
             }
-            .task(id: "\(scenePhase)-\(wake)") {
+            .onChange(of: widgetVisitID, initial: true) { _, id in
+                guard id != nil else { return }
+                // The explicit destination takes priority over a launch prompt.
+                entryPending = false
+                invitation = nil
+            }
+            .task(id: "\(scenePhase)-\(wake)-\(widgetVisitID?.uuidString ?? "")") {
                 guard scenePhase == .active, invitation == nil else { return }
                 if entryPending {
                     entryPending = false
@@ -97,7 +108,6 @@ struct PrayerEntryPresentation: ViewModifier {
 
     private func close() {
         withAnimation(.easeOut(duration: 0.25)) { invitation = nil }
-        wake += 1
     }
 
     @MainActor private func presentIfEligible(allowFirst: Bool) async {
@@ -113,7 +123,8 @@ struct PrayerEntryPresentation: ViewModifier {
             #else
             let previewKind: PrayerInvitationKind? = nil
             #endif
-            guard let kind = previewKind ?? schedule.pending(at: Date(), allowFirstPresentation: allowFirst) else { return }
+            let now = Date()
+            guard let kind = previewKind ?? schedule.pending(at: now, allowFirstPresentation: allowFirst) else { return }
             guard !isBlocked, let root = UIApplication.shared.connectedScenes
                 .compactMap({ $0 as? UIWindowScene })
                 .first(where: { $0.activationState == .foregroundActive })?
@@ -122,9 +133,10 @@ struct PrayerEntryPresentation: ViewModifier {
             guard let data = try? PrayerStore.loadBundled(),
                   let prayer = data.categories.flatMap(\.prayers).first(where: { $0.id == kind.prayerID }),
                   prayer.isReadable else { return }
-            if previewKind == nil { schedule.markPresented(kind, at: Date()) }
+            StreakCelebrationCenter.shared.deferUntilDismissal(of: .prayer)
+            if previewKind == nil { schedule.markPresented(kind, at: now) }
             withAnimation(reduceMotion ? .easeOut(duration: 0.2) : .spring(response: 0.46, dampingFraction: 0.9)) {
-                invitation = PrayerInvitation(kind: kind, imageName: kind.imageName(at: Date()), prayer: prayer, categories: data.categories, isPreview: previewKind != nil)
+                invitation = PrayerInvitation(kind: kind, presentedAt: now, prayer: prayer, categories: data.categories, isPreview: previewKind != nil)
             }
             return
         }
@@ -132,15 +144,25 @@ struct PrayerEntryPresentation: ViewModifier {
 }
 
 private struct PrayerInvitationView: View {
+    @Environment(\.locale) private var locale
+    @AppStorage("scriptureFontSize") private var fontSize: Double = 21
+    @ScaledMetric(relativeTo: .headline) private var headingSize: CGFloat = 17
+    @ScaledMetric(relativeTo: .subheadline) private var detailSize: CGFloat = 15
+    @ScaledMetric(relativeTo: .body) private var linkSize: CGFloat = 17
+    private var typography: LiturgicalTypography { LiturgicalTypography(bodySize: fontSize) }
+
     let invitation: PrayerInvitation
     let close: () -> Void
     let snooze: (Date) -> Void
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @State private var isReading = false
     @State private var atEnd = false
     @State private var completed = false
+    @State private var checkmarkSettled = false
+    @State private var collectedPhoto = false
     @State private var linkedPrayer: PrayerRoute?
     @State private var showCustomReminder = false
     @State private var reminderTime = Date().addingTimeInterval(45 * 60)
@@ -193,10 +215,33 @@ private struct PrayerInvitationView: View {
             .accessibilityIdentifier("prayer.invitation.close")
             .padding(18)
         }
+        .overlay(alignment: .top) {
+            if collectedPhoto {
+                Label("Στη συλλογή σου", systemImage: "photo.stack")
+                    .font(.subheadline.weight(.semibold)).padding(12)
+                    .background(.regularMaterial, in: Capsule()).padding(.top, 18)
+                    .allowsHitTesting(false)
+            }
+        }
         .sensoryFeedback(.success, trigger: completed)
-        .task(id: completed) {
-            guard completed else { return }
-            try? await Task.sleep(for: .milliseconds(850))
+        .onChange(of: scenePhase) { _, phase in
+            // Don't revive a stale cover, or interrupt a prayer already underway.
+            guard phase == .active, !isReading, !invitation.isPreview else { return }
+            let now = Date()
+            if !Calendar.current.isDate(invitation.presentedAt, inSameDayAs: now)
+                || PrayerInvitationKind.current(at: now) != invitation.kind {
+                close()
+            }
+        }
+        .task(id: checkmarkSettled) {
+            guard checkmarkSettled else { return }
+            let hasStreak = StreakCelebrationCenter.shared.hasPendingCelebration
+            // Leave the collection notice readable. A streak on its own
+            // needs no extra pause between the checkmark and dismissal.
+            if collectedPhoto || !hasStreak {
+                let hold = hasStreak ? 320 : (collectedPhoto ? 1050 : 450)
+                do { try await Task.sleep(for: .milliseconds(hold)) } catch { return }
+            }
             guard !Task.isCancelled else { return }
             close()
         }
@@ -205,20 +250,26 @@ private struct PrayerInvitationView: View {
             NavigationStack {
                 PrayerReadingView(route: route, categories: invitation.categories)
                     .navigationDestination(for: PrayerRoute.self) { PrayerReadingView(route: $0, categories: invitation.categories) }
-                    .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Τέλος") { linkedPrayer = nil } } }
+                    .toolbar { ToolbarItem(placement: .topBarLeading) { Button("Τέλος") { linkedPrayer = nil } } }
             }
             }
         }
         .sheet(isPresented: $showCustomReminder) {
             NavigationStack {
                 VStack(spacing: 18) {
-                    DatePicker("Ώρα υπενθύμισης", selection: $reminderTime, in: Date()...Date().addingTimeInterval(24 * 60 * 60), displayedComponents: [.date, .hourAndMinute])
+                    if let times = invitation.kind.reminderTimes(after: Date()) {
+                        DatePicker("Ώρα υπενθύμισης", selection: $reminderTime, in: times, displayedComponents: .hourAndMinute)
                         .datePickerStyle(.compact)
                         .padding(20)
                         .background(.quaternary.opacity(0.3), in: RoundedRectangle(cornerRadius: 18))
-                    Text("Θα εμφανιστεί μέσα στην εφαρμογή εκείνη την ώρα ή την επόμενη φορά που θα την ανοίξεις.")
-                        .font(.subheadline).foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
+                        Text(locale.orthodox(invitation.kind == .morning
+                             ? "Η υπενθύμιση θα εμφανιστεί μέσα στην εφαρμογή μέχρι το μεσημέρι."
+                             : "Η υπενθύμιση θα εμφανιστεί μέσα στην εφαρμογή μέχρι τα μεσάνυχτα."))
+                            .font(.subheadline).foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                    } else {
+                        Text("Η ώρα για υπενθύμιση έχει περάσει.")
+                    }
                     Spacer(minLength: 0)
                 }
                 .padding(24)
@@ -228,7 +279,7 @@ private struct PrayerInvitationView: View {
                     ToolbarItem(placement: .cancellationAction) { Button("Άκυρο") { showCustomReminder = false } }
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Ορισμός") { showCustomReminder = false; snooze(reminderTime) }
-                            .disabled(reminderTime <= Date())
+                            .disabled(invitation.kind.reminderTimes(after: Date())?.contains(reminderTime) != true)
                     }
                 }
             }
@@ -239,23 +290,25 @@ private struct PrayerInvitationView: View {
     private var cover: some View {
         VStack(alignment: .leading, spacing: 0) {
             Spacer(minLength: 72)
-            Text(invitation.kind == .morning ? "ΣΤΟ ΞΕΚΙΝΗΜΑ ΤΗΣ ΜΕΡΑΣ" : "ΣΤΟ ΚΛΕΙΣΙΜΟ ΤΗΣ ΜΕΡΑΣ")
+            Text(locale.orthodox(invitation.kind == .morning ? "ΣΤΟ ΞΕΚΙΝΗΜΑ ΤΗΣ ΜΕΡΑΣ" : "ΣΤΟ ΚΛΕΙΣΙΜΟ ΤΗΣ ΜΕΡΑΣ"))
                 .font(.system(size: 11, weight: .semibold)).tracking(2)
                 .foregroundStyle(.white.opacity(0.8))
                 .padding(.bottom, 16)
-            Text(invitation.kind.coverTitle)
+            Text(locale.orthodox(invitation.kind.coverTitle))
                 .font(.custom("GFSDidot", size: 48, relativeTo: .largeTitle))
                 .lineSpacing(1)
                 .foregroundStyle(.white)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            Text(invitation.kind.subtitle)
+            Text(locale.orthodox(invitation.kind.subtitle))
                 .font(.system(.body, design: .serif))
                 .foregroundStyle(.white.opacity(0.86))
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 14)
             HStack(alignment: .center) {
-                reminderMenu
+                if let times = invitation.kind.reminderTimes(after: Date()) {
+                    reminderMenu(times: times)
+                }
                 Spacer(minLength: 12)
                 Button {
                     withAnimation(motion) { isReading = true }
@@ -276,13 +329,15 @@ private struct PrayerInvitationView: View {
         .padding(.bottom, 30)
     }
 
-    private var reminderMenu: some View {
+    private func reminderMenu(times: ClosedRange<Date>) -> some View {
         Menu {
             ForEach([15, 30, 60], id: \.self) { minutes in
-                Button("Σε \(minutes) λεπτά") { snooze(Date().addingTimeInterval(Double(minutes) * 60)) }
+                if Date().addingTimeInterval(Double(minutes) * 60) < times.upperBound.addingTimeInterval(60) {
+                    Button("Σε \(minutes) λεπτά") { snooze(Date().addingTimeInterval(Double(minutes) * 60)) }
+                }
             }
             Button("Άλλο…") {
-                reminderTime = Date().addingTimeInterval(45 * 60)
+                reminderTime = min(times.upperBound, times.lowerBound.addingTimeInterval(44 * 60))
                 showCustomReminder = true
             }
             Text("Υπενθύμιση μέσα στην εφαρμογή, όσο είναι ανοιχτή ή στην επόμενη είσοδο.")
@@ -298,7 +353,9 @@ private struct PrayerInvitationView: View {
     }
 
     private var reader: some View {
-        VStack(spacing: 0) {
+        let edition = locale.isOrthodoxEnglish ? EnglishServiceBook.reading(invitation.prayer.id) : nil
+        let prayer = edition?.applying(to: invitation.prayer) ?? invitation.prayer
+        return VStack(spacing: 0) {
             HStack {
                 Button {
                     withAnimation(motion) { isReading = false; atEnd = false }
@@ -310,23 +367,41 @@ private struct PrayerInvitationView: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel("Πίσω στην εικόνα")
                 Spacer()
+                HStack(spacing: 0) {
+                    ReaderFontSizeButton(fontSize: $fontSize, direction: .smaller, standalone: true)
+                    ReaderFontSizeButton(fontSize: $fontSize, direction: .larger, standalone: true)
+                }
+                .buttonStyle(.plain)
+                .glassCircleFallback(shape: Capsule(), interactive: false)
+                Spacer()
+                // Match the close button in the card's top-trailing overlay.
+                Color.clear.frame(width: 44, height: 44).allowsHitTesting(false)
             }
             .padding(18)
 
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 20) {
-                    Text(invitation.kind.title)
+                    Text(locale.orthodox(invitation.kind.title))
                         .font(.custom("GFSDidot", size: 32, relativeTo: .title))
                         .foregroundStyle(ink)
                         .padding(.bottom, 8)
                         .accessibilityAddTraits(.isHeader)
-                    ForEach(Array(invitation.prayer.body.enumerated()), id: \.offset) { index, paragraph in
+                    if locale.isOrthodoxEnglish && edition == nil {
+                        Text(verbatim: "Greek text").font(.caption).foregroundStyle(ink.opacity(0.7))
+                    } else if let note = edition?.editionNote {
+                        Text(verbatim: note).font(.caption).foregroundStyle(ink.opacity(0.7))
+                    }
+                    ForEach(Array(prayer.body.enumerated()), id: \.offset) { index, paragraph in
                         paragraphView(paragraph)
                         if let document = DeisisCatalog.document,
-                           let insertion = DeisisPlacementEngine.insertion(anchors: invitation.prayer.anchors, document: document, bodyCount: invitation.prayer.body.count),
+                           let insertion = DeisisPlacementEngine.insertion(anchors: prayer.anchors, document: document, bodyCount: prayer.body.count),
                            insertion.index == index + 1 {
-                            DeisisSection(document: document, placement: insertion.placement)
+                            DeisisSection(document: document, placement: insertion.placement,
+                                          typography: typography, namesOnly: edition != nil)
                         }
+                    }
+                    if let edition {
+                        Text(verbatim: edition.source).font(.caption).foregroundStyle(ink.opacity(0.7))
                     }
                     // Keep this space stable so docking never changes content
                     // height, triggers a scroll loop, or covers the final line.
@@ -363,11 +438,17 @@ private struct PrayerInvitationView: View {
     private var completionButton: some View {
         Button {
             guard !completed else { return }
-            if !invitation.isPreview, !PrayerPracticeMemory.didPray(prayerID: invitation.prayer.id) {
+            if !invitation.isPreview {
+                collectedPhoto = PersonalCollectionStore.shared.collectInvitation(imageNamed: invitation.imageName)
                 PrayerPracticeMemory.markPrayed(prayerID: invitation.prayer.id)
-                StreakStore.shared.record(.prayer, itemID: invitation.prayer.id)
+                let categoryID = invitation.categories.first { category in category.prayers.contains { $0.id == invitation.prayer.id } }?.id ?? ""
+                StreakStore.shared.recordPrayer(itemID: invitation.prayer.id, categoryID: categoryID, occurrenceID: "invitation:\(invitation.id)")
             }
-            withAnimation(motion) { completed = true }
+            withAnimation(motion, completionCriteria: .removed) {
+                completed = true
+            } completion: {
+                checkmarkSettled = true
+            }
         } label: {
             Image(systemName: completed ? "checkmark.circle.fill" : "checkmark")
                 .font(.system(size: 24, weight: .semibold))
@@ -377,7 +458,7 @@ private struct PrayerInvitationView: View {
         }
         .buttonStyle(.plain)
         .disabled(completed)
-        .accessibilityLabel(completed ? "Η προσευχή ολοκληρώθηκε" : "Ολοκλήρωση προσευχής")
+        .accessibilityLabel(locale.orthodox(completed ? "Η προσευχή ολοκληρώθηκε" : "Ολοκλήρωση προσευχής"))
         .accessibilityIdentifier(atEnd ? "prayer.invitation.complete.end" : "prayer.invitation.complete.floating")
     }
 
@@ -389,29 +470,39 @@ private struct PrayerInvitationView: View {
                let target = category.prayers.first(where: { $0.id == targetID }) {
                 Button { linkedPrayer = PrayerRoute(category: category, prayer: target) } label: {
                     HStack {
-                        Text(parts.count > 1 ? String(parts[1]).interfaceGreek : target.titleGreek.interfaceGreek)
+                        Text(locale.orthodox(parts.count > 1 ? String(parts[1]) : target.titleGreek).interfaceGreek)
                         Spacer()
                         Image(systemName: "arrow.up.right")
                     }
-                    .font(.body).foregroundStyle(ink)
+                    .font(.system(size: typography.size(linkSize))).foregroundStyle(ink)
                     .padding(16).background(ink.opacity(0.06), in: RoundedRectangle(cornerRadius: 16))
                 }
                 .buttonStyle(.plain)
             }
+        } else if text.hasPrefix("@s:"), let divider = text.firstIndex(of: "|") {
+            VStack(alignment: .leading, spacing: 6) {
+                ServiceSpeakerLabel(speaker: String(text[..<divider].dropFirst(3)), voice: nil, typography: typography)
+                paragraphText(String(text[text.index(after: divider)...]))
+            }
         } else if text.hasPrefix("@h:") || text.hasPrefix("@m:") || text.hasPrefix("@r:") {
             Text(String(text.dropFirst(3)))
-                .font(.system(text.hasPrefix("@h:") ? .headline : .subheadline, design: .serif))
+                .font(.system(size: typography.size(text.hasPrefix("@h:") ? headingSize : detailSize),
+                              weight: text.hasPrefix("@h:") ? .semibold : .regular, design: .serif))
                 .foregroundStyle(ink.opacity(0.74))
                 .frame(maxWidth: .infinity, alignment: .center)
                 .padding(.top, text.hasPrefix("@h:") ? 12 : 0)
                 .fixedSize(horizontal: false, vertical: true)
         } else {
-            Text(text)
-                .font(.custom("GentiumBookPlus-Regular", size: 22, relativeTo: .body))
-                .lineSpacing(7)
-                .foregroundStyle(ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .textSelection(.enabled)
+            paragraphText(text)
         }
+    }
+
+    private func paragraphText(_ text: String) -> some View {
+        typography.text(text, invitationInk: ink)
+            .font(.custom("GentiumBookPlus-Regular", size: fontSize, relativeTo: .body))
+            .lineSpacing(7)
+            .foregroundStyle(ink)
+            .fixedSize(horizontal: false, vertical: true)
+            .textSelection(.enabled)
     }
 }

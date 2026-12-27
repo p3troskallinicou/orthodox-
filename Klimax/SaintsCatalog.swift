@@ -78,10 +78,29 @@ struct SaintsData: Codable {
     let ranks: [SaintRank]
 }
 
-private struct SaintSearchResult: Identifiable {
+struct SaintSearchResult: Identifiable {
     let saint: SaintEntry
     let rank: SaintRank
     var id: String { saint.id }
+
+    static func find(_ query: String, in ranks: [SaintRank]) -> [Self] {
+        let queryKey = saintSearchKey(query)
+        guard !queryKey.isEmpty else { return [] }
+
+        return ranks.flatMap { rank in
+            rank.saints.compactMap { saint in
+                let haystack = saintSearchKey([
+                    saint.name,
+                    saint.nameEnglish ?? "",
+                    saint.feast ?? "",
+                    saint.rankTitle ?? "",
+                    rank.titleGreek,
+                    rank.titleEnglish ?? ""
+                ].joined(separator: " "))
+                return saintSearchMatches(queryKey: queryKey, in: haystack) ? Self(saint: saint, rank: rank) : nil
+            }
+        }
+    }
 }
 
 struct SaintRank: Codable, Identifiable, Hashable {
@@ -134,7 +153,7 @@ struct SaintEntry: Codable, Identifiable, Hashable {
 }
 
 @MainActor
-private final class SaintFavoritesStore: ObservableObject {
+final class SaintFavoritesStore: ObservableObject {
     static let shared = SaintFavoritesStore()
 
     @Published private(set) var favoriteIDs: Set<String>
@@ -148,12 +167,16 @@ private final class SaintFavoritesStore: ObservableObject {
         favoriteIDs.contains(saint.id)
     }
 
+    func add(_ saint: SaintEntry) {
+        if !contains(saint) { toggle(saint) }
+    }
+
     func toggle(_ saint: SaintEntry) {
-        if favoriteIDs.contains(saint.id) {
-            favoriteIDs.remove(saint.id)
-        } else {
-            favoriteIDs.insert(saint.id)
-        }
+        toggle(id: saint.id)
+    }
+
+    func toggle(id: String) {
+        if !favoriteIDs.insert(id).inserted { favoriteIDs.remove(id) }
         UserDefaults.standard.set(Array(favoriteIDs).sorted(), forKey: storageKey)
     }
 
@@ -314,23 +337,34 @@ private enum SaintPresentation {
     }
 }
 
-// Shared symbol for a rank — used as the placeholder until a real icon exists.
+// The same silhouette marks a category in the catalogue, collection and iconostasis.
 enum SaintGlyph {
-    static func forRank(_ id: String) -> String {
+    static func forRank(_ id: String, size: CGFloat) -> some View {
+        symbol(for: id)
+            .resizable()
+            .scaledToFit()
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
+    }
+
+    private static func symbol(for id: String) -> Image {
         switch id {
-        case "theotokos":    return "star.circle.fill"
-        case "apostoloi":   return "scroll.fill"
-        case "profitai":    return "flame.fill"
-        case "ierarchai":   return "cross.fill"
-        case "martyres":    return "crown.fill"
-        case "osioi":       return "leaf.fill"
-        case "omologitai":  return "hand.raised.fill"
-        case "anargyroi":   return "cross.case.fill"
-        case "neomartyres": return "star.fill"
-        case "dikaioi":     return "figure.stand"
-        case "myroforoi":   return "drop.fill"
-        case "synaxeis":    return "person.3.fill"
-        default:            return "person.fill"
+        case "apostoloi":   Image(systemName: "scroll.fill")
+        case "profitai":    Image(systemName: "flame.fill")
+        case "ierarchai":   Image(.saintGlyphMitre)
+        case "martyres":    Image(systemName: "crown.fill")
+        case "osioi":       Image(.saintGlyphRope)
+        case "omologitai":  Image(.saintGlyphConfession)
+        case "anargyroi":   Image(systemName: "cross.case.fill")
+        case "neomartyres": Image(.saintGlyphMartyrCross)
+        case "dikaioi":     Image(.saintGlyphScales)
+        case "agioi":       Image(.saintGlyphHalo)
+        case "isapostoloi": Image(.saintGlyphMission)
+        case "asomatoi":    Image(.saintGlyphWings)
+        case "theotokos":   Image(systemName: "star.circle.fill")
+        case "myroforoi":   Image(systemName: "drop.fill")
+        case "synaxeis":    Image(systemName: "person.3.fill")
+        default:            Image(systemName: "person.fill")
         }
     }
 }
@@ -343,7 +377,10 @@ enum SaintGlyph {
 final class SaintsStore {
     static let shared = SaintsStore()
 
-    private(set) var ranks: [SaintRank] = []
+    private(set) var ranks: [SaintRank] = [] {
+        didSet { catalogRevision += 1 }
+    }
+    private(set) var catalogRevision = 0
     private(set) var isLoading = false
     private(set) var loadError: String?
 
@@ -477,7 +514,9 @@ final class SaintsStore {
             name: primary.name.isEmpty ? bundled.name : primary.name,
             nameEnglish: primary.nameEnglish ?? bundled.nameEnglish,
             feast: primary.feast ?? bundled.feast,
-            icon: primary.icon ?? bundled.icon,
+            icon: primary.icon.flatMap {
+                $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0
+            } ?? bundled.icon,
             rankTitle: primary.rankTitle ?? bundled.rankTitle,
             bio: useBundledBio ? bundledBio : primaryBio,
             apolytikion: primaryHymn ?? bundled.apolytikion,
@@ -503,161 +542,221 @@ final class SaintsStore {
 // MARK: - Catalogue (the "Ἅγιοι" root — list of ranks)
 // ===========================================================================
 
+// Keep the catalogue and its search data intact when the interface language changes.
+extension Locale {
+    func saintName(_ saint: SaintEntry) -> String {
+        guard isOrthodoxEnglish else { return saint.displayName }
+        let reviewed = orthodox(saint.name)
+        if reviewed != saint.name { return reviewed }
+        if let name = saint.nameEnglish?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty {
+            return name
+        }
+        return saint.displayName
+    }
+
+    func saintRank(_ rank: SaintRank) -> String {
+        catalogueTitle(rank.titleGreek, english: rank.titleEnglish?.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+
+    // The catalogue includes fixed dates, paired dates and named movable feasts.
+    func saintFeast(_ source: String) -> String {
+        guard isOrthodoxEnglish else { return source }
+        return source.interfaceGreek.components(separatedBy: " & ").map { feast in
+            let parts = feast.split(separator: " ", maxSplits: 1)
+            guard parts.count == 2, Int(parts[0]) != nil else { return orthodox(feast) }
+            return "\(parts[0]) \(orthodox(String(parts[1])))"
+        }.joined(separator: " & ")
+    }
+}
+
 struct SaintsCatalogView: View {
+    @Namespace private var rankZoom
+    @Namespace private var browseSelection
+    var topInset: CGFloat
+    let rank: SaintRank?
+    @State private var rankID: String?
+    @State private var catalog: [SaintCollectionItem]?
+    @State private var browsePosition = ScrollPosition(edge: .top)
+    @State private var pinned = false
+    @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private let tour: SaintsTour?
+    private var ranks: [SaintRank] { tour?.ranks ?? store.ranks }
+
+    init(topInset: CGFloat = 12, rank: SaintRank? = nil, startsInCollection: Bool = false, tour: SaintsTour? = nil) {
+        self.tour = tour
+        self.topInset = topInset
+        self.rank = rank
+        _showingCollection = State(initialValue: rank == nil && startsInCollection)
+    }
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var store = SaintsStore.shared
     @State private var query = ""
     @State private var showingCollection = false
     @ObservedObject private var favorites = SaintFavoritesStore.shared
-    @ObservedObject private var collection = SaintCollectionStore.shared
+
+    private var pageTitle: String {
+        rank.map { locale.saintRank($0) } ?? locale.orthodox("Άγιοι")
+    }
 
     private var searchResults: [SaintSearchResult] {
-        let queryKey = saintSearchKey(query)
-        guard !queryKey.isEmpty else { return [] }
-
-        return store.ranks.flatMap { rank in
-            rank.saints.compactMap { saint in
-                let haystack = saintSearchKey([
-                    saint.name,
-                    saint.nameEnglish ?? "",
-                    saint.feast ?? "",
-                    saint.rankTitle ?? "",
-                    rank.titleGreek,
-                    rank.titleEnglish ?? ""
-                ].joined(separator: " "))
-                return saintSearchMatches(queryKey: queryKey, in: haystack) ? SaintSearchResult(saint: saint, rank: rank) : nil
-            }
-        }
+        SaintSearchResult.find(query, in: ranks)
     }
 
     private var favoriteResults: [SaintSearchResult] {
-        favorites.favoriteResults(in: store.ranks)
+        favorites.favoriteResults(in: ranks)
     }
 
     var body: some View {
         ZStack {
-            Color.clear
-            if store.ranks.isEmpty && store.isLoading {
+            if showingCollection { Paper.bg.ignoresSafeArea() }
+            if ranks.isEmpty && store.isLoading {
                 ProgressView().tint(Paper.gold)
-            } else if store.ranks.isEmpty, let err = store.loadError {
+            } else if ranks.isEmpty, let err = store.loadError {
                 VStack(spacing: 10) {
                     Image(systemName: "exclamationmark.triangle")
                         .font(.system(size: 26)).foregroundStyle(Paper.gold)
-                    Text(err).font(.system(size: 13)).foregroundStyle(Paper.inkMute)
+                    Text(locale.orthodox(err)).font(.system(size: 13)).foregroundStyle(Paper.inkMute)
                         .multilineTextAlignment(.center).padding(.horizontal, 40)
                 }
+            } else if let rank {
+                ScrollView { SaintCategoryContent(rank: rank, tour: tour) }
             } else {
-                VStack(spacing: 0) {
-                    sectionPicker
-                        .padding(.horizontal, 20).padding(.top, 82).padding(.bottom, 12)
-                    if showingCollection {
-                        SaintCollectionView(ranks: store.ranks, embedded: true)
-                    } else {
+                // Keep one scroll view and one picker alive. Only the incoming
+                // content rises, without animating the height of the whole gallery.
                 ScrollView {
-                    LazyVStack(spacing: 12) {
-                        searchField
-                            .padding(.bottom, 2)
-                            .logosBlockRise(0)
-
-                        if saintSearchKey(query).isEmpty {
-                            VStack(alignment: .leading, spacing: 5) {
-                                Text("Γνώρισε τους Αγίους")
-                                    .font(.system(size: 26, weight: .semibold, design: .serif)).foregroundStyle(Paper.ink)
-                                Text("Βίοι, λόγοι και μνήμες. Διάλεξε μια κατηγορία για να ξεκινήσεις.")
-                                    .font(.subheadline).foregroundStyle(Paper.inkMute)
-                            }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
-
-                            if !favoriteResults.isEmpty {
-                                NavigationLink {
-                                    SaintFavoritesView(ranks: store.ranks)
-                                } label: {
-                                    SaintFavoritesRow(count: favoriteResults.count)
-                                }
-                                .buttonStyle(.plain)
-                                .logosBlockRise(2)
+                    VStack(spacing: 12) {
+                        inlinePicker.padding(.horizontal, 20).padding(.top, 4)
+                        if showingCollection {
+                            if let catalog {
+                                SaintCollectionView(ranks: ranks, catalog: catalog, rankID: $rankID)
+                                    .logosBlockRise(0)
+                            } else {
+                                ProgressView().tint(Gild.accentForeground).padding(.top, 36)
                             }
-
-                            LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                                ForEach(store.ranks) { rank in
-                                    NavigationLink(value: rank) {
-                                        SaintRankRow(rank: rank)
-                                    }
-                                    .buttonStyle(.plain)
-                                }
-                            }
-                            .logosBlockRise(3)
-                        } else if searchResults.isEmpty {
-                            emptySearchState
-                                .padding(.top, 28)
-                                .logosBlockRise(1)
                         } else {
-                            searchResultsLabel
-                                .logosBlockRise(1)
-                            LazyVStack(spacing: 12) {
-                                ForEach(searchResults) { result in
-                                    NavigationLink(value: result.saint) {
-                                        SaintSearchRow(result: result)
-                                    }
-                                    .buttonStyle(.plain)
-                                }
-                            }
-                            .logosBlockRise(2)
+                            biographies.logosBlockRise(0)
                         }
-                        Spacer(minLength: 24)
                     }
-                    .padding(.horizontal, 20).padding(.top, 4)
                 }
-                    }
+                .scrollIndicators(.hidden)
+                .scrollPosition($browsePosition)
+                .onScrollGeometryChange(for: Bool.self) { scroll in
+                    scroll.contentOffset.y + scroll.contentInsets.top > 48
+                } action: { _, raised in
+                    withAnimation(reduceMotion ? nil : .easeOut(duration: 0.18)) { pinned = raised }
                 }
             }
         }
-        .task { await store.load() }
-    }
-
-    private var sectionPicker: some View {
-        HStack(spacing: 5) {
-            sectionButton("Βίοι Αγίων", symbol: "book.closed", collection: false)
-            sectionButton("Η συλλογή μου", symbol: "rectangle.stack", collection: true)
-        }
-        .padding(4)
-        .background(Paper.ink.opacity(0.045), in: RoundedRectangle(cornerRadius: 18))
-    }
-
-    private func sectionButton(_ title: String, symbol: String, collection: Bool) -> some View {
-        let selected = showingCollection == collection
-        return Button { showingCollection = collection } label: {
-            Label(title, systemImage: symbol)
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(selected ? Gild.accentForeground : Paper.inkMute)
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .background(selected ? Paper.card : .clear, in: RoundedRectangle(cornerRadius: 14))
-        }.buttonStyle(.plain)
-            .accessibilityAddTraits(selected ? .isSelected : [])
-    }
-
-    private var searchField: some View {
-        HStack(spacing: 9) {
-            Image(systemName: "magnifyingglass")
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(Paper.inkMute.opacity(0.8))
-            TextField("Αναζήτηση αγίου…", text: $query)
-                .font(.system(size: 15))
-                .foregroundStyle(Paper.ink)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-            if !query.isEmpty {
-                Button { query = "" } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(Paper.inkMute.opacity(0.55))
+        .navigationTitle(pageTitle)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                if rank == nil && pinned {
+                    SaintBrowsePicker(collection: browseSection, compact: true, selection: browseSelection)
+                        .transition(.opacity.combined(with: .offset(y: reduceMotion ? 0 : 7)))
+                } else {
+                    Text(pageTitle)
+                        .font(.headline).lineLimit(1).minimumScaleFactor(0.65)
+                        .accessibilityAddTraits(.isHeader)
                 }
-                .buttonStyle(.plain)
             }
         }
-        .padding(.horizontal, 15)
-        .padding(.vertical, 13)
-        .background(Paper.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Paper.hairline, lineWidth: 1))
-        .shadow(color: .black.opacity(0.035), radius: 8, x: 0, y: 4)
+        .toolbarBackground(.ultraThinMaterial, for: .navigationBar)
+        .toolbarBackground(pinned ? .visible : .automatic, for: .navigationBar)
+        .task { if tour == nil { await store.load() } }
+        .task(id: store.catalogRevision) {
+            guard tour == nil, rank == nil, !ranks.isEmpty else { return }
+            // Validate the quiz bundle and index the cards before the first
+            // switch. Rebuild only if a fresh catalogue replaces the ranks.
+            let snapshot = ranks
+            let items = await Task.detached(priority: .userInitiated) {
+                snapshot.saintCollectionItems
+            }.value
+            guard !Task.isCancelled else { return }
+            catalog = items
+        }
+    }
+
+    private var biographies: some View {
+        VStack(spacing: 12) {
+            SaintSearchField(query: $query).allowsHitTesting(tour == nil)
+                .padding(.bottom, 2)
+
+            if saintSearchKey(query).isEmpty {
+                VStack(alignment: .leading, spacing: 5) {
+                    Text("Γνώρισε τους Αγίους")
+                        .font(.system(size: 26, weight: .semibold, design: .serif)).foregroundStyle(Paper.ink)
+                    Text("Βίοι, λόγοι και μνήμες. Διάλεξε μια κατηγορία για να ξεκινήσεις.")
+                        .font(.subheadline).foregroundStyle(Paper.inkMute)
+                }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
+
+                if !favoriteResults.isEmpty {
+                    NavigationLink {
+                        SaintFavoritesView(ranks: ranks)
+                    } label: {
+                        SaintFavoritesRow(count: favoriteResults.count)
+                    }
+                    .buttonStyle(.plain).allowsHitTesting(tour == nil)
+                }
+
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: typeSize.isAccessibilitySize ? 1 : 2), spacing: 12) {
+                    ForEach(ranks) { rank in
+                        if let tour {
+                            if rank.id == "apostoloi" {
+                                Button(action: tour.open) { SaintRankRow(rank: rank) }
+                                    .buttonStyle(.plain)
+                                    .accessibilityIdentifier("guide.saint.rank")
+                                    .guideFocus(true)
+                            } else {
+                                SaintRankRow(rank: rank).accessibilityHidden(true)
+                            }
+                        } else {
+                            NavigationLink {
+                                SaintsCatalogView(rank: rank).cardZoom(from: rank.id, in: rankZoom)
+                            } label: {
+                                SaintRankRow(rank: rank)
+                            }
+                            .buttonStyle(.plain)
+                            .cardZoomSource(rank.id, in: rankZoom)
+                        }
+                    }
+                }
+            } else if searchResults.isEmpty {
+                emptySearchState
+                    .padding(.top, 28)
+            } else {
+                searchResultsLabel
+                LazyVStack(spacing: 12) {
+                    ForEach(searchResults) { result in
+                        NavigationLink { SaintDetailView(saint: result.saint) } label: {
+                            SaintSearchRow(result: result)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+            Spacer(minLength: 24)
+        }
+        .padding(.horizontal, 20)
+    }
+
+    private var browseSection: Binding<Bool> {
+        Binding(get: { showingCollection }, set: { next in
+            guard tour == nil, next != showingCollection else { return }
+            browsePosition.scrollTo(edge: .top)
+            pinned = false
+            showingCollection = next
+        })
+    }
+
+    private var inlinePicker: some View {
+        SaintBrowsePicker(collection: browseSection, compact: false, selection: browseSelection)
+            .padding(.top, topInset)
+            .opacity(pinned ? 0 : 1)
+            .allowsHitTesting(!pinned)
+            .accessibilityHidden(pinned)
     }
 
     private var searchResultsLabel: some View {
@@ -683,6 +782,77 @@ struct SaintsCatalogView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 26)
+    }
+}
+
+struct SaintSearchField: View {
+    @Binding var query: String
+
+    var body: some View {
+        HStack(spacing: 9) {
+            Image(systemName: "magnifyingglass")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(Paper.inkMute.opacity(0.8))
+            TextField("Αναζήτηση αγίου…", text: $query)
+                .font(.system(size: 15))
+                .foregroundStyle(Paper.ink)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+            if !query.isEmpty {
+                Button { query = "" } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(Paper.inkMute.opacity(0.55))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Καθαρισμός αναζήτησης")
+            }
+        }
+        .padding(.horizontal, 15)
+        .padding(.vertical, 13)
+        .background(Paper.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Paper.hairline, lineWidth: 1))
+        .shadow(color: .black.opacity(0.035), radius: 8, x: 0, y: 4)
+    }
+}
+
+struct SaintBrowsePicker: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Binding var collection: Bool
+    let compact: Bool
+    let selection: Namespace.ID
+
+    var body: some View {
+        HStack(spacing: 2) {
+            button("Βίοι Αγίων", symbol: "book.closed", opensCollection: false)
+            button("Η συλλογή μου", symbol: "rectangle.stack", opensCollection: true)
+        }
+        .padding(3)
+        .animation(reduceMotion ? nil : .smooth(duration: 0.2), value: collection)
+        .background(.thinMaterial, in: Capsule())
+        .overlay { Capsule().strokeBorder(Paper.hairline.opacity(0.7)) }
+    }
+
+    private func button(_ title: LocalizedStringKey, symbol: String, opensCollection: Bool) -> some View {
+        let selected = collection == opensCollection
+        return Button { collection = opensCollection } label: {
+            HStack(spacing: 5) {
+                if !compact { Image(systemName: symbol) }
+                Text(title).lineLimit(1).minimumScaleFactor(0.8)
+            }
+            .font(.system(size: compact ? 12 : 13, weight: .semibold))
+            .padding(.horizontal, compact ? 9 : 6)
+            .frame(maxWidth: compact ? nil : .infinity, minHeight: compact ? 32 : 44)
+            .foregroundStyle(selected ? Gild.accentForeground : Paper.inkSoft)
+            .background {
+                if selected {
+                    Capsule().fill(Paper.card).matchedGeometryEffect(id: compact, in: selection)
+                }
+            }
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
 
@@ -755,6 +925,7 @@ private struct SaintCollectionEntryRow: View {
 }
 
 private struct SaintFavoritesRow: View {
+    @Environment(\.locale) private var locale
     let count: Int
 
     var body: some View {
@@ -765,14 +936,7 @@ private struct SaintFavoritesRow: View {
                     .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(Paper.gold)
             }
-            VStack(alignment: .leading, spacing: 3) {
-                Text("Αγαπημένοι")
-                    .font(.system(size: 19, weight: .regular, design: .serif))
-                    .foregroundStyle(Paper.ink)
-                Text("\(count) \(count == 1 ? "ἅγιος" : "ἅγιοι")")
-                    .font(.system(size: 12))
-                    .foregroundStyle(Paper.inkMute)
-            }
+            SaintCategoryCaption(title: locale.orthodox("Αγαπημένοι"), count: count, alignment: .leading)
             Spacer()
             Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold))
                 .foregroundStyle(Paper.inkMute.opacity(0.6))
@@ -783,32 +947,57 @@ private struct SaintFavoritesRow: View {
     }
 }
 
-private struct SaintRankRow: View {
-    let rank: SaintRank
+/// A rank is either one name or a pair. Fit the shared type size to the
+/// available width before SwiftUI can push part of a word onto another line.
+struct SaintRankLabel: View {
+    let title: String
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                ZStack {
-                RoundedRectangle(cornerRadius: 13).fill(Paper.gold.opacity(0.09)).frame(width: 42, height: 42)
-                Image(systemName: SaintGlyph.forRank(rank.id))
-                    .font(.system(size: 18)).foregroundStyle(Gild.accentForeground)
-                }
-                Spacer(minLength: 0)
-                Image(systemName: "arrow.up.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(Paper.inkMute)
-            }
-            VStack(alignment: .leading, spacing: 3) {
-                Text(rank.titleGreek.interfaceGreek)
-                    .font(.system(size: 18, weight: .semibold, design: .serif))
-                    .foregroundStyle(Paper.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text("\(rank.saints.count) Άγιοι")
-                    .font(.system(size: 12)).foregroundStyle(Paper.inkMute)
-            }
+        Text(title)
+            .lineLimit(title.contains(" ") ? 2 : 1)
+            .minimumScaleFactor(0.55)
+    }
+}
+
+private struct SaintCategoryCaption: View {
+    let title: String
+    let count: Int
+    var alignment: HorizontalAlignment = .center
+
+    var body: some View {
+        VStack(alignment: alignment, spacing: 5) {
+            SaintRankLabel(title: title)
+                .font(.system(size: 21, weight: .semibold, design: .serif))
+                .foregroundStyle(Paper.ink)
+                .multilineTextAlignment(alignment == .leading ? .leading : .center)
+                .fixedSize(horizontal: false, vertical: true)
+            (count == 1 ? Text("1 Άγιος") : Text("\(count) Άγιοι"))
+                .font(.system(size: 12)).foregroundStyle(Paper.inkMute)
         }
-        .frame(maxWidth: .infinity, minHeight: 114, alignment: .topLeading)
-        .padding(.horizontal, 16).padding(.vertical, 14)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Paper.card)
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Paper.hairline, lineWidth: 1)))
+    }
+}
+
+struct SaintRankRow: View {
+    let rank: SaintRank
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        VStack(spacing: 14) {
+            SaintGlyph.forRank(rank.id, size: 44)
+                .foregroundStyle(Gild.accentForeground)
+                .frame(height: 48)
+            SaintCategoryCaption(title: locale.saintRank(rank), count: rank.saints.count)
+                .frame(minHeight: 68)
+        }
+        .frame(maxWidth: .infinity, minHeight: 154)
+        .overlay(alignment: .topTrailing) {
+            Image(systemName: "arrow.up.right")
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(Gild.accentForeground)
+                .accessibilityHidden(true)
+        }
+        .padding(16)
+        .modifier(LogosObjectSurface(kind: .iconPanel))
     }
 }
 
@@ -826,7 +1015,7 @@ private struct SaintFavoritesView: View {
             ScrollView {
                 LazyVStack(spacing: 12) {
                     ForEach(results) { result in
-                        NavigationLink(value: result.saint) {
+                        NavigationLink { SaintDetailView(saint: result.saint) } label: {
                             SaintSearchRow(result: result)
                         }
                         .buttonStyle(.plain)
@@ -844,82 +1033,87 @@ private struct SaintFavoritesView: View {
 
 private struct SaintSearchRow: View {
     let result: SaintSearchResult
-
-    var body: some View {
-        HStack(spacing: 14) {
-            SaintAvatar(icon: result.saint.icon, rankID: result.rank.id, size: 44)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(result.saint.displayName)
-                    .font(.system(size: 17, weight: .regular, design: .serif))
-                    .foregroundStyle(Paper.ink)
-                    .multilineTextAlignment(.leading)
-                Text(result.saint.feast ?? result.rank.titleGreek)
-                    .font(.system(size: 12))
-                    .foregroundStyle(Paper.inkMute)
-                    .lineLimit(1)
-            }
-            Spacer()
-            Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(Paper.inkMute.opacity(0.6))
-        }
-        .padding(.horizontal, 16).padding(.vertical, 12)
-        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Paper.card)
-            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Paper.hairline, lineWidth: 1)))
-    }
+    var body: some View { SaintRow(saint: result.saint, rankID: result.rank.id) }
 }
 
-// ===========================================================================
-// MARK: - Category (saints inside one rank)
-// ===========================================================================
-
-struct SaintCategoryView: View {
+// MARK: - Saints within a category
+private struct SaintCategoryContent: View {
     let rank: SaintRank
+    var tour: SaintsTour?
+    @Environment(\.locale) private var locale
     var body: some View {
-        ZStack {
-            Paper.bg.ignoresSafeArea()
-            ScrollView {
-                LazyVStack(spacing: 12) {
-                    if let s = rank.subtitle, !s.isEmpty {
-                        Text(s).font(.system(size: 13, design: .serif)).italic()
-                            .foregroundStyle(Paper.inkMute).frame(maxWidth: .infinity)
-                            .padding(.top, 6).padding(.bottom, 2)
+        LazyVStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .top, spacing: 18) {
+                VStack(alignment: .leading, spacing: 9) {
+                    Text("ΒΙΟΙ ΑΓΙΩΝ").font(.system(size: 10, weight: .semibold)).tracking(2)
+                        .foregroundStyle(LogosReadingPalette.saints)
+                    SaintRankLabel(title: locale.saintRank(rank))
+                        .font(.system(size: 28, weight: .semibold, design: .serif)).foregroundStyle(Paper.ink)
+                    if let subtitle = rank.subtitle, !subtitle.isEmpty {
+                        Text(locale.orthodox(subtitle).interfaceGreek).font(.subheadline).foregroundStyle(Paper.inkSoft)
                     }
-                    ForEach(rank.saints) { saint in
-                        NavigationLink(value: saint) {
-                            SaintRow(saint: saint, rankID: rank.id)
-                        }.buttonStyle(.plain)
-                    }
-                    Spacer(minLength: 24)
+                    (rank.saints.count == 1 ? Text("1 βίος") : Text("\(rank.saints.count) βίοι"))
+                        .font(.caption).foregroundStyle(Paper.inkMute)
                 }
-                .padding(.horizontal, 20).padding(.top, 6)
+                Spacer(minLength: 0)
+                SaintGlyph.forRank(rank.id, size: 32)
+                    .foregroundStyle(LogosReadingPalette.saints.opacity(0.65))
             }
-        }
-        .navigationTitle(rank.titleGreek)
-        .navigationBarTitleDisplayMode(.inline)
+            .padding(22).frame(maxWidth: .infinity, alignment: .leading)
+            .modifier(LogosObjectSurface(kind: .iconPanel))
+            .padding(.bottom, 10)
+
+            ForEach(rank.saints) { saint in
+                if let tour {
+                    if saint.id == "petros" {
+                        Button(action: tour.open) { SaintRow(saint: saint, rankID: rank.id) }
+                            .buttonStyle(CalmCardStyle())
+                            .accessibilityIdentifier("guide.saint.petros")
+                            .guideFocus(true, radius: 22)
+                    } else {
+                        SaintRow(saint: saint, rankID: rank.id).accessibilityHidden(true)
+                    }
+                } else {
+                    NavigationLink { SaintDetailView(saint: saint).navigationTransition(.automatic) } label: { SaintRow(saint: saint, rankID: rank.id) }
+                        .buttonStyle(CalmCardStyle())
+                }
+            }
+        }.padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 40)
     }
 }
 
-private struct SaintRow: View {
+struct SaintRow: View {
     let saint: SaintEntry
     let rankID: String
+    @Environment(\.locale) private var locale
     var body: some View {
-        HStack(spacing: 14) {
-            SaintAvatar(icon: saint.icon, rankID: rankID, size: 44)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(saint.displayName)
-                    .font(.system(size: 17, weight: .regular, design: .serif))
-                    .foregroundStyle(Paper.ink).multilineTextAlignment(.leading)
-                if let f = saint.feast, !f.isEmpty {
-                    Text(f).font(.system(size: 12)).foregroundStyle(Paper.inkMute)
+        HStack(alignment: .center, spacing: 16) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 14).fill(LogosReadingPalette.saints.opacity(0.08))
+                SaintGlyph.forRank(rankID, size: 24)
+                    .foregroundStyle(LogosReadingPalette.saints)
+                if let icon = saint.icon, !icon.isEmpty {
+                    PreparedCardArtwork(icon) { image in image.resizable().scaledToFill() }
                 }
             }
-            Spacer()
-            Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(Paper.inkMute.opacity(0.6))
+            .frame(width: 62, height: 78).clipShape(RoundedRectangle(cornerRadius: 14))
+            .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 7) {
+                Text(locale.saintName(saint))
+                    .font(.system(size: 18, weight: .semibold, design: .serif))
+                    .foregroundStyle(Paper.ink).multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let feast = saint.feast, !feast.isEmpty {
+                    Label(locale.saintFeast(feast), systemImage: "calendar")
+                        .font(.caption).foregroundStyle(Paper.inkMute)
+                }
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "arrow.up.right").font(.system(size: 11, weight: .medium))
+                .foregroundStyle(LogosReadingPalette.saints)
         }
-        .padding(.horizontal, 16).padding(.vertical, 12)
-        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Paper.card)
-            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Paper.hairline, lineWidth: 1)))
+        .padding(14)
+        .modifier(LogosReadingSurface(tint: LogosReadingPalette.saints, cornerRadius: 22))
     }
 }
 
@@ -935,8 +1129,8 @@ private struct SaintAvatar: View {
                 Image(icon).resizable().scaledToFill()
                     .frame(width: size, height: size).clipShape(Circle())
             } else {
-                Image(systemName: SaintGlyph.forRank(rankID))
-                    .font(.system(size: size * 0.4)).foregroundStyle(Paper.gold)
+                SaintGlyph.forRank(rankID, size: size * 0.4)
+                    .foregroundStyle(Paper.gold)
             }
         }
     }
@@ -948,157 +1142,230 @@ private struct SaintAvatar: View {
 
 struct SaintDetailView: View {
     let saint: SaintEntry
+    var tourOpenCard: (() -> Void)?
+    @Environment(\.locale) private var locale
 
     private enum Panel: String, CaseIterable {
         case bios = "Βίος"
-        case apolytikion = "Ἀπολυτίκιον"
+        case apolytikion = "Απολυτίκιο"
     }
+    @State private var showsCompactPortrait = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var panel: Panel = .bios
     @State private var saintsStore = SaintsStore.shared
     @ObservedObject private var favorites = SaintFavoritesStore.shared
     @ObservedObject private var collection = SaintCollectionStore.shared
 
-    private var collectionItems: [SaintCollectionItem] {
-        saintsStore.ranks.saintCollectionItems
-    }
-
-    private var collectionItem: SaintCollectionItem? {
-        collectionItems.first(where: { $0.saint.id == saint.id })
-    }
-
     var body: some View {
-        ZStack {
-            Paper.bg.ignoresSafeArea()
+        GeometryReader { viewport in
+            let portraitWidth = max(1, min(viewport.size.width - 64, viewport.size.height * 0.48, 390))
+            let expandedHeight = portraitWidth * 4 / 3 + 24
             ScrollView {
                 VStack(spacing: 0) {
-                    SaintIconPanel(icon: saint.icon)
-                        .padding(.top, 16)
-
-                    Text(saint.displayName)
-                        .font(.system(size: 24, weight: .regular, design: .serif))
-                        .foregroundStyle(Paper.ink)
-                        .multilineTextAlignment(.center)
-                        .padding(.top, 18).padding(.horizontal, 24)
-
-                    if let r = saint.rankTitle, !r.isEmpty {
-                        Text(r)
-                            .font(.system(size: 13, weight: .medium, design: .serif))
-                            .foregroundStyle(Paper.gold)
-                            .multilineTextAlignment(.center)
-                            .padding(.top, 5).padding(.horizontal, 24)
-                    }
-
-                    if let f = saint.feast, !f.isEmpty {
-                        Text("Μνήμη " + f)
-                            .font(.system(size: 12, design: .serif)).italic()
-                            .foregroundStyle(Paper.inkMute).padding(.top, 3)
-                    }
-
-                    if let commemoration = saint.commemorationTitle {
-                        VStack(spacing: 4) {
-                            Text("ΚΟΙΝΗ ΜΝΗΜΗ")
-                                .font(.system(size: 10, weight: .bold))
-                                .tracking(1.8)
-                                .foregroundStyle(Paper.gold)
-                            Text(commemoration)
-                                .font(.system(size: 12, design: .serif))
-                                .foregroundStyle(Paper.inkMute)
-                                .multilineTextAlignment(.center)
-                        }
-                        .padding(.top, 10)
-                        .padding(.horizontal, 24)
-                    }
-
-                    Rectangle().fill(Paper.gold.opacity(0.5)).frame(width: 48, height: 1.5)
-                        .padding(.top, 18).padding(.bottom, 16)
-
-                    if let collectionItem {
-                        NavigationLink {
-                            SaintCollectibleCardView(
-                                item: collectionItem,
-                                allItems: collectionItems,
-                                showsCatalogLink: false
-                            )
-                        } label: {
-                            HStack(spacing: 11) {
-                                Image(
-                                    systemName: collection.contains(saint)
-                                        ? "rectangle.portrait.fill"
-                                        : "rectangle.portrait"
-                                )
-                                .font(.system(size: 17, weight: .semibold))
-                                .foregroundStyle(Paper.gold)
-
-                                Text(
-                                    collection.contains(saint)
-                                        ? "Δες τὴν κάρτα μνήμης"
-                                        : "Γνώρισε καὶ κράτησε τὴν κάρτα"
-                                )
-                                .font(.system(size: 14, weight: .semibold, design: .serif))
-                                .foregroundStyle(Paper.ink)
-                                .lineLimit(2)
-
-                                Spacer(minLength: 6)
-
-                                Image(systemName: "chevron.right")
-                                    .font(.system(size: 11, weight: .bold))
-                                    .foregroundStyle(Paper.inkMute.opacity(0.65))
-                            }
-                            .padding(.horizontal, 15)
-                            .frame(minHeight: 50)
-                            .klimaxLiquidGlass(
-                                in: RoundedRectangle(cornerRadius: 17, style: .continuous)
-                            )
-                        }
-                        .buttonStyle(.plain)
-                        .padding(.horizontal, 24)
-                        .padding(.bottom, 16)
-                    }
-
-                    // Two pills under the icon — choose Βίος or Ἀπολυτίκιον.
-                    HStack(spacing: 8) {
-                        ForEach(Panel.allCases, id: \.self) { p in
-                            Button {
-                                withAnimation(.easeInOut(duration: 0.2)) { panel = p }
-                            } label: {
-                                Text(p.rawValue)
-                                    .font(.system(size: 14, weight: .semibold, design: .serif))
-                                    .foregroundStyle(panel == p ? .white : Paper.inkMute)
-                                    .padding(.horizontal, 20).padding(.vertical, 8)
-                                    .background(Capsule().fill(panel == p ? Paper.gold : Color.clear))
-                                    .overlay(Capsule().stroke(panel == p ? Color.clear : Paper.hairline, lineWidth: 1))
-                            }
-                            .buttonStyle(.plain)
-                        }
-                    }
-                    .padding(.bottom, 22)
-
-                    Group {
-                        switch panel {
-                        case .bios:        bioContent
-                        case .apolytikion: apolytikionContent
-                        }
-                    }
-                    .frame(maxWidth: .infinity)
+                    saintHeader(portraitWidth: portraitWidth, expandedHeight: expandedHeight)
+                    reading
                 }
-                .padding(.bottom, 40)
+            }
+            .coordinateSpace(name: "saintReading")
+            .onScrollGeometryChange(for: Bool.self) { scroll in
+                let availableScroll = max(0, scroll.contentSize.height + scroll.contentInsets.top
+                                          + scroll.contentInsets.bottom - scroll.containerSize.height)
+                let offset = min(availableScroll, scroll.contentOffset.y + scroll.contentInsets.top)
+                let handoff = min((expandedHeight - 38) * 0.90, availableScroll)
+                // A short life can reach its last line before the portrait's normal collapse point.
+                return handoff >= 96 && offset >= handoff - 1
+            } action: { _, compact in
+                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.16)) {
+                    showsCompactPortrait = compact
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    if showsCompactPortrait {
+                        portraitBubble
+                            .frame(maxWidth: max(44, viewport.size.width - 128))
+                            .transition(.opacity)
+                    } else {
+                        Text("Συναξάρι").font(.headline)
+                            .accessibilityAddTraits(.isHeader)
+                            .transition(.opacity)
+                    }
+                }
             }
         }
-        .task { await saintsStore.load() }
-        .navigationTitle(saint.displayName)
+        .background(Paper.bg.ignoresSafeArea())
+        .task { if tourOpenCard == nil { await saintsStore.load() } }
+        .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(.hidden, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    favorites.toggle(saint)
-                } label: {
+                Button { if tourOpenCard == nil { favorites.toggle(saint) } } label: {
                     Image(systemName: favorites.contains(saint) ? "star.fill" : "star")
-                        .font(.system(size: 16, weight: .semibold))
-                        .foregroundStyle(Paper.gold)
+                        .foregroundStyle(Gild.accentForeground)
                 }
                 .accessibilityLabel(favorites.contains(saint) ? "Αφαίρεση από αγαπημένους" : "Προσθήκη στους αγαπημένους")
             }
         }
+    }
+
+    private func saintHeader(portraitWidth: CGFloat, expandedHeight: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            GeometryReader { header in
+                let top = header.frame(in: .named("saintReading")).minY
+                let collapse = max(0, -top)
+                let progress = min(1, collapse / max(1, expandedHeight - 38))
+                portraitHeader(width: header.size.width, portraitWidth: portraitWidth,
+                               height: expandedHeight - min(collapse, expandedHeight - 38),
+                               progress: progress)
+                    .offset(y: collapse)
+            }
+            .frame(height: expandedHeight)
+
+            identity
+                .padding(.horizontal, 18)
+                .padding(.bottom, 18)
+        }
+        .frame(maxWidth: max(350, portraitWidth + 32), alignment: .leading)
+        .glassCircleFallback(shape: RoundedRectangle(cornerRadius: 30, style: .continuous), interactive: false)
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+    }
+
+    private var reading: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            if let title = saint.commemorationTitle {
+                Label {
+                    Text(title).font(.subheadline)
+                } icon: { Image(systemName: "person.2") }
+                .foregroundStyle(Paper.inkSoft)
+                .accessibilityLabel("Κοινή μνήμη. \(title)")
+            }
+
+            collectionLink
+
+            Picker("Ανάγνωσμα", selection: $panel.animation(reduceMotion ? nil : .easeInOut(duration: 0.32))) {
+                ForEach(Panel.allCases, id: \.self) { Text(LocalizedStringKey($0.rawValue)).tag($0) }
+            }
+            .pickerStyle(.segmented).allowsHitTesting(tourOpenCard == nil)
+
+            SaintReadingLayout(hymnFraction: panel == .apolytikion ? 1 : 0) {
+                bioContent
+                    .opacity(panel == .bios ? 1 : 0)
+                    .allowsHitTesting(panel == .bios)
+                    .accessibilityHidden(panel != .bios)
+                apolytikionContent
+                    .opacity(panel == .apolytikion ? 1 : 0)
+                    .allowsHitTesting(panel == .apolytikion)
+                    .accessibilityHidden(panel != .apolytikion)
+            }
+            .clipped()
+        }
+        .padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 50)
+        .frame(maxWidth: 680)
+        .frame(maxWidth: .infinity)
+    }
+
+    private func portraitHeader(width: CGFloat, portraitWidth: CGFloat, height: CGFloat,
+                                progress: CGFloat) -> some View {
+        let remaining = 1 - progress
+        let topInset = 14 * remaining
+        let imageWidth = min(48 + (portraitWidth - 48) * remaining, (height - topInset) * 0.75)
+        return portrait
+            .frame(width: imageWidth, height: imageWidth * 4 / 3)
+            .padding(.top, topInset)
+            .opacity(showsCompactPortrait ? 0 : 1)
+            .accessibilityHidden(true)
+            .frame(width: width, height: height, alignment: .top)
+    }
+
+    private var portraitBubble: some View {
+        HStack(spacing: 8) {
+            ZStack {
+                Circle().fill(Paper.card)
+                if let icon = saint.icon, !icon.isEmpty {
+                    PreparedCardArtwork(icon) { image in
+                        image.resizable().scaledToFill()
+                            .frame(width: 38, height: 38, alignment: .top)
+                    }
+                } else {
+                    Image(systemName: "cross.fill").foregroundStyle(Gild.accentForeground)
+                }
+            }
+            .frame(width: 38, height: 38)
+            .clipShape(Circle())
+
+            Text(locale.saintName(saint))
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Paper.ink)
+                .multilineTextAlignment(.leading)
+                .lineLimit(2)
+        }
+        .padding(.leading, 3)
+        .padding(.trailing, 14)
+        .frame(height: 44)
+        .klimaxLiquidGlass(in: Capsule(), interactive: false)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(locale.saintName(saint))
+        .accessibilityAddTraits(.isHeader)
+    }
+
+    private var identity: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(locale.saintName(saint))
+                .font(.system(.title2, design: .serif, weight: .semibold))
+                .foregroundStyle(Paper.ink).accessibilityAddTraits(.isHeader)
+            if let rank = saint.rankTitle, !rank.isEmpty {
+                Text(locale.orthodox(rank)).font(.subheadline).foregroundStyle(Paper.inkSoft)
+            }
+            if let feast = saint.feast, !feast.isEmpty {
+                Label(locale.saintFeast(feast), systemImage: "calendar").font(.footnote.weight(.medium))
+                    .foregroundStyle(Gild.accentForeground).accessibilityLabel("Μνήμη \(locale.saintFeast(feast))")
+            }
+        }.fixedSize(horizontal: false, vertical: true)
+    }
+
+    @ViewBuilder private var portrait: some View {
+        if let icon = saint.icon, !icon.isEmpty {
+            PreparedCardArtwork(icon) { image in
+                image.resizable().scaledToFit()
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else {
+            LogosOrthodoxCross().stroke(Gild.accentForeground, lineWidth: 2)
+                .aspectRatio(2.0 / 3.0, contentMode: .fit).padding(6)
+                .foregroundStyle(Gild.accentForeground).accessibilityHidden(true)
+        }
+    }
+
+    @ViewBuilder private var collectionLink: some View {
+        let items = saintsStore.ranks.saintCollectionItems
+        if let tourOpenCard {
+            Button(action: tourOpenCard) { cardLabel(held: false) }
+                .buttonStyle(.plain)
+                .id("guide.saint.card")
+                .accessibilityIdentifier("guide.saint.card")
+                .guideFocus(true)
+        } else if let item = items.first(where: { $0.saint.id == saint.id }) {
+            NavigationLink {
+                SaintCollectibleCardView(item: item, allItems: items, showsCatalogLink: false)
+            } label: {
+                cardLabel(held: collection.contains(saint))
+            }.buttonStyle(.plain)
+        }
+    }
+
+    private func cardLabel(held: Bool) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: "rectangle.stack")
+            Text(held ? "Η κάρτα μου" : "Κάρτα συλλογής")
+            Spacer()
+            Image(systemName: "chevron.right").font(.caption.weight(.semibold))
+        }
+        .font(.subheadline.weight(.semibold)).foregroundStyle(Gild.accentForeground)
+        .frame(minHeight: 44).contentShape(Rectangle())
+        .overlay(alignment: .bottom) { Rectangle().fill(Paper.hairline).frame(height: 0.5) }
     }
 
     @ViewBuilder private var bioContent: some View {
@@ -1107,20 +1374,20 @@ struct SaintDetailView: View {
             VStack(alignment: .leading, spacing: 16) {
                 ForEach(Array(bio.enumerated()), id: \.offset) { _, para in
                     Text(para)
-                        .font(.system(size: 18, weight: .regular, design: .serif))
+                        .font(.system(.body, design: .serif))
                         .foregroundStyle(Paper.ink).lineSpacing(7)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                ActivityReadButton(kind: .saints, itemID: saint.id).disabled(tourOpenCard != nil)
                 if let s = saint.source, !s.isEmpty {
                     Text(s).font(.system(size: 11))
                         .foregroundStyle(Paper.inkMute.opacity(0.7)).padding(.top, 8)
                 }
             }
-            .padding(.horizontal, 24)
         } else {
-            Text("Ὁ βίος προστίθεται σύντομα.")
+            Text("Ο βίος προστίθεται σύντομα.")
                 .font(.system(size: 14)).foregroundStyle(Paper.inkMute)
-                .padding(.horizontal, 24).padding(.top, 8)
+                .padding(.top, 8)
         }
     }
 
@@ -1135,46 +1402,41 @@ struct SaintDetailView: View {
                         .frame(maxWidth: .infinity, alignment: .center)
                 }
                 Text(apo.textEl)
-                    .font(.system(size: 18, design: .serif)).italic()
+                    .font(.system(.body, design: .serif)).italic()
                     .foregroundStyle(Paper.ink).lineSpacing(7)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(.horizontal, 24)
         } else {
-            Text("Τὸ ἀπολυτίκιο προστίθεται σύντομα.")
+            Text("Το απολυτίκιο προστίθεται σύντομα.")
                 .font(.system(size: 14)).foregroundStyle(Paper.inkMute)
-                .padding(.horizontal, 24).padding(.top, 8)
+                .padding(.top, 8)
         }
     }
 }
 
-// Large icon on the detail page: the real icon shown big and fully (not cropped),
-// framed like an icon with a thin gold border and a soft shadow.
-private struct SaintIconPanel: View {
-    let icon: String?
-    var body: some View {
-        Group {
-            if let icon, !icon.isEmpty, UIImage(named: icon) != nil {
-                SaintPortraitCanvas(icon: icon)
-            } else {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(Paper.gold.opacity(0.10))
-                    Image(systemName: "sparkles")
-                        .font(.system(size: 52)).foregroundStyle(Paper.gold)
-                }
-            }
+/// Resize the actual scroll content throughout the fade so its offset can settle gradually.
+private struct SaintReadingLayout: Layout {
+    var hymnFraction: CGFloat
+
+    var animatableData: CGFloat {
+        get { hymnFraction }
+        set { hymnFraction = newValue }
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let readingWidth = ProposedViewSize(width: proposal.width, height: nil)
+        let life = subviews[0].sizeThatFits(readingWidth)
+        let hymn = subviews[1].sizeThatFits(readingWidth)
+        return CGSize(width: proposal.width ?? max(life.width, hymn.width),
+                      height: life.height + (hymn.height - life.height) * hymnFraction)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for reading in subviews {
+            reading.place(at: bounds.origin, anchor: .topLeading,
+                          proposal: ProposedViewSize(width: bounds.width, height: nil))
         }
-        .aspectRatio(3.0 / 4.0, contentMode: .fit)
-        .frame(maxWidth: .infinity)
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .stroke(Paper.gold.opacity(0.45), lineWidth: 1.5)
-        )
-        .shadow(color: Color.black.opacity(0.18), radius: 14, x: 0, y: 8)
-        .padding(.horizontal, 36)
     }
 }
 

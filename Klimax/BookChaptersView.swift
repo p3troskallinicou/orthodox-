@@ -36,38 +36,64 @@ private func scriptureChapterSearchKey(_ text: String) -> String {
 }
 
 struct BookChaptersView: View {
+    @Environment(\.locale) private var locale
+    @Environment(\.scriptureGuide) private var guide
+    @Namespace private var chapterZoom
     let book: Book
     @Environment(ScriptureStore.self) private var store
 
-    @AppStorage(ReadingState.lastBookKey)        private var lastBookID = ""
-    @AppStorage(ReadingState.lastChapterKey)     private var lastChapter = 0
+    @ObservedObject private var readings = StreakStore.shared
     @AppStorage("scriptureChapterViewMode")      private var viewMode = "list"   // "list" | "grid"
     @State private var query = ""
 
-    private let gridCols = Array(repeating: GridItem(.flexible(), spacing: 11), count: 6)
+    @Environment(\.dynamicTypeSize) private var typeSize
+    private var gridCols: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: 11), count: typeSize.isAccessibilitySize ? 3 : 6)
+    }
 
-    private var isCurrentBook: Bool { lastBookID == book.id }
+    private var nextChapter: Int? {
+        guard store.lastMarkedChapter != nil, let next = store.continueReading(),
+              next.bookID == book.id else { return nil }
+        return next.chapterNumber
+    }
     private var firstChapter: Int { book.chapters.first?.number ?? 1 }
     private var visibleChapters: [Chapter] {
         let needle = scriptureChapterSearchKey(query)
         guard !needle.isEmpty else { return book.chapters }
         return book.chapters.filter { chapter in
             if "\(chapter.number)".contains(needle) { return true }
-            let chapterText = chapter.verses.map { "\($0.ancient) \($0.modern ?? "")" }.joined(separator: " ")
+            let chapterText = chapter.verses.map(\.ancient).joined(separator: " ")
             return scriptureChapterSearchKey(chapterText).contains(needle)
         }
     }
 
-    var body: some View {
+    @ViewBuilder var body: some View {
+        if guide != nil {
+            ScrollViewReader { reader in
+                contents.task {
+                    await Task.yield()
+                    reader.scrollTo(1, anchor: .center)
+                }
+            }
+        } else {
+            contents
+        }
+    }
+
+    private var contents: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 header
-                continueCard
-                searchField
-                modePicker
+                Group {
+                    continueCard
+                    searchField
+                    modePicker
+                }
+                .allowsHitTesting(guide == nil)
+                .accessibilityHidden(guide != nil)
                 if visibleChapters.isEmpty {
                     emptySearchState
-                } else if viewMode == "grid" {
+                } else if guide == nil && viewMode == "grid" {
                     chapterGrid
                 } else {
                     chapterList
@@ -77,39 +103,42 @@ struct BookChaptersView: View {
             .padding(.horizontal, 22)
             .padding(.top, 4)
         }
-        .background(Paper.bg.ignoresSafeArea())
+        .background(AppAtmosphere().ignoresSafeArea())
         .navigationBarTitleDisplayMode(.inline)
     }
 
     // MARK: Header
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 5) {
-            Text(sectionTitle)
-                .font(.system(size: 11, weight: .semibold)).tracking(3)
-                .foregroundStyle(Paper.gold)
-            Text(book.titleGreek.interfaceGreek)
-                .font(.system(size: 33, weight: .regular, design: .serif))
-                .foregroundStyle(Paper.ink)
-                .lineLimit(2).minimumScaleFactor(0.7)
-            Text("\(testamentGreek) · \(book.chapters.count) κεφάλαια")
-                .font(.system(size: 13)).foregroundStyle(Paper.inkMute)
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text(locale.orthodox(sectionTitle)).font(.system(size: 10, weight: .semibold)).tracking(2)
+                Spacer(minLength: 8)
+                LogosOrthodoxCross().stroke(LogosObjectKind.foil, style: StrokeStyle(lineWidth: 1.5, lineCap: .round)).frame(width: 27, height: 38).accessibilityHidden(true)
+            }.foregroundStyle(LogosObjectKind.foil)
+            Text(locale.bibleBookName(book))
+                .font(.system(size: 32, weight: .semibold, design: .serif))
+                .foregroundStyle(LogosObjectKind.scripture.ink).fixedSize(horizontal: false, vertical: true)
+            Text(locale.isOrthodoxEnglish ? "\(testament?.titleEnglish ?? "") · \(book.chapters.count) \(book.chapters.count == 1 ? "chapter" : "chapters")" : "\(testamentGreek.interfaceGreek) · \(book.chapters.count) κεφάλαια")
+                .font(.subheadline).foregroundStyle(LogosObjectKind.scripture.secondaryInk)
         }
-        .padding(.top, 6).padding(.bottom, 2)
+        .padding(.vertical, 24).padding(.leading, 30).padding(.trailing, 23).frame(maxWidth: .infinity, alignment: .leading)
+        .modifier(LogosObjectSurface(kind: .scripture))
+        .padding(.top, 12)
     }
 
     // MARK: Continue / Read primary action
 
     private var continueCard: some View {
-        let target = (isCurrentBook && lastChapter > 0) ? lastChapter : firstChapter
-        let resuming = isCurrentBook && lastChapter > 0
-        return NavigationLink(value: ChapterRoute(bookID: book.id, chapterNumber: target)) {
+        let resuming = guide == nil && nextChapter != nil
+        let target = resuming ? (nextChapter ?? firstChapter) : firstChapter
+        return NavigationLink { ChapterReadingView(route: ChapterRoute(bookID: book.id, chapterNumber: target)) } label: {
             HStack(spacing: 14) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(resuming ? "ΣΥΝΕΧΕΙΑ" : "ΑΝΑΓΝΩΣΗ")
+                    Text(locale.orthodox(resuming ? "ΣΥΝΕΧΕΙΑ" : "ΑΝΑΓΝΩΣΗ"))
                         .font(.system(size: 10, weight: .semibold)).tracking(2.5)
                         .foregroundStyle(Paper.gold)
-                    Text(resuming ? "Κεφάλαιο \(target)" : "Από την αρχή")
+                    Text(resuming ? "\(locale.orthodox("Κεφάλαιο")) \(target)" : locale.orthodox("Από την αρχή"))
                         .font(.system(size: 21, weight: .regular, design: .serif))
                         .foregroundStyle(Paper.ink)
                 }
@@ -122,7 +151,7 @@ struct BookChaptersView: View {
                 .shadow(color: Paper.gold.opacity(0.4), radius: 8, y: 3)
             }
             .padding(15)
-            .klimaxLiquidGlass(in: RoundedRectangle(cornerRadius: 18, style: .continuous), selected: true)
+            .modifier(YouCardSurface(cornerRadius: 22))
             .overlay(alignment: .leading) {
                 RoundedRectangle(cornerRadius: 2).fill(Paper.gold)
                     .frame(width: 4).padding(.vertical, 12)
@@ -187,13 +216,14 @@ struct BookChaptersView: View {
     }
 
     private func modeButton(_ title: String, _ value: String) -> some View {
-        Button { withAnimation(.easeInOut(duration: 0.18)) { viewMode = value } } label: {
-            Text(title)
+        let selected = (guide == nil ? viewMode : "list") == value
+        return Button { withAnimation(.easeInOut(duration: 0.18)) { viewMode = value } } label: {
+            Text(locale.orthodox(title))
                 .font(.system(size: 12.5, weight: .semibold))
-                .foregroundStyle(viewMode == value ? Paper.ink : Paper.inkMute)
+                .foregroundStyle(selected ? Paper.ink : Paper.inkMute)
                 .frame(maxWidth: .infinity).padding(.vertical, 8)
                 .background {
-                    if viewMode == value {
+                    if selected {
                         RoundedRectangle(cornerRadius: 9, style: .continuous)
                             .fill(Paper.card)
                     }
@@ -205,14 +235,22 @@ struct BookChaptersView: View {
     // MARK: Table of contents (list)
 
     private var chapterList: some View {
-        LazyVStack(spacing: 2) {
+        LazyVStack(spacing: 10) {
             ForEach(visibleChapters) { chapter in
-                NavigationLink(value: ChapterRoute(bookID: book.id, chapterNumber: chapter.number)) {
-                    TOCRow(number: chapter.number,
-                           incipit: chapter.verses.first?.ancient ?? "",
-                           state: state(chapter.number))
+                let row = TOCRow(number: chapter.number, incipit: chapter.verses.first?.ancient ?? "",
+                                 state: guide == nil ? state(chapter.number) : .unread)
+                if let guide {
+                    let target = guide.wrappedValue == .chapter && chapter.number == 1
+                    Button { guide.wrappedValue = .verse } label: { row }
+                        .buttonStyle(CalmCardStyle())
+                        .allowsHitTesting(target).accessibilityHidden(!target)
+                        .accessibilityIdentifier("guide.scripture.chapter.\(chapter.number)")
+                        .guideFocus(target, radius: 20)
+                        .id(chapter.number)
+                } else {
+                    NavigationLink { ChapterReadingView(route: ChapterRoute(bookID: book.id, chapterNumber: chapter.number)) } label: { row }
+                        .buttonStyle(CalmCardStyle())
                 }
-                .buttonStyle(CalmCardStyle())
             }
         }
     }
@@ -222,10 +260,14 @@ struct BookChaptersView: View {
     private var chapterGrid: some View {
         LazyVGrid(columns: gridCols, spacing: 11) {
             ForEach(visibleChapters) { chapter in
-                NavigationLink(value: ChapterRoute(bookID: book.id, chapterNumber: chapter.number)) {
+                NavigationLink {
+                    ChapterReadingView(route: ChapterRoute(bookID: book.id, chapterNumber: chapter.number))
+                        .cardZoom(from: chapter.number, in: chapterZoom)
+                } label: {
                     GridCell(number: chapter.number, state: state(chapter.number))
                 }
                 .buttonStyle(CalmCardStyle())
+                .cardZoomSource(chapter.number, in: chapterZoom)
             }
         }
         .padding(.top, 2)
@@ -234,9 +276,8 @@ struct BookChaptersView: View {
     // MARK: Helpers
 
     private func state(_ n: Int) -> ChapterState {
-        guard isCurrentBook else { return .unread }
-        if n == lastChapter { return .current }
-        if n < lastChapter  { return .read }
+        if n == nextChapter { return .current }
+        if readings.completedScriptureChapters[book.id]?.contains(n) == true { return .read }
         return .unread
     }
 
@@ -273,30 +314,27 @@ private struct TOCRow: View {
     let state: ChapterState
 
     var body: some View {
-        HStack(spacing: 13) {
-            Text("\(number)")
-                .font(.system(size: 15, weight: .regular, design: .serif))
+        HStack(alignment: .top, spacing: 14) {
+            Text(String(format: "%02d", number))
+                .font(.system(size: 21, weight: .medium, design: .serif))
                 .foregroundStyle(markFg)
-                .frame(width: 34, height: 34)
-                .background(Circle().fill(markBg))
-                .overlay(Circle().stroke(state == .unread ? Paper.hairline : .clear, lineWidth: 1))
-            Text(incipit)
-                .font(.system(size: 16.5, weight: .regular, design: .serif))
-                .foregroundStyle(state == .read ? Paper.inkSoft : Paper.ink)
-                .lineLimit(1).truncationMode(.tail)
-            Spacer(minLength: 6)
-            if state == .current {
-                Text("ΤΩΡΑ")
-                    .font(.system(size: 9, weight: .bold)).tracking(1.5)
-                    .foregroundStyle(Paper.gold)
+                .frame(width: 44, height: 50)
+                .background(markBg, in: RoundedRectangle(cornerRadius: 13))
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    Text("Κεφάλαιο \(number)").font(.caption.weight(.semibold))
+                    Spacer(minLength: 4)
+                    if state == .current { Text("Συνεχίζεις εδώ").font(.caption2) }
+                }.foregroundStyle(state == .current ? Gild.accentForeground : Paper.inkMute)
+                Text(incipit)
+                    .font(.system(size: 16, design: .serif)).lineSpacing(3)
+                    .foregroundStyle(state == .read ? Paper.inkSoft : Paper.ink)
+                    .lineLimit(2).multilineTextAlignment(.leading)
             }
         }
-        .padding(.vertical, 9).padding(.horizontal, 8)
-        .background(
-            RoundedRectangle(cornerRadius: 13, style: .continuous)
-                .fill(state == .current ? Paper.gold.opacity(0.10) : .clear)
-        )
-        .contentShape(Rectangle())
+        .padding(15)
+        .modifier(LogosReadingSurface(tint: state == .current ? LogosReadingPalette.scripture : .clear, cornerRadius: 20))
+        .contentShape(RoundedRectangle(cornerRadius: 20))
     }
 
     private var markFg: Color {
@@ -328,7 +366,8 @@ private struct GridCell: View {
                     RoundedRectangle(cornerRadius: 15, style: .continuous).fill(Paper.gold.opacity(0.11))
                 }
             }
-            .klimaxLiquidGlass(in: RoundedRectangle(cornerRadius: 15, style: .continuous), selected: state == .current)
+            .background(Paper.card, in: RoundedRectangle(cornerRadius: 15))
+            .overlay(RoundedRectangle(cornerRadius: 15).stroke(Paper.hairline, lineWidth: 0.7))
             .contentShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
     }
 

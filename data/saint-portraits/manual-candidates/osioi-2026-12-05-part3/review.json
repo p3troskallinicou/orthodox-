@@ -1,0 +1,88 @@
+{
+  "entries": [
+    {
+      "id": "makarios-aigyptios",
+      "art": "saint-makarios-aigyptios",
+      "imagePath": "Klimax/Assets.xcassets/saint-makarios-aigyptios.imageset/saint-makarios-aigyptios.png",
+      "source": "https://www.saint.gr/1141/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part3-makarios-aigyptios.jpg",
+      "referenceSHA256": "b8b1231687aa21b055d85a9b26b0089e02ffa06bd648e8278f38101443dc07f3",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0119/OsiosMacariosEgiptios02s.jpg",
+      "referenceNote": "Egyptian fresco type with full white hair and beard and both hands raised in prayer.",
+      "publishedChecksum": "8ad8e1f40acc23ea9ba19cc89294e85b486bfcd832f794adad3c7dddbfbc9ee9"
+    },
+    {
+      "id": "makarios-alexandreus",
+      "art": "saint-makarios-alexandreus",
+      "imagePath": "Klimax/Assets.xcassets/saint-makarios-alexandreus.imageset/saint-makarios-alexandreus.png",
+      "source": "https://www.saint.gr/1141/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part3-makarios-alexandreus.jpg",
+      "referenceSHA256": "cdc65ac4d8cce0fec89a13a1ffc0ef377affe4be362181cbfa4cb37ea27b2ec3",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0119/OsiosMacariosAlexandria01.jpg",
+      "referenceNote": "Based on the specific ascetic image captioned Macarius of Alexandria by the shared synaxarion. This depicts one iconographic tradition; Palladius, Lausiac History 18, describes sparse facial hair.",
+      "publishedChecksum": "325e03db017874057a09d0cf14517aaaf5add20f60adb768b384a21b6935f27d"
+    },
+    {
+      "id": "xenidyo",
+      "art": "saint-xenidyo",
+      "imagePath": "Klimax/Assets.xcassets/saint-xenidyo.imageset/saint-xenidyo.png",
+      "source": "https://www.saint.gr/3514/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part3-xenidyo.jpg",
+      "referenceSHA256": "910684ff5d6f8e453e0012bdd4c4dde6a161407b9c92d610a112c985e40b7f12",
+      "identityImageURL": "https://files.saint.gr/filesnew/08/3514/photos/OsiaKseni03s.jpg",
+      "referenceNote": "Xenia alone represents the joint commemoration. The source depicts her inclined head, cross and rolled scroll; the two companions are not pictured.",
+      "publishedChecksum": "155971af8da34784c90d1f82c1da133fe59b835c7fec89a4ffc6d61d734074e3"
+    },
+    {
+      "id": "neofytosegkleistos",
+      "art": "saint-neofytosegkleistos",
+      "imagePath": "Klimax/Assets.xcassets/saint-neofytosegkleistos.imageset/saint-neofytosegkleistos.png",
+      "source": "https://www.saint.gr/287/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part3-neofytosegkleistos.jpg",
+      "referenceSHA256": "8b223a6740c2e2f1e12d4655b9502320af82b4c281bb3aa98b7bd87bbfe4fbf7",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0124/OsiosNeofitos02.jpg",
+      "referenceNote": "Crossed hands, bald head and narrow divided beard follow the named line drawing. Brown habit chosen for the painted rendition.",
+      "publishedChecksum": "e4c4e30176a76140b8337a41e48098bf0b75f812ea01f0c03611224a722905cd"
+    },
+    {
+      "id": "xenofonsymvioy",
+      "art": "saint-xenofonsymvioy",
+      "imagePath": "Klimax/Assets.xcassets/saint-xenofonsymvioy.imageset/saint-xenofonsymvioy.png",
+      "source": "https://www.saint.gr/1175/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part3-xenofonsymvioy.jpg",
+      "referenceSHA256": "235ed4f56262827c5ff246f472a130d51eaaa68e248431f0a7024efb8a3ff7aa",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0126/AgiaOikogenia01s.jpg",
+      "referenceNote": "Family group with both sons flanking their parents. The roll is closed in the adaptation because the inscription in the source is indistinct.",
+      "publishedChecksum": "f9d7b645e6feaea1a1e89c14b137a18bdb2cc49506aa5b3496f915eaeaaebd53"
+    },
+    {
+      "id": "ammonas",
+      "art": "saint-ammonas",
+      "imagePath": "Klimax/Assets.xcassets/saint-ammonas.imageset/saint-ammonas.png",
+      "source": "https://www.saint.gr/1171/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part3-ammonas.jpg",
+      "referenceSHA256": "4bb2c710d395ab06accb163d849bb376387d3a00b31c4c7d31fbe8ee6d27a4ac",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0126/OsiosAmmonas01s.jpg",
+      "referenceNote": "White side hair, forked wavy beard, turned gaze and wine mantle follow the icon for 26 January.",
+      "publishedChecksum": "289bc7ff7243a622dd26414826a3a36850d20e438951e1520714abbe4798e14e"
+    },
+    {
+      "id": "klimisto",
+      "art": "saint-klimisto",
+      "imagePath": "Klimax/Assets.xcassets/saint-klimisto.imageset/saint-klimisto.png",
+      "source": "https://www.saint.gr/1168/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/osioi-2026-12-05-part3-klimisto.jpg",
+      "referenceSHA256": "89f4c73e17c99afd47249608e188fe18f17162ec2958ee7f5ef3eed8dcca946f",
+      "identityImageURL": "https://files.saint.gr/filesnew/03/1168/photos/OsiosKlimis02.jpg",
+      "referenceNote": "Folded hood, long pale beard and open palm follow the named Sagmation icon.",
+      "publishedChecksum": "8a93d5953d8a4c581825b1b609503e5de59f17245d79ce5d07c0fe31cebfa3a7"
+    }
+  ]
+}

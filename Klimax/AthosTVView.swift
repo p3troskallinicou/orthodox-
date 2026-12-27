@@ -15,6 +15,8 @@
 //
 
 import Foundation
+import Network
+
 import Observation
 import SwiftUI
 import UIKit
@@ -101,9 +103,8 @@ enum AthosTVCatalogue {
         return try? JSONDecoder().decode(AthosTVPage.self, from: data)
     }()
 
-    static var videos: [AthosTVVideo] {
-        bundledPage?.videos.values.sorted { $0.publishedAt > $1.publishedAt } ?? []
-    }
+    static let videos: [AthosTVVideo] =
+        presentation.videos
 
     static let presentation = AthosTVPresentation(
         page: bundledPage ?? AthosTVPage(rows: [], reels: [], videos: [:])
@@ -114,7 +115,6 @@ private final class AthosTVSessionSelection {
     static let shared = AthosTVSessionSelection()
 
     private var featuredVideoIDs: [String]?
-    private var reelVideoIDs: [String]?
 
     private init() {}
 
@@ -158,20 +158,7 @@ private final class AthosTVSessionSelection {
         return selectedIDs.compactMap { page.videos[$0] }
     }
 
-    func reelVideos(in page: AthosTVPage, presentation: AthosTVPresentation) -> [AthosTVVideo] {
-        if let reelVideoIDs {
-            let videos = reelVideoIDs.filter { presentation.videoIDs.contains($0) }.compactMap { page.videos[$0] }
-            if !videos.isEmpty {
-                return videos
-            }
-        }
 
-        let shuffledIDs = page.reels
-            .filter { presentation.videoIDs.contains($0) }
-            .shuffled()
-        reelVideoIDs = shuffledIDs
-        return shuffledIDs.compactMap { page.videos[$0] }
-    }
 }
 
 private final class AthosTVFavoritesStore: ObservableObject {
@@ -207,9 +194,8 @@ private final class AthosTVFavoritesStore: ObservableObject {
 @Observable
 private final class AthosTVStore {
     private(set) var page: AthosTVPage?
-    private(set) var presentation = AthosTVCatalogue.presentation
+    private(set) var presentation = AthosTVPresentation(page: AthosTVPage(rows: [], reels: [], videos: [:]))
     private(set) var featuredVideos: [AthosTVVideo] = []
-    private(set) var reelVideos: [AthosTVVideo] = []
     private(set) var isLoading = false
     private(set) var errorMessage: String?
 
@@ -218,10 +204,13 @@ private final class AthosTVStore {
         isLoading = true
         defer { isLoading = false }
 
-        if let bundledPage = AthosTVCatalogue.bundledPage {
+        let catalogue = await Task.detached(priority: .userInitiated) {
+            (AthosTVCatalogue.bundledPage, AthosTVCatalogue.presentation)
+        }.value
+        if let bundledPage = catalogue.0 {
+            presentation = catalogue.1
             page = bundledPage
             featuredVideos = AthosTVSessionSelection.shared.featuredVideos(in: bundledPage, presentation: presentation)
-            reelVideos = AthosTVSessionSelection.shared.reelVideos(in: bundledPage, presentation: presentation)
             errorMessage = nil
             return
         }
@@ -232,14 +221,13 @@ private final class AthosTVStore {
         }
 
         do {
-            let data = try Data(contentsOf: url, options: .mappedIfSafe)
             let decodedPage = try await Task.detached(priority: .userInitiated) {
-                try JSONDecoder().decode(AthosTVPage.self, from: data)
+                let data = try Data(contentsOf: url, options: .mappedIfSafe)
+                return try JSONDecoder().decode(AthosTVPage.self, from: data)
             }.value
             page = decodedPage
             presentation = AthosTVPresentation(page: decodedPage)
             featuredVideos = AthosTVSessionSelection.shared.featuredVideos(in: decodedPage, presentation: presentation)
-            reelVideos = AthosTVSessionSelection.shared.reelVideos(in: decodedPage, presentation: presentation)
             errorMessage = nil
         } catch {
             errorMessage = "Δεν φορτώθηκε ο κατάλογος του Athos TV."
@@ -249,290 +237,389 @@ private final class AthosTVStore {
 
 // MARK: - Κατάλογος
 
-struct AthosTVView: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var store = AthosTVStore()
-    @ObservedObject private var homilyStore = HomilyStore.shared
-    @StateObject private var favorites = AthosTVFavoritesStore.shared
-    @State private var mediaMode: AthosMediaMode = .television
-    @State private var selectedVideo: AthosTVVideo?
-    @State private var reelPresentation: AthosReelPresentation?
-    @State private var searchPresentation: AthosSearchPresentation?
-    @State private var seriesPresentation: AthosTVCollection?
-    @State private var selectedSpeaker: AthosAudioSpeaker?
-    @State private var showsSpeakerDirectory = false
-    @State private var jumpTarget: String?
-    @State private var headerCondensed = false
-    @State private var headerBottomY: CGFloat = 0
-    @State private var catalogueTopY: CGFloat = 0
-    @State private var isShowingEntryIntro = true
-    @State private var featuredCollectionID: String?
+/// Gate the player and its network thumbnails, including videos opened from a speaker.
+struct AthosVideoAccess: View {
+    static let key = "athos.youtube.accepted.v1"
+    let cancel: () -> Void
+    @AppStorage(Self.key) private var allowed: Bool?
+    @State private var showPolicy = false
+    @AccessibilityFocusState private var titleFocused: Bool
 
-    private var audioEpisodes: [Homily] {
-        homilyStore.subjects.flatMap(\.episodes).filter { !$0.isVideo }
+    var body: some View {
+        ZStack {
+            Rectangle().fill(.ultraThinMaterial)
+                .overlay(Color.black.opacity(0.18))
+                .ignoresSafeArea()
+                .accessibilityHidden(true)
+            ViewThatFits(in: .vertical) {
+                content.fixedSize(horizontal: false, vertical: true)
+                ScrollView { content }
+            }
+            .frame(maxWidth: 420)
+            .background(Paper.card)
+            .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+            .shadow(color: .black.opacity(0.16), radius: 24, y: 10)
+            .padding(20)
+        }
+        .foregroundStyle(Paper.ink).tint(Gild.accentForeground)
+        .accessibilityAddTraits(.isModal)
+        .accessibilityAction(.escape, decline)
+        .onAppear { titleFocused = true }
+        .sheet(isPresented: $showPolicy) {
+            NavigationStack {
+                OrthodoxInfoView(page: .privacy)
+                    .toolbar { ToolbarItem(placement: .confirmationAction) {
+                        Button("Τέλος") { showPolicy = false }
+                    } }
+            }
+        }
     }
 
-    private var speakerProfiles: [AthosAudioSpeaker] {
-        AthosAudioSpeakerCatalog.profiles(from: audioEpisodes)
+    private var content: some View {
+        VStack(spacing: 14) {
+            Image("AthosTVMark").renderingMode(.template).resizable().scaledToFit()
+                .frame(width: 58, height: 36)
+                .foregroundStyle(Gild.accentForeground).accessibilityHidden(true)
+            Text("Βίντεο στο Athos TV")
+                .font(.system(.title2, design: .serif, weight: .bold))
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("athos.youtube.title")
+                .accessibilityFocused($titleFocused)
+            Text("Το YouTube παρέχει τις εικόνες και τα βίντεο. Λαμβάνει τη διεύθυνση IP, στοιχεία της συσκευής και πληροφορίες αναπαραγωγής. Μπορεί να χρησιμοποιεί cookies και να προβάλλει διαφημίσεις.")
+                .font(.subheadline).foregroundStyle(Paper.inkSoft)
+            Button("Πολιτική απορρήτου του Orthodox+") { showPolicy = true }
+                .font(.subheadline.weight(.semibold)).frame(minHeight: 44)
+            Text("Με τη συνέχεια αποδέχεσαι την πολιτική μας και τους [όρους του YouTube](https://www.youtube.com/t/terms). Δες και την [πολιτική της Google](https://policies.google.com/privacy).")
+                .font(.footnote).foregroundStyle(Paper.inkSoft)
+            VStack(spacing: 4) {
+                Button { allowed = true } label: {
+                    Text("Συμφωνώ και συνεχίζω").font(.headline)
+                        .padding(.horizontal, 12).padding(.vertical, 10)
+                        .frame(maxWidth: .infinity, minHeight: 50)
+                        .foregroundStyle(.white).background(Color(red: 0.27, green: 0.01, blue: 0.08), in: Capsule())
+                }
+                .buttonStyle(.plain).accessibilityIdentifier("athos.youtube.accept")
+                Button("Όχι τώρα", action: decline)
+                    .font(.body.weight(.medium)).frame(minHeight: 44)
+                    .accessibilityIdentifier("athos.youtube.cancel")
+            }
+        }
+        .multilineTextAlignment(.center).lineSpacing(3)
+        .padding(.horizontal, 24).padding(.top, 24).padding(.bottom, 12)
+    }
+
+    private func decline() {
+        allowed = false
+        cancel()
+    }
+}
+
+/// The catalogue is bundled, so loading it successfully says nothing about
+/// connectivity. Use one system path observer without making a test request.
+@MainActor
+final class AthosConnection: ObservableObject {
+    static let shared = AthosConnection()
+    @Published private(set) var isOffline = false
+    private let monitor = NWPathMonitor()
+
+    private init() {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--athos-offline") {
+            isOffline = true
+            return
+        }
+        #endif
+        monitor.pathUpdateHandler = { [weak self] path in
+            let offline = path.status == .unsatisfied
+            Task { @MainActor [weak self] in
+                guard let self, self.isOffline != offline else { return }
+                self.isOffline = offline
+            }
+        }
+        monitor.start(queue: DispatchQueue(label: "Klimax.Athos.connection"))
+    }
+}
+
+private struct AthosOfflineView: View {
+    let mode: AthosMediaMode
+    let openDownloads: () -> Void
+
+    var body: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 26) {
+                VStack(alignment: .leading, spacing: 12) {
+                    Image(systemName: "wifi.slash")
+                        .font(.system(size: 23, weight: .medium))
+                        .foregroundStyle(Gild.accentForeground)
+                        .frame(width: 50, height: 50)
+                        .background(Gild.accentForeground.opacity(0.08), in: Circle())
+                        .accessibilityHidden(true)
+                    Text("Εκτός σύνδεσης")
+                        .font(.title2.bold())
+                        .accessibilityIdentifier("athos.offline")
+                    Text(LocalizedStringKey(mode == .television
+                         ? "Για να δεις βίντεο χρειάζεσαι σύνδεση στο διαδίκτυο. Μπορείς να ακούσεις τις ομιλίες που έχεις κατεβάσει."
+                         : "Μπορείς να ακούσεις τις ομιλίες που έχεις κατεβάσει. Ο κατάλογος θα επιστρέψει μόλις συνδεθείς."))
+                        .font(.subheadline).foregroundStyle(Paper.inkSoft).lineSpacing(3)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if mode == .television {
+                        Button(action: openDownloads) {
+                            Label("Λήψεις στο Athos Audio", systemImage: "arrow.down.circle")
+                                .font(.subheadline.weight(.semibold))
+                                .padding(.horizontal, 18).frame(minHeight: 46)
+                                .background(Gild.accentForeground, in: Capsule())
+                                .foregroundStyle(Paper.card)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("athos.offline.downloads")
+                        .padding(.top, 4)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(22)
+                .background(Paper.card, in: RoundedRectangle(cornerRadius: 24))
+                .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(Paper.hairline))
+                .padding(.horizontal, 20)
+                if mode == .audio { AthosDownloadsShelf() }
+            }
+            .padding(.top, 84).padding(.bottom, 110)
+        }
+        .scrollIndicators(.hidden)
+    }
+}
+
+struct AthosTVView: View {
+    @Environment(\.guidedAudio) private var tour
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    // Missing means no decision yet. A decline or a withdrawal leaves local
+    // browsing available and defers the next prompt until an explicit Play.
+    @AppStorage(AthosVideoAccess.key) private var videoConsent: Bool?
+    @State private var store = AthosTVStore()
+    @ObservedObject private var homilyStore = HomilyStore.shared
+    @ObservedObject private var connection = AthosConnection.shared
+    @ObservedObject private var audioFavorites = AthosAudioFavoritesStore.shared
+    @ObservedObject private var downloads = HomilyDownloads.shared
+    @StateObject private var favorites = AthosTVFavoritesStore.shared
+    @State private var audioSection = "Ανακάλυψε"
+    @Binding var mediaMode: AthosMediaMode
+    @State private var selectedVideo: AthosTVVideo?
+    @State private var isSearching = false
+    @State private var searchQuery = ""
+    @Namespace private var seriesZoom
+    @State private var seriesSourceID = ""
+    @State private var seriesPresentation: AthosTVCollection?
+    @State private var selectedSpeaker: AthosAudioSpeaker?
+    @State private var isShowingEntryIntro = true
+    @State private var browseSection = "Ανακάλυψε"
+
+    init(mediaMode: Binding<AthosMediaMode>) {
+        _mediaMode = mediaMode
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--audio-downloads") {
+            _audioSection = State(initialValue: "Λήψεις")
+        }
+        #endif
     }
 
     private var televisionSpeakers: [AthosAudioSpeaker] {
-        speakerProfiles.filter { !$0.videos.isEmpty }
+        homilyStore.audioIndex.speakers.filter { !$0.videos.isEmpty }
+    }
+
+    private var audioSections: [String] {
+        ["Ανακάλυψε", "Θέματα", "Ομιλητές", "Αγαπημένα", "Λήψεις"]
+    }
+
+    private var showingIntro: Bool { tour == nil && mediaMode == .television && isShowingEntryIntro }
+    private var needsVideoConsent: Bool {
+        tour == nil && mediaMode == .television && !isShowingEntryIntro && !connection.isOffline && store.page != nil && videoConsent == nil
     }
 
     var body: some View {
         ZStack {
-            switch mediaMode {
-            case .television:
-                Group {
-                    if let page = store.page {
-                        catalogue(page)
-                    } else if store.isLoading {
-                        ProgressView()
-                            .tint(AthosPalette.gold)
-                    } else if let errorMessage = store.errorMessage {
-                        ContentUnavailableView(
-                            "Athos TV",
-                            systemImage: "play.tv",
-                            description: Text(errorMessage)
-                        )
-                        .foregroundStyle(AthosPalette.ink)
+            Group {
+                if tour != nil && mediaMode == .audio {
+                    AthosAudioView(browseSection: $audioSection)
+                } else if connection.isOffline {
+                    AthosOfflineView(mode: mediaMode) { mediaMode = .audio }
+                } else if mediaMode == .television {
+                    Group {
+                        if let page = store.page {
+                            catalogue(page)
+                        } else if store.isLoading {
+                            ProgressView()
+                                .tint(AthosPalette.gold)
+                        } else if let errorMessage = store.errorMessage {
+                            ContentUnavailableView(
+                                "Athos TV",
+                                systemImage: "play.tv",
+                                description: Text(LocalizedStringKey(errorMessage))
+                            )
+                            .foregroundStyle(AthosPalette.ink)
+                        }
                     }
-                }
-                .transition(.identity)
-
-            case .audio:
-                AthosAudioView(mediaMode: $mediaMode)
                     .transition(.identity)
+
+                } else {
+                    AthosAudioView(browseSection: $audioSection)
+                        .transition(.identity)
+                }
+            }
+            .opacity(isSearching ? 0 : 1)
+            .allowsHitTesting(tour == nil || mediaMode == .audio)
+            .allowsHitTesting(!isSearching)
+            .accessibilityHidden(isSearching)
+
+            if isSearching {
+                searchResults.padding(.top, 64)
+                    .background(AthosPodcastStyle.background)
+                    .transition(.opacity)
             }
 
-            if isShowingEntryIntro, mediaMode == .television {
+            VStack(spacing: 0) {
+                AthosNavigationHeader(mode: $mediaMode, isSearching: $isSearching, query: $searchQuery,
+                                      showsSearch: !connection.isOffline || mediaMode == .audio)
+                if !isSearching && (!connection.isOffline || tour != nil && mediaMode == .audio) {
+                    if mediaMode == .audio {
+                        AthosBrowseChips(options: audioSections, selection: $audioSection, compact: true)
+                    } else {
+                        AthosBrowseChips(options: ["Ανακάλυψε", "Σειρές", "Ομιλητές", "Αγαπημένα"], selection: $browseSection, compact: true)
+                    }
+                }
+            }
+            .background { Rectangle().fill(.regularMaterial).ignoresSafeArea(edges: .top) }
+            .frame(maxHeight: .infinity, alignment: .top)
+            .zIndex(3)
+        }
+        .allowsHitTesting(!showingIntro && !needsVideoConsent)
+        .accessibilityHidden(showingIntro || needsVideoConsent)
+        .background { AthosPodcastStyle.background.ignoresSafeArea() }
+        .overlay {
+            if showingIntro {
                 AthosTVPlaybackIntro {
                     isShowingEntryIntro = false
                 }
-                .transition(.opacity)
-                .zIndex(10)
             }
         }
-        .background { AthosPodcastStyle.background.ignoresSafeArea() }
+        .overlay {
+            ZStack {
+                if needsVideoConsent {
+                    AthosVideoAccess { mediaMode = .audio }
+                        .transition(.opacity)
+                }
+            }
+            .animation(reduceMotion ? nil : .easeInOut(duration: 0.24), value: needsVideoConsent)
+        }
         .toolbar(.hidden, for: .navigationBar)
+        .toolbar(needsVideoConsent ? .hidden : .automatic, for: .tabBar)
         .fullScreenCover(item: $selectedVideo) { video in
             AthosTVPlayerScreen(video: video)
         }
-        .fullScreenCover(item: $reelPresentation) { presentation in
-            AthosTVReelsView(
-                videos: presentation.videos,
-                startVideoID: presentation.startVideoID
-            )
-        }
-        .fullScreenCover(item: $searchPresentation) { presentation in
-            AthosTVSearchView(presentation: presentation.catalogue) { video in
-                searchPresentation = nil
-                Task { @MainActor in
-                    try? await Task.sleep(for: .milliseconds(220))
-                    present(video, reels: store.reelVideos)
-                }
-            }
-        }
         .navigationDestination(item: $seriesPresentation) { presentation in
             AthosSeriesDetailView(collection: presentation)
+                .cardZoom(from: seriesSourceID, in: seriesZoom)
         }
         .navigationDestination(item: $selectedSpeaker) { speaker in
-            AthosAudioSpeakerProfileView(speaker: speaker)
+            AthosAudioSpeakerProfileView(speaker: speaker, preferredMode: .television)
         }
-        .navigationDestination(isPresented: $showsSpeakerDirectory) {
-            AthosAudioSpeakerDirectoryView(speakers: speakerProfiles)
+        .onChange(of: connection.isOffline) { _, _ in
+            isSearching = false
+            searchQuery = ""
         }
         .task {
             await store.load()
-            if homilyStore.subjects.isEmpty {
-                await homilyStore.load()
-            }
+            await homilyStore.loadLocalIfNeeded()
         }
     }
 
     private func catalogue(_ page: AthosTVPage) -> some View {
-        ScrollViewReader { proxy in
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 28) {
-                    AthosTVHomeHero(collections: store.presentation.collections,
-                        selection: $featuredCollectionID,
-                        mediaMode: $mediaMode,
-                        onSelect: { seriesPresentation = $0 },
-                        onPlay: { selectedVideo = $0 })
-                        .id(AthosTVAnchor.top)
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 28) {
+                if browseSection == "Ανακάλυψε" {
+                    AthosTVHomeHero(collections: store.presentation.collections, zoom: seriesZoom,
+                        onSelect: { openSeries($0, source: "hero-" + $0.id) }, onPlay: { selectedVideo = $0 })
 
-                    AthosSeriesLibrary(collections: store.presentation.collections) { collection in
-                        seriesPresentation = collection
-                    }
-                    .athosMediaRise(order: 1, trigger: mediaMode)
+                    AthosContinueWatchingShelf(videos: store.presentation.videos,
+                        refreshToken: selectedVideo?.videoId, onPlay: { selectedVideo = $0 })
 
-                    let featured = store.featuredVideos
-                    if !featured.isEmpty {
-                        AthosSectionHeading(title: "Προτάσεις για εσένα").padding(.horizontal, 20)
-                        AthosFeaturedCarousel(
-                            videos: featured,
-                            isFavorite: favorites.contains,
-                            onSelect: { selectedVideo = $0 },
-                            onToggleFavorite: favorites.toggle
-                        )
-                        .containerRelativeFrame(.horizontal)
-                        .athosMediaRise(order: 2, trigger: mediaMode)
-                    }
+                    AthosSeriesShelf(collections: store.presentation.collections, zoom: seriesZoom,
+                        onShowAll: { browseSection = "Σειρές" },
+                        onSelect: { openSeries($0, source: "shelf-" + $0.id) })
 
-                    let favoriteVideos = favorites.videos(in: page, presentation: store.presentation)
-                    if !favoriteVideos.isEmpty {
-                        AthosFavoritesShelf(
-                            videos: favoriteVideos,
-                            onSelect: { present($0, reels: store.reelVideos) },
-                            onToggleFavorite: favorites.toggle
-                        )
-                        .athosMediaRise(order: 1, trigger: mediaMode)
-                    }
+                    AthosCatalogueBanner(mode: .television)
 
-                    if !televisionSpeakers.isEmpty {
-                        AthosAudioSpeakersSection(
-                            speakers: televisionSpeakers,
-                            onSelect: { selectedSpeaker = $0 },
-                            onShowAll: { showsSpeakerDirectory = true }
-                        )
-                        .athosMediaRise(order: 2, trigger: mediaMode)
-                    }
-
-                    let reels = store.reelVideos
-                    if !reels.isEmpty {
-                        AthosReelsShelf(
-                            videos: reels,
-                            isFavorite: favorites.contains,
-                            onSelect: {
-                                reelPresentation = AthosReelPresentation(
-                                    videos: reels,
-                                    startVideoID: $0.videoId
-                                )
-                            },
-                            onToggleFavorite: favorites.toggle,
-                            showAll: {
-                                reelPresentation = AthosReelPresentation(
-                                    videos: reels,
-                                    startVideoID: reels[0].videoId
-                                )
-                            }
-                        )
-                        .id(AthosTVAnchor.reels)
-                        .athosMediaRise(order: 3, trigger: mediaMode)
-                    }
-
-                }
-                .padding(.bottom, 44)
-            }
-            .scrollIndicators(.hidden)
-            // Only the scrolling artwork extends through the status bar. The
-            // floating controls below remain inside the normal safe area.
-            .contentMargins(.top, 0, for: .scrollContent)
-            .ignoresSafeArea(.container, edges: .top)
-            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: {
-                catalogueTopY = $0
-            }
-            .onScrollGeometryChange(for: Bool.self) { geometry in
-                // Observe the scroll view, not the lazy hero (which can be
-                // recycled off-screen). Publish only the boundary crossing.
-                let headerDepth = max(0, headerBottomY - catalogueTopY)
-                let posterHeight = geometry.containerSize.width * 1.5
-                return geometry.contentOffset.y + geometry.contentInsets.top >= max(0, posterHeight - headerDepth)
-            } action: { _, catalogueAtHeader in
-                headerCondensed = catalogueAtHeader
-            }
-            .onChange(of: jumpTarget) { _, target in
-                guard let target else { return }
-                withAnimation(.smooth(duration: 0.46)) {
-                    proxy.scrollTo(target, anchor: .top)
-                }
-                jumpTarget = nil
-            }
-        }
-        .overlay(alignment: .top) {
-            athosHeader(
-                collections: store.presentation.collections,
-                onSearch: {
-                    searchPresentation = AthosSearchPresentation(
-                        catalogue: store.presentation
-                    )
-                },
-                onJump: { jumpTarget = $0 }
-            )
-            .frame(height: 58)
-            .background {
-                Rectangle().fill(.regularMaterial)
-                    .ignoresSafeArea(edges: .top)
-                    .opacity(headerCondensed ? 1 : 0)
-            }
-            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: {
-                headerBottomY = $0
-            }
-            .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: headerCondensed)
-        }
-    }
-
-    private func present(_ video: AthosTVVideo, reels: [AthosTVVideo]) {
-        if video.type == "reel" {
-            reelPresentation = AthosReelPresentation(
-                videos: reels,
-                startVideoID: video.videoId
-            )
-        } else {
-            selectedVideo = video
-        }
-    }
-
-    private func athosHeader(
-        collections: [AthosTVCollection],
-        onSearch: @escaping () -> Void,
-        onJump: @escaping (String) -> Void
-    ) -> some View {
-        AthosGlassGroup(spacing: 22) {
-            HStack(spacing: 12) {
-                AthosMediaBrandMenu(selection: $mediaMode,
-                    foreground: .primary, condensed: true)
-                    .opacity(headerCondensed ? 1 : 0)
-                    .allowsHitTesting(headerCondensed)
-                    .accessibilityHidden(!headerCondensed)
-
-                Spacer(minLength: 8)
-
-                Menu {
-                    Button {
-                        onJump(AthosTVAnchor.top)
-                    } label: {
-                        Label("Αρχική", systemImage: "house.fill")
-                    }
-
-                    Button {
-                        onJump(AthosTVAnchor.reels)
-                    } label: {
-                        Label("Σύντομα βίντεο", systemImage: "rectangle.portrait.on.rectangle.portrait")
-                    }
-
-                    Section("Ενότητες") {
-                        ForEach(collections) { collection in
-                            Button(collection.title) {
-                                onJump(collection.id)
-                            }
+                    if !store.featuredVideos.isEmpty {
+                        VStack(alignment: .leading, spacing: 14) {
+                            AthosSectionHeading(title: "Για μια στιγμή ησυχίας").padding(.horizontal, 20)
+                            AthosFeaturedCarousel(videos: store.featuredVideos,
+                                isFavorite: favorites.contains,
+                                onSelect: { selectedVideo = $0 }, onToggleFavorite: favorites.toggle)
                         }
                     }
-                } label: {
-                    AthosHeaderCircle(symbol: "line.3.horizontal", foreground: headerCondensed ? .primary : .white)
+                    if !televisionSpeakers.isEmpty {
+                        AthosAudioSpeakersSection(speakers: televisionSpeakers,
+                            onSelect: { selectedSpeaker = $0 }, onShowAll: { browseSection = "Ομιλητές" })
+                    }
+                } else if browseSection == "Σειρές" {
+                    AthosSeriesLibrary(collections: store.presentation.collections, zoom: seriesZoom) {
+                        openSeries($0, source: "library-" + $0.id)
+                    }
+                } else if browseSection == "Ομιλητές" {
+                    AthosSpeakerGrid(speakers: televisionSpeakers) { selectedSpeaker = $0 }
+                } else {
+                    let saved = favorites.videos(in: page, presentation: store.presentation)
+                    if saved.isEmpty {
+                        ContentUnavailableView("Οι δικές σου επιλογές", systemImage: "heart",
+                            description: Text("Πάτησε την καρδιά σε ένα επεισόδιο για να το βρίσκεις εδώ."))
+                            .padding(.top, 48)
+                    } else {
+                        AthosSectionHeading(title: "Τα αγαπημένα σου").padding(.horizontal, 20)
+                        ForEach(Array(saved.enumerated()), id: \.element.id) { index, video in
+                            AthosEpisodeRow(index: index + 1, video: video, isFavorite: true,
+                                onFavorite: { favorites.toggle(video) }) { selectedVideo = video }
+                        }
+                    }
                 }
-                .accessibilityLabel("Ενότητες Athos TV")
+            }
+            .padding(.top, 126).padding(.bottom, 110)
+        }
+        .scrollIndicators(.hidden)
+        .id(browseSection)
+    }
 
-                Button(action: onSearch) {
-                    AthosHeaderCircle(symbol: "magnifyingglass", foreground: headerCondensed ? .primary : .white)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Αναζήτηση")
+    @ViewBuilder private var searchResults: some View {
+        let section = mediaMode == .television ? browseSection : audioSection
+        if !connection.isOffline && section == "Ομιλητές" {
+            AthosAudioSpeakerDirectoryView(
+                speakers: mediaMode == .television ? televisionSpeakers : homilyStore.audioIndex.audioSpeakers,
+                query: searchQuery, mode: mediaMode)
+        } else if mediaMode == .television {
+            AthosTVSearchView(presentation: store.presentation, query: $searchQuery,
+                              favoritesOnly: browseSection == "Αγαπημένα") { video in
+                isSearching = false
+                searchQuery = ""
+                selectedVideo = video
+            }
+        } else {
+            let index = homilyStore.audioIndex
+            let savedOnly = connection.isOffline || audioSection == "Λήψεις"
+            let favoritesOnly = !savedOnly && audioSection == "Αγαπημένα"
+            let episodes = savedOnly ? downloads.downloadedEpisodes(in: index.episodes)
+                : favoritesOnly ? audioFavorites.episodes(in: index.episodes) : index.episodes
+            let speakers = savedOnly || favoritesOnly ? [] : index.audioSpeakers
+            AthosAudioSearchView(episodes: episodes, speakers: speakers, query: $searchQuery, downloadsOnly: savedOnly) { episode in
+                isSearching = false
+                searchQuery = ""
+                HomilyPlayer.shared.present(episode, context: episode.subject)
             }
         }
-        .padding(.horizontal, 20)
     }
+
+    private func openSeries(_ collection: AthosTVCollection, source: String) {
+        seriesSourceID = source
+        seriesPresentation = collection
+    }
+
+
 }
 
 /// Οἱ παλιὲς ὀνομασίες, τώρα δεμένες στὴν κοινὴ παλέτα τοῦ design kit.
@@ -545,127 +632,173 @@ private enum AthosTVPalette {
     static let secondaryText = AthosPalette.secondaryText
 }
 
-private enum AthosTVAnchor {
-    static let top = "athos-tv-top"
-    static let reels = "athos-tv-reels"
-}
+// MARK: - Ράφια καταλόγου
 
-private struct AthosHeaderCircle: View {
-    let symbol: String
-    var foreground: Color = .primary
-
-    var body: some View {
-        Image(systemName: symbol)
-            .font(.system(size: 19, weight: .semibold))
-            .foregroundStyle(foreground)
-            .frame(width: 44, height: 44)
-            .contentShape(Circle())
-            .athosGlass(in: Circle())
+private extension AthosTVCollection {
+    func episodeCountText(in locale: Locale) -> String {
+        videos.count == 1 ? locale.orthodox(episodeCountText)
+            : String(format: locale.orthodox("%lld επεισόδια"), videos.count)
     }
 }
-
-// MARK: - Ράφια καταλόγου
 
 /// Portrait artwork is separate from the square library covers. All eleven
 /// supplied posters are available in the carousel, without changing the catalogue.
 private struct AthosTVHomeHero: View {
+    @Environment(\.locale) private var locale
     let collections: [AthosTVCollection]
-    @Binding var selection: String?
-    @Binding var mediaMode: AthosMediaMode
+    var zoom: Namespace.ID? = nil
+    @State private var selection: String?
     let onSelect: (AthosTVCollection) -> Void
     let onPlay: (AthosTVVideo) -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var width: CGFloat = 390
+
+    init(collections: [AthosTVCollection], zoom: Namespace.ID? = nil,
+         onSelect: @escaping (AthosTVCollection) -> Void, onPlay: @escaping (AthosTVVideo) -> Void) {
+        // Lead with Silouan before the first frame, without reordering the library.
+        var posters = collections
+        if let index = posters.firstIndex(where: { $0.id == "saint-silouan" }), index > 0 {
+            let first = posters.remove(at: index)
+            posters.insert(first, at: 0)
+        }
+        self.collections = posters
+        self.zoom = zoom
+        self.onSelect = onSelect
+        self.onPlay = onPlay
+        _selection = State(initialValue: posters.first?.id)
+    }
+
+    private var cardWidth: CGFloat { min(320, width * 0.76) }
     private var selected: AthosTVCollection? {
         collections.first { $0.id == selection } ?? collections.first
     }
     var body: some View {
-        ScrollView(.horizontal) {
-            LazyHStack(spacing: 0) {
-                ForEach(collections) { collection in
-                    Button { onSelect(collection) } label: {
-                        AthosTVHeroPoster(collection: collection)
-                            .overlay {
-                                AthosTVHeroPoster(collection: collection)
-                                    .blur(radius: 14)
-                                    .mask(LinearGradient(stops: [
-                                        .init(color: .clear, location: 0.52),
-                                        .init(color: .black, location: 0.82)
-                                    ], startPoint: .top, endPoint: .bottom))
-                            }
-                            .mask(LinearGradient(stops: [
-                                .init(color: .black, location: 0.64),
-                                .init(color: .black.opacity(0.55), location: 0.80),
-                                .init(color: .clear, location: 1)
-                            ], startPoint: .top, endPoint: .bottom))
-                            .background(AthosPodcastStyle.background)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Άνοιγμα σειράς: \(collection.title)")
-                    .frame(width: width)
-                    .id(collection.id)
-                }
-            }.scrollTargetLayout()
-        }
-        .frame(height: width * 1.5)
-        .scrollIndicators(.hidden).scrollTargetBehavior(.paging)
-        .scrollPosition(id: $selection)
-        // These controls belong to the carousel, not to each page. Swiping
-        // changes only the artwork and action targets, never their position.
-        .overlay(alignment: .bottom) {
-            if let selected {
-                VStack(spacing: 15) {
-                    HStack(spacing: 12) {
-                        AthosMediaBrandMenu(selection: $mediaMode,
-                            foreground: .primary, condensed: true)
-                        Spacer(minLength: 0)
-                        Text(selected.episodeCountText)
-                            .font(.system(size: 13, weight: .semibold).monospacedDigit())
-                            .foregroundStyle(.primary.opacity(0.8))
-                            .contentTransition(.numericText())
-                            .animation(reduceMotion ? nil : .smooth(duration: 0.3), value: selected.videos.count)
-                    }
-                    HStack(spacing: 12) {
-                        if let first = selected.videos.first {
-                            AthosPodcastPlayButton(tone: .black) { onPlay(first) }
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text("ΙΣΤΟΡΙΕΣ ΠΙΣΤΗΣ")
+                    .font(.system(size: 10, weight: .bold)).tracking(2)
+                    .foregroundStyle(Gild.accentForeground)
+                Spacer()
+                Text("Βίντεο από το YouTube").font(.caption.weight(.medium))
+                    .foregroundStyle(Paper.inkSoft)
+            }.padding(.horizontal, 20)
+            ScrollView(.horizontal) {
+                LazyHStack(spacing: 14) {
+                    ForEach(collections) { collection in
+                        Button { onSelect(collection) } label: {
+                            AthosTVHeroPoster(collection: collection)
+                                .frame(width: cardWidth, height: cardWidth * 1.5)
+                                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                                .overlay(RoundedRectangle(cornerRadius: 24).stroke(.white.opacity(0.16), lineWidth: 0.7))
                         }
-                        AthosGlassIconButton(symbol: "list.bullet", size: 48,
-                            tint: .primary, accessibility: "Όλα τα επεισόδια") { onSelect(selected) }
+                        .buttonStyle(.plain)
+                        .cardZoomSource("hero-" + collection.id, in: zoom)
+                        .accessibilityLabel("Άνοιγμα σειράς: \(collection.title)")
+                        .accessibilityIdentifier("athos.tv.hero.\(collection.id)")
+                        .id(collection.id)
                     }
-                }
-                .padding(.horizontal, 20).padding(.top, 32).padding(.bottom, 56)
+                }.scrollTargetLayout()
             }
-        }
-        .overlay(alignment: .bottom) {
-            let activeIndex = collections.firstIndex { $0.id == selected?.id } ?? 0
-            let visibleCount = min(7, collections.count)
-            let firstVisible = min(max(0, activeIndex - 3), max(0, collections.count - visibleCount))
-            HStack(spacing: 0) {
+            .frame(height: cardWidth * 1.5)
+            .contentMargins(.horizontal, 20, for: .scrollContent)
+            .scrollIndicators(.hidden).scrollTargetBehavior(.viewAligned)
+            .scrollPosition(id: $selection)
+            if let selected {
+                HStack(spacing: 12) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(verbatim: locale.isOrthodoxEnglish ? "In this series" : "Στη συλλογή")
+                            .font(.system(size: 10, weight: .semibold)).foregroundStyle(Paper.inkMute)
+                        Text(selected.episodeCountText(in: locale))
+                            .font(.system(size: 14, weight: .semibold)).foregroundStyle(Paper.ink)
+                            .contentTransition(.numericText())
+                            .animation(reduceMotion ? nil : .smooth(duration: 0.25), value: selected.videos.count)
+                    }
+                    Spacer(minLength: 0)
+                    if let first = selected.videos.first {
+                        Button { onPlay(first) } label: {
+                            Label("Αναπαραγωγή", systemImage: "play.fill")
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(Paper.card)
+                                .padding(.horizontal, 20).frame(height: 44)
+                                .background(Paper.ink, in: Capsule())
+                        }.buttonStyle(.plain)
+                    }
+                }.padding(.horizontal, 20)
+            }
+            HStack(spacing: 5) {
                 ForEach(Array(collections.enumerated()), id: \.element.id) { index, collection in
-                    Button {
-                        withAnimation(reduceMotion ? nil : .smooth(duration: 0.3)) { selection = collection.id }
-                    } label: {
-                        Capsule().fill(Color.primary.opacity(activeIndex == index ? 0.9 : 0.28))
-                            .frame(width: activeIndex == index ? 22 : 6, height: 6)
-                            .scaleEffect(activeIndex == index ? 1 : abs(index - activeIndex) > 2 ? 0.72 : 1)
-                            .frame(width: 24, height: 32)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(collection.title)
-                    .accessibilityAddTraits(selected?.id == collection.id ? .isSelected : [])
+                    Capsule().fill(selected?.id == collection.id ? Paper.ink : Paper.ink.opacity(0.15))
+                        .frame(width: selected?.id == collection.id ? 18 : 4, height: 4)
                 }
             }
-            .offset(x: -CGFloat(firstVisible) * 24)
-            .frame(width: CGFloat(visibleCount) * 24, alignment: .leading)
-            .mask(LinearGradient(stops: [
-                .init(color: .clear, location: 0), .init(color: .black, location: 0.06),
-                .init(color: .black, location: 0.94), .init(color: .clear, location: 1)
-            ], startPoint: .leading, endPoint: .trailing))
-            .animation(reduceMotion ? nil : .smooth(duration: 0.38, extraBounce: 0), value: selection)
-            .padding(.bottom, 8)
+            .frame(maxWidth: .infinity).padding(.top, 2)
+            .animation(reduceMotion ? nil : .smooth(duration: 0.3), value: selection)
+            .accessibilityHidden(true)
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
-        .onAppear { if selection == nil { selection = collections.first?.id } }
+    }
+}
+
+private struct AthosSeriesShelf: View {
+    let collections: [AthosTVCollection]
+    var zoom: Namespace.ID? = nil
+    let onShowAll: () -> Void
+    let onSelect: (AthosTVCollection) -> Void
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            AthosSectionHeading(title: "Οι σειρές", action: onShowAll).padding(.horizontal, 20)
+            ScrollView(.horizontal) {
+                LazyHStack(alignment: .top, spacing: 14) {
+                    ForEach(collections) { collection in
+                        Button { onSelect(collection) } label: {
+                            AthosSeriesCard(collection: collection).frame(width: 166)
+                        }.buttonStyle(.plain)
+                            .cardZoomSource("shelf-" + collection.id, in: zoom)
+                    }
+                }.padding(.horizontal, 20).scrollTargetLayout()
+            }.scrollIndicators(.hidden).scrollTargetBehavior(.viewAligned)
+        }
+    }
+}
+
+/// The shelf reads progress only when returning from a player. Playback clock
+/// updates stay inside each pill instead of rebuilding the complete home.
+private struct AthosContinueWatchingShelf: View {
+    let videos: [AthosTVVideo]
+    let refreshToken: String?
+    let onPlay: (AthosTVVideo) -> Void
+    @State private var continuing: [AthosTVVideo] = []
+    var body: some View {
+        Group {
+            if !continuing.isEmpty {
+                VStack(alignment: .leading, spacing: 14) {
+                    AthosSectionHeading(title: "Συνέχισε από εκεί που έμεινες").padding(.horizontal, 20)
+                    ScrollView(.horizontal) {
+                        LazyHStack(alignment: .top, spacing: 14) {
+                            ForEach(continuing) { video in
+                                Button { onPlay(video) } label: {
+                                    VStack(alignment: .leading, spacing: 8) {
+                                        AthosRemoteThumbnail(video: video, contentMode: .fill)
+                                            .frame(width: 240, height: 135).clipShape(RoundedRectangle(cornerRadius: 16))
+                                        Text(video.title).font(.system(size: 14, weight: .semibold))
+                                            .lineLimit(2).frame(height: 36, alignment: .topLeading)
+                                            .foregroundStyle(Paper.ink)
+                                        HStack(spacing: 8) {
+                                            AthosPlaybackPill(id: video.videoId, duration: Double(video.durationSeconds))
+                                            Text("YouTube").font(.caption).foregroundStyle(Paper.inkSoft)
+                                                .lineLimit(1).minimumScaleFactor(0.8)
+                                        }
+                                    }.frame(width: 240, alignment: .leading).multilineTextAlignment(.leading)
+                                }.buttonStyle(.plain)
+                            }
+                        }.padding(.horizontal, 20)
+                    }.scrollIndicators(.hidden)
+                }
+            }
+        }
+        .task(id: refreshToken) {
+            continuing = Array(videos.filter { MediaProgress.shared.resumeSeconds(for: $0.videoId) > 0 }.prefix(8))
+        }
     }
 }
 
@@ -676,7 +809,7 @@ private struct AthosTVHeroPoster: View {
     var body: some View {
         Group {
             if let asset = collection.heroAssetName {
-                Image(asset).resizable().interpolation(.high).scaledToFit()
+                PreparedCardArtwork(asset) { $0.resizable().interpolation(.high).scaledToFit() }
             } else {
                 AthosTVSeriesCover(collection: collection, cornerRadius: 0)
             }
@@ -734,13 +867,7 @@ private struct AthosFeaturedCarousel: View {
                     ForEach(videos) { video in
                         ZStack(alignment: .topTrailing) {
                             Button {
-                                if selectedVideoID == video.videoId {
-                                    onSelect(video)
-                                } else {
-                                    withAnimation(.smooth(duration: 0.46)) {
-                                        selectedVideoID = video.videoId
-                                    }
-                                }
+                                onSelect(video)
                             } label: {
                                 AthosFeaturedPoster(
                                     video: video,
@@ -775,27 +902,10 @@ private struct AthosFeaturedCarousel: View {
             .scrollPosition(id: $selectedVideoID, anchor: .center)
             .onAppear {
                 guard selectedVideoID == nil else { return }
-                let initialIndex = min(1, max(videos.count - 1, 0))
+                let initialIndex = 0
                 selectedVideoID = videos[safe: initialIndex]?.videoId
             }
-            .task(id: selectedVideoID) {
-                guard videos.count > 1 else { return }
 
-                do {
-                    try await Task.sleep(for: .seconds(5))
-                } catch {
-                    return
-                }
-
-                let currentIndex = videos.firstIndex {
-                    $0.videoId == selectedVideoID
-                } ?? 0
-                let nextIndex = (currentIndex + 1) % videos.count
-
-                withAnimation(.smooth(duration: 0.52)) {
-                    selectedVideoID = videos[nextIndex].videoId
-                }
-            }
         }
         .frame(maxWidth: .infinity)
         .frame(height: 312)
@@ -803,6 +913,7 @@ private struct AthosFeaturedCarousel: View {
 }
 
 private struct AthosFeaturedPoster: View {
+    @Environment(\.locale) private var locale
     let video: AthosTVVideo
     let cardWidth: CGFloat
     let cardHeight: CGFloat
@@ -813,7 +924,7 @@ private struct AthosFeaturedPoster: View {
                 .frame(width: cardWidth, height: cardHeight - 108)
                 .clipped()
             VStack(alignment: .leading, spacing: 7) {
-                Text(video.speakerNames.first ?? "ATHOS TV")
+                Text(video.speakerNames.first ?? locale.orthodox("ATHOS TV"))
                     .font(.system(size: 10, weight: .bold))
                     .tracking(0.8)
                     .foregroundStyle(AthosPalette.gold)
@@ -823,7 +934,7 @@ private struct AthosFeaturedPoster: View {
                     .foregroundStyle(AthosPalette.ink)
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
-                Label(video.durationText, systemImage: "play.fill")
+                Label("\(video.durationText) · YouTube", systemImage: "play.fill")
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(AthosPalette.secondaryText)
             }
@@ -843,7 +954,7 @@ private struct AthosFeaturedPoster: View {
     }
 }
 
-private struct AthosFavoriteButton: View {
+struct AthosFavoriteButton: View {
     let isFavorite: Bool
     let action: () -> Void
 
@@ -858,7 +969,7 @@ private struct AthosFavoriteButton: View {
         .buttonStyle(.plain)
         .athosGlass(in: Circle())
         .accessibilityLabel(
-            isFavorite ? "Αφαίρεση από τα αγαπημένα" : "Προσθήκη στα αγαπημένα"
+            LocalizedStringKey(isFavorite ? "Αφαίρεση από τα αγαπημένα" : "Προσθήκη στα αγαπημένα")
         )
     }
 }
@@ -870,7 +981,7 @@ private struct AthosFavoritesShelf: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            AthosSectionHeading(title: "Αγαπημένα")
+            AthosSectionHeading(title: "Αγαπημένα · YouTube")
                 .padding(.horizontal, 20)
 
             ScrollView(.horizontal, showsIndicators: false) {
@@ -921,8 +1032,9 @@ private struct AthosFavoritesShelf: View {
     }
 }
 
-private struct AthosSeriesLibrary: View {
+struct AthosSeriesLibrary: View {
     let collections: [AthosTVCollection]
+    var zoom: Namespace.ID? = nil
     let onSelect: (AthosTVCollection) -> Void
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -945,6 +1057,7 @@ private struct AthosSeriesLibrary: View {
                         AthosSeriesCard(collection: collection)
                     }
                     .buttonStyle(.plain)
+                    .cardZoomSource("library-" + collection.id, in: zoom)
                     .id(collection.id)
                     .accessibilityIdentifier("athos.series.\(collection.id)")
                 }
@@ -962,7 +1075,7 @@ struct AthosTVSeriesCover: View {
     var body: some View {
         Group {
             if let asset = collection.coverAssetName {
-                Image(asset).resizable().interpolation(.high).scaledToFit()
+                PreparedCardArtwork(asset) { $0.resizable().interpolation(.high).scaledToFit() }
             } else if let first = collection.videos.first {
                 // Kept for future reactivation of the two unmapped, hidden collections.
                 AthosRemoteThumbnail(video: first, contentMode: .fit)
@@ -976,13 +1089,14 @@ struct AthosTVSeriesCover: View {
 }
 
 struct AthosSeriesCard: View {
+    @Environment(\.locale) private var locale
     let collection: AthosTVCollection
 
     var body: some View {
         VStack(alignment: .leading, spacing: 9) {
             AthosTVSeriesCover(collection: collection)
             HStack(spacing: 6) {
-                Text(collection.episodeCountText).font(.subheadline)
+                Text("\(collection.episodeCountText(in: locale)) · YouTube").font(.footnote)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold))
@@ -992,88 +1106,19 @@ struct AthosSeriesCard: View {
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(collection.title), \(collection.episodeCountText)")
+        .accessibilityLabel("\(collection.title), \(collection.episodeCountText(in: locale)) στο YouTube")
         .accessibilityHint("Άνοιγμα σειράς")
-    }
-}
-
-private struct AthosReelsShelf: View {
-    let videos: [AthosTVVideo]
-    let isFavorite: (AthosTVVideo) -> Bool
-    let onSelect: (AthosTVVideo) -> Void
-    let onToggleFavorite: (AthosTVVideo) -> Void
-    let showAll: () -> Void
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                AthosSectionHeading(title: "Σύντομα βίντεο", action: showAll)
-                Spacer()
-            }
-            .padding(.horizontal, 20)
-
-            ScrollView(.horizontal, showsIndicators: false) {
-                LazyHStack(spacing: 12) {
-                    ForEach(videos.prefix(18)) { video in
-                        ZStack(alignment: .topTrailing) {
-                            Button {
-                                onSelect(video)
-                            } label: {
-                                ZStack(alignment: .bottomLeading) {
-                                    AthosRemoteThumbnail(video: video)
-                                        .frame(width: 148, height: 254)
-
-                                    LinearGradient(
-                                        colors: [.clear, AthosPalette.background.opacity(0.94)],
-                                        startPoint: .top,
-                                        endPoint: .bottom
-                                    )
-                                    .frame(width: 148, height: 254)
-
-                                    VStack(alignment: .leading, spacing: 6) {
-                                        Image(systemName: "play.fill")
-                                            .font(.system(size: 12, weight: .bold))
-                                        Text(video.title)
-                                            .font(.system(size: 12, weight: .semibold))
-                                            .lineLimit(7)
-                                            .minimumScaleFactor(0.78)
-                                            .fixedSize(horizontal: false, vertical: true)
-                                    }
-                                    .foregroundStyle(AthosPalette.ink)
-                                    .frame(width: 124, alignment: .leading)
-                                    .padding(12)
-                                    .frame(width: 148, height: 254, alignment: .bottomLeading)
-                                }
-                                .frame(width: 148, height: 254)
-                                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                        .stroke(AthosTVPalette.line.opacity(0.38), lineWidth: 0.7)
-                                )
-                            }
-                            .buttonStyle(.plain)
-
-                            AthosFavoriteButton(
-                                isFavorite: isFavorite(video),
-                                action: { onToggleFavorite(video) }
-                            )
-                            .padding(8)
-                        }
-                    }
-                }
-                .padding(.horizontal, 20)
-            }
-        }
     }
 }
 
 private struct AthosRemoteThumbnail: View {
     let video: AthosTVVideo
     var contentMode: ContentMode = .fill
+    @AppStorage(AthosVideoAccess.key) private var videoAllowed = false
 
     var body: some View {
         AsyncImage(
-            url: URL(string: video.thumbnail),
+            url: videoAllowed ? URL(string: video.thumbnail) : nil,
             transaction: Transaction(animation: nil)
         ) { phase in
             switch phase {
@@ -1086,7 +1131,7 @@ private struct AthosRemoteThumbnail: View {
             case .empty:
                 ZStack {
                     thumbnailPlaceholder
-                    ProgressView().tint(AthosPalette.gold)
+                    if videoAllowed { ProgressView().tint(AthosPalette.gold) }
                 }
             @unknown default:
                 thumbnailPlaceholder
@@ -1099,9 +1144,11 @@ private struct AthosRemoteThumbnail: View {
     private var thumbnailPlaceholder: some View {
         ZStack {
             AthosPalette.elevated
-            Image(systemName: "play.rectangle.fill")
-                .font(.system(size: 30))
+            // Source captions stay beside the artwork even before permission.
+            Image(systemName: videoAllowed ? "play.rectangle.fill" : "lock.fill")
+                .font(.system(size: videoAllowed ? 30 : 18))
                 .foregroundStyle(AthosTVPalette.gold.opacity(0.72))
+                .accessibilityLabel(LocalizedStringKey(videoAllowed ? "Βίντεο από το YouTube" : "Απαιτείται συγκατάθεση για το YouTube"))
         }
     }
 }
@@ -1109,7 +1156,9 @@ private struct AthosRemoteThumbnail: View {
 // MARK: - Σελίδα σειρᾶς
 
 struct AthosSeriesDetailView: View {
+    @Environment(\.locale) private var locale
     let collection: AthosTVCollection
+    var sourceSpeaker: String? = nil
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var selectedVideo: AthosTVVideo?
@@ -1134,6 +1183,9 @@ struct AthosSeriesDetailView: View {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 0) {
                         seriesHero
+                            .onGeometryChange(for: Bool.self) { geometry in
+                                geometry.frame(in: .global).maxY <= toolbarBottomY + 8
+                            } action: { toolbarOverEpisodes = $0 }
                         HStack {
                             Text("Επεισόδια").font(.system(size: 25, weight: .bold))
                             Image(systemName: "chevron.right").font(.system(size: 17, weight: .bold))
@@ -1168,12 +1220,6 @@ struct AthosSeriesDetailView: View {
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: {
                     scrollFrame = $0
                 }
-                .onScrollGeometryChange(for: Bool.self) { geometry in
-                    let toolbarDepth = max(0, toolbarBottomY - scrollFrame.minY)
-                    return geometry.contentOffset.y + geometry.contentInsets.top >= max(0, geometry.containerSize.width * 1.5 - toolbarDepth)
-                } action: { _, overEpisodes in
-                    toolbarOverEpisodes = overEpisodes
-                }
                 AthosSeriesGlassToolbar(filter: $filter, reversed: $reversed,
                     overContent: toolbarOverEpisodes,
                     onBack: { dismiss() },
@@ -1182,7 +1228,7 @@ struct AthosSeriesDetailView: View {
                         // Land the heading below the floating toolbar, rather
                         // than hiding the heading and first episode behind it.
                         let toolbarDepth = max(0, toolbarBottomY - scrollFrame.minY)
-                        let anchorY = min(1, toolbarDepth / max(1, scrollFrame.height - episodesHeadingHeight))
+                        let anchorY = min(1, (toolbarDepth + 52) / max(1, scrollFrame.height - episodesHeadingHeight))
                         withAnimation(reduceMotion ? nil : .smooth(duration: 0.3)) {
                             proxy.scrollTo("athos-series-episodes", anchor: UnitPoint(x: 0.5, y: anchorY))
                         }
@@ -1212,7 +1258,10 @@ struct AthosSeriesDetailView: View {
                         .accessibilityIdentifier("athos.series.play")
                         .frame(maxWidth: .infinity)
                 }
-                if collection.definition.sourceTitles.count > 1 {
+                if let sourceSpeaker {
+                    Text(sourceSpeaker.interfaceGreek).font(.system(size: 16, weight: .medium))
+                        .foregroundStyle(.white.opacity(0.92))
+                } else if collection.definition.sourceTitles.count > 1 {
                     Text("Ζωντανές και βιντεοσκοπημένες ομιλίες του Μητροπολίτη Λεμεσού Αθανασίου.")
                         .font(.system(size: 16, weight: .medium))
                         .foregroundStyle(.white.opacity(0.92))
@@ -1220,7 +1269,7 @@ struct AthosSeriesDetailView: View {
                     Text(speaker.interfaceGreek).font(.system(size: 16, weight: .medium))
                         .foregroundStyle(.white.opacity(0.92))
                 }
-                Label("\(collection.episodeCountText) · Athos TV", systemImage: "play.tv")
+                Label("\(collection.episodeCountText(in: locale)) · YouTube", systemImage: "play.tv")
                     .font(.system(size: 13, weight: .medium)).foregroundStyle(.white.opacity(0.85))
             }
         }
@@ -1282,11 +1331,11 @@ private struct AthosEpisodeRow: View {
     let isFavorite: Bool
     let onFavorite: () -> Void
     let onPlay: () -> Void
-    @ScaledMetric(relativeTo: .caption) private var thumbnailWidth: CGFloat = 96
+    @ScaledMetric(relativeTo: .caption) private var thumbnailWidth: CGFloat = 104
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 9) {
-            Text("ΕΠΕΙΣΟΔΙΟ \(index)").font(.system(size: 10, weight: .medium))
+        VStack(alignment: .leading, spacing: 10) {
+            Text("ΕΠΕΙΣΟΔΙΟ \(index)  ·  YouTube").font(.caption2.weight(.semibold))
                 .foregroundStyle(AthosPodcastStyle.secondary)
             HStack(alignment: .top, spacing: 12) {
                 // Keep the duration attached to its artwork, independently of
@@ -1295,9 +1344,9 @@ private struct AthosEpisodeRow: View {
                     Button(action: onPlay) {
                         AthosRemoteThumbnail(video: video, contentMode: .fill)
                             .frame(width: thumbnailWidth, height: thumbnailWidth * 9 / 16)
-                            .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                     }
-                    .buttonStyle(.plain).accessibilityLabel("Αναπαραγωγή: \(video.title)")
+                    .buttonStyle(.plain).accessibilityLabel("Αναπαραγωγή από το YouTube, \(video.title)")
                     Button(action: onPlay) {
                         AthosPlaybackPill(id: video.videoId, duration: Double(video.durationSeconds), compact: true)
                     }.buttonStyle(.plain)
@@ -1306,7 +1355,7 @@ private struct AthosEpisodeRow: View {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(alignment: .top, spacing: 6) {
                         Button(action: onPlay) {
-                            Text(video.title).font(.system(size: 18, weight: .semibold))
+                            Text(video.title).font(.system(size: 16, weight: .semibold))
                                 .foregroundStyle(Color.primary).multilineTextAlignment(.leading).lineLimit(3)
                                 .fixedSize(horizontal: false, vertical: true)
                                 .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
@@ -1327,7 +1376,7 @@ private struct AthosEpisodeRow: View {
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-        .padding(.horizontal, 20).padding(.vertical, 14)
+        .padding(.horizontal, 20).padding(.vertical, 16)
         .background(MediaProgress.shared.isFinished(video.videoId) ? AthosPlaybackStatus.green.opacity(0.08) : .clear)
         .overlay(alignment: .bottom) {
             Rectangle().fill(AthosPodcastStyle.separator).frame(height: 0.5).padding(.leading, 20)
@@ -1335,48 +1384,39 @@ private struct AthosEpisodeRow: View {
     }
 }
 
-private struct AthosSearchPresentation: Identifiable {
-    let id = UUID()
-    let catalogue: AthosTVPresentation
-}
-
 private struct AthosTVSearchView: View {
+    @Environment(\.locale) private var locale
     let presentation: AthosTVPresentation
+    @Binding var query: String
+    let favoritesOnly: Bool
     let onSelect: (AthosTVVideo) -> Void
-    @Environment(\.dismiss) private var dismiss
-    @State private var query = ""
+    @Namespace private var resultZoom
     @State private var scope = "Όλα"
     @ObservedObject private var favorites = AthosTVFavoritesStore.shared
     private var term: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var results: [AthosTVVideo] {
-        term.isEmpty ? Array(presentation.videos.prefix(60)) : presentation.videos.filter {
+        let videos = favoritesOnly ? presentation.videos.filter(favorites.contains) : presentation.videos
+        if term.isEmpty { return favoritesOnly ? videos : Array(videos.prefix(60)) }
+        return videos.filter {
             $0.title.localizedCaseInsensitiveContains(term)
                 || $0.speakerNames.contains { $0.localizedCaseInsensitiveContains(term) }
         }
     }
     private var series: [AthosTVCollection] {
-        presentation.collections.filter { term.isEmpty || $0.matches(term) }
+        favoritesOnly ? [] : presentation.collections.filter { term.isEmpty || $0.matches(term) }
     }
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 0) {
-                HStack(spacing: 12) {
-                    HStack(spacing: 7) {
-                        Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-                        TextField("Αναζήτηση", text: $query).textInputAutocapitalization(.never).autocorrectionDisabled()
-                        if !query.isEmpty {
-                            Button { query = "" } label: {
-                                Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
-                            }.accessibilityLabel("Καθαρισμός αναζήτησης")
-                        }
-                    }.padding(9).background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
-                    Button("Άκυρο") { dismiss() }.foregroundStyle(Gild.accentForeground)
-                }.padding(.horizontal, 20).padding(.top, 12)
+        VStack(spacing: 0) {
                 HStack(spacing: 5) {
-                    ForEach(["Όλα", "Σειρές", "Επεισόδια"], id: \.self) { item in
+                    if favoritesOnly {
+                        Label("Αγαπημένα", systemImage: "heart.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Gild.accentForeground)
+                    }
+                    ForEach(favoritesOnly ? [] : ["Όλα", "Σειρές", "Επεισόδια"], id: \.self) { item in
                         Button { scope = item } label: {
-                            Text(item).font(.system(size: 13, weight: .semibold))
+                            Text(LocalizedStringKey(item)).font(.system(size: 13, weight: .semibold))
                                 .padding(.horizontal, 13).padding(.vertical, 10)
                                 .foregroundStyle(scope == item ? .white : .primary)
                                 .background(scope == item ? Paper.gold : .clear, in: Capsule())
@@ -1389,16 +1429,18 @@ private struct AthosTVSearchView: View {
                         ForEach(Array(series.prefix(scope == "Όλα" ? 6 : series.count))) { collection in
                             NavigationLink {
                                 AthosSeriesDetailView(collection: collection)
+                                    .cardZoom(from: collection.id, in: resultZoom)
                             } label: {
                                 HStack(spacing: 14) {
                                     AthosTVSeriesCover(collection: collection).frame(width: 112, height: 112)
                                     VStack(alignment: .leading, spacing: 6) {
-                                        Text("Σειρά").font(.subheadline.weight(.medium))
-                                        Text(collection.episodeCountText).font(.subheadline).foregroundStyle(.secondary)
+                                        Text("Σειρά · YouTube").font(.subheadline.weight(.medium))
+                                        Text(collection.episodeCountText(in: locale)).font(.subheadline).foregroundStyle(.secondary)
                                     }
                                 }.padding(.vertical, 7)
                             }
-                            .accessibilityLabel("\(collection.title), \(collection.episodeCountText)")
+                            .cardZoomSource(collection.id, in: resultZoom)
+                            .accessibilityLabel("\(collection.title), \(collection.episodeCountText(in: locale)) στο YouTube")
                             .listRowBackground(AthosPodcastStyle.background)
                         }
                     }
@@ -1411,9 +1453,8 @@ private struct AthosTVSearchView: View {
                                             .frame(width: 58, height: 58).clipShape(RoundedRectangle(cornerRadius: 5))
                                         VStack(alignment: .leading, spacing: 5) {
                                             Text(video.title).font(.system(size: 16, weight: .medium)).lineLimit(2)
-                                            if let speaker = video.speakerNames.first {
-                                                Text(speaker.interfaceGreek).font(.system(size: 14)).foregroundStyle(.secondary).lineLimit(1)
-                                            }
+                                            Text(video.speakerNames.first.map { "YouTube · \($0.interfaceGreek)" } ?? "YouTube")
+                                                .font(.system(size: 14)).foregroundStyle(.secondary).lineLimit(1)
                                             AthosPlaybackPill(id: video.videoId, duration: Double(video.durationSeconds))
                                         }.frame(maxWidth: .infinity, alignment: .leading)
                                     }.contentShape(Rectangle())
@@ -1431,14 +1472,7 @@ private struct AthosTVSearchView: View {
             }
             .background(AthosPodcastStyle.background).foregroundStyle(Color.primary)
             .toolbar(.hidden, for: .navigationBar)
-        }
     }
-}
-
-private struct AthosReelPresentation: Identifiable {
-    let id = UUID()
-    let videos: [AthosTVVideo]
-    let startVideoID: String
 }
 
 // MARK: - YouTube
@@ -1448,9 +1482,9 @@ private extension YouTubePlayer.Parameters {
         .init(
             autoPlay: autoPlay,
             startTime: seconds > 1 ? Measurement(value: seconds, unit: UnitDuration.seconds) : nil,
-            showControls: false,
-            showFullscreenButton: false,
-            keyboardControlsDisabled: true,
+            showControls: true,
+            showFullscreenButton: true,
+            keyboardControlsDisabled: false,
             restrictRelatedVideosToSameChannel: false
         )
     }
@@ -1476,6 +1510,7 @@ private extension YouTubePlayer.Configuration {
         .init(
             fullscreenMode: .system,
             allowsInlineMediaPlayback: true,
+            useNonPersistentWebsiteDataStore: true,
             htmlBuilder: .athosTV
         )
     }
@@ -1484,6 +1519,7 @@ private extension YouTubePlayer.Configuration {
         .init(
             fullscreenMode: .system,
             allowsInlineMediaPlayback: false,
+            useNonPersistentWebsiteDataStore: true,
             htmlBuilder: .athosTV
         )
     }
@@ -1530,21 +1566,60 @@ private enum AthosPlayerOrientation {
 
 struct AthosTVPlayerScreen: View {
     let video: AthosTVVideo
+    @ObservedObject private var connection = AthosConnection.shared
+    @AppStorage(AthosVideoAccess.key) private var videoAllowed = false
+    @Environment(\.dismiss) private var dismiss
+    @State private var attempt = 0
+
+    var body: some View {
+        if connection.isOffline {
+            ContentUnavailableView {
+                Label("Εκτός σύνδεσης", systemImage: "wifi.slash")
+            } description: {
+                Text("Το βίντεο χρειάζεται σύνδεση στο διαδίκτυο.")
+            } actions: {
+                Button("Επιστροφή") { dismiss() }
+            }
+        } else if videoAllowed {
+            player
+        } else {
+            AthosVideoAccess { dismiss() }
+                .presentationBackground(.clear)
+        }
+    }
+
+    private var player: some View {
+        // Recreate even a player that never left its initial loading state.
+        AthosTVPlaybackHost(video: video, showIntro: attempt == 0) { attempt += 1 }
+            .id(attempt)
+            .statusBarHidden(true)
+            .task {
+                await Task.yield()
+                guard !Task.isCancelled else { return }
+                AthosPlayerOrientation.request(.landscape)
+            }
+            .onDisappear { AthosPlayerOrientation.request(.portrait) }
+    }
+}
+
+private struct AthosTVPlaybackHost: View {
+    let video: AthosTVVideo
+    let retry: () -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var player: YouTubePlayer
-    @State private var isShowingIntro = true
+    @State private var isShowingIntro: Bool
+    @State private var loadFailed = false
+    @State private var isReady = false
     @State private var didRequestAutomaticPlayback = false
     @State private var didEnterSystemFullscreen = false
     @State private var isDismissing = false
-    // AthosTV videos are essentially homilies, so their watch time feeds the
-    // same didaches listening goals. Accumulated with a conservative wall clock
-    // that only counts while playback is active and the app is foreground.
     @State private var isActivelyPlaying = false
-    @State private var didRecordAthosCompletion = false
 
-    init(video: AthosTVVideo) {
+    init(video: AthosTVVideo, showIntro: Bool, retry: @escaping () -> Void) {
         self.video = video
+        self.retry = retry
+        _isShowingIntro = State(initialValue: showIntro)
         let resume = MediaProgress.shared.resumeSeconds(for: video.videoId)
         _player = StateObject(
             wrappedValue: YouTubePlayer(
@@ -1556,61 +1631,68 @@ struct AthosTVPlayerScreen: View {
     }
 
     var body: some View {
-        GeometryReader { proxy in
-            ZStack {
-                Color.black.ignoresSafeArea()
-
-                YouTubePlayerView(player)
-                    .frame(
-                        width: max(proxy.size.width, 1),
-                        height: max(proxy.size.height, 1)
-                    )
-                    .opacity(0.001)
-                    .allowsHitTesting(false)
-
-                if isShowingIntro {
-                    if proxy.size.width > proxy.size.height {
-                        AthosTVPlaybackIntro {
-                            withAnimation(.easeOut(duration: 0.24)) {
-                                isShowingIntro = false
-                            }
-                            requestAutomaticPlayback()
-                        }
-                        .transition(.opacity)
-                    } else {
-                        Color.black
-                            .ignoresSafeArea()
-                    }
+        VStack(spacing: 0) {
+            // Keep a way out even before rotation, YouTube readiness or
+            // system fullscreen. Never lay app controls over the player.
+            HStack(spacing: 8) {
+                Button(action: closePlayerBridge) {
+                    Image(systemName: "xmark").font(.headline)
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                }
+                .accessibilityLabel("Κλείσιμο")
+                .accessibilityIdentifier("athos.video.close")
+                if loadFailed {
+                    Text("Το βίντεο δεν φορτώθηκε.").font(.subheadline)
+                    Spacer(minLength: 0)
+                    Button("Ξανά", action: retry)
+                        .font(.headline).frame(minHeight: 44)
+                        .accessibilityLabel("Δοκιμή ξανά")
+                        .accessibilityIdentifier("athos.video.retry")
+                } else {
+                    Text(video.title).font(.subheadline).lineLimit(1)
+                    Spacer(minLength: 0)
+                    if !isShowingIntro && !isReady { ProgressView().tint(.white) }
                 }
             }
+            .foregroundStyle(.white)
+            .buttonStyle(.plain)
+            .padding(.trailing, 16)
+
+            if isShowingIntro {
+                AthosTVPlaybackIntro { isShowingIntro = false }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .clipped()
+            } else {
+                YouTubePlayerView(player)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .task {
+                        try? await Task.sleep(for: .seconds(12))
+                        guard !Task.isCancelled, !isReady, !isDismissing else { return }
+                        loadFailed = true
+                    }
+            }
         }
-        .statusBarHidden(true)
-        .task {
-            await Task.yield()
-            AthosPlayerOrientation.request(.landscape)
-        }
+        .background(Color.black.ignoresSafeArea())
         .task {
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(1))
                 if Task.isCancelled { break }
                 guard isActivelyPlaying, !isShowingIntro else { continue }
-                StreakStore.shared.addListeningSeconds(1)
                 guard let current = try? await player.getCurrentTime() else { continue }
                 let position = current.converted(to: .seconds).value
+                // Preserve resume position without awarding goal or streak credit for YouTube views.
                 let actualDuration = try? await player.getDuration()
                 let total = actualDuration?.converted(to: .seconds).value ?? Double(video.durationSeconds)
                 MediaProgress.shared.update(id: video.videoId, seconds: position, duration: total)
-                if !didRecordAthosCompletion,
-                   total > 0,
-                   position >= total * 0.9 {
-                    didRecordAthosCompletion = true
-                    StreakStore.shared.record(.didaches, itemID: video.videoId)
-                }
             }
         }
         .onReceive(player.statePublisher) { state in
-            guard state.isReady, !isShowingIntro else { return }
-            requestAutomaticPlayback()
+            isReady = state.isReady
+            if state.isError { loadFailed = true }
+            if state.isReady {
+                loadFailed = false
+                requestAutomaticPlayback()
+            }
         }
         .onReceive(player.playbackStatePublisher) { state in
             isActivelyPlaying = state == .playing
@@ -1628,13 +1710,10 @@ struct AthosTVPlayerScreen: View {
             }
         }
         .onChange(of: scenePhase) { _, phase in
-            guard phase != .active else { return }
-            pause()
+            if phase == .active { requestAutomaticPlayback() }
+            else { pause() }
         }
-        .onDisappear {
-            pause()
-            AthosPlayerOrientation.request(.portrait)
-        }
+        .onDisappear { pause() }
     }
 
     private func closePlayerBridge() {
@@ -1648,219 +1727,24 @@ struct AthosTVPlayerScreen: View {
     private func pause() {
         isActivelyPlaying = false
         MediaProgress.shared.flush()
+        guard player.state.isReady else { return }
         Task {
             try? await player.pause()
         }
     }
 
     private func requestAutomaticPlayback() {
-        guard !didRequestAutomaticPlayback, player.state.isReady else { return }
+        guard !isDismissing, !isShowingIntro, scenePhase == .active,
+              !didRequestAutomaticPlayback, player.state.isReady else { return }
         didRequestAutomaticPlayback = true
 
         Task {
+            guard !isDismissing, scenePhase == .active else { return }
             do {
                 try await player.play()
             } catch {
-                didRequestAutomaticPlayback = false
                 await MainActor.run { isActivelyPlaying = false }
             }
-        }
-    }
-}
-
-// MARK: - Σύντομα βίντεο
-
-private struct AthosTVReelsView: View {
-    let videos: [AthosTVVideo]
-    let startVideoID: String
-
-    @Environment(\.dismiss) private var dismiss
-    @State private var currentVideoID: String?
-
-    init(videos: [AthosTVVideo], startVideoID: String) {
-        self.videos = videos
-        self.startVideoID = startVideoID
-        _currentVideoID = State(initialValue: nil)
-    }
-
-    var body: some View {
-        ZStack(alignment: .top) {
-            Color.black.ignoresSafeArea()
-
-            ScrollView(.vertical) {
-                LazyVStack(spacing: 0) {
-                    ForEach(videos) { video in
-                        AthosReelPage(
-                            video: video,
-                            isActive: currentVideoID == video.videoId
-                        )
-                        .containerRelativeFrame(.vertical)
-                        .id(video.videoId)
-                    }
-                }
-                .scrollTargetLayout()
-            }
-            .scrollIndicators(.hidden)
-            .scrollTargetBehavior(.paging)
-            .scrollPosition(id: $currentVideoID)
-            .ignoresSafeArea()
-
-            AthosGlassIconButton(
-                symbol: "xmark",
-                size: 44,
-                tint: .white,
-                accessibility: "Κλείσιμο"
-            ) {
-                dismiss()
-            }
-            .padding(.top, 10)
-            .padding(.trailing, 16)
-            .frame(maxWidth: .infinity, alignment: .trailing)
-        }
-        .statusBarHidden(true)
-        .task {
-            await Task.yield()
-            var transaction = Transaction()
-            transaction.disablesAnimations = true
-            withTransaction(transaction) {
-                currentVideoID = startVideoID
-            }
-        }
-    }
-}
-
-private struct AthosReelPage: View {
-    let video: AthosTVVideo
-    let isActive: Bool
-    @ObservedObject private var favorites = AthosTVFavoritesStore.shared
-
-    var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            if isActive {
-                AthosActiveReelPlayer(video: video)
-            } else {
-                GeometryReader { proxy in
-                    AthosRemoteThumbnail(video: video)
-                        .frame(
-                            width: max(proxy.size.width, proxy.size.height * 9 / 16),
-                            height: proxy.size.height
-                        )
-                        .position(
-                            x: proxy.size.width / 2,
-                            y: proxy.size.height / 2
-                        )
-                }
-                .overlay(Color.black.opacity(0.20))
-            }
-
-            LinearGradient(
-                colors: [.clear, .black.opacity(0.08), .black.opacity(0.88)],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            .frame(height: 250)
-            .allowsHitTesting(false)
-
-            VStack(alignment: .leading, spacing: 8) {
-                Text(video.title)
-                    .font(.system(size: 18, weight: .bold))
-                    .foregroundStyle(.white)
-                    .lineLimit(3)
-                    .fixedSize(horizontal: false, vertical: true)
-
-                Link(destination: youTubeURL) {
-                    Label("Άνοιγμα στο YouTube", systemImage: "arrow.up.right")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(.white.opacity(0.82))
-                }
-            }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 34)
-
-            AthosFavoriteButton(
-                isFavorite: favorites.contains(video),
-                action: { favorites.toggle(video) }
-            )
-            .padding(.trailing, 18)
-            .padding(.bottom, 102)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-        }
-        .background(Color.black)
-        .clipped()
-    }
-
-    private var youTubeURL: URL {
-        URL(string: video.watchUrl)
-            ?? URL(string: "https://www.youtube.com/watch?v=\(video.videoId)")!
-    }
-}
-
-private struct AthosActiveReelPlayer: View {
-    let video: AthosTVVideo
-    @Environment(\.scenePhase) private var scenePhase
-    @StateObject private var player: YouTubePlayer
-
-    init(video: AthosTVVideo) {
-        self.video = video
-        _player = StateObject(
-            wrappedValue: YouTubePlayer(
-                source: .video(id: video.videoId),
-                parameters: .athosTV(autoPlay: true),
-                configuration: .athosTV
-            )
-        )
-    }
-
-    var body: some View {
-        GeometryReader { proxy in
-            YouTubePlayerView(player) { state in
-                switch state {
-                case .idle, .ready:
-                    EmptyView()
-                case .error:
-                    Image(systemName: "exclamationmark.triangle.fill")
-                        .font(.system(size: 30))
-                        .foregroundStyle(AthosPalette.gold)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .background(.black)
-                }
-            }
-            .frame(
-                width: max(proxy.size.width, proxy.size.height * 9 / 16),
-                height: proxy.size.height
-            )
-            .position(
-                x: proxy.size.width / 2,
-                y: proxy.size.height / 2
-            )
-        }
-        .background(.black)
-        .clipped()
-        .onAppear {
-            play()
-        }
-        .onReceive(player.statePublisher) { state in
-            guard state.isReady else { return }
-            play()
-        }
-        .onChange(of: scenePhase) { _, phase in
-            guard phase != .active else { return }
-            pause()
-        }
-        .onDisappear {
-            pause()
-        }
-    }
-
-    private func play() {
-        Task {
-            try? await player.play()
-        }
-    }
-
-    private func pause() {
-        Task {
-            try? await player.pause()
         }
     }
 }
@@ -1870,6 +1754,7 @@ private struct AthosActiveReelPlayer: View {
 private struct AthosTVPlaybackIntro: View {
     let onFinished: () -> Void
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var mountainProgress: CGFloat = 0
     @State private var crossProgress: CGFloat = 0
     @State private var wordmarkOpacity: Double = 0
@@ -1922,7 +1807,9 @@ private struct AthosTVPlaybackIntro: View {
         .ignoresSafeArea()
         .accessibilityHidden(true)
         .task {
-            guard !hasStarted else { return }
+            // Switching tabs can cancel this task mid-intro. On return, reveal
+            // the catalogue instead of leaving an invisible layer over it.
+            guard !reduceMotion, !hasStarted else { onFinished(); return }
             hasStarted = true
 
             try? await Task.sleep(for: .milliseconds(90))
@@ -1947,6 +1834,7 @@ private struct AthosTVPlaybackIntro: View {
             }
 
             try? await Task.sleep(for: .milliseconds(230))
+            guard !Task.isCancelled else { return }
             onFinished()
         }
     }

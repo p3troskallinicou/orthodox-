@@ -9,6 +9,7 @@
 import SwiftUI
 import AVFoundation
 import MediaPlayer
+import Combine
 
 // MARK: - Ρυθμίσεις Sanity
 
@@ -16,7 +17,6 @@ private enum Sanity {
     static let projectId = "uqaka7yh"
     static let dataset = "production"
     static let apiVersion = "v2021-06-07"
-    static let token: String? = "skK706jsv9XOGQcJz11BkV67duKyolNJwDRiGMnfGYRNifZsi7NgX12ThjJgUnCKwXRPYHtWau59pJMPiPwyfpI5Euv7c2jN1kfQiwbstCfzSoX9xSlOWMCpAeI2mLfPTNHUEvQtwNJ5m6TNFVlGFxUyHm0wcq0IfpGvsDkWkc7yRNeJrlGH"   // Viewer token ἂν τὸ dataset εἶναι ἰδιωτικό
 
     static let query = """
     *[_type=="homily"]{
@@ -24,7 +24,7 @@ private enum Sanity {
       topic, youtubeVideoId, mediaType, "seriesTitle": series->title
     }
     """
-    static func queryURL() -> URL {
+    static func queryURL(_ query: String = Sanity.query) -> URL {
         var c = URLComponents()
         c.scheme = "https"; c.host = "\(projectId).apicdn.sanity.io"
         c.path = "/\(apiVersion)/data/query/\(dataset)"
@@ -96,7 +96,6 @@ private let THEME_ICON: [String: String] = [
     "Χιοῦμορ (σύντομα κλιπ)": "face.smiling"
 ]
 private func themeIcon(_ name: String) -> String { THEME_ICON[name] ?? "text.book.closed" }
-private func homilyCount(_ n: Int) -> String { n == 1 ? "1 ομιλία" : "\(n) ομιλίες" }
 private func didachesSearchKey(_ text: String) -> String {
     let folded = text
         .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "el"))
@@ -118,15 +117,35 @@ private func didachesSearchKey(_ text: String) -> String {
 
 // MARK: - Μοντέλα
 
+enum AudioEpisodeTitle {
+    static func display(_ title: String) -> String {
+        guard title.first == "Χ" || title.first == "χ" else { return title }
+        let text = title.replacingOccurrences(
+            of: #"(?i)^Χιο[υύῦ]μορ\s*(?:κλιπ|clip|[·•])\s*\(?\s*\d+\b['΄’′"″]?\)?\s*[-–—:·]?\s*(?:\((.+)\)|(.+))$"#,
+            with: "$1$2", options: .regularExpression)
+        return text.hasPrefix("O ") ? "Ο " + text.dropFirst(2) : text
+    }
+}
+
 struct Homily: Identifiable, Codable, Equatable {
     let id: String
-    let title: String
+    // Keep the original JSON key so existing queues and downloads also get
+    // the same clean title as newly fetched episodes.
+    private var storedTitle: String
+    var title: String {
+        get { isVideo ? storedTitle : AudioEpisodeTitle.display(storedTitle) }
+        set { storedTitle = newValue }
+    }
     let episodeNumber: Int?
-    let audioUrl: String?
+    var audioUrl: String?
     let durationSeconds: Int?
     let hook: String?
     let isShort: Bool?
     let topic: String?
+    var activityID: String {
+        guard let youtubeVideoId, !youtubeVideoId.isEmpty else { return id }
+        return youtubeVideoId
+    }
     let youtubeVideoId: String?
     let mediaType: String?
     let seriesTitle: String?
@@ -138,7 +157,7 @@ struct Homily: Identifiable, Codable, Equatable {
     let searchTerms: String?
 
     enum CodingKeys: String, CodingKey {
-        case id = "_id", title, episodeNumber, audioUrl, durationSeconds, hook, isShort
+        case id = "_id", storedTitle = "title", episodeNumber, audioUrl, durationSeconds, hook, isShort
         case topic, youtubeVideoId, mediaType, seriesTitle, audioPath, catalogCode
         case speaker, speakers, catalogDescription, searchTerms
     }
@@ -163,7 +182,7 @@ struct Homily: Identifiable, Codable, Equatable {
         searchTerms: String? = nil
     ) {
         self.id = id
-        self.title = title
+        self.storedTitle = title
         self.episodeNumber = episodeNumber
         self.audioUrl = audioUrl
         self.durationSeconds = durationSeconds
@@ -181,14 +200,48 @@ struct Homily: Identifiable, Codable, Equatable {
         self.searchTerms = searchTerms
     }
 
-    var audioURL: URL? { audioUrl.flatMap(URL.init(string:)) }
+    var audioURL: URL? {
+        if let audioUrl, let url = URL(string: audioUrl), url.isFileURL { return url }
+        return Self.streamURL(audioUrl)
+    }
+
+    // The catalogue, previous sessions and older notebook anchors share this check.
+    nonisolated static func streamURL(_ address: String?) -> URL? {
+        guard let address, var parts = URLComponents(string: address),
+              let scheme = parts.scheme?.lowercased(), scheme == "https" || scheme == "http",
+              parts.user == nil, parts.password == nil else { return nil }
+        guard let host = parts.host, !host.isEmpty else { return nil }
+        if host.lowercased() == "caveat.myhideout.online" {
+            parts.scheme = "https"
+            // Both publisher links return 404. A replacement URL can enter via the feed.
+            if ["/files/6191_OY_FONEYSEIS.m4a", "/files/6191_OY_FONEYSEIS.mp3"].contains(parts.path) { return nil }
+        }
+        return parts.scheme?.lowercased() == "https" ? parts.url : nil
+    }
+
+    var cleanedAudioMetadata: Homily {
+        guard !isVideo else { return self }
+        var item = self
+        item.audioUrl = audioURL.flatMap { $0.isFileURL ? nil : $0.absoluteString }
+        let fixes = ["H ": "Η ", "To ": "Το ", "Oι ": "Οι ", "Tα ": "Τα "]
+        for (prefix, greek) in fixes where title.hasPrefix(prefix) {
+            item.title = greek + title.dropFirst(prefix.count)
+        }
+        item.title = item.title
+            .replacingOccurrences(of: "(O ", with: "(Ο ")
+            .replacingOccurrences(of: "(A')", with: "(Α΄)")
+            .replacingOccurrences(of: "(B’)", with: "(Β΄)")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        return item
+    }
     var subject: String { topic ?? seriesTitle ?? "Άλλα" }
+    var hasClipLabel: Bool { storedTitle.localizedCaseInsensitiveContains("Κλιπ") }
     var isVideo: Bool { mediaType == "video" || youtubeVideoId != nil }
     var isAudioAvailable: Bool { audioURL != nil }
     var speakerNames: [String] {
         if let speakers, !speakers.isEmpty { return speakers }
         if let speaker, !speaker.isEmpty { return [speaker] }
-        return []
+        return AthosAudioFeed.credits[id] ?? []
     }
     var youtubeURL: URL? { youtubeVideoId.flatMap { URL(string: "https://www.youtube.com/watch?v=\($0)") } }
 
@@ -227,6 +280,16 @@ struct Homily: Identifiable, Codable, Equatable {
     static func == (a: Homily, b: Homily) -> Bool { a.id == b.id }
 }
 
+// Stable Sanity IDs also connect clips and joint talks to the publisher's credits.
+enum AthosAudioFeed {
+    static let entries: [Homily] = {
+        guard let url = Bundle.main.url(forResource: "athos-audio", withExtension: "json"),
+              let data = try? Data(contentsOf: url) else { return [] }
+        return (try? JSONDecoder().decode([Homily].self, from: data)) ?? []
+    }()
+    static let credits = Dictionary(uniqueKeysWithValues: entries.map { ($0.id, $0.speakers ?? []) })
+}
+
 struct Subject: Identifiable {
     let id: String
     let episodes: [Homily]
@@ -237,19 +300,6 @@ func timeLabel(_ seconds: Double) -> String {
     guard seconds.isFinite, seconds >= 0 else { return "0:00" }
     let s = Int(seconds), h = s / 3600, m = (s % 3600) / 60, sec = s % 60
     return h > 0 ? String(format: "%d:%02d:%02d", h, m, sec) : String(format: "%d:%02d", m, sec)
-}
-
-private func durationSummary(_ seconds: Int) -> String {
-    guard seconds > 0 else { return "0λ" }
-    let h = seconds / 3600
-    let m = (seconds % 3600) / 60
-    if h > 0, m > 0 { return "\(h)ω \(m)λ" }
-    if h > 0 { return "\(h)ω" }
-    return "\(max(1, m))λ"
-}
-
-private func totalDurationSummary(_ episodes: [Homily]) -> String {
-    durationSummary(episodes.compactMap(\.durationSeconds).reduce(0, +))
 }
 
 private struct SanityResult: Decodable { let result: [Homily] }
@@ -263,6 +313,10 @@ private struct BundledHomilyArchive: Decodable {
 
 enum PlaybackProgress {
     private static let key = "klimax.homily.progress"
+    // Take one snapshot when considering several recordings for the planner.
+    static var positions: [String: Double] {
+        UserDefaults.standard.dictionary(forKey: key) as? [String: Double] ?? [:]
+    }
     static func seconds(for id: String) -> Double {
         (UserDefaults.standard.dictionary(forKey: key)?[id] as? Double) ?? 0
     }
@@ -283,37 +337,119 @@ final class HomilyStore: ObservableObject {
     static let shared = HomilyStore()
 
     @Published var subjects: [Subject] = []
+    @Published private(set) var audioIndex = AthosAudioCatalogueIndex()
     @Published var isLoading = false
     @Published var errorText: String?
+    private var catalogueLoaded = false
+    private var localLoad: Task<Void, Never>?
+    private var bundled: [Homily] = []
+    private var online: [Homily] = []
     private var hasLoaded = false
+    private var revision = 0
+
+    private static var cache: URL {
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("AthosAudioCatalogue.json")
+    }
 
     func load() async {
         guard !hasLoaded, !isLoading else { return }
-        isLoading = true; errorText = nil
-        let bundled = Self.loadBundledArchive()
-        if subjects.isEmpty, !bundled.isEmpty {
-            subjects = Self.group(bundled)
-        }
-        do {
-            var req = URLRequest(url: Sanity.queryURL())
-            if let t = Sanity.token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-            let (data, resp) = try await URLSession.shared.data(for: req)
-            if let http = resp as? HTTPURLResponse, http.statusCode >= 300 {
-                throw NSError(domain: "Sanity", code: http.statusCode,
-                              userInfo: [NSLocalizedDescriptionKey: "HTTP \(http.statusCode)"])
-            }
-            let remote = try JSONDecoder().decode(SanityResult.self, from: data).result
-            var merged = Dictionary(uniqueKeysWithValues: bundled.map { ($0.id, $0) })
-            remote.forEach { merged[$0.id] = $0 }
-            self.subjects = Self.group(Array(merged.values))
-        } catch {
-            if bundled.isEmpty { self.errorText = error.localizedDescription }
-        }
-        hasLoaded = true
-        isLoading = false
+        isLoading = true
+        errorText = nil
+        defer { isLoading = false }
+        let cache = Self.cache
+        await loadLocalIfNeeded()
+        guard !Task.isCancelled else { return }
+        await refreshOnline(cache: cache)
     }
 
-    private static func loadBundledArchive(bundle: Bundle = .main) -> [Homily] {
+    /// Downloads and the TV speaker directory can open without contacting Sanity.
+    func loadLocalIfNeeded() async {
+        guard !catalogueLoaded else { return }
+        if let localLoad {
+            await localLoad.value
+            return
+        }
+        let task = Task { await loadLocalCatalogue(cache: Self.cache) }
+        localLoad = task
+        await task.value
+        localLoad = nil
+    }
+
+    private func loadLocalCatalogue(cache: URL) async {
+        let local = await Task.detached(priority: .userInitiated) {
+            let saved = (try? JSONDecoder().decode([Homily].self, from: Data(contentsOf: cache))) ?? []
+            let cachedIDs = Set(saved.map(\.id))
+            let initial = saved + AthosAudioFeed.entries.filter { !cachedIDs.contains($0.id) }
+            return (Self.loadBundledArchive(), initial)
+        }.value
+        bundled = local.0
+        online = local.1
+        await rebuild()
+        catalogueLoaded = true
+    }
+
+    private func refreshOnline(cache: URL) async {
+        do {
+            let req = URLRequest(url: Sanity.queryURL(), timeoutInterval: 20)
+            let (data, resp) = try await URLSession.shared.data(for: req)
+            // A private catalogue is an unavailable editorial refresh, not an
+            // offline device. Keep the bundled catalogue and the user's tab.
+            if let http = resp as? HTTPURLResponse, [401, 403, 404].contains(http.statusCode), !subjects.isEmpty {
+                hasLoaded = true
+                return
+            }
+            guard let http = resp as? HTTPURLResponse, http.statusCode == 200 else { throw URLError(.badServerResponse) }
+            let remote = try await Task.detached(priority: .utility) {
+                try JSONDecoder().decode(SanityResult.self, from: data).result
+            }.value
+            guard !remote.isEmpty else { throw URLError(.zeroByteResource) }
+            let ids = Set(remote.map(\.id))
+            online = remote + online.filter {
+                guard !ids.contains($0.id) else { return false }
+                if HomilyDownloads.shared.isSaved($0) { return true }
+                return AthosAudioFeed.credits[$0.id] != nil
+            }
+            let updated = online
+            await Task.detached(priority: .utility) {
+                try? FileManager.default.createDirectory(at: cache.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try? JSONEncoder().encode(updated).write(to: cache, options: .atomic)
+            }.value
+            await rebuild()
+            hasLoaded = true
+        } catch {
+            errorText = "Δεν ήταν δυνατή η ενημέρωση των ομιλιών."
+        }
+    }
+
+    func rebuild() async {
+        revision += 1
+        let request = revision
+        let saved = HomilyDownloads.shared.savedFiles
+        let result = await Task.detached(priority: .userInitiated) { [bundled, online] in
+            let items = Self.resolve(bundled: bundled, online: online, saved: saved)
+            let grouped = Self.group(items)
+            return (grouped, AthosAudioCatalogueIndex(subjects: grouped))
+        }.value
+        guard request == revision else { return }
+        audioIndex = result.1
+        subjects = result.0
+    }
+
+    nonisolated static func resolve(bundled: [Homily], online: [Homily],
+                                    saved: [String: URL]) -> [Homily] {
+        var merged: [String: Homily] = [:]
+        func include(_ item: Homily) {
+            var episode = item
+            if episode.audioURL == nil { episode.audioUrl = saved[HomilyDownloads.key(episode.id)]?.absoluteString }
+            if episode.isAudioAvailable || episode.isVideo { merged[episode.id] = episode }
+        }
+        for episode in bundled { include(episode) }
+        for episode in online { include(episode.cleanedAudioMetadata) }
+        return Array(merged.values)
+    }
+
+    nonisolated private static func loadBundledArchive(bundle: Bundle = .main) -> [Homily] {
         guard let url = bundle.url(forResource: "homily-archive", withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let archive = try? JSONDecoder().decode(BundledHomilyArchive.self, from: data) else {
@@ -324,7 +460,7 @@ final class HomilyStore: ObservableObject {
         let baseURL = (configured ?? archive.audioBaseURL).flatMap(URL.init(string:))
         return archive.items.map { $0.resolvingAudioPath(against: baseURL) }
     }
-    private static func group(_ all: [Homily]) -> [Subject] {
+    nonisolated private static func group(_ all: [Homily]) -> [Subject] {
         var byName: [String: [Homily]] = [:]
         for h in all { byName[h.subject, default: []].append(h) }
         func rank(_ n: String) -> Int { THEME_ORDER.firstIndex(of: n) ?? THEME_ORDER.count }
@@ -342,11 +478,17 @@ final class HomilyPlayer: ObservableObject {
     static let shared = HomilyPlayer()
     @Published var current: Homily?
     @Published var contextTitle = ""
-    @Published var isPlaying = false
+    @Published private(set) var isPlaying = false
+    @Published private(set) var playbackRequested = false
+    @Published private(set) var playbackFailed = false
+    // The library checkmark survives a replay. This flag belongs only to this listen.
+    @Published private(set) var reachedEnd = false
     @Published var currentTime: Double = 0
     @Published var duration: Double = 0
     @Published var rate: Float = 1.0
-    @Published var queue: [Homily] = []
+    @Published var queue: [Homily] = [] {
+        didSet { if oldValue.first?.id != queue.first?.id { prepareNext() } }
+    }
     @Published var history: [Homily] = []
     @Published var fullScreenHomily: Homily?
     @Published var chapters: [HomilyChapter] = []
@@ -355,18 +497,21 @@ final class HomilyPlayer: ObservableObject {
     private let downloads = HomilyDownloads.shared
     private var sleepTimer: Timer?
     private var sleepDeadline: Date?
-    private var pauseAtEnd = false
-    private var player: AVPlayer?
+    private var player: AVQueuePlayer?
+    private var activeItem: AVPlayerItem?
+    private var preparedNext: (homily: Homily, item: AVPlayerItem)?
+    private var pendingResume: Double?
     private var timeObserver: Any?
+    private var playerObservers = Set<AnyCancellable>()
     private var commandsReady = false
     private var lastObservedTime: Double = 0     // for accumulating true listened seconds
     private var completionRecordedID: String?    // guards a single completion per item
     private init() {}
 
-    /// Ξεκινᾶ τὴν ὁμιλία τώρα, ἀνοίγει τὴν πλήρη ὀθόνη, καὶ βάζει τὴ συνέχεια στὴν οὐρά.
-    func present(_ homily: Homily, context: String, upNext: [Homily] = []) {
+    /// Start a fresh queue. Inline playback keeps the existing screen visible.
+    func present(_ homily: Homily, context: String, upNext: [Homily] = [], showPlayer: Bool = true) {
         contextTitle = context
-        fullScreenHomily = homily
+        if showPlayer { fullScreenHomily = homily }
         guard !homily.isVideo else { return }
         queue = upNext.filter { !$0.isVideo && $0.id != homily.id }
         history = []
@@ -374,27 +519,84 @@ final class HomilyPlayer: ObservableObject {
     }
 
     func open(_ homily: Homily, context: String) {
-        if current?.id == homily.id, player != nil { play(); return }
+        guard !homily.isVideo else { return }
+        let source = playbackURL(for: homily)
+        if let url = source, current?.id == homily.id, let player, player.status != .failed, let item = player.currentItem, item === activeItem,
+           item.status != .failed, (item.asset as? AVURLAsset)?.url == url { play(); return }
         teardownObserver()
-        current = homily; contextTitle = context; chapters = []
-        LastListened.save(homily, context: context)
-        duration = Double(homily.durationSeconds ?? 0)
-        currentTime = PlaybackProgress.seconds(for: homily.id)
-        lastObservedTime = currentTime
-        completionRecordedID = nil
-        guard let remote = homily.audioURL else { return }
-        let url = downloads.localURL(id: homily.id, remote: remote) ?? remote
+        playbackRequested = false
+        isPlaying = false
+        select(homily, context: context)
+        guard let url = source else { failPlayback(); return }
         configureSession(); setupRemoteCommands()
-        let item = AVPlayerItem(url: url); let p = AVPlayer(playerItem: item); player = p
-        if currentTime > 1 { p.seek(to: CMTime(seconds: currentTime, preferredTimescale: 600)) }
-        addObserver()
-        NotificationCenter.default.addObserver(self, selector: #selector(didFinish),
-            name: .AVPlayerItemDidPlayToEndTime, object: item)
-        loadChapters(from: item, for: homily.id)
+        let item = AVPlayerItem(url: url)
+        let p = AVQueuePlayer(items: [item])
+        player = p
+        follow(p, item: item, homily: homily)
         play()
         #if DEBUG
         print("KlimaxAudio play: \(homily.title) source=\(url.isFileURL ? "local" : "remote") queue=\(queue.count)")
         #endif
+    }
+
+    private func playbackURL(for homily: Homily) -> URL? {
+        downloads.localURL(id: homily.id, remote: homily.audioURL) ?? homily.audioURL
+    }
+
+    private func select(_ homily: Homily, context: String) {
+        reachedEnd = false
+        playbackFailed = false
+        if current?.id != homily.id { completionRecordedID = nil }
+        current = homily; contextTitle = context; chapters = []
+        duration = Double(homily.durationSeconds ?? 0)
+        currentTime = PlaybackProgress.seconds(for: homily.id)
+        lastObservedTime = currentTime
+    }
+
+    private func follow(_ p: AVQueuePlayer, item: AVPlayerItem, homily: Homily) {
+        activeItem = item
+        LastListened.save(homily, context: contextTitle)
+        pendingResume = currentTime > 0 ? currentTime : nil
+        addObservers(for: p, item: item)
+        loadChapters(from: item, for: homily.id)
+        prepareNext()
+    }
+
+    private func restorePositionIfReady(_ item: AVPlayerItem) {
+        guard item.status == .readyToPlay else { return }
+        let length = item.duration.seconds
+        let knownLength = length.isFinite && length > 0
+        if knownLength, duration != length { duration = length }
+        guard let saved = pendingResume else { return }
+        pendingResume = nil
+        // Older builds could persist EOF on stop. Check the actual media length,
+        // since a rounded or outdated catalogue length can discard a valid resume.
+        if knownLength && saved >= length {
+            currentTime = 0
+            lastObservedTime = 0
+            saveProgress()
+        } else {
+            player?.seek(to: CMTime(seconds: saved, preferredTimescale: 600))
+        }
+    }
+
+    // Keep just the next recording buffered. AVFoundation can cross the boundary
+    // while the screen is locked, without waiting for the app to open a new stream.
+    private func prepareNext() {
+        guard let player, let activeItem, player.currentItem === activeItem else { return }
+        player.actionAtItemEnd = .pause
+        if let preparedNext {
+            player.remove(preparedNext.item)
+            self.preparedNext = nil
+        }
+        guard !reachedEnd, activeItem.status == .readyToPlay, sleepMode != .endOfTrack,
+              let next = queue.first, !next.isVideo,
+              let url = playbackURL(for: next) else { return }
+        let item = AVPlayerItem(url: url)
+        guard player.canInsert(item, after: activeItem) else { return }
+        preparedNext = (next, item)
+        player.insert(item, after: activeItem)
+        player.actionAtItemEnd = .advance
     }
 
     // Οὐρά «Τί ἀκολουθεῖ»
@@ -415,12 +617,18 @@ final class HomilyPlayer: ObservableObject {
 
     var hasNext: Bool { !queue.isEmpty }
 
-    /// Ἐπόμενη ὁμιλία στὴν οὐρά.
+    /// Jump within the current session. Only heard tracks belong in history.
+    func playQueued(_ item: Homily) {
+        guard let index = queue.firstIndex(where: { $0.id == item.id }) else { return }
+        let selected = queue[index]
+        guard !selected.isVideo else { return }
+        if let current { history.append(current) }
+        queue.removeFirst(index + 1)
+        open(selected, context: contextTitle)
+    }
+
     func nextTrack() {
-        guard !queue.isEmpty else { return }
-        if let cur = current { history.append(cur) }
-        let next = queue.removeFirst()
-        open(next, context: contextTitle)
+        if let next = queue.first { playQueued(next) }
     }
 
     /// Μία φορά: πίσω στὸ 0. Δεύτερη φορά (ἤδη στὴν ἀρχή): προηγούμενη ὁμιλία.
@@ -442,74 +650,204 @@ final class HomilyPlayer: ObservableObject {
         history = []
         chapters = []
         fullScreenHomily = nil
+        playbackFailed = false
+        reachedEnd = false
         isPlaying = false
         currentTime = 0
         duration = 0
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
+        AthosAudioWidgetBridge.playerChanged(self)
     }
 
     func skipForward() { skip(30) }
     func skipBackward() { skip(-15) }
     func jumpTo(_ chapter: HomilyChapter) { seek(to: chapter.startTime) }
-    func play() { guard let p = player else { return }; p.playImmediately(atRate: rate); isPlaying = true; updateNowPlaying() }
-    func pause() { player?.pause(); isPlaying = false; saveProgress(); MediaProgress.shared.flush(); updateNowPlaying() }
-    func toggle() { isPlaying ? pause() : play() }
+
+    var playbackSymbol: String {
+        if playbackRequested { return "pause.fill" }
+        return reachedEnd || playbackFailed ? "arrow.counterclockwise" : "play.fill"
+    }
+
+    var playbackLabel: LocalizedStringKey {
+        if playbackRequested { return "Παύση" }
+        if playbackFailed { return "Δοκιμή ξανά" }
+        return reachedEnd ? "Αναπαραγωγή από την αρχή" : "Αναπαραγωγή"
+    }
+
+    func play() {
+        if playbackFailed, let current {
+            // Re-resolve the source on retry.
+            open(current, context: contextTitle)
+            return
+        }
+        guard let player else { return }
+        if reachedEnd { seek(to: 0) }
+        playbackRequested = true
+        player.defaultRate = rate
+        player.play()
+        updateNowPlaying()
+    }
+    func pause() {
+        StreakStore.shared.flushListeningProgress()
+        playbackRequested = false
+        player?.pause()
+        isPlaying = false
+        saveProgress()
+        MediaProgress.shared.flush()
+        updateNowPlaying()
+    }
+    func toggle() { playbackRequested ? pause() : play() }
     func seek(to seconds: Double) {
+        guard !playbackFailed else { return }
+        pendingResume = nil
         let t = max(0, min(seconds, duration > 0 ? duration : seconds))
+        let length = activeItem?.duration.seconds ?? 0
+        reachedEnd = !playbackRequested && length.isFinite && length > 0 && t >= length
         currentTime = t; lastObservedTime = t; player?.seek(to: CMTime(seconds: t, preferredTimescale: 600)); saveProgress(); updateNowPlaying()
     }
     func skip(_ d: Double) { seek(to: currentTime + d) }
-    func setRate(_ r: Float) { rate = r; if isPlaying { player?.rate = r }; updateNowPlaying() }
-    private func addObserver() {
-        timeObserver = player?.addPeriodicTimeObserver(forInterval: CMTime(seconds: 1, preferredTimescale: 2), queue: .main) { [weak self] t in
-            guard let self else { return }
+    func setRate(_ r: Float) {
+        rate = r
+        player?.defaultRate = r
+        if playbackRequested { player?.rate = r }
+        updateNowPlaying()
+    }
+
+    private func failPlayback() {
+        teardownObserver()
+        player = nil
+        playbackRequested = false
+        isPlaying = false
+        reachedEnd = false
+        playbackFailed = true
+        MediaProgress.shared.flush()
+        updateNowPlaying()
+    }
+
+    private func addObservers(for source: AVQueuePlayer, item: AVPlayerItem) {
+        source.publisher(for: \.currentItem)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self, weak source] _ in
+                guard let self, let source, self.player === source, self.activeItem === item,
+                      self.preparedNext != nil, source.currentItem !== item else { return }
+                guard item.status != .failed else { self.failPlayback(); return }
+                self.didFinish()
+            }
+            .store(in: &playerObservers)
+        // AVFoundation may deliver an old notification after a retry or track change.
+        Publishers.CombineLatest4(source.publisher(for: \.status), item.publisher(for: \.status),
+                                  source.publisher(for: \.timeControlStatus), item.publisher(for: \.duration))
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self, weak source] _ in
+                guard let self, let source, self.player === source, self.activeItem === item else { return }
+                if source.status == .failed || item.status == .failed {
+                    self.failPlayback()
+                    return
+                }
+                guard source.currentItem === item else { return }
+                if self.hasNext && self.preparedNext == nil && item.status == .readyToPlay {
+                    self.prepareNext()
+                }
+                self.restorePositionIfReady(item)
+                let active = self.playbackRequested && item.status == .readyToPlay && source.timeControlStatus == .playing
+                if self.isPlaying != active {
+                    self.isPlaying = active
+                    self.updateNowPlaying()
+                }
+            }
+            .store(in: &playerObservers)
+        for name in [Notification.Name.AVPlayerItemFailedToPlayToEndTime, .AVPlayerItemDidPlayToEndTime] {
+            NotificationCenter.default.publisher(for: name, object: item)
+                .receive(on: DispatchQueue.main)
+                .sink { [weak self, weak source] event in
+                    guard let self, let source, self.player === source, self.activeItem === item else { return }
+                    if event.name == .AVPlayerItemFailedToPlayToEndTime || item.status == .failed {
+                        self.failPlayback()
+                    } else if self.preparedNext == nil {
+                        // A queued transition is handled by currentItem, regardless
+                        // of whether its change arrives before or after this event.
+                        self.didFinish()
+                    }
+                }
+                .store(in: &playerObservers)
+        }
+        timeObserver = source.addPeriodicTimeObserver(forInterval: CMTime(seconds: 1, preferredTimescale: 2), queue: .main) { [weak self, weak source] t in
+            MainActor.assumeIsolated {
+            guard let self, let source, self.player === source, self.activeItem === item,
+                  source.currentItem === item, self.pendingResume == nil, self.isPlaying,
+                  source.timeControlStatus == .playing, item.status == .readyToPlay else { return }
             let now = t.seconds
+            guard now.isFinite else { return }
             let delta = now - self.lastObservedTime
             self.lastObservedTime = now
-            if self.isPlaying, delta > 0, delta <= 2 {
-                StreakStore.shared.addListeningSeconds(delta)
+            if self.isPlaying, delta > 0, delta <= max(2, Double(self.rate) * 2) {
+                if let current = self.current {
+                    StreakStore.shared.addListeningSeconds(delta / Double(max(0.25, self.rate)), itemID: current.activityID, playbackSeconds: delta)
+                }
             }
             self.currentTime = now
-            if self.duration <= 0, let d = self.player?.currentItem?.duration.seconds, d.isFinite { self.duration = d }
             if let id = self.current?.id {
                 MediaProgress.shared.update(id: id, seconds: now, duration: self.duration)
             }
-            if self.duration > 0, now >= self.duration * 0.9,
+            if self.isPlaying, delta > 0, self.duration > 0, now >= self.duration * 0.9,
                let id = self.current?.id, self.completionRecordedID != id {
-                self.completionRecordedID = id
-                StreakStore.shared.record(.didaches, itemID: id)
+                if StreakStore.shared.recordMediaCompletion(itemID: self.current?.activityID ?? id, duration: self.duration) {
+                    self.completionRecordedID = id
+                }
             }
-            self.saveProgress(); self.updateNowPlaying()
+            self.saveProgress(); self.publishNowPlaying()
+            AthosAudioWidgetBridge.playerChanged(self, periodic: true)
+            }
         }
     }
-    private func teardownObserver() {
+    private func teardownObserver(keepPlaying: Bool = false) {
+        StreakStore.shared.flushListeningProgress()
+        playerObservers.removeAll()
         if let o = timeObserver { player?.removeTimeObserver(o); timeObserver = nil }
-        NotificationCenter.default.removeObserver(self, name: .AVPlayerItemDidPlayToEndTime, object: nil)
+        if !keepPlaying { player?.pause() }
+        activeItem = nil
+        preparedNext = nil
+        pendingResume = nil
     }
-    private func saveProgress() { if let id = current?.id { PlaybackProgress.set(currentTime, for: id) } }
-    @objc private func didFinish() {
-        if let id = current?.id {
-            MediaProgress.shared.markFinished(id)
-            if completionRecordedID != id {
-                completionRecordedID = id
-                StreakStore.shared.record(.didaches, itemID: id)
+    private func saveProgress() { if let id = current?.id { PlaybackProgress.set(reachedEnd ? 0 : currentTime, for: id) } }
+    private func didFinish() {
+        guard !reachedEnd, let current, let player else { return }
+        MediaProgress.shared.markFinished(current.id)
+        if completionRecordedID != current.id,
+           StreakStore.shared.recordMediaCompletion(itemID: current.activityID, duration: duration) {
+            completionRecordedID = current.id
+        }
+        PlaybackProgress.set(0, for: current.id)
+        if let preparedNext {
+            teardownObserver(keepPlaying: true)
+            history.append(current)
+            // An edit may arrive between the native hand-off and our main-queue
+            // callback. Match the recording that actually started by identity.
+            let next = preparedNext.homily
+            if let index = queue.firstIndex(where: { $0.id == next.id }) { queue.remove(at: index) }
+            select(next, context: contextTitle)
+            // A failed preloaded item can be discarded by AVQueuePlayer. Show
+            // retry on that recording and leave the rest of the queue intact.
+            guard player.currentItem === preparedNext.item else {
+                failPlayback()
+                return
             }
+            follow(player, item: preparedNext.item, homily: next)
+            isPlaying = playbackRequested && player.timeControlStatus == .playing
+            updateNowPlaying()
+            return
         }
-        if let id = current?.id { PlaybackProgress.set(0, for: id) }
-        if pauseAtEnd { pauseAtEnd = false; sleepMode = .off; isPlaying = false; updateNowPlaying(); return }
-        if !queue.isEmpty {
-            let next = queue.removeFirst()
-            if let cur = current { history.append(cur) }
-            #if DEBUG
-            print("KlimaxAudio auto advance -> \(next.title)")
-            #endif
-            open(next, context: contextTitle)
-        } else {
-            isPlaying = false; updateNowPlaying()
-            #if DEBUG
-            print("KlimaxAudio queue exhausted, stopping.")
-            #endif
+        reachedEnd = true
+        isPlaying = false
+        if duration > 0 { currentTime = duration }
+        if sleepMode != .endOfTrack, playbackRequested, hasNext {
+            // Retry source resolution for an item that could not be prepared.
+            nextTrack()
+            return
         }
+        playbackRequested = false
+        if sleepMode == .endOfTrack { setSleep(.off) }
+        updateNowPlaying()
     }
     private func configureSession() {
         let s = AVAudioSession.sharedInstance()
@@ -534,11 +872,14 @@ final class HomilyPlayer: ObservableObject {
     }
     // Χρονοδιακόπτης ὕπνου
     func setSleep(_ mode: HomilySleep) {
-        sleepTimer?.invalidate(); sleepTimer = nil; sleepDeadline = nil; pauseAtEnd = false
+        sleepTimer?.invalidate(); sleepTimer = nil; sleepDeadline = nil
+        let wasStopping = sleepMode == .endOfTrack
         sleepMode = mode
+        if wasStopping != (mode == .endOfTrack) { prepareNext() }
+        if player != nil { AthosAudioWidgetBridge.playerChanged(self) }
         switch mode {
         case .off: sleepRemaining = nil
-        case .endOfTrack: pauseAtEnd = true; sleepRemaining = nil
+        case .endOfTrack: sleepRemaining = nil
         case .minutes(let m):
             let dl = Date().addingTimeInterval(TimeInterval(m * 60))
             sleepDeadline = dl; sleepRemaining = dl.timeIntervalSinceNow
@@ -580,17 +921,22 @@ final class HomilyPlayer: ObservableObject {
                 result.append(HomilyChapter(title: title ?? "Κεφάλαιο", startTime: start))
             }
             await MainActor.run {
-                guard let self, self.current?.id == id else { return }
+                guard let self, self.current?.id == id, self.player?.currentItem === item else { return }
                 self.chapters = result
             }
         }
     }
 
     private func updateNowPlaying() {
+        publishNowPlaying()
+        AthosAudioWidgetBridge.playerChanged(self)
+    }
+
+    private func publishNowPlaying() {
         guard let h = current else { return }
         var info: [String: Any] = [
             MPMediaItemPropertyTitle: h.title,
-            MPMediaItemPropertyArtist: contextTitle,
+            MPMediaItemPropertyArtist: h.speakerByline ?? contextTitle,
             MPMediaItemPropertyAlbumTitle: h.subject,
             MPNowPlayingInfoPropertyExternalContentIdentifier: h.id,
             MPNowPlayingInfoPropertyMediaType: MPNowPlayingInfoMediaType.audio.rawValue,
@@ -602,6 +948,121 @@ final class HomilyPlayer: ObservableObject {
         info[MPMediaItemPropertyArtwork] = AthosNowPlayingArtwork.audio(subject: h.subject)
         if duration > 0 { info[MPMediaItemPropertyPlaybackDuration] = duration }
         MPNowPlayingInfoCenter.default().nowPlayingInfo = info
+    }
+}
+
+/// Only the episode identifier and display metadata cross the App Group boundary.
+@MainActor
+enum AthosAudioWidgetBridge {
+    private static let dailyKey = "klimax.homily.widgetDaily"
+    private static var activeCard: PhoneWidgetCard?
+    private static var handlingIntent = false
+
+    static func card(daily: Homily?) -> PhoneWidgetCard? {
+        if let activeCard { return activeCard }
+        if let recent = LastListened.load()?.homily, playable(recent) {
+            return makeCard(recent, source: "Συνέχεια ακρόασης")
+        }
+        guard let daily, playable(daily) else { return nil }
+        // A tap can launch the app in the background before Today has loaded.
+        if let data = try? JSONEncoder().encode(daily) {
+            UserDefaults.standard.set(data, forKey: dailyKey)
+        }
+        return makeCard(daily, source: "Ομιλία ημέρας")
+    }
+
+    private static func playable(_ item: Homily) -> Bool {
+        guard !item.isVideo else { return false }
+        if HomilyDownloads.shared.isSaved(item) { return true }
+        return item.isAudioAvailable
+    }
+
+    static func playerChanged(_ player: HomilyPlayer, periodic: Bool = false) {
+        // No disk or WidgetKit work on ordinary player ticks. Re-anchor when a
+        // stream reports its duration or resumes after substantial buffering.
+        if periodic, let audio = activeCard?.audio, audio.id == player.current?.id,
+           audio.duration == player.duration, audio.nextTitle == player.queue.first?.title {
+            guard let start = audio.playingSince, player.currentTime > audio.elapsed,
+                  abs(audio.elapsed + Date().timeIntervalSince(start) * audio.rate - player.currentTime) > 4
+            else { return }
+        }
+        activeCard = player.current.map {
+            let source = player.playbackFailed ? "Η αναπαραγωγή απέτυχε"
+                : player.isPlaying ? "Τώρα παίζει" : player.playbackRequested ? "Φόρτωση" : "Σε παύση"
+            return makeCard($0, source: source, player: player)
+        }
+        if !handlingIntent, let card = card(daily: nil) {
+            WidgetSharedStore.updateAudio(card, fromIntent: false)
+        }
+    }
+
+    private static func makeCard(_ item: Homily, source: String, player: HomilyPlayer? = nil) -> PhoneWidgetCard {
+        let duration = max(0, player?.duration ?? Double(item.durationSeconds ?? 0))
+        let elapsed = max(0, player?.currentTime ?? PlaybackProgress.seconds(for: item.id))
+        let audio = WidgetAudioState(
+            id: item.id, elapsed: duration > 0 ? min(elapsed, duration) : elapsed,
+            duration: duration, rate: Double(player?.rate ?? 1),
+            playingSince: player?.isPlaying == true ? Date() : nil,
+            isCurrent: player != nil, sleepEnabled: (player?.sleepMode ?? .off) != .off,
+            nextTitle: player?.queue.first?.title, reachedEnd: player?.reachedEnd
+        )
+        return PhoneWidgetCard(
+            eyebrow: source, title: item.title, detail: item.speakerNames.first ?? item.subject,
+            symbol: "waveform", progress: duration > 0 ? audio.elapsed / duration : 0,
+            secondaryDetail: item.subject, backgroundImageFileName: artwork(subject: item.subject), audio: audio
+        )
+    }
+
+    private static func artwork(subject: String) -> String? {
+        guard let directory = WidgetSharedStore.containerURL else { return nil }
+        let asset = AthosAudioCoverLibrary.assetName(for: subject)
+        let key = Data(asset.utf8).base64EncodedString().replacingOccurrences(of: "/", with: "_")
+        let name = "widget-audio-\(key).jpg"
+        let url = directory.appendingPathComponent(name)
+        if FileManager.default.fileExists(atPath: url.path) { return name }
+        let size = CGSize(width: 224, height: 224)
+        guard let cover = AthosNowPlayingArtwork.audio(subject: subject)?.image(at: size),
+              let data = (cover.preparingThumbnail(of: size) ?? cover).jpegData(compressionQuality: 0.85)
+        else { return nil }
+        do { try data.write(to: url, options: .atomic); return name }
+        catch { return nil }
+    }
+
+    // Both the widget's Play button and its cover must resolve the same
+    // episode, even before Today has loaded the catalogue on a cold start.
+    static func cachedEpisode(id: String) -> (item: Homily, context: String)? {
+        if let recent = LastListened.load(), recent.homily.id == id, playable(recent.homily) {
+            return (recent.homily, recent.context)
+        }
+        guard let data = UserDefaults.standard.data(forKey: dailyKey),
+              let daily = try? JSONDecoder().decode(Homily.self, from: data),
+              daily.id == id, playable(daily) else { return nil }
+        return (daily, "Ομιλία ημέρας")
+    }
+
+    static func perform(_ action: AthosAudioWidgetIntent.Action, id: String) {
+        let player = HomilyPlayer.shared
+        handlingIntent = true
+        defer {
+            handlingIntent = false
+            if let card = card(daily: nil) { WidgetSharedStore.updateAudio(card, fromIntent: true) }
+        }
+        guard let current = player.current else {
+            guard action == .play, let episode = cachedEpisode(id: id) else { return }
+            player.open(episode.item, context: episode.context)
+            return
+        }
+        // A stale button must never affect a different track in the queue.
+        guard current.id == id else { return }
+        switch action {
+        case .play: player.play()
+        case .pause: player.pause()
+        case .back: player.skipBackward()
+        case .forward: player.skipForward()
+        case .speed: player.setRate(player.rate >= 2 ? 0.75 : player.rate + 0.25)
+        case .sleep: player.setSleep(player.sleepMode == .off ? .endOfTrack : .off)
+        case .next: player.nextTrack()
+        }
     }
 }
 
@@ -734,7 +1195,7 @@ struct DidachesLibraryView: View {
             VStack(spacing: 12) {
                 Image(systemName: "wifi.exclamationmark").font(.largeTitle).foregroundStyle(Pal.gild)
                 Text("Δεν φορτώθηκαν οι ομιλίες").font(.headline).foregroundStyle(Pal.ink)
-                Text(err).font(.footnote).foregroundStyle(Pal.faint).multilineTextAlignment(.center)
+                Text(LocalizedStringKey(err)).font(.footnote).foregroundStyle(Pal.faint).multilineTextAlignment(.center)
                 Button("Δοκίμασε ξανά") { Task { await store.load() } }.buttonStyle(.borderedProminent).tint(Pal.gild)
             }
             .padding()
@@ -749,7 +1210,7 @@ struct DidachesLibraryView: View {
                     searchField
                         .logosBlockRise(2)
                     VStack(alignment: .leading, spacing: 10) {
-                        Text(query.isEmpty ? "ΘΕΜΑΤΑ" : "ΑΠΟΤΕΛΕΣΜΑΤΑ")
+                        Text(LocalizedStringKey(query.isEmpty ? "ΘΕΜΑΤΑ" : "ΑΠΟΤΕΛΕΣΜΑΤΑ"))
                             .font(.system(size: 11, weight: .semibold))
                             .tracking(3)
                             .foregroundStyle(Pal.gild)
@@ -847,6 +1308,7 @@ struct DidachesLibraryView: View {
 }
 
 private struct SubjectCard: View {
+    @Environment(\.locale) private var locale
     let subject: Subject
     var body: some View {
         HStack(spacing: 16) {
@@ -865,7 +1327,7 @@ private struct SubjectCard: View {
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 8) {
-                    Text(homilyCount(subject.episodes.count))
+                    Text(locale.athosTalkCount(subject.episodes.count))
                     if let first = subject.episodes.first?.title {
                         Text("•")
                         Text(first)
@@ -889,10 +1351,14 @@ private struct SubjectCard: View {
 // MARK: - Ὁμιλίες θέματος
 
 struct SubjectDetailView: View {
+    @Environment(\.locale) private var locale
     let subject: Subject
     private let player = HomilyPlayer.shared
 
-    private var totalDuration: String { totalDurationSummary(subject.episodes) }
+    private var totalDuration: String {
+        let duration = subject.episodes.compactMap(\.durationSeconds).reduce(0, +)
+        return duration > 0 ? locale.athosDuration(duration) : locale.orthodox("0λ")
+    }
 
     private func after(_ ep: Homily) -> [Homily] {
         Array(subject.episodes.drop(while: { $0.id != ep.id }).dropFirst())
@@ -1025,7 +1491,7 @@ struct SubjectDetailView: View {
             Text(value)
                 .font(.system(size: 13, weight: .bold))
                 .foregroundStyle(Pal.ink)
-            Text(label)
+            Text(LocalizedStringKey(label))
                 .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(Pal.faint)
         }
@@ -1059,7 +1525,7 @@ private struct ListenNextCard: View {
                 .shadow(color: Pal.gild.opacity(0.22), radius: 10, y: 4)
 
                 VStack(alignment: .leading, spacing: 5) {
-                    Text(label)
+                    Text(LocalizedStringKey(label))
                         .font(.system(size: 10, weight: .bold))
                         .tracking(2.4)
                         .foregroundStyle(Pal.gild)
@@ -1174,7 +1640,7 @@ private struct EpisodeRow: View {
                 switch downloads.state(id: episode.id, remote: episode.audioURL) {
                 case .none:
                     Button {
-                        if let u = episode.audioURL { downloads.download(id: episode.id, remote: u) }
+                        downloads.download(episode)
                     } label: { Label("Λήψη", systemImage: "arrow.down.circle") }
                 case .downloading:
                     Label("Γίνεται λήψη…", systemImage: "arrow.down.circle")
@@ -1207,16 +1673,79 @@ private struct EpisodeRow: View {
     }
 
     private func tag(_ t: String) -> some View {
-        Text(t).font(.caption2).padding(.horizontal, 6).padding(.vertical, 1)
+        Text(LocalizedStringKey(t)).font(.caption2).padding(.horizontal, 6).padding(.vertical, 1)
             .background(Capsule().fill(Pal.gild.opacity(0.15))).foregroundStyle(Pal.gild)
     }
 }
 
 // MARK: - Player
 
+/// Decide at touch-down so a flick through a long queue cannot also close the
+/// player when it reaches the first row. Keep native sliders and reorder handles.
+private struct HomilyMinimizeGesture: UIGestureRecognizerRepresentable {
+    let update: (_ distance: CGFloat, _ finished: Bool, _ minimize: Bool) -> Void
+
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+            var ancestor = touch.view
+            while let view = ancestor {
+                if view is UISlider || view is MPVolumeView { return false }
+                if let scroll = view as? UIScrollView {
+                    if scroll.contentOffset.y + scroll.adjustedContentInset.top > 1 { return false }
+                    if scroll is UICollectionView || scroll is UITableView {
+                        let point = touch.location(in: scroll)
+                        let rtl = scroll.effectiveUserInterfaceLayoutDirection == .rightToLeft
+                        let trailing = rtl ? point.x - scroll.bounds.minX : scroll.bounds.maxX - point.x
+                        if trailing < 44 { return false }
+                    }
+                }
+                if view === gestureRecognizer.view { break }
+                ancestor = view.superview
+            }
+            return true
+        }
+
+        func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+            guard let pan = gestureRecognizer as? UIPanGestureRecognizer else { return false }
+            let velocity = pan.velocity(in: nil)
+            return velocity.y > abs(velocity.x) * 1.3
+        }
+
+        func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
+                               shouldBeRequiredToFailBy other: UIGestureRecognizer) -> Bool {
+            guard let scroll = other.view as? UIScrollView else { return false }
+            return other === scroll.panGestureRecognizer
+        }
+    }
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator { Coordinator() }
+
+    func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
+        let pan = UIPanGestureRecognizer()
+        pan.maximumNumberOfTouches = 1
+        pan.delegate = context.coordinator
+        return pan
+    }
+
+    func handleUIGestureRecognizerAction(_ recognizer: UIPanGestureRecognizer, context: Context) {
+        let distance = recognizer.translation(in: nil).y
+        switch recognizer.state {
+        case .began, .changed:
+            update(distance, false, false)
+        case .ended:
+            let flick = distance >= 24 && recognizer.velocity(in: nil).y > 650
+            update(distance, true, distance >= 96 || flick)
+        case .cancelled, .failed:
+            update(0, true, false)
+        default: break
+        }
+    }
+}
+
 struct HomilyPlayerView: View {
     let episode: Homily
     let context: String
+    let openPage: ((AthosAudioPage) -> Void)?
     @ObservedObject private var player = HomilyPlayer.shared
     @Environment(\.openURL) private var openURL
     @Environment(\.dismiss) private var dismiss
@@ -1224,11 +1753,16 @@ struct HomilyPlayerView: View {
     @State private var scrubValue = 0.0
     @State private var showQueue = false
     @State private var noteDraft: NotebookSourceNoteDraft?
+    @State private var openedEpisode = false
+    @State private var pullDown: CGFloat = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let speeds: [Float] = [0.75, 1.0, 1.25, 1.5, 2.0]
 
-    init(episode: Homily, context: String, initiallyShowingQueue: Bool = false) {
+    init(episode: Homily, context: String, initiallyShowingQueue: Bool = false,
+         openPage: ((AthosAudioPage) -> Void)? = nil) {
         self.episode = episode
         self.context = context
+        self.openPage = openPage
         _showQueue = State(initialValue: initiallyShowingQueue)
     }
 
@@ -1236,22 +1770,18 @@ struct HomilyPlayerView: View {
     private var shownContext: String { episode.isVideo ? context : player.contextTitle }
     private var tone: Color { AthosPodcastStyle.tone(for: AthosAudioCoverLibrary.assetName(for: shown.subject)) }
     private var displayTime: Double { scrubbing ? scrubValue : player.currentTime }
-    private var showReplay: Bool { MediaProgress.shared.isFinished(shown.id) && !player.isPlaying }
 
     var body: some View {
         GeometryReader { geometry in
-            let coverHeight = max(190, min(geometry.size.width * 1.05, geometry.size.height - 390))
-            ScrollView {
-                VStack(spacing: 0) {
-                    if showQueue {
-                        minimizeButton
-                        queuePanel.frame(height: coverHeight + 70)
-                    } else {
-                        AthosPodcastCover(title: shownContext, fadesTop: true, artworkSubject: shown.subject)
-                            .frame(height: coverHeight + 32)
-                            .overlay(alignment: .top) { minimizeButton }
-                        titleBlock.padding(.horizontal, 28).padding(.top, 8).padding(.bottom, 18)
-                    }
+            // Only the queue scrolls. In landscape the controls fit alongside it.
+            let landscape = geometry.size.height < 500 && geometry.size.width > geometry.size.height
+            let layout = landscape
+                ? AnyLayout(HStackLayout(alignment: .bottom, spacing: 0))
+                : AnyLayout(VStackLayout(spacing: 0))
+            VStack(spacing: 0) {
+                minimizeButton
+                layout {
+                    playerPanel.frame(maxWidth: .infinity, maxHeight: .infinity)
                     if episode.isVideo {
                         Button {
                             if let url = episode.youtubeURL { openURL(url) }
@@ -1260,51 +1790,108 @@ struct HomilyPlayerView: View {
                                 .font(.headline).padding(18)
                         }
                     } else {
-                        if !showQueue { scrubber.padding(.horizontal, 28) }
-                        transport.padding(.horizontal, 22).padding(.top, showQueue ? 18 : 8)
-                        Spacer(minLength: 20)
-                        HStack(spacing: 12) {
-                            Image(systemName: "speaker.fill").font(.caption)
-                            AthosPodcastVolume().frame(height: 28)
-                            Image(systemName: "speaker.wave.3.fill").font(.caption)
-                        }
-                        .foregroundStyle(.white.opacity(0.55))
-                        .padding(.horizontal, 28).padding(.top, 12)
-                        HStack(spacing: 64) {
-                            AthosPodcastAirPlay().frame(width: 44, height: 44)
-                                .accessibilityLabel("AirPlay")
-                            Button {
-                                withAnimation(.easeInOut(duration: 0.2)) { showQueue.toggle() }
-                            } label: {
-                                Image(systemName: showQueue ? "list.bullet.rectangle.fill" : "list.bullet")
-                                    .font(.system(size: 22)).frame(width: 44, height: 44)
-                                    .foregroundStyle(.white.opacity(showQueue ? 1 : 0.6))
-                            }
-                            .accessibilityLabel(showQueue ? "Εμφάνιση εξωφύλλου" : "Τι ακολουθεί")
-                        }
-                        .padding(.top, 12)
+                        playerControls.fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity)
                     }
                 }
-                .frame(maxWidth: 600).frame(maxWidth: .infinity)
-                .frame(minHeight: geometry.size.height - 12)
-                .padding(.bottom, 12)
-            }.scrollIndicators(.hidden)
+            }
+            .padding(.bottom, 12)
+            .frame(maxWidth: landscape ? .infinity : 600)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        .offset(y: pullDown)
         .foregroundStyle(.white).tint(.white)
         .background {
             ZStack {
                 tone
-                if showQueue {
-                    LinearGradient(colors: [.white.opacity(0.12), .clear, .black.opacity(0.25)],
-                                   startPoint: .topLeading, endPoint: .bottomTrailing)
-                }
+                LinearGradient(colors: [.white.opacity(0.14), .clear, .black.opacity(0.30)],
+                               startPoint: .topLeading, endPoint: .bottomTrailing)
             }.ignoresSafeArea()
         }
+        .contentShape(Rectangle())
+        .gesture(HomilyMinimizeGesture { distance, finished, minimize in
+            if minimize {
+                dismiss()
+            } else if finished {
+                withAnimation(.snappy(duration: 0.22)) { pullDown = 0 }
+            } else if !reduceMotion {
+                pullDown = min(72, max(0, distance) * 0.55)
+            }
+        })
         .preferredColorScheme(.dark)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("athos.player.fullscreen")
-        .onAppear { if !episode.isVideo, player.current?.id != episode.id { player.open(episode, context: context) } }
+        .onAppear {
+            // A widget can open the player directly. Returning from a note must
+            // keep the current track, even after jumping through the queue.
+            guard !openedEpisode, !episode.isVideo else { return }
+            openedEpisode = true
+            if player.current?.id != episode.id { player.open(episode, context: context) }
+        }
         .sheet(item: $noteDraft) { draft in
             NotebookSourceNoteSheet(draft: draft).presentationDetents([.medium, .large])
+        }
+    }
+
+    private var playerPanel: some View {
+        VStack(spacing: 0) {
+            if showQueue {
+                queuePanel.frame(maxHeight: .infinity)
+            } else {
+                AthosPodcastCover(title: shown.subject, showsTitle: false, fades: false)
+                    .aspectRatio(1, contentMode: .fit)
+                    .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 26, style: .continuous)
+                            .strokeBorder(.white.opacity(0.12), lineWidth: 1)
+                    }
+                    .shadow(color: .black.opacity(0.24), radius: 20, y: 12)
+                    .frame(maxWidth: 360, maxHeight: 360)
+                    .padding(.horizontal, 32)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .padding(.top, 8)
+                    .layoutPriority(-1)
+                titleBlock.padding(.horizontal, 28).padding(.top, 20).padding(.bottom, 12)
+            }
+        }
+    }
+
+    private var playerControls: some View {
+        VStack(spacing: 0) {
+            if player.playbackFailed {
+                HStack(spacing: 12) {
+                    Text("Η αναπαραγωγή απέτυχε.").font(.subheadline)
+                    Button("Ξανά") { player.play() }
+                        .font(.subheadline.bold()).frame(minHeight: 44)
+                        .accessibilityLabel("Δοκιμή ξανά")
+                        .accessibilityIdentifier("athos.audio.retry")
+                }
+                .padding(.horizontal, 22)
+            } else if !showQueue {
+                scrubber.padding(.horizontal, 28)
+            }
+            transport.padding(.horizontal, 22).padding(.top, 8)
+            HStack(spacing: 12) {
+                Image(systemName: "speaker.fill").font(.caption)
+                AthosPodcastVolume().frame(height: 28)
+                Image(systemName: "speaker.wave.3.fill").font(.caption)
+            }
+            .foregroundStyle(.white.opacity(0.55))
+            .padding(.horizontal, 28).padding(.top, showQueue ? 10 : 20)
+            HStack(spacing: 64) {
+                AthosPodcastAirPlay().frame(width: 44, height: 44)
+                    .accessibilityLabel("AirPlay")
+                Button {
+                    withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { showQueue.toggle() }
+                } label: {
+                    Image(systemName: showQueue ? "list.bullet.rectangle.fill" : "list.bullet")
+                        .font(.system(size: 22)).frame(width: 44, height: 44)
+                        .foregroundStyle(.white.opacity(showQueue ? 1 : 0.6))
+                }
+                .accessibilityLabel(LocalizedStringKey(showQueue ? "Εμφάνιση εξωφύλλου" : "Τι ακολουθεί"))
+                .accessibilityIdentifier("athos.player.toggleQueue")
+            }
+            .padding(.top, 12)
         }
     }
 
@@ -1316,27 +1903,90 @@ struct HomilyPlayerView: View {
         .buttonStyle(.plain)
         .accessibilityLabel("Ελαχιστοποίηση αναπαραγωγής")
         .accessibilityIdentifier("athos.player.close")
-        .simultaneousGesture(DragGesture(minimumDistance: 15).onEnded { value in
-            if value.translation.height > 45, abs(value.translation.width) < value.translation.height {
-                dismiss()
-            }
-        })
     }
 
     private var titleBlock: some View {
         HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("ATHOS AUDIO").font(.system(size: 10, weight: .medium)).foregroundStyle(.white.opacity(0.55))
-                Text(shown.title).font(.system(size: 18, weight: .semibold)).lineLimit(2)
-                Text(shownContext.interfaceGreek).font(.system(size: 16)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
+            VStack(alignment: .leading, spacing: 2) {
+                currentTitle
+                currentSpeaker
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             optionsMenu
         }
     }
 
+    private var currentTitle: some View {
+        Button {
+            openPage?(.subject(shown.subject, episodeID: shown.id, visit: UUID()))
+        } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                if !showQueue {
+                    HStack(spacing: 5) {
+                        Text(shown.subject.interfaceGreek).tracking(1).lineLimit(1)
+                        Image(systemName: "chevron.right").imageScale(.small)
+                    }
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.72))
+                }
+                Text(shown.title)
+                    .font(.system(size: showQueue ? 17 : 22, weight: .semibold))
+                    .lineLimit(showQueue ? 2 : 3)
+            }
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, minHeight: showQueue ? 32 : 44, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(openPage == nil || episode.isVideo)
+        .accessibilityIdentifier("athos.player.topic")
+        .accessibilityHint("Άνοιγμα θέματος \(shown.subject.interfaceGreek)")
+    }
+
+    @ViewBuilder private var currentSpeaker: some View {
+        if let openPage, let first = shown.speakerNames.first, !episode.isVideo {
+            if shown.speakerNames.count == 1 {
+                Button { openPage(.speaker(first)) } label: { speakerCredit }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("athos.player.speaker")
+                    .accessibilityHint("Άνοιγμα σελίδας ομιλητή")
+            } else {
+                Menu {
+                    ForEach(shown.speakerNames, id: \.self) { name in
+                        Button(name.interfaceGreek) { openPage(.speaker(name)) }
+                    }
+                } label: { speakerCredit }
+                .accessibilityIdentifier("athos.player.speaker")
+                .accessibilityHint("Επιλογή ομιλητή")
+            }
+        } else {
+            speakerCredit
+        }
+    }
+
+    private var speakerCredit: some View {
+        HStack(spacing: 8) {
+            AthosSpeakerPortraits(episode: shown, size: showQueue ? 26 : 34)
+            Text(shown.speakerByline ?? shownContext.interfaceGreek)
+                .font(.system(size: showQueue ? 14 : 16))
+                .foregroundStyle(.white.opacity(0.82))
+                .lineLimit(shown.speakerNames.count > 1 ? 3 : 2)
+                .minimumScaleFactor(0.85)
+                .multilineTextAlignment(.leading)
+            if shown.speakerByline != nil && openPage != nil {
+                Image(systemName: "chevron.right").font(.caption2.weight(.semibold))
+                    .foregroundStyle(.white.opacity(0.6))
+            }
+        }
+        .frame(minHeight: showQueue ? 36 : 44)
+        .contentShape(Rectangle())
+    }
+
     private var optionsMenu: some View {
         Menu {
+            if !shown.isVideo && shown.isAudioAvailable {
+                AthosAudioFavoriteButton(episode: shown, inMenu: true)
+            }
             Button("Προηγούμενη ομιλία", systemImage: "backward.end.fill") { player.previousTrack() }
             Button("Επόμενη ομιλία", systemImage: "forward.end.fill") { player.nextTrack() }.disabled(!player.hasNext)
             Button("Σημείωση αποσπάσματος", systemImage: "note.text.badge.plus") { noteDraft = makeCurrentClipNoteDraft() }
@@ -1391,16 +2041,19 @@ struct HomilyPlayerView: View {
                 Image(systemName: "gobackward.15").font(.system(size: 28))
                     .frame(maxWidth: .infinity, minHeight: 60)
             }.accessibilityLabel("Πίσω 15 δευτερόλεπτα")
-            Button {
-                if showReplay { player.seek(to: 0); player.play() } else { player.toggle() }
-            } label: {
-                Image(systemName: player.isPlaying ? "pause.fill" : (showReplay ? "arrow.counterclockwise" : "play.fill"))
-                    .font(.system(size: 44, weight: .semibold)).frame(maxWidth: .infinity, minHeight: 76)
-            }.accessibilityLabel(player.isPlaying ? "Παύση" : "Αναπαραγωγή")
+            .disabled(player.playbackFailed)
+            Button { player.toggle() } label: {
+                Image(systemName: player.playbackSymbol)
+                    .font(.system(size: 28, weight: .semibold))
+                    .foregroundStyle(tone)
+                    .frame(width: 72, height: 72).background(.white, in: Circle())
+                    .frame(maxWidth: .infinity, minHeight: 80)
+            }.accessibilityLabel(player.playbackLabel)
             Button { player.skip(30) } label: {
                 Image(systemName: "goforward.30").font(.system(size: 28))
                     .frame(maxWidth: .infinity, minHeight: 60)
             }.accessibilityLabel("Μπροστά 30 δευτερόλεπτα")
+            .disabled(player.playbackFailed)
             Menu {
                 Button("Ανενεργό") { player.setSleep(.off) }
                 ForEach([5, 10, 15, 30, 60], id: \.self) { minutes in
@@ -1416,25 +2069,25 @@ struct HomilyPlayerView: View {
     }
 
     private var queuePanel: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 12) {
-                AthosPodcastCover(title: shownContext, showsTitle: false, fades: false)
+                AthosPodcastCover(title: shown.subject, showsTitle: false, fades: false)
                     .frame(width: 56, height: 56).clipShape(RoundedRectangle(cornerRadius: 5))
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(shown.title).font(.system(size: 17, weight: .medium)).lineLimit(1)
-                    Text(shownContext.interfaceGreek).font(.system(size: 16)).foregroundStyle(.white.opacity(0.55)).lineLimit(1)
+                VStack(alignment: .leading, spacing: 0) {
+                    currentTitle
+                    currentSpeaker
                 }
                 Spacer(minLength: 0)
                 optionsMenu
             }
-            .padding(.top, 12)
+            .padding(.top, 4)
             HStack {
                 Text("Τι ακολουθεί").font(.system(size: 17, weight: .medium))
                 Spacer()
                 if !player.queue.isEmpty {
                     Button("Καθαρισμός") { player.clearQueue() }.font(.system(size: 15))
                 }
-            }.padding(.top, 16)
+            }.frame(minHeight: 40)
             if player.queue.isEmpty {
                 VStack(spacing: 10) {
                     Image(systemName: "text.line.first.and.arrowtriangle.forward").font(.title2)
@@ -1446,30 +2099,49 @@ struct HomilyPlayerView: View {
             } else {
                 List {
                     ForEach(player.queue) { item in
-                        HStack(spacing: 12) {
-                            AthosPodcastCover(title: item.subject, showsTitle: false, fades: false)
-                                .frame(width: 46, height: 46).clipShape(RoundedRectangle(cornerRadius: 4))
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(item.title).font(.system(size: 16)).lineLimit(2)
-                                if let duration = item.durationSeconds {
-                                    Text(timeLabel(Double(duration))).font(.system(size: 14)).foregroundStyle(.white.opacity(0.55))
-                                }
-                            }
-                        }
-                        .contextMenu { Button("Αφαίρεση από την ουρά", systemImage: "minus.circle") { player.removeFromQueue(item) } }
-                        .listRowBackground(Color.clear).listRowSeparator(.hidden)
-                        .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
+                        queueRow(item)
+                            .contextMenu { Button("Αφαίρεση από την ουρά", systemImage: "minus.circle") { player.removeFromQueue(item) } }
+                            .listRowBackground(Color.clear).listRowSeparator(.hidden)
+                            .listRowInsets(EdgeInsets(top: 7, leading: 0, bottom: 7, trailing: 0))
                     }
                     .onMove { player.moveInQueue(from: $0, to: $1) }
                 }
                 .listStyle(.plain).scrollContentBackground(.hidden)
                 .environment(\.editMode, .constant(.active))
+                .id(shown.id)
             }
-        }.padding(.horizontal, 28)
+        }.padding(.horizontal, 22)
+    }
+
+    private func queueRow(_ item: Homily) -> some View {
+        Button {
+            player.playQueued(item)
+        } label: {
+            HStack(spacing: 12) {
+                AthosPodcastCover(title: item.subject, showsTitle: false, fades: false)
+                    .frame(width: 46, height: 46).clipShape(RoundedRectangle(cornerRadius: 6))
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(item.title).font(.system(size: 16)).lineLimit(2)
+                    HStack(spacing: 6) {
+                        if let speaker = item.speakerByline { Text(speaker).lineLimit(1) }
+                        if let duration = item.durationSeconds {
+                            Text(timeLabel(Double(duration))).monospacedDigit().fixedSize()
+                        }
+                    }
+                    .font(.system(size: 13)).foregroundStyle(.white.opacity(0.7))
+                }
+            }
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Αναπαραγωγή τώρα")
+        .accessibilityIdentifier("athos.player.queue.\(item.id)")
     }
 
     private func makeCurrentClipNoteDraft() -> NotebookSourceNoteDraft? {
-        guard !shown.isVideo, shown.audioUrl != nil else { return nil }
+        guard !shown.isVideo, let url = shown.audioURL else { return nil }
         let start = max(0, displayTime)
         let end = min(player.duration > 0 ? player.duration : start + 15, start + 15)
         return NotebookSourceNoteDraft(
@@ -1482,7 +2154,7 @@ struct HomilyPlayerView: View {
                 routeValue: shown.id,
                 startTime: start,
                 endTime: end,
-                audioUrl: shown.audioUrl,
+                audioUrl: url.absoluteString,
                 contextTitle: shownContext
             )
         )
@@ -1505,6 +2177,119 @@ enum LastListened {
     }
 }
 
+/// A planner tap opens the same recording and sequence that its preview described.
+struct PlannerAudioSuggestion {
+    enum Reason { case resume, next, suggested }
+    let homily: Homily
+    let context: String
+    let queue: [Homily]
+    let reason: Reason
+    let resumeSeconds: Double
+
+    // The catalogue is in Athos Audio album order. Only the download manager's
+    // current index can authorize a local file, never a path from last session.
+    static func resolve(catalogue: [Homily], downloads: [Homily], offline: Bool,
+                        recent: Homily?, queued: [Homily], positions: [String: Double],
+                        completedIDs: Set<String>, failedID: String?, playingID: String?, day: Int,
+                        isFinished: (String) -> Bool) -> [Self] {
+        let local = Dictionary(downloads.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        var byID: [String: Homily] = [:]
+        let ordered = (catalogue + downloads).filter { item in
+            guard !item.isVideo, byID[item.id] == nil else { return false }
+            byID[item.id] = item
+            return true
+        }
+        func available(_ episode: Homily) -> Homily? {
+            guard episode.id != failedID else { return nil }
+            // MediaProgress awards completion at 90%. Keep the pause button
+            // attached to the live recording until playback actually stops.
+            if episode.id != playingID, completedIDs.contains(episode.id) || isFinished(episode.id) { return nil }
+            if let saved = local[episode.id], !saved.isVideo, saved.audioURL?.isFileURL == true { return saved }
+            guard !offline, episode.audioURL?.isFileURL == false else { return nil }
+            return episode
+        }
+        func position(_ episode: Homily) -> Double {
+            guard let seconds = positions[episode.id], seconds.isFinite, seconds > 1,
+                  seconds < Double(Int.max) else { return 0 }
+            return seconds
+        }
+        func following(_ item: Homily) -> [Homily] {
+            let album = ordered.filter { $0.subject == item.subject }
+            guard let index = album.firstIndex(of: item) else { return [] }
+            return album.dropFirst(index + 1).compactMap(available)
+        }
+        func pick(_ item: Homily, _ reason: Reason, queue: [Homily]? = nil) -> Self {
+            let seconds = position(item)
+            return Self(homily: item, context: item.subject, queue: queue ?? following(item),
+                        reason: seconds > 0 ? .resume : reason, resumeSeconds: seconds)
+        }
+
+        func continuation() -> Self? {
+            if let recent, !recent.isVideo {
+                let last = byID[recent.id] ?? recent
+                var seen = Set([last.id])
+                let upcoming = queued.compactMap { track in
+                    seen.insert(track.id).inserted ? byID[track.id].flatMap(available) : nil
+                }
+                if byID[last.id] != nil, let item = available(last) {
+                    return pick(item, .resume, queue: queued.isEmpty ? nil : upcoming)
+                }
+                // Honor a custom queue within the last theme, then use album order.
+                if let index = upcoming.firstIndex(where: { $0.subject == last.subject }) {
+                    return pick(upcoming[index], .next, queue: Array(upcoming.dropFirst(index + 1)))
+                }
+                let remainder = following(last)
+                if let next = remainder.first { return pick(next, .next, queue: Array(remainder.dropFirst())) }
+                if let next = upcoming.first { return pick(next, .next, queue: Array(upcoming.dropFirst())) }
+            }
+            for item in ordered where position(item) > 0 {
+                if let partial = available(item) { return pick(partial, .resume) }
+            }
+            return nil
+        }
+        // The second page should offer something new even when the daily
+        // pick happens to be the very episode the listener is resuming.
+        let pool = ordered.compactMap(available).sorted { $0.id < $1.id }
+        guard !pool.isEmpty else { return [] }
+        let dayIndex = max(0, day)
+        let first = continuation() ?? pick(pool[dayIndex % pool.count], .suggested)
+        let others = pool.filter { $0.id != first.homily.id }
+        guard !others.isEmpty else { return [first] }
+        let unstarted = others.filter { position($0) == 0 }
+        let choices = unstarted.isEmpty ? others : unstarted
+        return [first, pick(choices[dayIndex % choices.count], .suggested)]
+    }
+}
+
+@MainActor
+extension PlannerAudioSuggestion {
+    static func current(on date: Date = Date(), completedIDs: Set<String> = []) -> [Self] {
+        let player = HomilyPlayer.shared
+        let catalogue = HomilyStore.shared.audioIndex.episodes
+        let downloads = HomilyDownloads.shared.downloadedEpisodes(in: catalogue)
+        var positions = PlaybackProgress.positions
+        if let current = player.current { positions[current.id] = player.currentTime }
+        return resolve(catalogue: catalogue, downloads: downloads, offline: AthosConnection.shared.isOffline,
+                       recent: player.current ?? LastListened.load()?.homily, queued: player.queue,
+                       positions: positions, completedIDs: completedIDs,
+                       failedID: player.playbackFailed ? player.current?.id : nil,
+                       playingID: player.playbackRequested ? player.current?.id : nil,
+                       day: Calendar.current.ordinality(of: .day, in: .era, for: date) ?? 0,
+                       isFinished: MediaProgress.shared.isFinished)
+    }
+
+    func play(present: Bool = true) {
+        let player = HomilyPlayer.shared
+        if let current = player.current, current.id == homily.id {
+            // Reopening now-playing must not reset a manually edited queue.
+            if present { player.fullScreenHomily = current }
+            if !player.playbackRequested { player.open(homily, context: player.contextTitle) }
+        } else {
+            player.present(homily, context: context, upNext: queue, showPlayer: present)
+        }
+    }
+}
+
 @MainActor
 final class DailyClipStore: ObservableObject {
     @Published var clip: Homily?
@@ -1513,22 +2298,28 @@ final class DailyClipStore: ObservableObject {
       _id,title,episodeNumber,audioUrl,durationSeconds,hook,isShort,topic,youtubeVideoId,mediaType,"seriesTitle":series->title
     }
     """
+    nonisolated private static func select(from entries: [Homily], day: Int) -> Homily? {
+        let pool = entries.filter {
+            !$0.isVideo && ($0.isShort == true || (1...240).contains($0.durationSeconds ?? 0)
+                || $0.hasClipLabel)
+        }.map(\.cleanedAudioMetadata).filter(\.isAudioAvailable).sorted { $0.id < $1.id }
+        guard !pool.isEmpty else { return nil }
+        return pool[day % pool.count]
+    }
+
     func load() async {
         guard clip == nil else { return }
-        var c = URLComponents()
-        c.scheme = "https"; c.host = "\(Sanity.projectId).apicdn.sanity.io"
-        c.path = "/\(Sanity.apiVersion)/data/query/\(Sanity.dataset)"
-        c.queryItems = [URLQueryItem(name: "query", value: Self.q)]
-        guard let url = c.url else { return }
-        var req = URLRequest(url: url)
-        if let t = Sanity.token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        guard let (data, _) = try? await URLSession.shared.data(for: req),
-              let all = try? JSONDecoder().decode(SanityResult.self, from: data).result,
-              !all.isEmpty else { return }
-        let pool = all.filter { !$0.isVideo }.sorted { $0.id < $1.id }
-        guard !pool.isEmpty else { return }
-        let day = Int(Date().timeIntervalSince1970 / 86400)          // ἀλλάζει κάθε μέρα, χωρὶς ἐπαναλήψεις μέχρι νὰ τελειώσουν ὅλα
-        clip = pool[day % pool.count]
+        let day = Int(Date().timeIntervalSince1970 / 86400)
+        // Publish a real recommendation before attempting an anonymous refresh.
+        clip = await Task.detached(priority: .utility) {
+            Self.select(from: AthosAudioFeed.entries, day: day)
+        }.value
+        let req = URLRequest(url: Sanity.queryURL(Self.q), timeoutInterval: 10)
+        guard let (data, response) = try? await URLSession.shared.data(for: req),
+              (response as? HTTPURLResponse)?.statusCode == 200,
+              let entries = try? JSONDecoder().decode(SanityResult.self, from: data).result,
+              let refreshed = Self.select(from: entries, day: day) else { return }
+        clip = refreshed
     }
 }
 

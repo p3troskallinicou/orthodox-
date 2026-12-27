@@ -88,10 +88,15 @@ for name in ("chrysostom", "basil", "presanctified"):
         assert "{{GOSPEL}}" in service_text
 
 swift_view = (ROOT.parents[0] / "LiturgicalServiceView.swift").read_text()
-assert "block.speaker" in swift_view and "gospelLines" in swift_view
+assert "block.speaker" in swift_view and "LiturgicalNotation.readingLines" in swift_view
+notation = (ROOT.parent / "LiturgicalNotation.swift").read_text()
+assert "LiturgicalNotation.isReading" in swift_view
+assert all(f'id.hasSuffix("-{reading}")' in notation for reading in ("apostle", "gospel"))
+assert "line.localMatch(match, inNumber: true)" in swift_view
 assert all(color not in swift_view for color in (".blue", ".green", ".purple", ".orange"))
 assert "inlineSearchBar" in swift_view and "currentMatchIndex" in swift_view
-assert "proxy.scrollTo(result.id" in swift_view and "searchMatchAnchor" in swift_view
+assert "ReaderSearchScroll(proxy: proxy, matchID: selectedResult?.id" in swift_view and "searchMatchAnchor" in swift_view
+assert "proxy.scrollTo(id, anchor: .center)" in (ROOT.parent / "PrayerSection.swift").read_text()
 assert "ServiceSearchSheet" not in swift_view
 swift_service = (ROOT.parents[0] / "LiturgicalServices.swift").read_text()
 assert "base.placeholders.apostle, with: apostleBlock" in swift_service

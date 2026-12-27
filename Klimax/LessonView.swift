@@ -22,7 +22,7 @@ struct LessonView: View {
                     Text(teaching.title)
                         .font(.system(size: 30, weight: .regular, design: .serif))
                         .foregroundStyle(Paper.ink)
-                    Text("\(saint.name) · \(teaching.source)")
+                    Text(saint.name)
                         .font(.system(size: 13))
                         .foregroundStyle(Paper.inkMute)
                 }

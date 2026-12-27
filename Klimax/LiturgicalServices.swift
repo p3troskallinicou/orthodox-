@@ -150,8 +150,48 @@ enum LiturgyBlockKind: String, Decodable, Hashable {
 }
 
 /// Πῶς ἐκφέρεται ἀπὸ τὸν Ἱερέα: μυστικῶς (σιγανὴ εὐχὴ) ἢ ἐκφώνως (δυνατά).
-enum LiturgyVoice: String, Decodable, Hashable {
+enum LiturgyVoice: String, Codable, Hashable {
     case silent, aloud
+
+    var caption: String {
+        switch self {
+        case .silent: return "Χαμηλόφωνα"
+        case .aloud: return "Εκφώνως"
+        }
+    }
+
+    // Responses and rubrics may intervene between the prayer and its conclusion.
+    // An unmarked priest's line ends the run without inventing a direction.
+    static func changes<Block: PriestVoiceBlock>(in sections: [[Block]]) -> [String: Self] {
+        var cues: [String: Self] = [:]
+        var quiet = false
+        for blocks in sections {
+            var firstPrayer = true
+            for block in blocks where block.kind == .spoken {
+                // A deacon's quiet request has its own direction and does
+                // not change the priest's voice for the following response.
+                if block.speaker == "Deacon", let voice = block.voice {
+                    cues[block.id] = voice
+                    continue
+                }
+                guard block.speaker == "Ἱερεύς" || block.speaker == "Priest" else { continue }
+                let next = block.voice == .silent
+                if let voice = block.voice, next != quiet || (firstPrayer && next) {
+                    cues[block.id] = voice
+                }
+                firstPrayer = false
+                quiet = next
+            }
+        }
+        return cues
+    }
+}
+
+protocol PriestVoiceBlock {
+    var id: String { get }
+    var kind: LiturgyBlockKind { get }
+    var speaker: String? { get }
+    var voice: LiturgyVoice? { get }
 }
 
 /// Διάκριση rubric: χρυσὸς τίτλος ἢ λειτουργικὴ ὁδηγία.
@@ -159,7 +199,7 @@ enum LiturgyRubricKind: String, Decodable, Hashable {
     case heading, instruction
 }
 
-struct BaseLiturgyBlock: Decodable, Identifiable, Hashable {
+struct BaseLiturgyBlock: Decodable, Identifiable, Hashable, PriestVoiceBlock {
     let id: String
     let speaker: String?
     let kind: LiturgyBlockKind
@@ -417,11 +457,20 @@ struct LiturgicalYearEntry: Decodable, Identifiable, Hashable {
     let divineLiturgy: Bool
     let liturgyKind: BaseLiturgyKind?
     let officeBasis: String
+    // Dated Typikon readings, independently of the calendar's service label.
+    // Optional so existing annual schedules remain compatible.
+    let apostle: ApostleRef?
+    let gospel: GospelRef?
+    let additionalGospels: [GospelRef]?
+    // Only the explicitly sourced parts of a dated service override its base.
+    let blockTextOverrides: [String: String]?
 
     var id: String { date }
 
     enum CodingKeys: String, CodingKey {
-        case date, title, vespers, orthros
+        case date, title, vespers, orthros, apostle, gospel
+        case additionalGospels = "additional_gospels"
+        case blockTextOverrides = "block_text_overrides"
         case divineLiturgy = "divine_liturgy"
         case liturgyKind = "liturgy_kind"
         case officeBasis = "office_basis"
@@ -444,7 +493,7 @@ struct AssembledServiceSection: Identifiable, Hashable {
     let textEl: String
 }
 
-struct AssembledServiceBlock: Identifiable, Hashable {
+struct AssembledServiceBlock: Identifiable, Hashable, PriestVoiceBlock {
     let id: String
     let speaker: String?
     let kind: LiturgyBlockKind
@@ -467,6 +516,11 @@ struct SundayServicePackage: Hashable {
         let baseLiturgy: BaseLiturgyKind
         let titleEl: String
         let gospel: GospelRef
+        // Carry the selected references through assembly so a different edition
+        // can use the same calendar without parsing the Greek paragraphs.
+        let additionalGospels: [GospelRef]
+        let apostle: ApostleRef?
+        let hasDatedApostle: Bool
         let echos: Echos?
         let eothinon: Int?
         let sections: [AssembledServiceSection]
@@ -631,7 +685,42 @@ struct ApolytikiaData: Decodable, Hashable {
     }
 }
 
+struct FeastOfficeBook: Decodable {
+    // Library order follows the day of celebration, beginning on Palm Sunday
+    // evening. Keep the IDs of the original texts for notes and reading history.
+    static let holyWeekOrder = [
+        "orthodox-prayer-book-kuriaki-ton-vaion-esperas",
+        "feast-hours-0", "feast-presanctified-0", "feast-compline-0",
+        "orthodox-prayer-book-megali-deutera",
+        "feast-hours-1", "feast-presanctified-1", "feast-compline-1",
+        "orthodox-prayer-book-megali-triti",
+        "feast-hours-2", "feast-presanctified-2",
+        "orthodox-prayer-book-megali-tetarti-euxelaio", "feast-compline-2",
+        "orthodox-prayer-book-megali-tetarti",
+        "feast-hours-3", "feast-holy-thursday", "orthodox-prayer-book-megali-pempti",
+        "orthodox-prayer-book-megali-paraskevi-ores",
+        "orthodox-prayer-book-megali-paraskevi-apokathilosis",
+        "orthodox-prayer-book-megali-paraskevi-epitafios",
+        "feast-holy-saturday", "feast-before-pascha"
+    ]
+
+    struct Text: Decodable {
+        let sources: [String]
+        let libraryTitle: String?
+        let body: [Int]
+        let priestVoices: [Int: LiturgyVoice]?
+    }
+    let strings: [String]
+    let offices: [String: Text]
+
+    func lines(for office: Text) -> [String] {
+        guard !office.body.isEmpty, office.body.allSatisfy(strings.indices.contains) else { return [] }
+        return office.body.map { strings[$0] }
+    }
+}
+
 struct LiturgicalRepository {
+    let feasts: FeastOfficeBook
     let sundays: [SundayServiceDefinition]
     let eothina: [EothinonDefinition]
     let overrides: [FixedFeastOverride]
@@ -642,8 +731,16 @@ struct LiturgicalRepository {
     let prokeimena: ProkeimenaData?
     let apolytikia: ApolytikiaData?
 
-    static func load() throws -> LiturgicalRepository {
+    // Bundle resources are immutable during a launch. Static initialization is
+    // thread-safe, unlike a mutable optional accessed by multiple readers.
+    private static let bundledRepository: Result<LiturgicalRepository, Error> = Result { try loadUncached() }
+    static let bundledFeasts = Result { try decode("feast-offices", as: FeastOfficeBook.self) }
+
+    static func load() throws -> LiturgicalRepository { try bundledRepository.get() }
+
+    private static func loadUncached() throws -> LiturgicalRepository {
         let repository = LiturgicalRepository(
+            feasts: try bundledFeasts.get(),
             sundays: try decode("sunday-gospels", as: [SundayServiceDefinition].self),
             eothina: try decode("eothina-gospels", as: [EothinonDefinition].self),
             overrides: try decode("fixed-feast-overrides", as: [FixedFeastOverride].self),
@@ -687,16 +784,16 @@ struct LiturgicalRepository {
     }
 
     // The liturgical reader must not inherit an unreviewed live Scripture CMS update.
-    private static var cachedLiturgicalBible: Bible?
-    static func bundledBible() throws -> Bible {
-        if let cachedLiturgicalBible { return cachedLiturgicalBible }
-        let bible = try decode("scripture", as: Bible.self)
-        cachedLiturgicalBible = bible
-        return bible
-    }
+    private static let cachedLiturgicalBible: Result<Bible, Error> = Result { try decode("scripture", as: Bible.self) }
+    static func bundledBible() throws -> Bible { try cachedLiturgicalBible.get() }
+
+    private static let baseTexts: [BaseLiturgyKind: Result<BaseLiturgy, Error>] =
+        Dictionary(uniqueKeysWithValues: [BaseLiturgyKind.chrysostom, .basil, .presanctified].map { kind in
+            (kind, Result { try decode("\(kind.rawValue).el", as: BaseLiturgy.self) })
+        })
 
     func baseLiturgy(_ kind: BaseLiturgyKind) throws -> BaseLiturgy {
-        try Self.decode("\(kind.rawValue).el", as: BaseLiturgy.self)
+        try Self.baseTexts[kind]!.get()
     }
 
     private static func decode<T: Decodable>(_ resource: String, as type: T.Type) throws -> T {
@@ -766,6 +863,8 @@ enum SundayResolver {
 
     static func liturgySelector(_ sunday: SundayServiceDefinition, date: Date) -> BaseLiturgyKind {
         if sunday.id == "st_basil_jan_1" { return .basil }
+        if ["nativity_christ", "theophany"].contains(sunday.id),
+           LiturgicalDate.calendar.component(.weekday, from: date) <= 2 { return .basil }
         if sunday.cycle == .greatLent { return .basil }
         return sunday.defaultLiturgy == .presanctified ? .chrysostom : sunday.defaultLiturgy
     }
@@ -976,14 +1075,22 @@ enum ScripturePassageResolver {
         case .Luke: bookID = "luke"
         case .John: bookID = "john"
         }
-        // Greek ecclesiastical John 1:44–52 corresponds to the Bible corpus'
-        // John 1:43–51; show the ecclesiastical verse numbers in the result.
-        if gospel.book == .John && gospel.ref == "1:44-52" {
-            guard let actual = text(forBookID: "john", ref: "1:43-51", in: bible) else { return nil }
-            return actual.split(separator: "\n").enumerated().map { index, raw in
-                guard let separator = raw.range(of: "  ") else { return String(raw) }
-                return "\(44 + index)  \(raw[separator.upperBound...])"
-            }.joined(separator: "\n")
+        // The ecclesiastical text begins v.39 at Τί ζητεῖτε, inside
+        // the bundled Bible's v.38. Both lections end at the same v.52.
+        if gospel.book == .John && ["1:35-52", "1:44-52"].contains(gospel.ref) {
+            let longForm = gospel.ref == "1:35-52"
+            let first = longForm ? 35 : 44
+            guard let actual = text(forBookID: "john", ref: longForm ? "1:35-51" : "1:43-51",
+                                    in: bible) else { return nil }
+            var verses = actual.components(separatedBy: "\n").map { String($0.dropFirst(4)) }
+            if longForm {
+                guard let split = verses[3].range(of: " Τί ζητεῖτε") else { return nil }
+                let reply = String(verses[3][split.upperBound...])
+                    .replacingOccurrences(of: "ὃ λέγεται ερμηνευομενον Διδάσκαλε,)", with: "(ὃ λέγεται ἑρμηνευόμενον Διδάσκαλε)")
+                verses[3] = String(verses[3][..<split.lowerBound]) + "·"
+                verses.insert("Τί ζητεῖτε" + reply, at: 4)
+            }
+            return verses.enumerated().map { "\(first + $0.offset)  \($0.element)" }.joined(separator: "\n")
         }
         return text(forBookID: bookID, ref: gospel.ref, in: bible)
     }
@@ -1052,10 +1159,37 @@ private extension Array where Element: Hashable {
 }
 
 enum ServiceAssembler {
+    // A composite lection is one reading. Never silently omit an unresolved
+    // fragment and present the remaining verses as the complete reading.
+    static func gospelText(for references: [GospelRef], bible: Bible?) -> String? {
+        guard !references.isEmpty else { return nil }
+        var passages: [String] = []
+        for reference in references {
+            let resolved = bible.flatMap { ScripturePassageResolver.text(for: reference, in: $0) }
+                ?? reference.textEl
+            guard let text = resolved?.trimmingCharacters(in: .whitespacesAndNewlines),
+                  !text.isEmpty else { return nil }
+            passages.append(text)
+        }
+        return passages.joined(separator: "\n\n")
+    }
+
     static func assemble(_ date: Date, repository: LiturgicalRepository,
                          configuration: LiturgicalConfiguration = .init(),
                          bible: Bible? = nil,
-                         scheduledEntry: LiturgicalYearEntry? = nil) throws -> SundayServicePackage? {
+                         scheduledEntry requestedEntry: LiturgicalYearEntry? = nil) throws -> SundayServicePackage? {
+        let dateFormatter = DateFormatter()
+        dateFormatter.calendar = Calendar(identifier: .gregorian)
+        dateFormatter.locale = Locale(identifier: "en_US_POSIX")
+        dateFormatter.timeZone = configuration.timeZone
+        dateFormatter.dateFormat = "yyyy-MM-dd"
+        let dateKey = dateFormatter.string(from: date)
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = configuration.timeZone
+        let scheduledEntry = requestedEntry?.date == dateKey ? requestedEntry :
+            (try? LiturgicalYearSchedule.load(year: calendar.component(.year, from: date)))?
+                .entries.first { $0.date == dateKey }
+        if scheduledEntry?.divineLiturgy == false { return nil }
         let annualSunday = SundayResolver.yearlyEntry(
             for: date, repository: repository, configuration: configuration)
         let resolved = SundayResolver.resolve(date, repository: repository, configuration: configuration)
@@ -1077,21 +1211,20 @@ enum ServiceAssembler {
         guard let sunday = resolved ?? scheduledDefinition else { return nil }
         let kind = scheduledEntry?.liturgyKind ?? SundayResolver.liturgySelector(sunday, date: date)
         let base = try repository.baseLiturgy(kind)
-        let annual = SundayResolver.yearlyEntry(for: date, repository: repository,
-                                                configuration: configuration)
-        let gospelRefs = [sunday.divineLiturgyGospel] + (annual?.additionalGospels ?? [])
-        let internalGospel = gospelRefs.compactMap { reference in
-            bible.flatMap { ScripturePassageResolver.text(for: reference, in: $0) }
-                ?? reference.textEl
-        }.joined(separator: "\n\n")
-        let gospelBlock = internalGospel.isEmpty
-            ? "Εὐαγγέλιον: \(sunday.divineLiturgyGospel.displayEl)"
-            : "Εὐαγγέλιον: \(sunday.divineLiturgyGospel.displayEl)\n\n\(internalGospel)"
+        // Annual Sunday precedence remains authoritative on Sundays. On
+        // weekdays use the dated Typikon, including coinciding feast readings.
+        let gospel = annualSunday?.gospel ?? scheduledEntry?.gospel ?? sunday.divineLiturgyGospel
+        let additionalGospels = annualSunday.map { $0.additionalGospels ?? [] }
+            ?? scheduledEntry?.additionalGospels ?? []
+        let gospelRefs = [gospel] + additionalGospels
+        let internalGospel = gospelText(for: gospelRefs, bible: bible)
+        let gospelHeading = "Εὐαγγέλιον: \(gospelRefs.map(\.displayEl).joined(separator: "; "))"
+        let gospelBlock = internalGospel.map { "\(gospelHeading)\n\n\($0)" } ?? gospelHeading
 
-        // Ἀπόστολος: ἴδιο μοτίβο μὲ τὸ Εὐαγγέλιο. Ἂν ἡ Κυριακὴ δὲν ἔχει
-        // ἀποστολικὴ περικοπὴ (ἢ δὲν λύνεται τὸ κείμενο), τὸ {{APOSTLE}} μένει
-        // ὡς placeholder καὶ τὸ view τὸ δείχνει ὡς κουτάκι.
-        let resolvedApostle = SundayResolver.apostle(
+        // The annual date selects the Epistle reference; the bundled Bible
+        // supplies its text. Missing text retains the reference, not a token.
+        let resolvedApostle = kind == .presanctified ? scheduledEntry?.apostle :
+            annualSunday?.apostle ?? scheduledEntry?.apostle ?? SundayResolver.apostle(
             for: date, sunday: sunday, repository: repository, configuration: configuration
         )
         let internalApostle: String? = resolvedApostle.flatMap { ref in
@@ -1150,12 +1283,19 @@ enum ServiceAssembler {
             let sourceBlocks = section.blocks.isEmpty
                 ? [BaseLiturgyBlockFallback.make(section)]
                 : section.blocks
-            let blocks = sourceBlocks.map { block -> AssembledServiceBlock in
+            let blocks = sourceBlocks.filter { block in
+                // These lections occur only on the appointed feasts and Holy
+                // Week days, never as a generic Sunday fallback.
+                if block.id == "presanctified-dated-apostle" { return scheduledEntry?.apostle != nil }
+                if block.id == "presanctified-dated-gospel" { return scheduledEntry?.gospel != nil }
+                return true
+            }.map { block -> AssembledServiceBlock in
                 // Τὸ Εὐαγγέλιο (καὶ ὁ Ἀπόστολος, ἂν ὑπάρχει) ἀντικαθίστανται
                 // inline. Τὰ ὑπόλοιπα placeholders (Προκείμενον, Τροπάρια,
                 // Κοντάκια, …) μένουν ὡς {{TOKEN}} καὶ τὰ δείχνει
                 // τὸ view ὡς κουτάκια «πρὸς συμπλήρωση».
-                var text = block.textEl.replacingOccurrences(
+                let datedText = scheduledEntry?.blockTextOverrides?[block.id] ?? block.textEl
+                var text = datedText.replacingOccurrences(
                     of: base.placeholders.gospel, with: gospelBlock)
                 if let apostleBlock {
                     text = text.replacingOccurrences(of: base.placeholders.apostle, with: apostleBlock)
@@ -1212,7 +1352,9 @@ enum ServiceAssembler {
         if kind == .presanctified {
             warnings.append("Τὰ Προκείμενα καὶ τὰ παλαιοδιαθηκικὰ ἀναγνώσματα διαφέρουν ἀνὰ ἡμέρα καὶ δὲν ἔχουν συμπληρωθεῖ στὴ βασικὴ αὐτὴ ἀκολουθία.")
         }
-        if internalGospel.isEmpty || internalApostle == nil {
+        let missingGospel = (kind != .presanctified || scheduledEntry?.gospel != nil) && internalGospel == nil
+        let missingApostle = (kind != .presanctified || scheduledEntry?.apostle != nil) && internalApostle == nil
+        if missingGospel || missingApostle {
             warnings.append("Ἕνα ἢ περισσότερα ἀναγνώσματα δὲν ἀνακτήθηκαν πλήρως ἀπὸ τὸ ἐνσωματωμένο βιβλικὸ κείμενο.")
         }
         // Calendar-derived readings retain pending editorial status; assembly
@@ -1234,7 +1376,9 @@ enum ServiceAssembler {
                         repository: repository, configuration: configuration),
                     textEl: nil, status: .placeholder),
                 divineLiturgy: .init(included: true, baseLiturgy: kind, titleEl: base.titleEl,
-                    gospel: sunday.divineLiturgyGospel, echos: echos, eothinon: eothinon,
+                    gospel: gospel, additionalGospels: additionalGospels, apostle: resolvedApostle,
+                    hasDatedApostle: annualSunday?.apostle != nil || scheduledEntry?.apostle != nil,
+                    echos: echos, eothinon: eothinon,
                     sections: sections, textEl: combined, status: .assembled)),
             warnings: warnings)
     }
@@ -1243,10 +1387,15 @@ enum ServiceAssembler {
 enum ServiceSearch {
     static func search(_ service: SundayServicePackage.DivineLiturgyService,
                        query rawQuery: String) -> [ServiceSearchResult] {
+        search(service.sections, query: rawQuery)
+    }
+
+    static func search(_ sections: [AssembledServiceSection],
+                       query rawQuery: String) -> [ServiceSearchResult] {
         let query = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !query.isEmpty else { return [] }
         var results: [ServiceSearchResult] = []
-        for section in service.sections {
+        for section in sections {
             for block in section.blocks {
                 var searchStart = block.textEl.startIndex
                 var ordinal = 0
@@ -1360,3 +1509,376 @@ private enum LiturgicalValidation {
     }
 }
 #endif
+
+/// Civil dates shared by the services calendar and readers. Never snap a
+/// weekday selection to Sunday or infer a parish's celebration timetable.
+enum LiturgicalDate {
+    static var calendar: Calendar {
+        var value = Calendar(identifier: .gregorian)
+        value.locale = Locale(identifier: "el_GR")
+        value.firstWeekday = 2
+        return value
+    }
+
+    static func key(_ date: Date, calendar: Calendar = Self.calendar) -> String {
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", parts.year!, parts.month!, parts.day!)
+    }
+
+    static func entry(on date: Date, schedules: [LiturgicalYearSchedule]) -> LiturgicalYearEntry? {
+        let dayKey = key(date)
+        return schedules.lazy.flatMap(\.entries).first { $0.date == dayKey }
+    }
+
+    static func week(containing date: Date, calendar: Calendar = Self.calendar) -> [Date] {
+        let day = calendar.startOfDay(for: date)
+        let offset = (calendar.component(.weekday, from: day) - calendar.firstWeekday + 7) % 7
+        guard let start = calendar.date(byAdding: .day, value: -offset, to: day) else { return [] }
+        return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: start) }
+    }
+
+    struct FeaturedLiturgy {
+        let title: String
+        let kind: BaseLiturgyKind
+    }
+
+    /// A calendar event needs an actual dated entry or resolved feast/Sunday.
+    /// An absent schedule entry is not evidence of either a service or a ban.
+    static func featuredLiturgy(on date: Date, schedules: [LiturgicalYearSchedule],
+                                repository: LiturgicalRepository) -> FeaturedLiturgy? {
+        let scheduled = entry(on: date, schedules: schedules)
+        if scheduled?.divineLiturgy == false { return nil }
+        let resolved = SundayResolver.resolve(date, repository: repository)
+        if let scheduled, scheduled.divineLiturgy, let kind = scheduled.liturgyKind {
+            let title = scheduled.title == "Κυριακή" ? (resolved?.titleEl ?? scheduled.title) : scheduled.title
+            return FeaturedLiturgy(title: title, kind: kind)
+        }
+        guard let resolved else { return nil }
+        return FeaturedLiturgy(title: resolved.titleEl,
+                               kind: SundayResolver.liturgySelector(resolved, date: date))
+    }
+
+    static func paschalOffset(on date: Date, calendar: Calendar = Self.calendar) -> Int {
+        let year = calendar.component(.year, from: date)
+        let parts = Paschalion.cal.dateComponents([.year, .month, .day], from: Paschalion.pascha(year: year))
+        guard let pascha = calendar.date(from: parts) else { return Int.max }
+        return calendar.dateComponents([.day], from: calendar.startOfDay(for: pascha),
+                                       to: calendar.startOfDay(for: date)).day ?? Int.max
+    }
+
+    static func paschalTitle(on date: Date) -> String? {
+        switch paschalOffset(on: date) {
+        case -8: "Σάββατο του Λαζάρου"
+        case -7: "Κυριακή των Βαΐων"
+        case -6: "Μεγάλη Δευτέρα"
+        case -5: "Μεγάλη Τρίτη"
+        case -4: "Μεγάλη Τετάρτη"
+        case -3: "Μεγάλη Πέμπτη"
+        case -2: "Μεγάλη Παρασκευή"
+        case -1: "Μεγάλο Σάββατο"
+        case 0: "Κυριακή του Πάσχα"
+        default: nil
+        }
+    }
+
+    struct CalendarEvent: Identifiable {
+        enum Destination {
+            case liturgy(Date)
+            case prayer(String, Date)
+            case day(Date)
+        }
+        let id: String
+        let period: String
+        let title: String
+        let subtitle: String
+        let symbol: String
+        let destination: Destination
+        let isLiturgy: Bool
+    }
+
+    /// A dated Liturgy can open the standard reader or a specific festal office.
+    /// Follow the calendar so a vigil or a link to tomorrow never triggers today's invitation.
+    static func liturgyEvent(on date: Date, schedules: [LiturgicalYearSchedule],
+                             repository: LiturgicalRepository) -> CalendarEvent? {
+        events(on: date, schedules: schedules, repository: repository).first(where: \.isLiturgy)
+    }
+
+    // A civil evening can lead into the next liturgical day. Only exact-date
+    // texts are eligible for a dated link. The shared book contains the
+    // independent, undated offices (Hours, Compline, etc.).
+    static func specialTitle(on date: Date, repository: LiturgicalRepository) -> String? {
+        if let title = paschalTitle(on: date) { return title }
+        let offset = paschalOffset(on: date)
+        let day = key(date)
+        let fixed = String(day.suffix(5))
+        let book = repository.feasts.offices
+        let civil = calendar.component(.weekday, from: date)
+        let royalHours = ["12-22","12-23","01-03","01-04"].contains(fixed) && civil == 6
+        if royalHours { return fixed.hasPrefix("12") ? "Μεγάλες Ώρες των Χριστουγέννων" : "Μεγάλες Ώρες των Θεοφανείων" }
+        if fixed == "12-24" && (civil == 1 || (2...6).contains(civil) || day.hasPrefix("2026-") || book[day+"-matins"] != nil) {
+            return "Παραμονή Χριστουγέννων"
+        }
+        if fixed == "12-25" { return "Χριστούγεννα" }
+        if fixed == "01-05" { return "Παραμονή Θεοφανείων" }
+        if fixed == "10-28" { return "Αγία Σκέπη της Θεοτόκου" }
+        if fixed == "03-25" {
+            return offset == -18 ? "Ευαγγελισμός της Θεοτόκου · Μέγας Κανόνας" : "Ευαγγελισμός της Θεοτόκου"
+        }
+        if let title = movableNames[offset],
+           day.hasPrefix("2026-") || book[day+"-liturgy"] != nil ||
+           book[day+"-vespers"] != nil || book[day+"-presanctified"] != nil ||
+           [-48,-47,-46,-45,-44,-37,-30,-23,-18,-16,-9,1,2,3,4,5,6,38,49].contains(offset) {
+            return title
+        }
+        if let name = paraklesis(on: date), civil != 1 && fixed != "08-06" { return name }
+        if book[day+"-liturgy"] != nil, let name = fixedNames[fixed] { return name }
+        if let title = vigilNames[fixed], day.hasPrefix("2026-") || book[day+"-vespers"] != nil,
+           civil != 1, fixedNames[fixed] == nil {
+            return title
+        }
+        if book[day+"-presanctified"] != nil { return "Λειτουργία των Προηγιασμένων" }
+
+        return nil
+    }
+
+    private static let movableNames: [Int: String] = [
+        -57:"Ψυχοσάββατο πριν από την Απόκρεω", -50:"Σάββατο της Τυρινής",
+        -49:"Κυριακή της Τυρινής", -48:"Καθαρά Δευτέρα", -47:"Τρίτη της Α΄ εβδομάδας των Νηστειών",
+        -46:"Τετάρτη της Α΄ εβδομάδας των Νηστειών", -45:"Πέμπτη της Α΄ εβδομάδας των Νηστειών",
+        -44:"Α΄ Χαιρετισμοί", -43:"Σάββατο του Αγίου Θεοδώρου", -37:"Β΄ Χαιρετισμοί",
+        -30:"Γ΄ Χαιρετισμοί", -23:"Δ΄ Χαιρετισμοί", -18:"Μέγας Κανόνας",
+        -17:"Πέμπτη του Μεγάλου Κανόνα", -16:"Ακάθιστος Ύμνος", -15:"Σάββατο του Ακαθίστου",
+        -9:"Παραμονή του Σαββάτου του Λαζάρου",
+        1:"Δευτέρα της Διακαινησίμου", 2:"Τρίτη της Διακαινησίμου", 3:"Τετάρτη της Διακαινησίμου",
+        4:"Πέμπτη της Διακαινησίμου", 5:"Ζωοδόχος Πηγή", 6:"Σάββατο της Διακαινησίμου",
+        23:"Παραμονή της Μεσοπεντηκοστής", 24:"Μεσοπεντηκοστή", 37:"Εσπερινός της Απόδοσης του Πάσχα",
+        38:"Απόδοση του Πάσχα", 39:"Ανάληψη του Κυρίου", 48:"Ψυχοσάββατο πριν από την Πεντηκοστή",
+        49:"Κυριακή της Πεντηκοστής", 50:"Δευτέρα του Αγίου Πνεύματος"
+    ]
+    private static let fixedNames = [
+        "01-01":"Περιτομή του Κυρίου · Μέγας Βασίλειος", "01-06":"Άγια Θεοφάνεια",
+        "01-07":"Σύναξη του Τιμίου Προδρόμου", "01-30":"Οι Τρεις Ιεράρχες",
+        "02-02":"Υπαπαντή του Κυρίου", "06-24":"Γενέθλιο του Τιμίου Προδρόμου",
+        "06-29":"Άγιοι Πέτρος και Παύλος", "06-30":"Σύναξη των Δώδεκα Αποστόλων",
+        "12-25":"Χριστούγεννα", "12-26":"Σύναξη της Θεοτόκου"
+    ]
+
+    // Δίπτυχα 2026, p. 249. The first Sunday sets the weekly alternation.
+    private static func paraklesis(on date: Date) -> String? {
+        let parts = calendar.dateComponents([.month, .day, .weekday], from: date)
+        guard parts.month == 8, let day = parts.day, (1...13).contains(day),
+              day != 5, let weekday = parts.weekday, weekday != 7 else { return nil }
+        let great = day < weekday ? day.isMultiple(of: 2) : !weekday.isMultiple(of: 2)
+        return great ? "Μεγάλη Παράκληση" : "Μικρή Παράκληση"
+    }
+
+    private static let vigilNames = [
+        "01-29":"Παραμονή των Τριών Ιεραρχών", "06-29":"Παραμονή της Σύναξης των Δώδεκα Αποστόλων",
+        "07-31":"Παραμονή της Προόδου του Τιμίου Σταυρού", "08-28":"Παραμονή της Αποτομής του Προδρόμου",
+        "08-30":"Παραμονή της Κατάθεσης της Τιμίας Ζώνης", "10-25":"Παραμονή του Αγίου Δημητρίου",
+        "10-27":"Παραμονή της Αγίας Σκέπης", "12-25":"Παραμονή της Σύναξης της Θεοτόκου",
+        "02-01":"Παραμονή της Υπαπαντής", "03-24":"Παραμονή του Ευαγγελισμού",
+        "06-23":"Παραμονή του Γενεθλίου του Προδρόμου", "06-28":"Παραμονή των Αγίων Πέτρου και Παύλου",
+        "08-05":"Παραμονή της Μεταμόρφωσης", "08-14":"Παραμονή της Κοίμησης της Θεοτόκου",
+        "09-07":"Παραμονή του Γενεθλίου της Θεοτόκου", "09-13":"Παραμονή της Ύψωσης του Σταυρού",
+        "11-20":"Παραμονή των Εισοδίων της Θεοτόκου", "12-31":"Παραμονή της Περιτομής του Κυρίου"
+    ]
+
+    static func events(on date: Date, schedules: [LiturgicalYearSchedule],
+                       repository: LiturgicalRepository) -> [CalendarEvent] {
+        let offset = paschalOffset(on: date)
+        let day = key(date)
+        let fixed = String(day.suffix(5))
+        let weekday = calendar.component(.weekday, from: date)
+        let liturgy = featuredLiturgy(on: date, schedules: schedules, repository: repository)
+        let occasion = specialTitle(on: date, repository: repository) ?? liturgy?.title ?? ""
+        let book = repository.feasts.offices
+        let daily = day.hasPrefix("2026-")
+        var result: [CalendarEvent] = []
+        func edition(_ kind: String) -> String? {
+            let id = day + "-" + kind
+            if book[id] != nil { return "feast-" + id }
+            if fixed == "12-25" {
+                if kind == "matins" && !daily { return "feast-nativity-matins" }
+                if kind == "liturgy" && (3...7).contains(weekday) { return "feast-nativity-liturgy" }
+            }
+            if fixed == "12-24" && kind == "vesperal" && !daily && (2...6).contains(weekday) {
+                return "feast-nativity-vesperal"
+            }
+            guard daily else { return nil }
+            if kind == "matins" { return "goarch-matins-ordinary" }
+            if kind == "vespers" || kind == "vesperal" { return "goarch-vespers-ordinary" }
+            return nil
+        }
+        func office(_ id: String?, _ period: String, _ title: String, _ subtitle: String,
+                    _ symbol: String = "book.closed", eventID: String? = nil, isLiturgy: Bool = false) {
+            guard let id else { return }
+            result.append(.init(id: eventID ?? id, period: period, title: title, subtitle: subtitle,
+                                symbol: symbol, destination: .prayer(id, date), isLiturgy: isLiturgy))
+        }
+        func evening(_ title: String, _ subtitle: String) {
+            office(edition("vespers"), "ΕΣΠΕΡΑΣ", title, subtitle, "moon.stars")
+        }
+        let eve = fixed == "12-24" || fixed == "01-05"
+        let lights = fixed == "01-06"
+        let christmas = fixed.hasPrefix("12")
+        let hoursToday = (eve && (2...6).contains(weekday)) ||
+            (weekday == 6 && ["12-22","12-23","01-03","01-04"].contains(fixed))
+        if offset == 0 {
+            office(edition("matins"), "ΝΥΧΤΑ ΤΗΣ ΑΝΑΣΤΑΣΕΩΣ", "Ανάσταση & Όρθρος του Πάσχα",
+                   "Η αναστάσιμη ακολουθία από τη νύχτα του Μεγάλου Σαββάτου.", "sparkles", eventID: "paschal-matins")
+        } else if !(-6 ... -1).contains(offset) &&
+                    (eve || liturgy.map { $0.kind != .presanctified && entry(on: date, schedules: schedules)?.officeBasis != "sunday" } == true ||
+                     [-42,-35,-28,-21,-14,-8,-7,7,14,21,28,35,42,49,56].contains(offset) ||
+                     edition("liturgy") != nil || offset == -17 ||
+                     (weekday == 1 && (fixed.hasPrefix("12-") || fixed.hasPrefix("01-")))) {
+            office(edition("matins"), "ΠΡΩΙ", "Όρθρος", occasion, "sunrise")
+        }
+        if hoursToday {
+            office(christmas ? "feast-nativity-hours" : "feast-lights-hours", "ΠΡΩΙ", "Μεγάλες Ώρες",
+                   christmas ? "Των Χριστουγέννων" : "Των Θεοφανείων")
+        }
+        if (-6 ... -3).contains(offset) {
+            office("feast-hours-\(offset + 6)", "ΠΡΩΙ", "Ώρες και Τυπικά", "Α΄, Γ΄, ΣΤ΄ και Θ΄ Ώρα")
+        }
+        if (0...6).contains(offset) || offset == 38 {
+            office("feast-paschal-hours", "ΜΕΤΑ ΤΟΝ ΟΡΘΡΟ", "Ώρες του Πάσχα", "Πασχάλια ακολουθία των Ωρών")
+        }
+        if offset == -1 || offset == -3 || (eve && hoursToday && edition("vesperal") != nil) {
+            let subtitle = offset == -3 ? "Ο Μυστικός Δείπνος" : offset == -1 ? "Μεγάλο Σάββατο" :
+                (christmas ? occasion : "Μέγας Αγιασμός")
+            let shared = offset == -1 ? "feast-holy-saturday" : (offset == -3 ? "feast-holy-thursday" : nil)
+            office(edition("vesperal") ?? shared, "ΠΡΩΙ", "Εσπερινός & Θεία Λειτουργία",
+                   "Μεγάλου Βασιλείου · " + subtitle, "sunrise", eventID: "vesperal", isLiturgy: true)
+        } else if offset == 0 {
+            office("feast-paschal-liturgy", "ΣΤΗ ΣΥΝΕΧΕΙΑ", "Πασχαλινή Θεία Λειτουργία",
+                   "Ιωάννου του Χρυσοστόμου", "cross.fill", eventID: "paschal-liturgy", isLiturgy: true)
+        } else if (-6 ... -4).contains(offset) || liturgy?.kind == .presanctified || edition("presanctified") != nil {
+            let holyWeek = (-6 ... -4).contains(offset)
+            let shared = holyWeek ? "feast-presanctified-\(offset + 6)" : nil
+            office(edition("presanctified") ?? edition("vespers") ?? shared, holyWeek ? "ΠΡΩΙ" : "ΠΡΟΗΓΙΑΣΜΕΝΑ",
+                   "Λειτουργία των Προηγιασμένων", "Εσπερινός και Προηγιασμένα Τίμια Δώρα", "cross.fill", isLiturgy: true)
+        } else if offset != -2 && (liturgy != nil || edition("liturgy") != nil) {
+            let basil = liturgy?.kind == .basil || [-42, -35, -28, -21, -14].contains(offset) || fixed == "01-01"
+            let subtitle = (basil ? "Μεγάλου Βασιλείου" : "Ιωάννου του Χρυσοστόμου") +
+                (lights && edition("liturgy") != nil ? " · Μέγας Αγιασμός" : "")
+            let destination = edition("liturgy").map { CalendarEvent.Destination.prayer($0, date) } ?? .liturgy(date)
+            result.append(.init(id: "liturgy", period: "ΘΕΙΑ ΛΕΙΤΟΥΡΓΙΑ", title: "Θεία Λειτουργία",
+                                subtitle: subtitle, symbol: "cross.fill", destination: destination, isLiturgy: true))
+        }
+
+        if fixed == "01-01" || fixed == "03-25" || fixed == "10-28" {
+            let key = fixed == "01-01" ? "new-year" : fixed == "03-25" ? "march" : "october"
+            let title = fixed == "01-01" ? "Δοξολογία της Πρωτοχρονιάς" :
+                fixed == "03-25" ? "Δοξολογία της 25ης Μαρτίου" : "Δοξολογία της 28ης Οκτωβρίου"
+            office("feast-" + key + "-doxology", "ΜΕΤΑ ΤΗ ΘΕΙΑ ΛΕΙΤΟΥΡΓΙΑ", title,
+                   fixed == "10-28" ? "Διάταξη των Διπτύχων" : "Επίσημη δοξολογία")
+        }
+        if offset == -1 {
+            office("feast-before-pascha", "ΠΡΙΝ ΑΠΟ ΤΑ ΜΕΣΑΝΥΧΤΑ", "Παννυχίδα",
+                   "Μεσονυκτικό πριν από την Ανάσταση", "moon.stars")
+            if let pascha = calendar.date(byAdding: .day, value: 1, to: date) {
+                result.append(.init(id: "resurrection-night", period: "ΝΥΧΤΑ · ΠΡΟΣ ΤΟ ΠΑΣΧΑ", title: "Η Ανάσταση",
+                                    subtitle: "Συνέχεια στην Κυριακή του Πάσχα", symbol: "sparkles", destination: .day(pascha),
+                                    isLiturgy: false))
+            }
+        }
+        if offset == -7 { evening("Εσπερινός", "Κυριακή των Βαΐων") }
+        for link in holyWeekOffices(on: date) {
+            if offset == -4 && link.prayerID.hasSuffix("-euxelaio") {
+                office(link.prayerID, "ΜΕΓΑΛΗ ΤΕΤΑΡΤΗ", link.title, link.detail)
+                continue
+            }
+            if (-6 ... -4).contains(offset) {
+                office("feast-compline-\(offset + 6)", "ΕΣΠΕΡΑΣ", offset == -4 ? "Μικρό Απόδειπνο" : "Μέγα Απόδειπνο",
+                       occasion, "moon.stars")
+            }
+            let period = link.prayerID.hasSuffix("-ores") ? "ΠΡΩΙ" :
+                link.prayerID.hasSuffix("-apokathilosis") ? "ΜΕΤΑ ΤΙΣ ΩΡΕΣ" : "ΕΣΠΕΡΑΣ"
+            office(link.prayerID, period, link.title, link.detail, period == "ΕΣΠΕΡΑΣ" ? "moon.stars" : "book.closed")
+        }
+
+        switch offset {
+        case -49: evening("Εσπερινός της Συγχωρήσεως", "Είσοδος στη Μεγάλη Τεσσαρακοστή")
+        case -48 ... -45:
+            office("feast-canon-\(offset+48)", "ΕΣΠΕΡΑΣ", "Μέγα Απόδειπνο", "Με τον Μεγάλο Κανόνα", "moon.stars")
+        case -44, -37, -30, -23:
+            office("orthodox-prayer-book-xairetismoi-\((offset + 44) / 7 + 1)", "ΕΣΠΕΡΑΣ", occasion, "Χαιρετισμοί της Θεοτόκου", "moon.stars")
+        case -18:
+            office("feast-great-canon", "ΕΣΠΕΡΑΣ", "Μέγας Κανόνας", "Μικρό Απόδειπνο · Αγίου Ανδρέα Κρήτης", "moon.stars")
+        case -16:
+            office("feast-akathist", "ΕΣΠΕΡΑΣ", "Ακάθιστος Ύμνος", "Μικρό Απόδειπνο · Όλες οι στάσεις", "moon.stars")
+        case -9:
+            office("feast-lazarus-compline", "ΕΣΠΕΡΑΣ", "Μικρό Απόδειπνο", "Κανόνας του Λαζάρου", "moon.stars")
+        case -8:
+            evening("Εσπερινός των Βαΐων", "Παραμονή της εισόδου στα Ιεροσόλυμα")
+            office("feast-palms-compline", "ΕΣΠΕΡΑΣ", "Μικρό Απόδειπνο", "Σάββατο του Λαζάρου", "moon.stars")
+        case 0:
+            office(edition("vespers"), "ΚΥΡΙΑΚΗ ΤΟΥ ΠΑΣΧΑ", "Εσπερινός της Αγάπης",
+                   "Το Ευαγγέλιο της Ανάστασης", "sun.max", eventID: "paschal-vespers")
+        case 1...5: evening("Πασχαλινός Εσπερινός", occasion)
+        case 6: evening("Εσπερινός του Αντίπασχα", "Παραμονή της Κυριακής του Θωμά")
+        case 23: evening("Εσπερινός της Μεσοπεντηκοστής", "Παραμονή της εορτής")
+        case 37: evening("Εσπερινός της Απόδοσης", "Απόδοση του Πάσχα")
+        case 38: evening("Εσπερινός της Ανάληψης", "Παραμονή της εορτής")
+        case 48: evening("Εσπερινός της Πεντηκοστής", "Παραμονή της εορτής")
+        case 49: office(edition("vespers") ?? "feast-kneeling", "ΜΕΤΑ ΤΗ ΘΕΙΑ ΛΕΙΤΟΥΡΓΙΑ", "Εσπερινός της Γονυκλισίας", "Οι ευχές της Πεντηκοστής")
+        default: break
+        }
+        if (0...5).contains(offset) {
+            office("feast-paschal-compline", "ΕΣΠΕΡΑΣ", "Απόδειπνο του Πάσχα", "Διακαινήσιμος εβδομάδα", "moon.stars")
+        }
+        if fixed == "12-24" && hoursToday {
+            office("feast-nativity-vigil", "ΕΣΠΕΡΑΣ", "Μέγα Απόδειπνο και Λιτή", "Αγρυπνία των Χριστουγέννων", "moon.stars")
+        } else if (lights && edition("liturgy") == nil) ||
+                    (fixed == "01-05" && (!hoursToday || edition("vesperal") == nil)) {
+            office(lights ? "feast-lights-water" : "feast-lights-eve-water", "ΑΓΙΑΣΜΟΣ", "Μέγας Αγιασμός",
+                   lights ? "Των Θεοφανείων" : "Παραμονή των Θεοφανείων")
+        } else if let name = vigilNames[fixed] {
+            evening("Εσπερινός", name)
+        }
+        if let name = paraklesis(on: date) {
+            if daily {
+                evening("Εσπερινός και " + name, "Δεκαπενταύγουστος")
+            } else {
+                let suffix = name == "Μεγάλη Παράκληση" ? "megali" : "mikri"
+                office("orthodox-prayer-book-paraklesis-theotoko-" + suffix,
+                       "ΕΣΠΕΡΑΣ", name, "Προς την Παναγία", "moon.stars")
+            }
+        }
+        if lights { evening("Εσπερινός", "Σύναξη του Τιμίου Προδρόμου") }
+        if fixed == "03-25" { evening("Εσπερινός", "Σύναξη του Αρχαγγέλου Γαβριήλ") }
+        return result
+    }
+
+    struct OfficeLink {
+        let prayerID: String
+        let title: String
+        let detail: String
+    }
+
+    // Civil-day links to the existing Holy Week texts. Their bundled titles
+    // explicitly name the evening of celebration (rather than the next
+    // day's liturgical title). No annual reading data is generated here.
+    static func holyWeekOffices(on date: Date, calendar: Calendar = Self.calendar) -> [OfficeLink] {
+        let year = calendar.component(.year, from: date)
+        let paschaParts = Paschalion.cal.dateComponents([.year, .month, .day], from: Paschalion.pascha(year: year))
+        guard let pascha = calendar.date(from: paschaParts) else { return [] }
+        let offset = calendar.dateComponents([.day], from: calendar.startOfDay(for: pascha),
+                                              to: calendar.startOfDay(for: date)).day
+        switch offset {
+        case -7: return [.init(prayerID: "orthodox-prayer-book-kuriaki-ton-vaion-esperas", title: "Ακολουθία του Νυμφίου", detail: "Κυριακή των Βαΐων · εσπέρας")]
+        case -6: return [.init(prayerID: "orthodox-prayer-book-megali-deutera", title: "Ακολουθία του Νυμφίου", detail: "Μεγάλη Δευτέρα · εσπέρας")]
+        case -5: return [.init(prayerID: "orthodox-prayer-book-megali-triti", title: "Ακολουθία του Νυμφίου", detail: "Μεγάλη Τρίτη · εσπέρας")]
+        case -4: return [
+            .init(prayerID: "orthodox-prayer-book-megali-tetarti-euxelaio", title: "Άγιο Ευχέλαιο", detail: "Μεγάλη Τετάρτη"),
+            .init(prayerID: "orthodox-prayer-book-megali-tetarti", title: "Όρθρος Μεγάλης Πέμπτης", detail: "Μεγάλη Τετάρτη · εσπέρας")]
+        case -3: return [.init(prayerID: "orthodox-prayer-book-megali-pempti", title: "Ακολουθία των Παθών", detail: "Μεγάλη Πέμπτη · εσπέρας")]
+        case -2: return [
+            .init(prayerID: "orthodox-prayer-book-megali-paraskevi-ores", title: "Μεγάλες Ώρες", detail: "Α΄, Γ΄, ΣΤ΄ και Θ΄ Ώρα"),
+            .init(prayerID: "orthodox-prayer-book-megali-paraskevi-apokathilosis", title: "Αποκαθήλωση", detail: "Εσπερινός του Μεγάλου Σαββάτου"),
+            .init(prayerID: "orthodox-prayer-book-megali-paraskevi-epitafios", title: "Επιτάφιος Θρήνος", detail: "Όρθρος Μεγάλου Σαββάτου · Εγκώμια")]
+        default: return []
+        }
+    }
+}

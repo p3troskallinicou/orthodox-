@@ -1,0 +1,77 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/saint-markellos-sikelias.imageset/saint-markellos-sikelias.png",
+  "visualReview": "Compared with the named source artwork for the sitter, vestments, gestures and framing. Each face was inspected at native resolution for forehead rings, raised brow arcs and discontinuous skin tones.",
+  "entries": [
+    {
+      "id": "nikolaosa",
+      "art": "saint-nikolaosa",
+      "source": "https://www.pravenc.ru/text/%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B5%20I%20%D0%9C%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B5.html",
+      "prompt": "Paint a single waist-up Orthodox icon in 3:4 aspect. First reference gives this particular saint's face, garments and pose. Second is the finish reference: simple continuous matte skin from hairline to a single brow above each eye, broad soft shading subtle contrast. Absolutely no round patch, arc or repeated crescent on the forehead or cheeks. Preserve the sitter's own age, complexion and gaze. Named source artwork defines the likeness independently from the style sample. Warm ochre gold flat field, one complete thin halo, close waist-up, robes extend through the bottom edge of the frame, no bottom margin or inscription. Nicholas I Mystikos, the bareheaded BISHOP facing to the right in pale lilac-pink phelonion with white cross-marked omophorion, just LEFT of the infant, third bay of the manuscript arcade. Translate his gently forward-leaning three-quarter stance into an individual portrait, hands extended forward in blessing at the level indicated in the baptism. Dark short hair and rounded brown beard. Show only the patriarch, omit surroundings and other people.",
+      "imagePath": "Klimax/Assets.xcassets/saint-nikolaosa.imageset/saint-nikolaosa.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part4-nikolaosa.jpg",
+      "referenceSHA256": "8b5401df0d89837faa68e57bed44773371afdb703b0a1f2b59ae8ed9b281527f",
+      "identityImageURL": "https://www.pravenc.ru/data/2020/06/22/1236353145/i400.jpg"
+    },
+    {
+      "id": "akakiosomologitis",
+      "art": "saint-akakiosomologitis",
+      "source": "https://www.pravenc.ru/text/63774.html",
+      "prompt": "Paint a single waist-up Orthodox icon in 3:4 aspect. First reference gives this particular saint's face, garments and pose. Second is the finish reference: simple continuous matte skin from hairline to a single brow above each eye, broad soft shading subtle contrast. Absolutely no round patch, arc or repeated crescent on the forehead or cheeks. Preserve the sitter's own age, complexion and gaze. Named source artwork defines the likeness independently from the style sample. Warm ochre gold flat field, one complete thin halo, close waist-up, robes extend through the bottom edge of the frame, no bottom margin or inscription. Acacius of Melitene in the named early 11th-century miniature. Frontal upright elder, short white hair and short softly pointed white beard, white omophorion with black crosses over pale muted rose-lilac phelonion, right hand raised in blessing and left supporting a closed gold-brown Gospel at chest. Keep the clothing, gestures and proportions of the source.",
+      "imagePath": "Klimax/Assets.xcassets/saint-akakiosomologitis.imageset/saint-akakiosomologitis.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part4-akakiosomologitis.jpg",
+      "referenceSHA256": "5fb1bd911bf3e0cfa7033aa8e6173b596e3d6c101b29e22bef7cc0f231a97208",
+      "identityImageURL": "https://www.pravenc.ru/data/899/635/1234/3i400.gif"
+    },
+    {
+      "id": "alexandrospatriarchis",
+      "art": "saint-alexandrospatriarchis",
+      "source": "https://athonian.gr/eikones-agiou-orous/agioi/agios-alexandros-1/",
+      "prompt": "Paint a single waist-up Orthodox icon in 3:4 aspect. First reference gives this particular saint's face, garments and pose. Second is the finish reference: simple continuous matte skin from hairline to a single brow above each eye, broad soft shading subtle contrast. Absolutely no round patch, arc or repeated crescent on the forehead or cheeks. Preserve the sitter's own age, complexion and gaze. Named source artwork defines the likeness independently from the style sample. Warm ochre gold flat field, one complete thin halo, close waist-up, robes extend through the bottom edge of the frame, no bottom margin or inscription. Alexander of Alexandria from the named Athonite icon. Frontal upright bishop, wavy grey hair, long parted curling grey-white beard. Rose episcopal vestments, ochre/pale omophorion with dark brown crosses, right hand blessing, left covered hand against a closed reddish Gospel. Preserve the praying expression and source pose. Only paint the figure and halo, omit the mount, all inscriptions and frame.",
+      "imagePath": "Klimax/Assets.xcassets/saint-alexandrospatriarchis.imageset/saint-alexandrospatriarchis.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part4-alexandrospatriarchis.jpg",
+      "referenceSHA256": "fd2280e9a8fcbc50d251153e83fd46603a4f9d62777059946142f5497bb20f53",
+      "identityImageURL": "https://athonian.gr/images/watermarked/1/detailed/80/EIKONA-AGIOS-ALEXANDROS.JPG"
+    },
+    {
+      "id": "ioannisepiskopos_2",
+      "art": "saint-ioannisepiskopos_2",
+      "source": "https://www.imsn.gr/assets/pdf/imerologia/imsn_imerologio2017.pdf#page=100",
+      "prompt": "Paint a single waist-up Orthodox icon in 3:4 aspect. First reference gives this particular saint's face, garments and pose. Second is the finish reference: simple continuous matte skin from hairline to a single brow above each eye, broad soft shading subtle contrast. Absolutely no round patch, arc or repeated crescent on the forehead or cheeks. Preserve the sitter's own age, complexion and gaze. Named source artwork defines the likeness independently from the style sample. Warm ochre gold flat field, one complete thin halo, close waist-up, robes extend through the bottom edge of the frame, no bottom margin or inscription. John of Zichna, the founder pictured in the Metropolis of Serres' own local saints calendar. Facing three-quarter toward the viewer's right, elder with bare high crown, long white hair reaching behind shoulders, full grey-white beard, distinctive rounded central section. Both hands hold up a light stone scale model of the monastery church including a tiled red-roof nave, round drum dome and a square bell tower at the right. Match angle, look and relationship of hands and architectural model. Pink phelonion and broad black crosses on white omophorion.",
+      "imagePath": "Klimax/Assets.xcassets/saint-ioannisepiskopos_2.imageset/saint-ioannisepiskopos_2.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part4-ioannisepiskopos_2.jpg",
+      "referenceSHA256": "c05b461f1027a5f4a9e66436fc11481ca2330dc8c065e0d697424b8c76e213e7",
+      "identityImageURL": "https://www.imsn.gr/assets/pdf/imerologia/imsn_imerologio2017.pdf#page=100"
+    },
+    {
+      "id": "georgiosepiskopos_2",
+      "art": "saint-georgiosepiskopos_2",
+      "source": "https://www.pravenc.ru/text/162173.html",
+      "prompt": "Paint a single waist-up Orthodox icon in 3:4 aspect. First reference gives this particular saint's face, garments and pose. Second is the finish reference: simple continuous matte skin from hairline to a single brow above each eye, broad soft shading subtle contrast. Absolutely no round patch, arc or repeated crescent on the forehead or cheeks. Preserve the sitter's own age, complexion and gaze. Named source artwork defines the likeness independently from the style sample. Warm ochre gold flat field, one complete thin halo, close waist-up, robes extend through the bottom edge of the frame, no bottom margin or inscription. George, metropolitan of Nicomedia, from the specifically identified Athens Byzantine Museum panel, 16th century. Look to viewer LEFT in three-quarter, narrow head, swept-back dark and grey hair, long thin divided tapering beard. His right fingers are raised in blessing high at the left edge, his left arm holds a closed tall red Gospel. Dark violet and muted russet vestments with ochre cross-marked omophorion. Preserve pose and gaze. Use clear smooth tempera lighting on the face; do not imitate wear or darkened varnish.",
+      "imagePath": "Klimax/Assets.xcassets/saint-georgiosepiskopos_2.imageset/saint-georgiosepiskopos_2.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part4-georgiosepiskopos_2.jpg",
+      "referenceSHA256": "35b1536c4b5ab57b368356c5850b3b201a43f8d03ff81b56c6e79ba79fa1e0f8",
+      "identityImageURL": "https://www.pravenc.ru/data/057/467/1234/i400.jpg"
+    },
+    {
+      "id": "eyschimoseyschimon",
+      "art": "saint-eyschimoseyschimon",
+      "source": "https://pravoslavie.pro/imenoslov/evshimon/",
+      "prompt": "Paint a single waist-up Orthodox icon in 3:4 aspect. First reference gives this particular saint's face, garments and pose. Second is the finish reference: simple continuous matte skin from hairline to a single brow above each eye, broad soft shading subtle contrast. Absolutely no round patch, arc or repeated crescent on the forehead or cheeks. Preserve the sitter's own age, complexion and gaze. Named source artwork defines the likeness independently from the style sample. Warm ochre gold flat field, one complete thin halo, close waist-up, robes extend through the bottom edge of the frame, no bottom margin or inscription. Euschemon bishop of Lampsacus, frontal bareheaded mature elder from the inscribed icon. Short round light brown-grey curls and compact forked pointed silver-grey beard. Red-gold and ochre polystavrion and ivory omophorion with dark crosses. Gold-brown cuffs. Right fingers gently blessing before his chest, left holding a closed crimson Gospel. Keep his eye direction, hair shape and episcopal dress. Paint quiet matte forehead throughout.",
+      "imagePath": "Klimax/Assets.xcassets/saint-eyschimoseyschimon.imageset/saint-eyschimoseyschimon.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part4-eyschimoseyschimon.webp",
+      "referenceSHA256": "041e6215214dd179d33d56c5f31d098e230563048b47fa328d81818bd3125348",
+      "identityImageURL": "https://pravoslavie.pro/assets/img/products/n1101-01.webp"
+    },
+    {
+      "id": "paylosomologitis",
+      "art": "saint-paylosomologitis",
+      "source": "https://apostoliki-diakonia.gr/eortologio/march/8-march/",
+      "prompt": "Paint a single waist-up Orthodox icon in 3:4 aspect. First reference gives this particular saint's face, garments and pose. Second is the finish reference: simple continuous matte skin from hairline to a single brow above each eye, broad soft shading subtle contrast. Absolutely no round patch, arc or repeated crescent on the forehead or cheeks. Preserve the sitter's own age, complexion and gaze. Named source artwork defines the likeness independently from the style sample. Warm ochre gold flat field, one complete thin halo, close waist-up, robes extend through the bottom edge of the frame, no bottom margin or inscription. Paul the Confessor, bishop of Plousias, following the portrait printed with his own entry in the Church of Greece calendar for 8 March. Frontal grey-haired bishop with a narrow face and grey tapered beard, right hand held outward and high, blessing with fingers delicately turned up, left arm holds up the little closed gilded Gospel forward near shoulder level. Broad black crosses on the white polystavrion, a white cross-marked omophorion, and ochre cuffs. Restore muted tempera hues of this portrait. Specifically use the continuous plain matte forehead skin of reference 2, not forehead wrinkles, circles, doubled eyebrows, bright spots or traces of marks on the historic fresco.",
+      "imagePath": "Klimax/Assets.xcassets/saint-paylosomologitis.imageset/saint-paylosomologitis.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part4-paylosomologitis.jpg",
+      "referenceSHA256": "8f67d70dcf59ee4f4ca585093090f3cc242640ec04ae2d9a4b8b748b5a102acd",
+      "identityImageURL": "https://apostoliki-diakonia.gr/wp-content/uploads/2025/09/mar80a.jpg"
+    }
+  ]
+}

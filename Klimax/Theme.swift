@@ -12,6 +12,182 @@
 import SwiftUI
 import UIKit
 
+// Quiet accents for the different kinds of reading in Logos. The canvas stays
+// white; colour belongs to the content rather than to a whole page.
+enum LogosReadingPalette {
+    static let scripture = Gild.accentForeground
+    static let saints = Color.adaptive(Color(red: 0.25, green: 0.40, blue: 0.33), Color(red: 0.64, green: 0.77, blue: 0.68))
+    static let stories = Color.adaptive(Color(red: 0.53, green: 0.34, blue: 0.18), Color(red: 0.82, green: 0.68, blue: 0.47))
+    static let journey = Color.adaptive(Color(red: 0.25, green: 0.40, blue: 0.57), Color(red: 0.61, green: 0.75, blue: 0.87))
+}
+
+struct LogosReadingSurface: ViewModifier {
+    let tint: Color
+    var cornerRadius: CGFloat = 24
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        content
+            .background {
+                shape.fill(Paper.card)
+                    .overlay(shape.fill(LinearGradient(colors: [tint.opacity(0.065), .clear],
+                        startPoint: .topLeading, endPoint: .bottomTrailing)))
+                    .shadow(color: .black.opacity(0.025), radius: 12, y: 4)
+            }
+            .overlay(shape.stroke(Paper.hairline.opacity(0.65), lineWidth: 0.7))
+    }
+}
+
+enum LogosObjectKind {
+    case scripture, iconPanel, quotation, manuscript, journey
+
+    var texture: String {
+        switch self {
+        case .scripture: "LogosMaterialLeather"
+        case .iconPanel: "LogosMaterialGesso"
+        case .quotation: "LogosMaterialPaper"
+        case .manuscript: "LogosMaterialParchment"
+        case .journey: "LogosMaterialLinen"
+        }
+    }
+    var radius: CGFloat {
+        switch self {
+        case .scripture: 12
+        case .iconPanel: 18
+        case .quotation: 18
+        case .manuscript: 12
+        case .journey: 16
+        }
+    }
+    static let foil = Color(red: 0.86, green: 0.73, blue: 0.47)
+    var ink: Color { self == .scripture ? Color(red: 0.96, green: 0.90, blue: 0.75) : Paper.ink }
+    var secondaryInk: Color { self == .scripture ? Self.foil.opacity(0.9) : Paper.inkSoft }
+    var accent: Color { self == .scripture ? Self.foil : Gild.accentForeground }
+    var base: Color {
+        self == .scripture
+            ? Color.adaptive(Color(red: 0.29, green: 0.065, blue: 0.105), Color(red: 0.22, green: 0.045, blue: 0.075))
+            : Paper.card
+    }
+}
+
+/// The card itself is the object: cover, icon panel, quotation paper or
+/// manuscript leaf. Texture is clipped to its exact bounds and ignores taps.
+struct LogosObjectSurface: ViewModifier {
+    let kind: LogosObjectKind
+    var coverColor: Color? = nil
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: kind.radius, style: .continuous)
+        let base = coverColor ?? kind.base
+        content
+            .background {
+                GeometryReader { geometry in
+                    ZStack {
+                        base
+                        PreparedCardArtwork(kind.texture) { image in
+                            image.resizable().scaledToFill()
+                                .frame(width: geometry.size.width, height: geometry.size.height)
+                                .clipped().colorMultiply(base)
+                        }
+                        edgeDetail
+                    }
+                    .clipShape(shape)
+                }
+                .allowsHitTesting(false).accessibilityHidden(true)
+            }
+            .clipShape(shape)
+            .overlay(shape.stroke(kind == .scripture ? Color.black.opacity(0.2) : Paper.hairline.opacity(0.6), lineWidth: 0.7)
+                .allowsHitTesting(false))
+            .background { shape.fill(base).shadow(color: .black.opacity(0.065), radius: 8, y: 4) }
+    }
+
+    @ViewBuilder private var edgeDetail: some View {
+        switch kind {
+        case .scripture:
+            DashboardMaterial.book.edges(accent: kind.accent)
+        case .iconPanel:
+            RoundedRectangle(cornerRadius: 12).stroke(Paper.gold.opacity(0.25), lineWidth: 2).padding(5)
+            RoundedRectangle(cornerRadius: 8).stroke(Paper.gold.opacity(0.16), lineWidth: 0.6).padding(11)
+        case .quotation:
+            DashboardMaterial.paper.edges(accent: Paper.ink)
+        case .manuscript:
+            DashboardMaterial.parchment.edges(accent: LogosReadingPalette.stories)
+        case .journey:
+            HStack(spacing: 5) {
+                Rectangle().fill(Paper.ink.opacity(0.09)).frame(width: 1)
+                Rectangle().fill(Paper.card.opacity(0.7)).frame(width: 1)
+                Spacer(minLength: 0)
+            }.padding(.leading, 10)
+        }
+    }
+}
+
+/// Static, cached artwork that occupies the surface rather than affecting the
+/// card's layout. Native text remains outside the image and grows with content.
+struct LibraryArtworkSurface: ViewModifier {
+    let asset: String
+    var cornerRadius: CGFloat = 18
+    var dimInDark = false
+    @Environment(\.colorScheme) private var scheme
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        content
+            .background {
+                GeometryReader { geometry in
+                    PreparedCardArtwork(asset) { image in
+                        image.resizable().scaledToFill()
+                            .frame(width: geometry.size.width, height: geometry.size.height)
+                            .clipped()
+                    }
+                    .overlay(Color.black.opacity(dimInDark && scheme == .dark ? 0.78 : 0))
+                }
+                .allowsHitTesting(false).accessibilityHidden(true)
+            }
+            .clipShape(shape)
+            .overlay(shape.stroke(Paper.hairline.opacity(0.55), lineWidth: 0.7).allowsHitTesting(false))
+            .background { shape.fill(Paper.card).shadow(color: .black.opacity(0.055), radius: 8, y: 4) }
+    }
+}
+
+/// Keep the native text layout whenever the longest word fits. Only scale
+/// the label when a column is narrower than that word at the chosen font.
+struct LibraryCardTitle: View {
+    let title: String
+    var alignment: HorizontalAlignment = .leading
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            WholeWordTitleLayout {
+                Text(title)
+                ForEach(Array(title.split(whereSeparator: \.isWhitespace).enumerated()), id: \.offset) { _, word in
+                    Text(String(word)).fixedSize().hidden().accessibilityHidden(true)
+                }
+            }
+            VStack(alignment: alignment, spacing: 0) {
+                ForEach(Array(title.split(whereSeparator: \.isWhitespace).enumerated()), id: \.offset) { _, word in
+                    Text(String(word)).lineLimit(1).minimumScaleFactor(0.55)
+                }
+            }
+        }.accessibilityElement(children: .ignore).accessibilityLabel(title)
+    }
+}
+
+private struct WholeWordTitleLayout: Layout {
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let label = subviews.first else { return .zero }
+        let longestWord = subviews.dropFirst().map { ceil($0.sizeThatFits(.unspecified).width) }.max() ?? 0
+        // ViewThatFits asks for ideal width to decide whether this alternative fits.
+        let ideal = label.sizeThatFits(.unspecified).width
+        let proposed = proposal.width ?? longestWord
+        let width = max(longestWord, min(ideal, proposed))
+        return CGSize(width: width, height: label.sizeThatFits(.init(width: width, height: nil)).height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: bounds.origin, anchor: .topLeading, proposal: .init(bounds.size))
+    }
+}
+
 extension String {
     private static let interfaceGreekWords = try? NSRegularExpression(pattern: "[\\p{Greek}\\p{M}]+")
     /// Display-only spelling for interface/catalogue labels. Never apply to a
@@ -20,7 +196,7 @@ extension String {
         let unaccented: Set<String> = [
             "το", "του", "τον", "την", "τα", "των", "τους", "τις", "της", "τω", "τη",
             "και", "να", "θα", "με", "σε", "για", "στο", "στον", "στη", "στην", "στις",
-            "στα", "στους", "στων", "δε", "δεν", "μη", "μην", "αν", "ως", "πριν",
+            "στα", "στους", "στων", "δε", "δεν", "μη", "μην", "αν", "ως", "πριν", "προ",
             "μου", "σου", "μας", "σας", "τι", "απ", "εκ", "εν"
         ]
         return Self.monotonicInterfaceText(self, unaccented: unaccented)
@@ -63,7 +239,7 @@ extension Color {
 enum Paper {
     // Ἀνοιχτὴ ἐκδοχή = τὸ σημερινὸ «χαρτί». Σκοτεινὴ = «νύχτα».
     static let bg = Color.adaptive(
-        Color(red: 0.969, green: 0.949, blue: 0.910),
+        Color(red: 0.985, green: 0.984, blue: 0.980),
         Color(red: 0.071, green: 0.082, blue: 0.110))
 
     static let card = Color.adaptive(
@@ -111,6 +287,53 @@ struct CalmCardStyle: ButtonStyle {
     }
 }
 
+/// Let the navigation bar group the controls on one glass surface. Each action
+/// must remain a separate toolbar item with its own accessibility hit target.
+struct ReaderToolbar: ToolbarContent {
+    @Binding var fontSize: Double
+    let searchLabel: LocalizedStringKey
+    let search: (() -> Void)?
+    var fontRange: ClosedRange<Double> = 15...30
+
+    var body: some ToolbarContent {
+        if let search {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(searchLabel, systemImage: "magnifyingglass", action: search)
+                    .labelStyle(.iconOnly)
+                    .tint(Paper.gold)
+            }
+        }
+        ToolbarItem(placement: .topBarTrailing) {
+            ReaderFontSizeButton(fontSize: $fontSize, direction: .smaller, range: fontRange)
+        }
+        ToolbarItem(placement: .topBarTrailing) {
+            ReaderFontSizeButton(fontSize: $fontSize, direction: .larger, range: fontRange)
+        }
+    }
+}
+
+struct ReaderFontSizeButton: View {
+    enum Direction { case smaller, larger }
+    @Binding var fontSize: Double
+    let direction: Direction
+    var standalone = false
+    var range: ClosedRange<Double> = 15...30
+
+    var body: some View {
+        let smaller = direction == .smaller
+        let next = min(range.upperBound, max(range.lowerBound, fontSize + (smaller ? -2 : 2)))
+        Button { fontSize = next } label: {
+            Image(systemName: smaller ? "textformat.size.smaller" : "textformat.size.larger")
+                .foregroundStyle(Paper.inkSoft)
+                .frame(width: standalone ? 44 : nil, height: standalone ? 44 : nil)
+                .contentShape(Rectangle())
+        }
+        .disabled(next == fontSize)
+        .accessibilityLabel(smaller ? "Μικρότερα γράμματα" : "Μεγαλύτερα γράμματα")
+        .accessibilityValue("\(Int(fontSize))")
+    }
+}
+
 /// A thin gold progress bar on a faint track.
 struct ProgressBar: View {
     let fraction: Double
@@ -124,6 +347,15 @@ struct ProgressBar: View {
                     .frame(width: geo.size.width * max(0, min(1, fraction)))
             }
         }
+    }
+}
+
+extension Text {
+    func rootTabTitle() -> some View {
+        font(.system(size: 25, weight: .heavy))
+            .tracking(-0.9)
+            .lineLimit(1).minimumScaleFactor(0.7)
+            .foregroundStyle(Paper.ink)
     }
 }
 
@@ -224,15 +456,5 @@ extension View {
                 .overlay(shape.strokeBorder(stroke, lineWidth: selected ? 0.85 : 0.55).allowsHitTesting(false))
                 .shadow(color: Color.adaptive(.black.opacity(0.035), .clear), radius: 8, x: 0, y: 4)
         }
-    }
-}
-
-/// A time-aware greeting reused by the home and Today screens.
-func klimaxGreeting(date: Date = Date()) -> String {
-    switch Calendar.current.component(.hour, from: date) {
-    case 5..<12:  return "Good morning"
-    case 12..<17: return "Good afternoon"
-    case 17..<22: return "Good evening"
-    default:      return "Peace be with you"
     }
 }

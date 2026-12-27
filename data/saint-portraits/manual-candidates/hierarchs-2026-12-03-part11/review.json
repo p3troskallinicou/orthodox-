@@ -1,0 +1,18 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/ioannis-theologos.imageset/ioannis-theologos.png",
+  "visualReview": "Compared each individual portrait with its named reference, including the pose, clothing, objects and waist-up framing. Each face was inspected at native resolution for forehead rings, raised brow arcs and discontinuous skin tones.",
+  "entries": [
+    {
+      "id": "ermogenisepiskopos",
+      "art": "saint-ermogenisepiskopos",
+      "referenceNote": "The BLAGO archive labels this northeast dome detail St. Ermogen, with the Greek name painted above the bishop. Its paired view GRACANICA_7_D39A0762 places him to the left of Epimachus. The Holy Shrine of Agia Marina at Alyko attributes that precise pair to Hermogenes, bishop of Agrigentum, and Epimachus (https://agiamarinaalykou.blogspot.com/2018/10/1319-1326.html). The portrait adapts his raised hand, beard, vestments and closed Gospel to the collection's waist-up framing.",
+      "source": "https://www.blagofund.org/Archives/Gracanica/Pictures/Church_Interior/Small_Domes/Northeast_dome/GRACANICA_7_D39A0758.html",
+      "prompt": "Single devotional portrait of Saint Hermogenes, Bishop of Agrigentum. Image 1 the individually named Gracanica fresco is the identity and facial reference: an elderly bishop with sparse short grey hair on top, small curls at the sides, distinctive long grey wavy beard with curled ends, serious but gentle attentive brown eyes, fine narrow nose, gaze slightly toward viewer's right. Image 2 shows the whole same fresco: take only the LEFT bishop in olive green and ivory. Follow his turned head, raised right hand in blessing on the viewer's left, pale omophorion with broad charcoal crosses and pale rose stripes, muted olive vestment and closed Gospel with reddish spine and round and diamond gems held upright by his left arm. Image 3 is the established app style and crop, the single saint on a warm lightly textured gold ground and simple thin single halo; follow its painting finish only. Create a 3:4 vertical waist-up portrait, quiet natural unified flesh tones and soft modelling, with a serene human forehead, understated single eyebrows, no circles of pigment, hard arcs, decorative forehead lines or disconnected highlights. Wear and age on the reference fresco are not part of his face. Do not import the arch, cables, dark background, lettering or second saint. Complete halo visible. His hands and book legible within the frame; garment goes all the way past the bottom edge. No margin below the vestments.",
+      "imagePath": "Klimax/Assets.xcassets/saint-ermogenisepiskopos.imageset/saint-ermogenisepiskopos.png",
+      "identityReference": "data/saint-portraits/identity-sources/hierarchs-2026-12-03-part11-ermogenisepiskopos.jpg",
+      "referenceSHA256": "eb3355c24493a1c8367d554a3affd716675c4b34670a4f74a2b117226da2a7b3",
+      "identityImageURL": "https://www.blagofund.org/Archives/Gracanica/images/archive/item/GRACANICA_7_D39A0758.JPG"
+    }
+  ]
+}

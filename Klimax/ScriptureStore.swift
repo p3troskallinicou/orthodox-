@@ -20,6 +20,18 @@ final class ScriptureStore {
 
     var testaments: [Testament] { bible?.testaments ?? [] }
 
+    // Recent visits and automatic reading credit must never move the bookmark.
+    private let defaults: UserDefaults
+    private static let bookmarkKey = "rs.lastMarkedChapter.v1"
+    private(set) var lastMarkedChapter: ChapterRoute?
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        if let data = defaults.data(forKey: Self.bookmarkKey) {
+            lastMarkedChapter = try? JSONDecoder().decode(ChapterRoute.self, from: data)
+        }
+    }
+
     // MARK: - Sanity project (Klimax)
     private static let projectID = "uqaka7yh"
     private static let dataset   = "production"
@@ -27,7 +39,7 @@ final class ScriptureStore {
     // MARK: - Loading
 
     func load() async {
-        guard bible == nil else { return }
+        guard bible == nil, !isLoading else { return }
         isLoading = true
         defer { isLoading = false }
 
@@ -39,21 +51,19 @@ final class ScriptureStore {
             self.loadError = "Could not load Scripture: \(error.localizedDescription)"
         }
 
-        // 2) Prefer a previous editorial refresh only when it is at least as
-        // complete as the bundled corpus. Old partial caches must never shrink
-        // the offline library.
-        if let cached = Self.loadCache(), Self.hasContent(cached),
-           Self.contentScore(cached) >= Self.contentScore(bible) {
+        // 2) A cached edition must preserve the entire bundled verse index.
+        let bundled = bible
+        if let cached = Self.loadCache()?.correctedForRefresh(from: bundled, replacing: bible) {
             self.bible = cached
             self.loadError = nil
         }
 
-        // 3) Refresh opportunistically. Airplane mode leaves the local Bible
-        // fully usable and does not produce an error state.
+        // 3) Stop showing a loading state as soon as local reading is available.
+        // A failed refresh must leave the local edition intact.
+        if bible != nil { isLoading = false }
         do {
-            let live = try await Self.fetchFromSanity()
-            if Self.hasContent(live),
-               Self.contentScore(live) >= Self.contentScore(bible) {
+            let fetched = try await Self.fetchFromSanity()
+            if let live = fetched.correctedForRefresh(from: bundled, replacing: bible) {
                 self.bible = live
                 self.loadError = nil
                 Self.saveCache(live)
@@ -69,12 +79,13 @@ final class ScriptureStore {
 
     /// One GROQ query that returns the whole Bible already shaped like `Bible`.
     private static func fetchFromSanity() async throws -> Bible {
+        let fields = #""id":bookId,titleGreek,titleEnglish,order,chapters[]{number,verses[]{number,ancient}}"#
         let groq = """
         {"version":"sanity-live","testaments":[\
         {"id":"ot","titleGreek":"Παλαιὰ Διαθήκη","titleEnglish":"Old Testament",\
-        "books":*[_type=="book"&&testament=="ot"]|order(order){"id":bookId,titleGreek,titleEnglish,order,chapters}},\
+        "books":*[_type=="book"&&testament=="ot"]|order(order){\(fields)}},\
         {"id":"nt","titleGreek":"Καινὴ Διαθήκη","titleEnglish":"New Testament",\
-        "books":*[_type=="book"&&testament=="nt"]|order(order){"id":bookId,titleGreek,titleEnglish,order,chapters}}\
+        "books":*[_type=="book"&&testament=="nt"]|order(order){\(fields)}}\
         ]}
         """
         let unreserved = CharacterSet(charactersIn:
@@ -121,19 +132,6 @@ final class ScriptureStore {
         return try? JSONDecoder().decode(Bible.self, from: data)
     }
 
-    private static func hasContent(_ bible: Bible) -> Bool {
-        bible.testaments.contains { !$0.books.isEmpty }
-    }
-
-    private static func contentScore(_ bible: Bible?) -> Int {
-        guard let bible else { return 0 }
-        return bible.testaments.reduce(0) { testamentTotal, testament in
-            testamentTotal + testament.books.reduce(0) { bookTotal, book in
-                bookTotal + book.chapters.reduce(0) { $0 + $1.verses.count }
-            }
-        }
-    }
-
     // MARK: - Lookups (unchanged)
 
     func book(id: String) -> Book? {
@@ -148,7 +146,7 @@ final class ScriptureStore {
     /// A single verse to feature on the Today screen ("verse of the day").
     /// Stable for a given day so it doesn't flicker on every launch.
     func verseOfTheDay() -> (book: Book, chapter: Chapter, verse: Verse)? {
-        let verseCount = Self.contentScore(bible)
+        let verseCount = bible?.verseCount ?? 0
         guard verseCount > 0 else { return nil }
         let day = Calendar.current.ordinality(of: .day, in: .era, for: Date()) ?? 0
         var remaining = day % verseCount
@@ -167,13 +165,46 @@ final class ScriptureStore {
         return nil
     }
 
-    /// Where the reader should resume. Hardcoded to the opening of John for now;
-    /// becomes real reading-position state (SwiftData/CloudKit) later.
-    func continueReading() -> ChapterRoute? {
-        if book(id: "john") != nil { return ChapterRoute(bookID: "john", chapterNumber: 1) }
-        if let first = testaments.first?.books.first {
-            return ChapterRoute(bookID: first.id, chapterNumber: first.chapters.first?.number ?? 1)
+    func markRead(_ route: ChapterRoute) {
+        guard lastMarkedChapter != route, chapter(route)?.verses.isEmpty == false,
+              let data = try? JSONEncoder().encode(route) else { return }
+        defaults.set(data, forKey: Self.bookmarkKey)
+        lastMarkedChapter = route
+    }
+
+    /// Follow the edition's order, even when the reader jumps between books.
+    /// Both the end of the Old Testament and the end of Revelation lead to Matthew.
+    func continueReading(skipping completed: Set<String> = []) -> ChapterRoute? {
+        var previous = lastMarkedChapter
+        // A chapter can earn automatic credit before the reader explicitly
+        // moves their bookmark. Never propose that same chapter again today.
+        for _ in 0...completed.count {
+            guard let next = nextChapter(after: previous) else { return nil }
+            if !completed.contains("\(next.bookID):\(next.chapterNumber)") { return next }
+            previous = next
         }
         return nil
+    }
+
+    private func nextChapter(after last: ChapterRoute?) -> ChapterRoute? {
+        if let last {
+            for testament in testaments {
+                guard let index = testament.books.firstIndex(where: { $0.id == last.bookID }) else { continue }
+                let chapters = testament.books[index].chapters
+                guard let position = chapters.firstIndex(where: { $0.number == last.chapterNumber }) else { break }
+                if let next = chapters.dropFirst(position + 1).first {
+                    return ChapterRoute(bookID: last.bookID, chapterNumber: next.number)
+                }
+                for book in testament.books.dropFirst(index + 1) {
+                    if let first = book.chapters.first {
+                        return ChapterRoute(bookID: book.id, chapterNumber: first.number)
+                    }
+                }
+                break
+            }
+        }
+        guard let first = testaments.first(where: { $0.id == "nt" })?.books.first,
+              let chapter = first.chapters.first else { return nil }
+        return ChapterRoute(bookID: first.id, chapterNumber: chapter.number)
     }
 }

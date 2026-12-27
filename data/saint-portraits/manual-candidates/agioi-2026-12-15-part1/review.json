@@ -1,0 +1,172 @@
+{
+  "entries": [
+    {
+      "id": "oyallerioschrysafios",
+      "art": "saint-oyallerioschrysafios",
+      "imagePath": "Klimax/Assets.xcassets/saint-oyallerioschrysafios.imageset/saint-oyallerioschrysafios.png",
+      "source": "https://www.saint.gr/2804/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "25 ΟΚΤΩΒΡΙΟΥ",
+      "displayTitle": "Άγιοι Ουαλλέριος\nκαι Χρυσάφιος",
+      "displayText": "Οι δύο άγιοι μαρτύρησαν διά ξίφους.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The model identifies Chrysaphios alone. No verified likeness for Valerios was found for the pair.",
+      "publishedChecksum": "ac6662580ff7d658bfb25f38e243541db7a839b1dfd0af7c3739fbb8a9b12f1d",
+      "sourcesChecked": [
+        "https://www.saint.gr/2804/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/25OctEng.pdf",
+        "https://www.saint.ge/el/saints/valerius-and-chrysaphius",
+        "https://digitalchantstand.goarch.org/goa/dcs/p/s/2026/10/25/ma/en/se.m10.d25.ma.pdf#page=7"
+      ]
+    },
+    {
+      "id": "nestor",
+      "art": "saint-nestor",
+      "imagePath": "Klimax/Assets.xcassets/saint-nestor.imageset/saint-nestor.png",
+      "source": "https://www.saint.gr/2660/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part1-nestor.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1027/AgiosNestor04.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2660/saint.aspx",
+      "referenceSHA256": "b8254b690221650e969a55996825c6d5bcaa83455bff8c6cd64befdd7f9e66aa",
+      "referenceNote": "Nestor of Thessaloniki, October 27. Second image in the Greek Synaxarion. Youthful face turned slightly to the side, wavy brown hair, gold breastplate and blue mantle.",
+      "publishedChecksum": "ca274ad088c662165f869eb9c4107ef4a049d9879d16edc401cceb8a9d8cedd2"
+    },
+    {
+      "id": "proklasyzygos",
+      "art": "saint-proklasyzygos",
+      "imagePath": "Klimax/Assets.xcassets/saint-proklasyzygos.imageset/saint-proklasyzygos.png",
+      "source": "https://www.saint.gr/2663/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part1-proklasyzygos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1027/AgiaProkla01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2663/saint.aspx",
+      "referenceSHA256": "070cb11332cc118c4c7f60c7b6deae5e4f2d98201508e80e815a7e2e6f08976e",
+      "referenceNote": "Procla, wife of Pilate, October 27. Half-length adaptation of the veiled woman in dark blue with a circlet, small cross and raised open palm.",
+      "publishedChecksum": "1dbe98b5f82c8b56be41200f0a99bb1167ead8dc28e81d4ad1b5336d6f516140"
+    },
+    {
+      "id": "skepiyperagias_2",
+      "art": "saint-skepiyperagias_2",
+      "imagePath": "Klimax/Assets.xcassets/saint-skepiyperagias_2.imageset/saint-skepiyperagias_2.png",
+      "source": "https://www.saint.gr/2820/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part1-skepiyperagias_2.jpg",
+      "identityImageURL": "https://files.saint.gr/filesnew/06/2566/photos/AgiaSkepi07s.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2820/saint.aspx",
+      "referenceSHA256": "e37d5b2beb772f0fa2a57d372be0accb921888c765ec6f6699776dd31f531485",
+      "referenceNote": "Protection of the Theotokos, October 28. Central figure and suspended red veil from the third Greek illustration, using the existing October 1 depiction of the same feast for facial continuity.",
+      "publishedChecksum": "cc1d86087ad409ef97fedfc3673ec20eb41260733c027db786e28a1b75fddc14"
+    },
+    {
+      "id": "terentiosneonilli",
+      "art": "saint-terentiosneonilli",
+      "imagePath": "Klimax/Assets.xcassets/saint-terentiosneonilli.imageset/saint-terentiosneonilli.png",
+      "source": "https://www.saint.gr/2821/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part1-terentiosneonilli.jpg",
+      "identityImageURL": "https://www.polyteknia.gr/wp-content/uploads/2014/12/-%CE%A4%CE%95%CE%A1%CE%95%CE%9D%CE%A4%CE%99%CE%9F%CE%A3_%CE%9D%CE%95%CE%9F%CE%9D%CE%99%CE%9B%CE%9B%CE%97_7_%CE%A4%CE%95%CE%9A%CE%9D%CE%91-%CE%B2-e1419966482916.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2821/saint.aspx",
+      "referenceSHA256": "3d72aca79a6e0b12adc6206cf2a226536c53ebfedd84100a09f91e29563e9109",
+      "referenceNote": "Terence and Neonilla with their seven children, October 28. Two parents and three sons in the back row, two sons and two daughters in front. All nine figures from the first joint image.",
+      "publishedChecksum": "604fffd11a00e133ee4e1a7d909ac91f27c297b603eb218c1290992e7631f543"
+    },
+    {
+      "id": "melitini_2",
+      "art": "saint-melitini_2",
+      "imagePath": "Klimax/Assets.xcassets/saint-melitini_2.imageset/saint-melitini_2.png",
+      "source": "https://www.saint.gr/2839/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "29 ΟΚΤΩΒΡΙΟΥ",
+      "displayTitle": "Αγία Μελιτίνη",
+      "displayText": "Η αγία ομολόγησε την πίστη της\nστον Χριστό και αποκεφαλίστηκε.",
+      "referenceNote": "Gold Orthodox-cross commemoration. No named model for Melitini of October 29 was established. Images associated with September 16 were excluded.",
+      "publishedChecksum": "a2563ab898d56c9ad0a9b58184de1af93dc28ebd0f5a5d977a0b332d3c24d6ca",
+      "sourcesChecked": [
+        "https://www.saint.gr/2839/saint.aspx",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/29OctEng.pdf",
+        "https://azbyka.ru/days/sv-melitina",
+        "https://www.saint.ge/ru/saints/melitina?day=2026-11-11",
+        "https://www.pravenc.ru/text/2562894.html",
+        "https://sinaxarion.ro/en/saints/melitina"
+      ]
+    },
+    {
+      "id": "zinovioszinovia",
+      "art": "saint-zinovioszinovia",
+      "imagePath": "Klimax/Assets.xcassets/saint-zinovioszinovia.imageset/saint-zinovioszinovia.png",
+      "source": "https://www.saint.gr/2856/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part1-zinovioszinovia.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1030/AgioiZinobiosZinobia01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2856/saint.aspx",
+      "referenceSHA256": "def1791fb01b797771769c263446b8ea946c65884bd69479650e9bd2d3c1fe72",
+      "referenceNote": "Zenobios and Zenobia, October 30. The two siblings in the centre of the reference. Bishop holding a closed Gospel on the left and his sister in a red veil with a martyr cross on the right.",
+      "publishedChecksum": "8bae2caad5e6924cae9ac398505a1dea2e0032f863682dd0faafbbc1d72f456e"
+    },
+    {
+      "id": "eytropia",
+      "art": "saint-eytropia",
+      "imagePath": "Klimax/Assets.xcassets/saint-eytropia.imageset/saint-eytropia.png",
+      "source": "https://www.saint.gr/2853/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part1-eytropia.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1030/AgiaEutropia01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2853/saint.aspx",
+      "referenceSHA256": "1cb9ca3175748ea33f48eb7b6461745aeee8c68908032bafdcac3fd4c77b1e86",
+      "referenceNote": "Eutropia of Alexandria, October 30. The central woman in rose and silver blue with a hand over her heart, omitting the neighbouring figures.",
+      "publishedChecksum": "27384cf328b25ef65dd8796c39854223402a858795a053702e1deb054d64b480"
+    },
+    {
+      "id": "epimachosaigyptios",
+      "art": "saint-epimachosaigyptios",
+      "imagePath": "Klimax/Assets.xcassets/saint-epimachosaigyptios.imageset/saint-epimachosaigyptios.png",
+      "source": "https://www.saint.gr/1047/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part1-epimachosaigyptios.jpg",
+      "identityImageURL": "https://azbyka.ru/days/cache/1200x600/storage/images/icons-of-saints/5311/691201e31eff5336996399.jpg",
+      "identitySourcePageUrl": "https://azbyka.ru/days/sv-epimakh-novyj-aleksandrijskij",
+      "referenceSHA256": "6c438345bc167455880d6c911f73808d4907709e7f7832767ea25f9b63b45259",
+      "referenceNote": "Epimachus of Egypt, the hermit of Pelusium martyred in Alexandria. The calendar explicitly gives October 31 old style. Upward gaze, greying beard, red mantle, palm and cross from the named portrait.",
+      "publishedChecksum": "aa974037bc6496bca34a8804587d1cfb5997dc318a0884c1bbea96334aa4ea8b"
+    },
+    {
+      "id": "akindynosafthonios",
+      "art": "saint-akindynosafthonios",
+      "imagePath": "Klimax/Assets.xcassets/saint-akindynosafthonios.imageset/saint-akindynosafthonios.png",
+      "source": "https://www.saint.gr/1053/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part1-akindynosafthonios.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/02novEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/11-November/02novEng.pdf",
+      "referenceSHA256": "fa8ed30fd97baf4c579d1b5b42a315444561b4f5bd7f59b417daae0bd7f9de05",
+      "referenceNote": "Five Persian martyrs, November 2, first page. Elpidephoros and Aphthonios behind Pegasios, the youthful Anempodistos and Akindynos, following the labelled group.",
+      "publishedChecksum": "eb034c62e7a0e978f9c7492ffeb9ab965a8d938a9159b2bef57b819e47688da6"
+    },
+    {
+      "id": "akepsimasiosif",
+      "art": "saint-akepsimasiosif",
+      "imagePath": "Klimax/Assets.xcassets/saint-akepsimasiosif.imageset/saint-akepsimasiosif.png",
+      "source": "https://www.saint.gr/2869/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part1-akepsimasiosif.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1103/AgioiAithalasAcepsimasJoseph01.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2869/saint.aspx",
+      "referenceSHA256": "1718f58f01bf0b32df8ee45b4a5c3cc46f319d85c1bb297593508de9110e0e93",
+      "referenceNote": "Acepsimas, Joseph and Aithalas of Persia, November 3. Deacon with censer at left, the elderly bishop in checked vestments in the centre and the priest at right.",
+      "publishedChecksum": "0dcf4b922e163d8a539eabf23db35d6eee3983b9868b1aa43de8929f2a1714a8"
+    },
+    {
+      "id": "galaktionepistimi",
+      "art": "saint-galaktionepistimi",
+      "imagePath": "Klimax/Assets.xcassets/saint-galaktionepistimi.imageset/saint-galaktionepistimi.png",
+      "source": "https://www.saint.gr/2888/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-15-part1-galaktionepistimi.jpg",
+      "identityImageURL": "https://www.pigizois.gr/sinaxaristis/11/05.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2888/saint.aspx",
+      "referenceSHA256": "f44ce9e5c2d6830ccc3943c670409a19ed2cb7dacf3992c91277ae0734d87644",
+      "referenceNote": "Galaktion and Episteme, November 5. Second joint image. Young man in olive and plum holding a closed book, young woman in white veil and red mantle, both with crosses.",
+      "publishedChecksum": "0e3561a4ba111800b3a6600ab926f98740e736351b1aa148f16652bfb90c99b7"
+    }
+  ]
+}

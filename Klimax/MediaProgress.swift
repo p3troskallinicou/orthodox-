@@ -97,39 +97,38 @@ struct AthosPlaybackPill: View {
     let id: String
     let duration: Double
     var compact = false
+    var surface: Color? = nil
 
     var body: some View {
         AthosPlaybackPillLabel(duration: duration,
             fraction: MediaProgress.shared.fraction(for: id, duration: duration),
             started: MediaProgress.shared.resumeSeconds(for: id) > 0,
-            finished: MediaProgress.shared.isFinished(id), compact: compact)
+            finished: MediaProgress.shared.isFinished(id), compact: compact, surface: surface)
     }
 }
 
 /// Value-only rendering also allows previews of all states without changing
 /// the listener's playback history or manufacturing completed episodes.
 struct AthosPlaybackPillLabel: View {
+    @Environment(\.locale) private var locale
     let duration: Double
     let fraction: Double
     let started: Bool
     let finished: Bool
     var compact = false
+    var surface: Color? = nil
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .caption) private var trackWidth: CGFloat = 44
 
     private var tint: Color { finished ? AthosPlaybackStatus.green : Gild.accentForeground }
     private var durationLabel: String {
-        guard duration.isFinite, duration > 0 else { return "Αναπαραγωγή" }
-        let minutes = max(1, Int(duration / 60))
-        if minutes >= 60, minutes % 60 == 0 { return "\(minutes / 60) ώρ." }
-        if minutes >= 60 { return "\(minutes / 60) ώρ. \(minutes % 60) λεπ." }
-        return "\(minutes) λεπ."
+        guard duration.isFinite, duration > 0 else { return locale.orthodox("Αναπαραγωγή") }
+        return locale.athosDuration(max(1, Int(duration)), compact: false)
     }
     private var visibleDuration: String {
         guard compact else { return durationLabel }
-        guard duration.isFinite, duration > 0 else { return "Προβολή" }
-        let minutes = max(1, Int(duration / 60))
-        return minutes >= 60 ? "\(minutes / 60)ω \(minutes % 60)λ" : durationLabel
+        guard duration.isFinite, duration > 0 else { return locale.orthodox("Προβολή") }
+        return duration >= 3_600 ? locale.athosDuration(Int(duration)) : durationLabel
     }
 
     var body: some View {
@@ -151,15 +150,16 @@ struct AthosPlaybackPillLabel: View {
         .foregroundStyle(tint)
         .padding(.horizontal, compact ? 10 : 12).padding(.vertical, 9)
         .frame(maxWidth: compact ? .infinity : nil)
-        .background(finished ? AthosPlaybackStatus.green.opacity(0.15) : Color.primary.opacity(0.06), in: Capsule())
+        .background(finished ? AthosPlaybackStatus.green.opacity(0.15) : (surface ?? Color.primary.opacity(0.06)), in: Capsule())
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: started)
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: finished)
         .frame(minHeight: 44)
         .contentShape(Capsule())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(finished ? "Ολοκληρώθηκε · \(durationLabel)" : "Αναπαραγωγή · \(durationLabel)")
-        .accessibilityValue(started && !finished ? "Σε εξέλιξη, \(Int(fraction * 100)) τοις εκατό" : "")
-        .accessibilityHint(finished ? "Αναπαραγωγή ξανά" : "")
+        .accessibilityLabel("\(locale.orthodox(finished ? "Ολοκληρώθηκε" : "Αναπαραγωγή")) · \(durationLabel)")
+        .accessibilityValue(started && !finished
+            ? String(format: locale.orthodox("Σε εξέλιξη, %lld τοις εκατό"), Int(fraction * 100)) : "")
+        .accessibilityHint(finished ? locale.orthodox("Αναπαραγωγή ξανά") : "")
     }
 
     private var durationContent: some View {
@@ -183,6 +183,7 @@ struct AthosPlaybackPillLabel: View {
 }
 
 struct AthosPlaybackStatus: View {
+    @Environment(\.locale) private var locale
     let id: String
     let duration: Double
     private var progress: Double { MediaProgress.shared.fraction(for: id, duration: duration) }
@@ -196,7 +197,7 @@ struct AthosPlaybackStatus: View {
                 .foregroundStyle(Self.green)
         } else if MediaProgress.shared.resumeSeconds(for: id) > 0 {
             VStack(alignment: .leading, spacing: 5) {
-                Text(progress > 0 ? "Σε εξέλιξη · \(Int(progress * 100))%" : "Σε εξέλιξη")
+                Text(progress > 0 ? "\(locale.orthodox("Σε εξέλιξη")) · \(Int(progress * 100))%" : locale.orthodox("Σε εξέλιξη"))
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(AthosPalette.secondaryText)
                 if progress > 0 {

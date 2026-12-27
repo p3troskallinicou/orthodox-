@@ -1,0 +1,169 @@
+{
+  "entries": [
+    {
+      "id": "neilosneoteros",
+      "art": "saint-neilosneoteros",
+      "imagePath": "Klimax/Assets.xcassets/saint-neilosneoteros.imageset/saint-neilosneoteros.png",
+      "source": "https://www.saint.gr/2505/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part6-neilosneoteros.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/26SeptEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/26SeptEng.pdf",
+      "referenceSHA256": "35779ad7210f93b569f8f98d8f66fef8dc08de8add3cf5aac779769ebad81882",
+      "referenceNote": "Nilus the Younger of Calabria, September 26, lower right panel. Narrow white beard, green mantle, raised right hand and rolled scroll in the other hand.",
+      "publishedChecksum": "a2a67444b95dd548f3b1a2578f4f2001928e58256e006ff9b033fd56a84206c7"
+    },
+    {
+      "id": "akylina_2",
+      "art": "saint-akylina_2",
+      "imagePath": "Klimax/Assets.xcassets/saint-akylina_2.imageset/saint-akylina_2.png",
+      "source": "https://www.saint.gr/2524/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part6-akylina_2.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/27SeptEng.pdf#page=2",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/27SeptEng.pdf",
+      "referenceSHA256": "d630e1e5df6769680663c1f6bed777d1ae83b5c2dc2a01c27a76c96c50425465",
+      "referenceNote": "Aquilina of Zagliveri, September 27. Inscribed portrait with lavender-grey veil, dusty rose mantle and a slender cross. Also the second portrait in the Greek entry.",
+      "publishedChecksum": "6be8155170633b4864112393ea97af94a9adc7f8da2c2a4ca21b2395c12c3cac"
+    },
+    {
+      "id": "petronia",
+      "art": "saint-petronia",
+      "imagePath": "Klimax/Assets.xcassets/saint-petronia.imageset/saint-petronia.png",
+      "source": "https://www.saint.gr/2401/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "29 ΣΕΠΤΕΜΒΡΙΟΥ",
+      "displayTitle": "Αγία Πετρωνία",
+      "displayText": "Η αγία μαρτύρησε διά ξίφους.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified.",
+      "publishedChecksum": "9cfa934a34894c5e0cf1a925eae8428b3a92feca22dd0c840898272a397f2416",
+      "sourcesChecked": [
+        "https://www.saint.gr/2401/saint.aspx",
+        "https://digitalchantstand.goarch.org/goa/dcs/h/s/2026/09/29/h91/gr-en/index.html",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/09-September/29SeptEng.pdf"
+      ]
+    },
+    {
+      "id": "skepiyperagias",
+      "art": "saint-skepiyperagias",
+      "imagePath": "Klimax/Assets.xcassets/saint-skepiyperagias.imageset/saint-skepiyperagias.png",
+      "source": "https://www.saint.gr/2566/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part6-skepiyperagias.jpg",
+      "identityImageURL": "https://www.pigizois.gr/sinaxaristis/10/01_ag_skepi.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2566/saint.aspx",
+      "referenceSHA256": "462cb458fea90cda9c8fb05a9fa8f9221647b7bf48977f74d8128fea5cc1f776",
+      "referenceNote": "Protection of the Theotokos at Blachernae, October 1. Detail of the central figure from the first Greek feast icon, extending the cloth of protection between raised hands. Adapted to the single-figure format.",
+      "publishedChecksum": "7450971f003ad40419ee26518b1e2d68f10e67e3d13461e8bb8e4b626437fbfc"
+    },
+    {
+      "id": "kyprianosagia",
+      "art": "saint-kyprianosagia",
+      "imagePath": "Klimax/Assets.xcassets/saint-kyprianosagia.imageset/saint-kyprianosagia.png",
+      "source": "https://www.saint.gr/2578/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part6-kyprianosagia.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/02OctEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/02OctEng.pdf",
+      "referenceSHA256": "f001e748e29cd6ff4b32bdd1ff5479e5f6bc6ec324f2247f79c1cc7a6217410f",
+      "referenceNote": "Cyprian and Justina of Antioch, October 2. The pair jointly holding a church, with Cyprian blessing on the left and Justina holding a cross on the right.",
+      "publishedChecksum": "3212d9bb6afa1603899c65beecbac0f2001f3d25bce3fa6dd787e0b2dfd46881"
+    },
+    {
+      "id": "dionysiosareopagitis",
+      "art": "saint-dionysiosareopagitis",
+      "imagePath": "Klimax/Assets.xcassets/saint-dionysiosareopagitis.imageset/saint-dionysiosareopagitis.png",
+      "source": "https://www.saint.gr/2579/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part6-dionysiosareopagitis.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1003/AgiosDionysiosAeropagitis06.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2579/saint.aspx",
+      "referenceSHA256": "cf6a17a8725250356c7a41fac9834ed0da40f7f95a4e484021f78883d61eef3e",
+      "referenceNote": "Dionysios the Areopagite of Athens. The first named portrait, with a white beard, checkered episcopal vestment and one hand across a closed Gospel.",
+      "publishedChecksum": "c05f55c13cde7186ae7d2ca36c21330e68585578f697782ef8509d405607ac18"
+    },
+    {
+      "id": "damarisathinaia",
+      "art": "saint-damarisathinaia",
+      "imagePath": "Klimax/Assets.xcassets/saint-damarisathinaia.imageset/saint-damarisathinaia.png",
+      "source": "https://www.saint.gr/2577/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part6-damarisathinaia.jpg",
+      "identityImageURL": "https://1.bp.blogspot.com/_UdyEzgklns8/TT4I0bN3xDI/AAAAAAAAFL4/6xxdYs8XnuU/s1600/%25CF%2583%25CE%25AC%25CF%2581%25CF%2589%25CF%2583%25CE%25B70019.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2577/saint.aspx",
+      "referenceSHA256": "3220fc59caf686b34b25fb77bbef50ad393a0a219ddede9563203c4a69f3ee00",
+      "referenceNote": "Damaris of Athens. The labelled monochrome drawing on the Greek entry shows a cross in the right hand and the other hand cupped below. Clothing colours are interpretive.",
+      "publishedChecksum": "18047e5a774574306294b416fadf81fcd2520d194ab08e8f9c0ed770af5f2b98"
+    },
+    {
+      "id": "charitini",
+      "art": "saint-charitini",
+      "imagePath": "Klimax/Assets.xcassets/saint-charitini.imageset/saint-charitini.png",
+      "source": "https://www.saint.gr/2667/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part6-charitini.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/05OctEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/05OctEng.pdf",
+      "referenceSHA256": "39834b1a73cf667d244d059564c35afb39f422720d25d04c3771ab0a11aca70d",
+      "referenceNote": "Charitini, October 5. Virgin martyr with a cross on her white head covering, red mantle, blue sleeves and a fine martyr cross. Also the second image in the Greek entry.",
+      "publishedChecksum": "ed44b0d4306636c81711b469f6f442b12ea78b260743aed53090a9f816107507"
+    },
+    {
+      "id": "erotiis",
+      "art": "saint-erotiis",
+      "imagePath": "Klimax/Assets.xcassets/saint-erotiis.imageset/saint-erotiis.png",
+      "source": "https://www.saint.gr/1026/saint.aspx",
+      "artworkKind": "commemoration-card",
+      "displayDate": "6 ΟΚΤΩΒΡΙΟΥ",
+      "displayTitle": "Αγία Ερωτηΐς",
+      "displayText": "Η αγία μαρτύρησε διά πυρός.",
+      "referenceNote": "Gold Orthodox-cross commemoration. The consulted sources establish the commemoration, but a named visual model for every person represented could not be verified.",
+      "publishedChecksum": "9fad4210c2e6e8951a150e3e62e292e5eb27005064256f2276f123c313ebb07e",
+      "sourcesChecked": [
+        "https://www.saint.gr/1026/saint.aspx",
+        "https://digitalchantstand.goarch.org/goa/dcs/h/s/2026/10/06/h91/gr-en/index.html",
+        "https://pravenc.ru/text/190229.html",
+        "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/06OctEng.pdf"
+      ]
+    },
+    {
+      "id": "sergiosvakchos",
+      "art": "saint-sergiosvakchos",
+      "imagePath": "Klimax/Assets.xcassets/saint-sergiosvakchos.imageset/saint-sergiosvakchos.png",
+      "source": "https://www.saint.gr/2692/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part6-sergiosvakchos.jpg",
+      "identityImageURL": "https://files.saint.gr/photos/standard/1007/AgioiSergiosBakxos02.jpg",
+      "identitySourcePageUrl": "https://www.saint.gr/2692/saint.aspx",
+      "referenceSHA256": "bd91b7dc7600baf875ba2058dc361a15d8ff31595035e3b62e9a51adfb2b886b",
+      "referenceNote": "Sergius and Bacchus, October 7. Second joint fresco. The left figure in purple and the right in white, both wearing gold cloak fasteners over long tunics.",
+      "publishedChecksum": "7ae4ff1eeeef5fadfa972f2586c87c6c72b3ecc22f886702c7232ec5bcaf857e"
+    },
+    {
+      "id": "pelagiaparthenos",
+      "art": "saint-pelagiaparthenos",
+      "imagePath": "Klimax/Assets.xcassets/saint-pelagiaparthenos.imageset/saint-pelagiaparthenos.png",
+      "source": "https://www.saint.gr/1424/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part6-pelagiaparthenos.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/08OctEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/08OctEng.pdf",
+      "referenceSHA256": "acfc917fab19c6d45192010e14a6bf3dddb1b7cc70312b89a703e692e69d7986",
+      "referenceNote": "Pelagia the Virgin Martyr of Antioch. Lower left panel on October 8, in deep blue with a red cross and open palm. The upper scene for the penitent Pelagia is a separate commemoration.",
+      "publishedChecksum": "c6c5f60f369518d42ba94e5d0784af57c4a1f62b511f9cc9bde651771d24cf58"
+    },
+    {
+      "id": "taisia",
+      "art": "saint-taisia",
+      "imagePath": "Klimax/Assets.xcassets/saint-taisia.imageset/saint-taisia.png",
+      "source": "https://www.saint.gr/1425/saint.aspx",
+      "artworkKind": "portrait",
+      "identityReference": "data/saint-portraits/identity-sources/agioi-2026-12-13-part6-taisia.jpg",
+      "identityImageURL": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/08OctEng.pdf#page=1",
+      "identitySourcePageUrl": "https://www.imoph.org/pdfs/IconologicalSynaxarion/10-October/08OctEng.pdf",
+      "referenceSHA256": "dc4acf3c855e15312c860dee18edd996525a8e24359d4fe23f91bb4239c6913f",
+      "referenceNote": "Taisia of Egypt. Lower right panel on October 8, white head covering and shoulder scarf, dark hair, olive robe, open palm and an inscribed scroll. Scroll, seven lines normalized to capitals: ΚΥΡΙΕ Ο / ΘΕΟΣ ΜΟΥ Ο / ΠΛΑΣΑΣ ΜΕ / ΕΛΕΗΣΟΝ / ΜΕ ΚΑΤΑ ΤΟ / ΜΕΓΑ ΣΟΥ / ΕΛΕΟΣ.",
+      "publishedChecksum": "7d7a36dc138e209a709465be83186fa98e8ec3271dde2bacadb21ec4bc0c1581"
+    }
+  ]
+}

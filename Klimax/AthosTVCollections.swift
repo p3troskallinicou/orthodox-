@@ -73,12 +73,16 @@ struct AthosTVPresentation: Sendable {
     let videoIDs: Set<String>
 
     init(page: AthosTVPage, definitions: [AthosTVSeriesDefinition] = AthosTVSeriesDefinition.all) {
+        let reels = Set(page.reels)
+        func isEpisode(_ video: AthosTVVideo) -> Bool {
+            video.type != "reel" && !reels.contains(video.videoId)
+        }
         let allCollections = definitions.map { definition in
             let sourceTitles = Set(definition.sourceTitles)
             let ids = page.rows.filter { sourceTitles.contains($0.title) }.flatMap(\.videoIds)
             var seen = Set<String>()
             let episodes = ids.compactMap { id -> AthosTVVideo? in
-                guard let video = page.videos[id], seen.insert(video.videoId).inserted else { return nil }
+                guard let video = page.videos[id], isEpisode(video), seen.insert(video.videoId).inserted else { return nil }
                 return video
             }.sorted(by: Self.episodeOrder)
             return AthosTVCollection(definition: definition, videos: episodes)
@@ -90,7 +94,7 @@ struct AthosTVPresentation: Sendable {
         let visibleIDs = Set(collections.flatMap { $0.videos.map(\.videoId) })
         let hiddenIDs = Set(allCollections.filter { !$0.definition.isVisibleInAthosTV }
             .flatMap { $0.videos.map(\.videoId) }).subtracting(visibleIDs)
-        videos = page.videos.values.filter { !hiddenIDs.contains($0.videoId) }.sorted {
+        videos = page.videos.values.filter { isEpisode($0) && !hiddenIDs.contains($0.videoId) }.sorted {
             if $0.publishedAt != $1.publishedAt { return $0.publishedAt > $1.publishedAt }
             return $0.videoId < $1.videoId
         }

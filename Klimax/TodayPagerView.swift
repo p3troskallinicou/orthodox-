@@ -15,6 +15,7 @@ struct TodayPagerView: View {
     @State private var selectedPage = 1
 
     var body: some View {
+        #if CHURCH_MAP
         TabView(selection: $selectedPage) {
             ChurchMapView()
                 .tag(0)
@@ -33,6 +34,9 @@ struct TodayPagerView: View {
                 backButton
             }
         }
+        #else
+        TodayView()
+        #endif
     }
 
     private var hint: some View {

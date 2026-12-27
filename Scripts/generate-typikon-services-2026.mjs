@@ -1,4 +1,4 @@
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 
 const year = 2026;
 const entries = new Map();
@@ -20,9 +20,11 @@ function add(date, title, services = {}, extra = {}) {
 // reviewed against the annual Typikon and added explicitly below.
 for (let d = new Date(Date.UTC(year, 0, 1)); d.getUTCFullYear() === year; d.setUTCDate(d.getUTCDate() + 1)) {
   if (d.getUTCDay() === 0) {
-    add(d.toISOString().slice(0, 10), "Κυριακή", {
+    const date = d.toISOString().slice(0, 10);
+    const lent = date >= "2026-03-01" && date <= "2026-03-29";
+    add(date, "Κυριακή", {
       vespers: true, orthros: true, divine_liturgy: true
-    }, { liturgy_kind: "chrysostom", office_basis: "sunday" });
+    }, { liturgy_kind: lent ? "basil" : "chrysostom", office_basis: "sunday" });
   }
 }
 
@@ -75,19 +77,11 @@ for (const date of [
   }, { liturgy_kind: "presanctified", office_basis: "great_lent" });
 }
 
-const document = {
-  schema_version: 1,
-  year,
-  jurisdiction: "Ἐκκλησία τῆς Κύπρου",
-  status: "reviewed_annual_index",
-  generated_at: "2026-08-14",
-  sources: [
-    "https://churchofcyprus.org.cy/all/διακονια/χρησιμες-πληροφοριες/τυπική-διάταξη/έτους-2026",
-    "https://www.ec-patr.net/typikon/TYPIKO_2/2026/"
-  ],
-  note: "Κατάλογος προβλεπόμενων τελέσεων· όχι ωρολόγιο συγκεκριμένου ναού.",
-  entries: [...entries.values()].sort((a, b) => a.date.localeCompare(b.date))
-};
-
-writeFileSync(new URL("../Klimax/LiturgicalData/typikon-services-2026.json", import.meta.url),
-  `${JSON.stringify(document, null, 2)}\n`);
+// The index also contains collated lections and exceptional celebrations.
+// Preserve those edits (including days where no Liturgy is prescribed).
+const target = new URL("../Klimax/LiturgicalData/typikon-services-2026.json", import.meta.url);
+const document = JSON.parse(readFileSync(target));
+if (document.year !== year) throw new Error("Unexpected annual index");
+for (const row of document.entries) entries.set(row.date, row);
+document.entries = [...entries.values()].sort((a, b) => a.date.localeCompare(b.date));
+writeFileSync(target, JSON.stringify(document, null, 2) + "\n");

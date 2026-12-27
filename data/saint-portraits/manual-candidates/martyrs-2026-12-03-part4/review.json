@@ -1,0 +1,128 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/ioannis-theologos.imageset/ioannis-theologos.png",
+  "visualReview": "Compared each individual portrait with its named reference, including the pose, clothing, objects and framing. Single-saint entries use a waist-up composition. The Nine Martyrs share a full-length group composition. Each face was inspected in a separate facial close-up for forehead rings, raised brow arcs and discontinuous skin tones.",
+  "entries": [
+    {
+      "id": "enneamartyres",
+      "art": "saint-enneamartyres",
+      "referenceNote": "Individually labelled Greek icon of the Nine Martyrs of Cyzicus. The app composition places four full-length saints in front and five behind, preserving six bearded men and three beardless youths, their individual garments and crosses.",
+      "source": "https://www.saint.gr/355/saint.aspx",
+      "prompt": "Paint the Orthodox icon of the Nine Martyrs of Cyzicus in a vertical 3:4 composition. User's exact arrangement: FOUR figures in the front row, FIVE in the back row. Use the first supplied image as composition and painting reference. Make the five back-row heads lie at ONE common approximate height, a little above the front four, rather than a triangle of three tiers. Stagger faces so none is hidden. Back row from left to right: five adult bearded martyrs, differentiated as in the reference. Front row left to right: a young beardless martyr in rose and blue, a bearded martyr in powder blue and coral, a young beardless martyr in pale lilac and dark green, and a young beardless martyr in peach and lilac. Portray all nine standing naturally together as a close company on shared ground, with gentle natural overlap. Front four are visible head to sandal. The back five should be partly concealed below the waist by those in front. Slightly overlap some haloes but give each saint a clear, individually legible face, distinct gestures and clothes. Preserve the face shapes, ages, individual colouring and crosses of the named icon in reference two. App's established warm tempera style, soft natural skin modeling, plain unlettered gold background with complete thin halos. Group should fill the height and width of card naturally; little excess gold above, ground strip immediately below feet. No captions, labels, typography, border, or additional figures. Count the figures: five behind and four in front, exactly nine. Final retouch: Local facial retouch ONLY on this existing icon. The composition with five behind and four in front has been approved as the intended layout. Preserve it exactly, the nine people, the clothing, halos, hair, expressions, books, crosses, pose and feet all unchanged. On each of the nine faces, remove the conspicuous symmetrical pale raised arcs over both eyebrows and the repeated white forehead ridges. Replace those small areas with smooth, continuous warm skin tones and a softly modeled natural brow plane, a single normal eyebrow above each eye. Subtle shading comparable to the skin in the second artwork. Preserve each person's distinctive original resemblance from image one. Retouching should be nearly invisible. Keep absolutely the same framing; 3:4. Plain gold, text free.",
+      "imagePath": "Klimax/Assets.xcassets/saint-enneamartyres.imageset/saint-enneamartyres.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part4-enneamartyres.jpg",
+      "referenceSHA256": "469f3fc97152db051968e6b9211d85c4f09b579198b3201c7bbd4d46e7f8c4ac",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0428/AgioiEnneaMartyres01.jpg"
+    },
+    {
+      "id": "christoforosmegalomartyras",
+      "art": "saint-christoforosmegalomartyras",
+      "referenceNote": "Saint Christopher in the named icon from Pantanassa church, Naousa, Paros. A bearded traveller wearing turquoise and crimson, with a sprouting staff in his right hand; the Christ Child rests against his head on his left shoulder. Preserve the child's complete seated figure, small cross halo, tender gesture and ochre cloak.",
+      "source": "https://www.saint.gr/1496/saint.aspx",
+      "prompt": "Make a finished 3:4 Orthodox icon in the collection's soft tempera and warm gold. The first image alone defines the persons, faces, age, characteristic gaze, distinct gestures, clothing and objects. The second gives the collection style only. Soft unbroken skin tones, gentle natural single brows, calm eyes, smooth forehead with no patches, circles or grooves, no exaggerated modeled lines. Completely text-free gold on both sides of each halo; omit ALL captions, letters, frames and neighbouring figures. Waist-up composition, complete halo with a little air around it, clothing goes all the way through the bottom edge. Saint Christopher in the named icon from Pantanassa church, Naousa, Paros. A bearded traveller wearing turquoise and crimson, with a sprouting staff in his right hand; the Christ Child rests against his head on his left shoulder. Preserve the child's complete seated figure, small cross halo, tender gesture and ochre cloak.",
+      "imagePath": "Klimax/Assets.xcassets/saint-christoforosmegalomartyras.imageset/saint-christoforosmegalomartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part4-christoforosmegalomartyras.jpg",
+      "referenceSHA256": "eb86bc222e5e512412bad9c4ddf43ed4ad63d18b1b0637955db121138088f54f",
+      "identityImageURL": "https://files.saint.gr/filesnew/03/1496/photos/AgiosXristoforos08.jpg"
+    },
+    {
+      "id": "mokiosieromartyras",
+      "art": "saint-mokiosieromartyras",
+      "referenceNote": "The named gold-ground priest Mokios. An elderly priest with a receding hairline, short grey curling beard, dark vestments with a gold collar, closed ornate Gospel and right hand blessing. Model elderly skin with restrained gentle tonality.",
+      "source": "https://www.saint.gr/406/saint.aspx",
+      "prompt": "Make a finished 3:4 Orthodox icon in the collection's soft tempera and warm gold. The first image alone defines the persons, faces, age, characteristic gaze, distinct gestures, clothing and objects. The second gives the collection style only. Soft unbroken skin tones, gentle natural single brows, calm eyes, smooth forehead with no patches, circles or grooves, no exaggerated modeled lines. Completely text-free gold on both sides of each halo; omit ALL captions, letters, frames and neighbouring figures. Waist-up composition, complete halo with a little air around it, clothing goes all the way through the bottom edge. The named gold-ground priest Mokios. An elderly priest with a receding hairline, short grey curling beard, dark vestments with a gold collar, closed ornate Gospel and right hand blessing. Model elderly skin with restrained gentle tonality. Final retouch: Retouch only the elderly priest's forehead. Give him one natural softly curved brow plane smoothly shaded with a continuous human skin tone. Remove the stacked curved highlight lines and rings below the hair curl and lighten the deep eye socket shading; keep his recognisable small white forelock, short curling beard, gesture, closed Gospel, vestments, warm gold ground, slender halo, and original 3:4 crop precisely. No inscription.",
+      "imagePath": "Klimax/Assets.xcassets/saint-mokiosieromartyras.imageset/saint-mokiosieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part4-mokiosieromartyras.jpg",
+      "referenceSHA256": "9aff5db360ed8715d5c76babe5f9142d0222880e5aa739b4b6af0678a27fba45",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0511/AgiosMokios02.jpg"
+    },
+    {
+      "id": "isidorospoy",
+      "art": "saint-isidorospoy",
+      "referenceNote": "The Greek inscription explicitly identifies Isidore of Chios. Brown hair and cropped beard, a three-quarter turn toward viewer right, scale armour over red, green cloak gathered at shoulder; his right hand holds a spear while the left rests against the shield.",
+      "source": "https://www.saint.gr/4017/saint.aspx",
+      "prompt": "Make a finished 3:4 Orthodox icon in the collection's soft tempera and warm gold. The first image alone defines the persons, faces, age, characteristic gaze, distinct gestures, clothing and objects. The second gives the collection style only. Soft unbroken skin tones, gentle natural single brows, calm eyes, smooth forehead with no patches, circles or grooves, no exaggerated modeled lines. Completely text-free gold on both sides of each halo; omit ALL captions, letters, frames and neighbouring figures. Waist-up composition, complete halo with a little air around it, clothing goes all the way through the bottom edge. The Greek inscription explicitly identifies Isidore of Chios. Brown hair and cropped beard, a three-quarter turn toward viewer right, scale armour over red, green cloak gathered at shoulder; his right hand holds a spear while the left rests against the shield.",
+      "imagePath": "Klimax/Assets.xcassets/saint-isidorospoy.imageset/saint-isidorospoy.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part4-isidorospoy.jpg",
+      "referenceSHA256": "581f313fa6c2689c79c0399bbfb6741e52b7fc5da252a1b7451c6a11abf8bfca",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0514/AgiosIsidorosChios01.jpg"
+    },
+    {
+      "id": "theotimimartyras",
+      "art": "saint-theotimimartyras",
+      "referenceNote": "Theotime from the inscribed 19 May calendar icon. Soft pale rose-white veil, green mantle, coral dress. With the cross in her right hand she extends the open left palm horizontally before her, exactly as in the reference.",
+      "source": "https://www.saint.gr/1635/saint.aspx",
+      "prompt": "Make a finished 3:4 Orthodox icon in the collection's soft tempera and warm gold. The first image alone defines the persons, faces, age, characteristic gaze, distinct gestures, clothing and objects. The second gives the collection style only. Soft unbroken skin tones, gentle natural single brows, calm eyes, smooth forehead with no patches, circles or grooves, no exaggerated modeled lines. Completely text-free gold on both sides of each halo; omit ALL captions, letters, frames and neighbouring figures. Waist-up composition, complete halo with a little air around it, clothing goes all the way through the bottom edge. Theotime from the inscribed 19 May calendar icon. Soft pale rose-white veil, green mantle, coral dress. With the cross in her right hand she extends the open left palm horizontally before her, exactly as in the reference.",
+      "imagePath": "Klimax/Assets.xcassets/saint-theotimimartyras.imageset/saint-theotimimartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part4-theotimimartyras.jpg",
+      "referenceSHA256": "b417a59c794af847c1b8559c98f801ca3b7a1856be4738536724f6ec1619cd48",
+      "identityImageURL": "https://files.saint.gr/photos/standard/0519/AgiaTheotimi01.jpg"
+    },
+    {
+      "id": "pachomiosneos",
+      "art": "saint-pachomiosneos",
+      "referenceNote": "Pachomios the New of the 21 May entry. Named monastic icon detail linked by the Greek synaxarion. Elderly monk with long white beard and dark hood bearing a cross, dark violet-brown monastic mantle, both hands gently open low, head inclines toward the viewer's left.",
+      "source": "https://www.saint.gr/1687/saint.aspx",
+      "prompt": "Make a finished 3:4 Orthodox icon in the collection's soft tempera and warm gold. The first image alone defines the persons, faces, age, characteristic gaze, distinct gestures, clothing and objects. The second gives the collection style only. Soft unbroken skin tones, gentle natural single brows, calm eyes, smooth forehead with no patches, circles or grooves, no exaggerated modeled lines. Completely text-free gold on both sides of each halo; omit ALL captions, letters, frames and neighbouring figures. Waist-up composition, complete halo with a little air around it, clothing goes all the way through the bottom edge. Pachomios the New of the 21 May entry. Named monastic icon detail linked by the Greek synaxarion. Elderly monk with long white beard and dark hood bearing a cross, dark violet-brown monastic mantle, both hands gently open low, head inclines toward the viewer's left.",
+      "imagePath": "Klimax/Assets.xcassets/saint-pachomiosneos.imageset/saint-pachomiosneos.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part4-pachomiosneos.jpg",
+      "referenceSHA256": "bca14e140cfe93c0a2d5e08bdc28253e9ab713060f9443b5e313c715cdea827d",
+      "identityImageURL": "https://www.diakonima.gr/wp-content/uploads/2010/05/cebfcf83ceb9cebfcebcceaccf81cf84cf85cf81ceb1cf82-cf80ceb1cf87cf8ecebcceb9cebfcf82-cebbceb5cf80cf84cebfcebcceadcf81ceb5ceb9ceb1-cf861-e1273210205910.jpg"
+    },
+    {
+      "id": "paylospeloponnisios",
+      "art": "saint-paylospeloponnisios",
+      "referenceNote": "Paul the New Martyr of the Peloponnese. Reproduce the young monastic figure from the named icon: trimmed dark beard, blue robe, long charcoal-grey tunic or mantle, raised right hand with a slim cross, left holding a green palm frond. Omit the surrounding narrative vignettes.",
+      "source": "https://www.saint.gr/1743/saint.aspx",
+      "prompt": "Make a finished 3:4 Orthodox icon in the collection's soft tempera and warm gold. The first image alone defines the persons, faces, age, characteristic gaze, distinct gestures, clothing and objects. The second gives the collection style only. Soft unbroken skin tones, gentle natural single brows, calm eyes, smooth forehead with no patches, circles or grooves, no exaggerated modeled lines. Completely text-free gold on both sides of each halo; omit ALL captions, letters, frames and neighbouring figures. Waist-up composition, complete halo with a little air around it, clothing goes all the way through the bottom edge. Paul the New Martyr of the Peloponnese. Reproduce the young monastic figure from the named icon: trimmed dark beard, blue robe, long charcoal-grey tunic or mantle, raised right hand with a slim cross, left holding a green palm frond. Omit the surrounding narrative vignettes.",
+      "imagePath": "Klimax/Assets.xcassets/saint-paylospeloponnisios.imageset/saint-paylospeloponnisios.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part4-paylospeloponnisios.jpg",
+      "referenceSHA256": "f0aae0478a8546f10a9df10c84b41f990c764a6c3fd481f61ae5539dca44e75a",
+      "identityImageURL": "https://vatopaidi.files.wordpress.com/2009/05/pavlos_peloponisios2.jpg"
+    },
+    {
+      "id": "theodosiaosiomartys",
+      "art": "saint-theodosiaosiomartys",
+      "referenceNote": "Theodosia of Constantinople from the 29 May icon also hosted by the Orthodox Church in America. Frontal face, sober black monastic hood and mantle, the left hand holding the upright cross and right palm raised. Preserve the distinctive tall hood and calm, softly modelled features.",
+      "source": "https://www.saint.gr/1654/saint.aspx",
+      "prompt": "Make a finished 3:4 Orthodox icon in the collection's soft tempera and warm gold. The first image alone defines the persons, faces, age, characteristic gaze, distinct gestures, clothing and objects. The second gives the collection style only. Soft unbroken skin tones, gentle natural single brows, calm eyes, smooth forehead with no patches, circles or grooves, no exaggerated modeled lines. Completely text-free gold on both sides of each halo; omit ALL captions, letters, frames and neighbouring figures. Waist-up composition, complete halo with a little air around it, clothing goes all the way through the bottom edge. Theodosia of Constantinople from the 29 May icon also hosted by the Orthodox Church in America. Frontal face, sober black monastic hood and mantle, the left hand holding the upright cross and right palm raised. Preserve the distinctive tall hood and calm, softly modelled features.",
+      "imagePath": "Klimax/Assets.xcassets/saint-theodosiaosiomartys.imageset/saint-theodosiaosiomartys.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part4-theodosiaosiomartys.jpg",
+      "referenceSHA256": "b5e3b1b4e0043f76c74d98431cb780dffd6785b5e4c6fb7901f2e0dcf3d1a767",
+      "identityImageURL": "https://images.oca.org/icons/lg/may/0529theodosia02.jpg"
+    },
+    {
+      "id": "dorotheosieromartyras",
+      "art": "saint-dorotheosieromartyras",
+      "referenceNote": "Bishop Dorotheos of Tyre, inscribed portrait from Pigi Zois. Elder with white hair and long divided beard; wide blue and white patterned vestments and red-striped omophorion. His blessing hand is high and outward; his opposite arm presents a closed jewelled book.",
+      "source": "https://www.saint.gr/1813/saint.aspx",
+      "prompt": "Make a finished 3:4 Orthodox icon in the collection's soft tempera and warm gold. The first image alone defines the persons, faces, age, characteristic gaze, distinct gestures, clothing and objects. The second gives the collection style only. Soft unbroken skin tones, gentle natural single brows, calm eyes, smooth forehead with no patches, circles or grooves, no exaggerated modeled lines. Completely text-free gold on both sides of each halo; omit ALL captions, letters, frames and neighbouring figures. Waist-up composition, complete halo with a little air around it, clothing goes all the way through the bottom edge. Bishop Dorotheos of Tyre, inscribed portrait from Pigi Zois. Elder with white hair and long divided beard; wide blue and white patterned vestments and red-striped omophorion. His blessing hand is high and outward; his opposite arm presents a closed jewelled book.",
+      "imagePath": "Klimax/Assets.xcassets/saint-dorotheosieromartyras.imageset/saint-dorotheosieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part4-dorotheosieromartyras.jpg",
+      "referenceSHA256": "eb9cdf301f99630b1fbfe1f6448d7326370756a5f208a693c9343aee0471c392",
+      "identityImageURL": "https://www.pigizois.gr/sinaxaristis/06/05.jpg"
+    },
+    {
+      "id": "kyrillosieromartyras",
+      "art": "saint-kyrillosieromartyras",
+      "referenceNote": "Cyril of Gortyna from the icon reproduced by the Metropolis of Gortyna and Arkadia, Pitsidia. Elderly bishop with long tapering white beard in white and cream vestments with deep red crosses. He holds a closed red and gold Gospel and extends his right palm sideways at the waist.",
+      "source": "https://www.saint.gr/588/saint.aspx",
+      "prompt": "Make a finished 3:4 Orthodox icon in the collection's soft tempera and warm gold. The first image alone defines the persons, faces, age, characteristic gaze, distinct gestures, clothing and objects. The second gives the collection style only. Soft unbroken skin tones, gentle natural single brows, calm eyes, smooth forehead with no patches, circles or grooves, no exaggerated modeled lines. Completely text-free gold on both sides of each halo; omit ALL captions, letters, frames and neighbouring figures. Waist-up composition, complete halo with a little air around it, clothing goes all the way through the bottom edge. Cyril of Gortyna from the icon reproduced by the Metropolis of Gortyna and Arkadia, Pitsidia. Elderly bishop with long tapering white beard in white and cream vestments with deep red crosses. He holds a closed red and gold Gospel and extends his right palm sideways at the waist.",
+      "imagePath": "Klimax/Assets.xcassets/saint-kyrillosieromartyras.imageset/saint-kyrillosieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part4-kyrillosieromartyras.jpg",
+      "referenceSHA256": "3caf21d7f4c8c3d81846bcee012e1910b06962f5d3d8d7d140f4a845554c5eee",
+      "identityImageURL": "https://www.imga.gr/wp-content/uploads/2015/11/pitsidia_naos_ag_koudouma-34.jpg"
+    },
+    {
+      "id": "methodiosieromartyras",
+      "art": "saint-methodiosieromartyras",
+      "referenceNote": "The named calendar figure of Methodios of Patara. Receding dark grey hair, broad beard, dusty rose omophorion and blue grey vestments. Both hands positioned around the closed red Gospel at the chest; follow the reference.",
+      "source": "https://www.saint.gr/1943/saint.aspx",
+      "prompt": "Make a finished 3:4 Orthodox icon in the collection's soft tempera and warm gold. The first image alone defines the persons, faces, age, characteristic gaze, distinct gestures, clothing and objects. The second gives the collection style only. Soft unbroken skin tones, gentle natural single brows, calm eyes, smooth forehead with no patches, circles or grooves, no exaggerated modeled lines. Completely text-free gold on both sides of each halo; omit ALL captions, letters, frames and neighbouring figures. Waist-up composition, complete halo with a little air around it, clothing goes all the way through the bottom edge. The named calendar figure of Methodios of Patara. Receding dark grey hair, broad beard, dusty rose omophorion and blue grey vestments. Both hands positioned around the closed red Gospel at the chest; follow the reference.",
+      "imagePath": "Klimax/Assets.xcassets/saint-methodiosieromartyras.imageset/saint-methodiosieromartyras.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part4-methodiosieromartyras.jpg",
+      "referenceSHA256": "15f037cdf1c80a44fe95bea84830daf91a31934d4b6893e2f7f5e18ffbd2f33e",
+      "identityImageURL": "https://files.saint.gr/filesnew/04/1943/photos/AgiosMethodios01.jpg"
+    }
+  ]
+}

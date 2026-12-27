@@ -41,20 +41,20 @@ struct PrayerRopeDraft: Codable, Equatable {
     var showsPrayer = true
 
     func selected(from entries: [DiptychaEntry]) -> [DiptychaEntry] {
-        entries.filter { selectedIDs.contains($0.id) && $0.category == intention.category }
+        let ids = Set(selectedIDs)
+        return entries.filter { ids.contains($0.id) && $0.category == intention.category }
     }
 
     func prayer(using entries: [DiptychaEntry]) -> String? {
         guard Self.lengths.contains(length) else { return nil }
         if intention == .myself { return "Κύριε Ιησού Χριστέ, ελέησόν με." }
-        let people = selected(from: entries)
-        guard !people.isEmpty, people.count == Set(selectedIDs).count,
-              people.allSatisfy({ $0.resolvedPrayerGrammar != nil }) else { return nil }
-        func names(_ list: [DiptychaEntry]) -> String {
-            let forms = list.compactMap { intention == .departed ? $0.resolvedPrayerGrammar?.genitive : $0.resolvedPrayerGrammar?.accusative }
+        let people = selected(from: entries).compactMap(\.resolvedPrayerGrammar)
+        guard !people.isEmpty, people.count == Set(selectedIDs).count else { return nil }
+        func names(_ list: [PrayerNameGrammar]) -> String {
+            let forms = list.map { intention == .departed ? $0.genitive : $0.accusative }
             return forms.count == 1 ? forms[0] : forms.dropLast().joined(separator: ", ") + " και " + (forms.last ?? "")
         }
-        func phrase(_ list: [DiptychaEntry], male: Bool) -> String? {
+        func phrase(_ list: [PrayerNameGrammar], male: Bool) -> String? {
             guard !list.isEmpty else { return nil }
             let singular = list.count == 1
             let prefix: String
@@ -68,8 +68,8 @@ struct PrayerRopeDraft: Codable, Equatable {
             }
             return prefix + names(list)
         }
-        let men = people.filter { $0.resolvedPrayerGrammar?.gender == .masculine }
-        let women = people.filter { $0.resolvedPrayerGrammar?.gender == .feminine }
+        let men = people.filter { $0.gender == .masculine }
+        let women = people.filter { $0.gender == .feminine }
         let clauses = [phrase(men, male: true), phrase(women, male: false)].compactMap { $0 }
         return "Κύριε Ιησού Χριστέ, " + (intention == .departed ? "ανάπαυσε " : "ελέησε ") + clauses.joined(separator: " και ") + "."
     }
@@ -94,6 +94,7 @@ struct PrayerRopeSession: Codable, Equatable {
     let prayer: String
     let namesRevision: String
     var count = 0
+    var cycleID: UUID?
     var midpointNotified = false
     var completionNotified = false
     var focused = false
@@ -114,14 +115,16 @@ final class PrayerRopeStore {
     var draft = PrayerRopeDraft()
     private(set) var session: PrayerRopeSession?
     private(set) var storageIssue: String?
-    private let storageURL: URL
+    // The guide's private store must never read or write a real session.
+    private let storageURL: URL?
 
-    init(storageURL: URL? = nil) {
+    init(storageURL: URL? = nil, practice: Bool = false) {
+        if practice { self.storageURL = nil; return }
         self.storageURL = storageURL ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("Klimax/prayer-rope.json")
-        guard FileManager.default.fileExists(atPath: self.storageURL.path) else { return }
+        guard let url = self.storageURL, FileManager.default.fileExists(atPath: url.path) else { return }
         do {
-            let archive = try JSONDecoder().decode(Archive.self, from: Data(contentsOf: self.storageURL))
+            let archive = try JSONDecoder().decode(Archive.self, from: Data(contentsOf: url))
             guard archive.version == 1, PrayerRopeDraft.lengths.contains(archive.draft.length),
                   archive.session.map({ PrayerRopeDraft.lengths.contains($0.draft.length) && (0...$0.draft.length).contains($0.count) }) ?? true else {
                 storageIssue = "Δεν ήταν δυνατή η ανάκτηση της αποθηκευμένης προσευχής."; return
@@ -131,6 +134,7 @@ final class PrayerRopeStore {
     }
 
     func save() {
+        guard let storageURL else { return }
         do {
             try FileManager.default.createDirectory(at: storageURL.deletingLastPathComponent(), withIntermediateDirectories: true)
             let data = try JSONEncoder().encode(Archive(draft: draft, session: session))
@@ -143,15 +147,16 @@ final class PrayerRopeStore {
         } catch { storageIssue = "Η πρόοδος παραμένει στην οθόνη, αλλά δεν αποθηκεύτηκε στη συσκευή. Προσπάθησε ξανά πριν φύγεις." }
     }
 
-    @discardableResult func start(using entries: [DiptychaEntry]) -> Bool {
+    @discardableResult func start(using entries: [DiptychaEntry], focused: Bool = false) -> Bool {
         guard let text = draft.prayer(using: entries) else { return false }
-        session = .init(id: UUID(), draft: draft, prayer: text, namesRevision: draft.revision(using: entries))
+        session = .init(id: UUID(), draft: draft, prayer: text, namesRevision: draft.revision(using: entries), focused: focused)
         save(); return true
     }
 
     @discardableResult func advance(using entries: [DiptychaEntry]) -> Bool {
         guard let current = session, !current.needsReview(using: entries) else { return false }
         if current.isAtCross {
+            session?.cycleID = UUID()
             session?.count = 1
             session?.midpointNotified = false
             session?.completionNotified = false
@@ -163,10 +168,13 @@ final class PrayerRopeStore {
 
     /// Consumed once, after movement; callers suppress physical feedback while inactive.
     func consumeMilestone() -> Milestone? {
-        guard let current = session else { return nil }
+        guard storageURL != nil, let current = session else { return nil }
         let result: Milestone?
         if current.isAtCross && !current.completionNotified {
             session?.midpointNotified = true; session?.completionNotified = true; result = .completion
+            let completionID = (current.cycleID ?? current.id).uuidString
+            StreakStore.shared.record(.prayerRope, itemID: "rope:\(current.draft.length)", occurrenceID: completionID)
+            StreakStore.shared.record(.prayer, itemID: "prayer-rope", occurrenceID: completionID)
         } else if current.count >= (current.draft.length + 1) / 2 && !current.midpointNotified {
             session?.midpointNotified = true; result = .midpoint
         } else { result = nil }
@@ -174,8 +182,12 @@ final class PrayerRopeStore {
         return result
     }
     func setFocused(_ value: Bool) { session?.focused = value; save() }
-    func togglePrayer() { session?.draft.showsPrayer.toggle(); save() }
-    func edit() { if let session { draft = session.draft }; save() }
+    func togglePrayer() {
+        guard let active = session else { return }
+        session?.draft.showsPrayer.toggle()
+        if draft == active.draft { draft.showsPrayer.toggle() }
+        save()
+    }
     func restart(using entries: [DiptychaEntry]) {
         guard let current = session, !current.needsReview(using: entries) else { return }
         session = .init(id: UUID(), draft: current.draft, prayer: current.prayer, namesRevision: current.namesRevision)

@@ -19,7 +19,6 @@ private enum SStore {
     static let projectId = "uqaka7yh"
     static let dataset = "production"
     static let apiVersion = "v2021-06-07"
-    static let token: String? = "skK706jsv9XOGQcJz11BkV67duKyolNJwDRiGMnfGYRNifZsi7NgX12ThjJgUnCKwXRPYHtWau59pJMPiPwyfpI5Euv7c2jN1kfQiwbstCfzSoX9xSlOWMCpAeI2mLfPTNHUEvQtwNJ5m6TNFVlGFxUyHm0wcq0IfpGvsDkWkc7yRNeJrlGH"   // ἴδιο Viewer token μὲ τὸ LogosDidaches.swift
 
     static let query = """
     *[_type=="patericStory"]|order(order asc){
@@ -108,27 +107,28 @@ final class ShortStoriesStore: ObservableObject {
         isLoading = true; errorText = nil
 
         // Load the complete, preinstalled Gerontikon before awaiting Sanity.
-        if let bundled = Self.loadBundled(), !bundled.isEmpty {
+        if let bundled = await Task.detached(priority: .userInitiated, operation: { Self.loadBundled() }).value, !bundled.isEmpty {
             stories = bundled
         }
-        if let cached = Self.loadCache(), cached.count >= stories.count {
+        if let cached = await Task.detached(priority: .userInitiated, operation: { Self.loadCache() }).value, cached.count >= stories.count {
             stories = cached
         }
 
         do {
-            var req = URLRequest(url: SStore.url())
-            if let t = SStore.token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
+            let req = URLRequest(url: SStore.url(), timeoutInterval: 20)
             let (data, resp) = try await URLSession.shared.data(for: req)
             if let http = resp as? HTTPURLResponse, http.statusCode >= 300 {
                 throw NSError(domain: "Sanity", code: http.statusCode,
                               userInfo: [NSLocalizedDescriptionKey: "HTTP \(http.statusCode)"])
             }
-            let live = try JSONDecoder().decode(StoriesResult.self, from: data).result
+            let live = try await Task.detached(priority: .utility) {
+                try JSONDecoder().decode(StoriesResult.self, from: data).result
+            }.value
             // A partial CMS response must not replace the complete offline
             // corpus for this launch or become the next offline cache.
             if live.count >= stories.count {
                 stories = live
-                Self.saveCache(live)
+                await Task.detached(priority: .utility) { Self.saveCache(live) }.value
             }
         } catch {
             if stories.isEmpty { errorText = error.localizedDescription }
@@ -136,24 +136,24 @@ final class ShortStoriesStore: ObservableObject {
         isLoading = false
     }
 
-    private static func loadBundled() -> [PatericStory]? {
+    nonisolated static func loadBundled() -> [PatericStory]? {
         guard let url = Bundle.main.url(forResource: "pateric-stories", withExtension: "json"),
               let data = try? Data(contentsOf: url) else { return nil }
         return try? JSONDecoder().decode(BundledStories.self, from: data).stories
     }
 
-    private static var cacheURL: URL? {
+    nonisolated private static var cacheURL: URL? {
         FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)
             .first?.appendingPathComponent("klimax-pateric-stories-cache.json")
     }
 
-    private static func saveCache(_ stories: [PatericStory]) {
+    nonisolated private static func saveCache(_ stories: [PatericStory]) {
         guard let url = cacheURL,
               let data = try? JSONEncoder().encode(stories) else { return }
         try? data.write(to: url, options: .atomic)
     }
 
-    private static func loadCache() -> [PatericStory]? {
+    nonisolated private static func loadCache() -> [PatericStory]? {
         guard let url = cacheURL,
               let data = try? Data(contentsOf: url) else { return nil }
         return try? JSONDecoder().decode([PatericStory].self, from: data)
@@ -247,7 +247,7 @@ private struct StoryCardActions: View {
             .frame(width: compact ? 28 : 32, height: compact ? 28 : 32)
             .background(Circle().fill(selected ? Paper.gold : Paper.card))
             .overlay(Circle().stroke(selected ? Color.clear : Paper.hairline, lineWidth: 1))
-            .accessibilityLabel(accessibility)
+            .accessibilityLabel(LocalizedStringKey(accessibility))
     }
 }
 
@@ -456,7 +456,12 @@ private struct StoryBack: View {
     }
 }
 
-private struct ReaderPage: View {
+struct ReaderPage: View {
+    var onMeaning: (() -> Void)? = nil
+    @Environment(\.locale) private var locale
+    var active = true
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var reachedEnd = false
     let story: PatericStory
     let highlightMode: Bool
     var makeNote: (PatericStory, String) -> Void = { _, _ in }
@@ -473,7 +478,7 @@ private struct ReaderPage: View {
                 Text("\(max(1, story.text.split(whereSeparator: \.isWhitespace).count / 180))′ ανάγνωση")
                     .font(.caption).foregroundStyle(Paper.inkMute)
             }
-            Text((story.theme ?? story.father ?? "Μια ιστορία σοφίας").interfaceGreek)
+            Text((story.theme ?? story.father)?.interfaceGreek ?? locale.orthodox("Μια ιστορία σοφίας"))
                 .font(.system(.title, design: .serif, weight: .semibold))
                 .foregroundStyle(Paper.ink).fixedSize(horizontal: false, vertical: true)
             if let meaning = story.meaning, !meaning.isEmpty {
@@ -482,6 +487,13 @@ private struct ReaderPage: View {
                     Text("Νόημα").tag(true)
                 }.pickerStyle(.segmented)
                     .disabled(highlightMode)
+                    .overlay {
+                        if onMeaning != nil && !faceUp {
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .strokeBorder(Gild.accentForeground, lineWidth: 2)
+                                .allowsHitTesting(false)
+                        }
+                    }
             }
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
@@ -500,16 +512,28 @@ private struct ReaderPage: View {
                     }
                 }.padding(.bottom, 20)
             }
+            .onScrollGeometryChange(for: Bool.self) { geometry in
+                geometry.contentSize.height > 0 && geometry.contentOffset.y + geometry.containerSize.height >= geometry.contentSize.height - 24
+            } action: { _, end in reachedEnd = end }
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.18), value: faceUp)
         }
         .padding(24)
-        .onChange(of: faceUp) { _, _ in selectionChanged(story, nil) }
+        .task(id: active && scenePhase == .active && reachedEnd && !faceUp) {
+            guard active, scenePhase == .active, reachedEnd, !faceUp else { return }
+            do { try await Task.sleep(for: .seconds(5)) } catch { return }
+            StreakStore.shared.record(.stories, itemID: story.id)
+        }
+        .onChange(of: faceUp) { _, visible in
+            selectionChanged(story, nil)
+            if visible { onMeaning?() }
+        }
     }
 }
 
 // MARK: - Reader πλήρους ὀθόνης
 
 struct StoryReaderView: View {
+    @Environment(\.guidedStory) private var tour
     let stories: [PatericStory]
     let startIndex: Int
     var isOpen: Bool = true
@@ -538,17 +562,6 @@ struct StoryReaderView: View {
         return stories[index]
     }
 
-    // A story counts as read only after it stays on screen for a short dwell,
-    // so fast swiping past cards does not count. Item id keeps it distinct.
-    private func dwellRecordCurrentStory() async {
-        guard isOpen, let story = currentStory else { return }
-        try? await Task.sleep(for: .seconds(5))
-        if Task.isCancelled { return }
-        if isOpen, currentStory?.id == story.id {
-            StreakStore.shared.record(.stories, itemID: story.id)
-        }
-    }
-
     var body: some View {
         ZStack(alignment: .topTrailing) {
             if isOpen {
@@ -560,7 +573,8 @@ struct StoryReaderView: View {
                 VStack(spacing: 10) {
                     TabView(selection: $index) {
                         ForEach(Array(stories.enumerated()), id: \.element.id) { i, s in
-                            ReaderPage(story: s, highlightMode: highlightMode) { story, excerpt in
+                            ReaderPage(onMeaning: tour != nil && index == i ? { tour?.wrappedValue = true } : nil,
+                                       active: tour == nil && isOpen && i == index && noteDraft == nil, story: s, highlightMode: highlightMode) { story, excerpt in
                                 noteDraft = StoryNoteDraft(story: story, excerpt: excerpt)
                             } selectionChanged: { story, excerpt in
                                 if let excerpt {
@@ -575,6 +589,9 @@ struct StoryReaderView: View {
                         }
                     }
                     .tabViewStyle(.page(indexDisplayMode: .never))
+                    // Leave the text readable and scrollable. The hint can
+                    // use the space beneath the story, away from its lines.
+                    .guideFocus(tour != nil, radius: 20)
                     VStack(spacing: 4) {
                         Text("\(index + 1) / \(stories.count)").font(.footnote).foregroundStyle(Paper.inkMute)
                         Label("Σύρε για την επόμενη", systemImage: "hand.draw")
@@ -598,7 +615,7 @@ struct StoryReaderView: View {
                         HStack(spacing: 7) {
                             Image(systemName: "highlighter")
                                 .font(.system(size: 13, weight: .semibold))
-                            Text(highlightMode ? "Τέλος" : "Επιλογή")
+                            Text(LocalizedStringKey(highlightMode ? "Τέλος" : "Επιλογή"))
                                 .font(.system(size: 13, weight: .bold))
                         }
                         .foregroundStyle(highlightMode ? Paper.gold : Paper.ink)
@@ -607,7 +624,7 @@ struct StoryReaderView: View {
                         .glassCircleFallback(shape: Capsule())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(highlightMode ? "Τέλος επιλογής" : "Επιλογή αποσπάσματος")
+                    .accessibilityLabel(LocalizedStringKey(highlightMode ? "Τέλος επιλογής" : "Επιλογή αποσπάσματος"))
 
                     Button(role: .cancel) {
                         close()
@@ -621,6 +638,11 @@ struct StoryReaderView: View {
                     .buttonStyle(.plain)
                     .contentShape(Circle())
                     .accessibilityLabel("Κλείσιμο")
+                    .guideFocus(tour != nil, radius: 26)
+                    .guideCue(tour.map { $0.wrappedValue
+                        ? "Πάτησε × για να επιστρέψεις."
+                        : "Διάβασε και πάτησε «Νόημα»."
+                    })
                 }
                 .padding(.trailing, 20).padding(.top, 14)
                 .transition(.opacity)
@@ -629,7 +651,7 @@ struct StoryReaderView: View {
         }
         .overlay(alignment: .top) {
             if highlightMode {
-                Label("Highlight text", systemImage: "text.quote")
+                Label("Επισήμανση κειμένου", systemImage: "text.quote")
                     .font(.system(size: 13, weight: .bold))
                     .foregroundStyle(Paper.gold)
                     .padding(.vertical, 9)
@@ -656,9 +678,6 @@ struct StoryReaderView: View {
         .onChange(of: index) { _, _ in
             selectedTextDraft = nil
         }
-        .task(id: isOpen ? index : -1) {
-            await dwellRecordCurrentStory()
-        }
         .onChange(of: highlightMode) { _, enabled in
             if !enabled {
                 selectedTextDraft = nil
@@ -678,7 +697,7 @@ struct StoryReaderView: View {
                     selectedTextDraft = nil
                 }
             } label: {
-                selectionActionLabel("Cancel", "xmark")
+                selectionActionLabel("Άκυρο", "xmark")
             }
             .buttonStyle(.plain)
 
@@ -686,12 +705,12 @@ struct StoryReaderView: View {
                 Button {
                     UIPasteboard.general.string = draft.excerpt
                 } label: {
-                    selectionActionLabel("Copy", "doc.on.doc")
+                    selectionActionLabel("Αντιγραφή", "doc.on.doc")
                 }
                 .buttonStyle(.plain)
 
                 ShareLink(item: draft.shareText) {
-                    selectionActionLabel("Share", "square.and.arrow.up")
+                    selectionActionLabel("Κοινοποίηση", "square.and.arrow.up")
                 }
 
                 Button {
@@ -699,11 +718,11 @@ struct StoryReaderView: View {
                     selectedTextDraft = nil
                     highlightMode = false
                 } label: {
-                    selectionActionLabel("Note", "note.text.badge.plus", emphasized: true)
+                    selectionActionLabel("Σημείωση", "note.text.badge.plus", emphasized: true)
                 }
                 .buttonStyle(.plain)
             } else {
-                Label("Select text", systemImage: "text.cursor")
+                Label("Επιλογή κειμένου", systemImage: "text.cursor")
                     .font(.system(size: 13, weight: .bold))
                     .foregroundStyle(Paper.inkMute)
                     .lineLimit(1)
@@ -722,7 +741,7 @@ struct StoryReaderView: View {
         HStack(spacing: 6) {
             Image(systemName: icon)
                 .font(.system(size: 12, weight: .bold))
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.system(size: 12, weight: .bold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.82)
@@ -760,7 +779,7 @@ struct StoryReaderView: View {
     private func readerActionLabel(_ title: String, _ icon: String, selected: Bool) -> some View {
         HStack(spacing: 7) {
             Image(systemName: icon).font(.system(size: 12, weight: .semibold))
-            Text(title).font(.system(size: 12, weight: .semibold))
+            Text(LocalizedStringKey(title)).font(.system(size: 12, weight: .semibold))
         }
         .foregroundStyle(selected ? .white : Gild.accentForeground)
         .padding(.vertical, 8).padding(.horizontal, 13)
@@ -805,6 +824,7 @@ private struct StoryNoteDraft: Identifiable {
 }
 
 private struct StoryExcerptNoteSheet: View {
+    @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     let draft: StoryNoteDraft
     @State private var excerpt: String
@@ -817,7 +837,7 @@ private struct StoryExcerptNoteSheet: View {
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 12) {
-                Text(draft.story.reference ?? draft.story.source ?? draft.story.theme ?? "Γεροντικόν")
+                Text(draft.story.reference ?? draft.story.source ?? draft.story.theme ?? locale.orthodox("Γεροντικόν"))
                     .font(.system(size: 13, weight: .black))
                     .tracking(2.4)
                     .foregroundStyle(Paper.gold)
@@ -861,64 +881,71 @@ private struct ReaderStart: Identifiable {
 }
 
 // Μεγάλη κάρτα τράπουλας (ὁριζόντια, μὲ προβολὴ τῆς ἑπόμενης δεξιά)
-private struct DeckCard: View {
+struct DeckCard: View {
+    @Environment(\.guidedStory) private var tour
+    @Environment(\.locale) private var locale
     let index: Int
     let story: PatericStory
     var body: some View {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    Text(String(format: "%02d", index + 1))
-                        .font(.caption.monospacedDigit().weight(.semibold))
-                        .foregroundStyle(Paper.inkMute)
-                    Text((story.father ?? "Γεροντικό").interfaceGreek)
-                        .font(.caption.weight(.medium)).foregroundStyle(Paper.inkSoft).lineLimit(1)
-                    Spacer()
-                    StoryCardActions(story: story)
+        VStack(alignment: .leading, spacing: 18) {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(locale.orthodox("ΙΣΤΟΡΙΑ") + " " + String(format: "%02d", index + 1))
+                        .font(.system(size: 10, weight: .semibold)).tracking(2)
+                        .foregroundStyle(LogosReadingPalette.stories)
+                    Text(story.father?.interfaceGreek ?? locale.orthodox("Από το Γεροντικό"))
+                        .font(.caption).foregroundStyle(Paper.inkMute)
                 }
-                if let t = story.theme {
-                    Text(t.interfaceGreek).font(.system(size: 23, weight: .semibold, design: .serif))
-                        .foregroundStyle(Paper.ink).lineLimit(2)
-                }
-                Text(story.text).font(.system(size: 16, design: .serif)).foregroundStyle(Paper.ink)
-                    .lineSpacing(4).multilineTextAlignment(.leading).lineLimit(3)
-                HStack {
-                    Text("Διάβασε την ιστορία")
-                    Spacer()
-                    Image(systemName: "arrow.right")
-                }
-                .font(.caption.weight(.semibold)).foregroundStyle(Gild.accentForeground)
-                .padding(.top, 4)
+                Spacer(minLength: 6)
+                StoryCardActions(story: story).allowsHitTesting(tour == nil).accessibilityHidden(tour != nil)
             }
-            .padding(20)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(cardShell())
+            if let theme = story.theme {
+                Text(theme.interfaceGreek).font(.system(size: 25, weight: .semibold, design: .serif))
+                    .foregroundStyle(Paper.ink).fixedSize(horizontal: false, vertical: true)
+            }
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: "quote.opening").font(.system(size: 21))
+                    .foregroundStyle(LogosReadingPalette.stories.opacity(0.55))
+                Text(story.text).font(.system(size: 17, design: .serif))
+                    .foregroundStyle(Paper.inkSoft).lineSpacing(5).multilineTextAlignment(.leading).lineLimit(4)
+            }
+            Rectangle().fill(LogosReadingPalette.stories.opacity(0.15)).frame(height: 0.7)
+            HStack {
+                Text("Διάβασε την ιστορία")
+                Spacer()
+                Image(systemName: "arrow.right")
+            }.font(.caption.weight(.semibold)).foregroundStyle(LogosReadingPalette.stories)
+        }
+        .padding(22).frame(maxWidth: .infinity, alignment: .leading)
+        .modifier(LogosObjectSurface(kind: .manuscript))
     }
 }
 
-// Τετράγωνο πλέγματος
 private let gridCols = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
 private struct GridCard: View {
+    @Environment(\.locale) private var locale
     let index: Int
     let story: PatericStory
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Image(systemName: "text.quote").font(.caption).foregroundStyle(Paper.gold.opacity(0.7))
+                Image(systemName: "quote.opening").font(.system(size: 24))
+                    .foregroundStyle(LogosReadingPalette.stories.opacity(0.5))
                 Spacer()
                 StoryCardActions(story: story, compact: true)
-                Text("\(index + 1)").font(.system(size: 11, design: .serif)).foregroundStyle(Paper.inkMute)
             }
-            if let t = story.theme {
-                    Text(t.interfaceGreek).font(.system(size: 18, weight: .semibold, design: .serif))
-                    .foregroundStyle(Paper.ink).lineLimit(2)
-            }
+            Text(story.theme?.interfaceGreek ?? "\(locale.orthodox("Ιστορία")) \(index + 1)")
+                .font(.system(size: 19, weight: .semibold, design: .serif))
+                .foregroundStyle(Paper.ink).lineLimit(3)
             Text(story.text).font(.system(size: 14, design: .serif)).foregroundStyle(Paper.inkSoft)
                 .lineLimit(3).multilineTextAlignment(.leading).lineSpacing(3)
-            Spacer(minLength: 0)
+            Spacer(minLength: 6)
+            Text(story.father?.interfaceGreek ?? locale.orthodox("Γεροντικό"))
+                .font(.caption2).foregroundStyle(LogosReadingPalette.stories).lineLimit(2)
         }
-        .padding(14).frame(height: 186, alignment: .top).frame(maxWidth: .infinity)
-        .background(cardShell())
+        .padding(17).frame(minHeight: 230, alignment: .top).frame(maxWidth: .infinity)
+        .modifier(LogosObjectSurface(kind: .manuscript))
     }
 }
 
@@ -941,7 +968,9 @@ final class ReaderPresenter: ObservableObject {
 }
 
 struct ShortStoriesSectionView: View {
+    @Environment(\.guidedStory) private var tour
     var topInset: CGFloat = 72
+    @Environment(\.dynamicTypeSize) private var typeSize
     @ObservedObject private var store = ShortStoriesStore.shared
     @StateObject private var favorites = ShortStoryFavoritesStore.shared
     @State private var layout: Layout = .deck
@@ -987,6 +1016,7 @@ struct ShortStoriesSectionView: View {
         .task { await store.load() }
         .fullScreenCover(item: $readerStart) { start in
             StoryReaderView(stories: start.stories, startIndex: start.index)
+                .guideCanvas(enabled: tour != nil)
         }
     }
 
@@ -1009,7 +1039,7 @@ struct ShortStoriesSectionView: View {
                 .background(Circle().fill(on ? Paper.gold : Color.clear))
                 .overlay(Circle().stroke(on ? Color.clear : Paper.hairline, lineWidth: 1))
         }.buttonStyle(.plain)
-            .accessibilityLabel(value == .deck ? "Λίστα ιστοριών" : "Πλέγμα ιστοριών")
+            .accessibilityLabel(LocalizedStringKey(value == .deck ? "Λίστα ιστοριών" : "Πλέγμα ιστοριών"))
             .accessibilityAddTraits(on ? .isSelected : [])
     }
 
@@ -1044,9 +1074,20 @@ struct ShortStoriesSectionView: View {
         ScrollView(showsIndicators: false) {
             LazyVStack(spacing: 14) {
                 ForEach(Array(displayedStories.enumerated()), id: \.element.id) { i, s in
-                    DeckCard(index: i, story: s)
-                        .matchedTransitionSource(id: s.id, in: zoom)
-                        .onTapGesture { readerStart = ReaderStart(index: i, sourceID: s.id, stories: displayedStories) }
+                    if let tour {
+                        Button {
+                            readerStart = ReaderStart(index: i, sourceID: s.id, stories: displayedStories)
+                        } label: { DeckCard(index: i, story: s).multilineTextAlignment(.leading) }
+                        .buttonStyle(.plain)
+                        .guideFocus(!tour.wrappedValue && i == 0)
+                        .guideCue(!tour.wrappedValue && i == 0 ? "Πάτησε «Διάβασε την ιστορία» στην πρώτη κάρτα." : nil)
+                        .accessibilityLabel("Διάβασε την ιστορία")
+                        .accessibilityIdentifier("guide.story.card.\(i)")
+                    } else {
+                        DeckCard(index: i, story: s)
+                            .matchedTransitionSource(id: s.id, in: zoom)
+                            .onTapGesture { readerStart = ReaderStart(index: i, sourceID: s.id, stories: displayedStories) }
+                    }
                 }
             }
             .padding(.horizontal, 20)
@@ -1058,7 +1099,7 @@ struct ShortStoriesSectionView: View {
 
     private var grid: some View {
         ScrollView(showsIndicators: false) {
-            LazyVGrid(columns: gridCols, spacing: 12) {
+            LazyVGrid(columns: typeSize.isAccessibilitySize ? [GridItem(.flexible())] : gridCols, spacing: 12) {
                 ForEach(Array(displayedStories.enumerated()), id: \.element.id) { i, s in
                     GridCard(index: i, story: s)
                         .matchedTransitionSource(id: s.id, in: zoom)
@@ -1100,6 +1141,7 @@ struct ShortStoriesSectionView: View {
 // MARK: - «Σήμερα»: καθαρὴ κάρτα στοίβα → πλήρης ὀθόνη
 
 private struct DailyStack: View {
+    @Environment(\.locale) private var locale
     let stories: [PatericStory]
     var body: some View {
         ZStack {
@@ -1120,7 +1162,7 @@ private struct DailyStack: View {
                     Image(systemName: "arrow.up.left.and.arrow.down.right").font(.caption)
                         .foregroundStyle(Paper.inkMute.opacity(0.7))
                 }
-                Text(stories.first?.theme ?? "Γεροντικόν")
+                Text(stories.first?.theme ?? locale.orthodox("Γεροντικόν"))
                     .font(.system(size: 26, weight: .semibold, design: .serif))
                     .foregroundStyle(Paper.gold).lineLimit(1).minimumScaleFactor(0.7)
                 Text(stories.first?.text ?? "")

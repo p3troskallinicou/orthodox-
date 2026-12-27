@@ -10,6 +10,7 @@ import SwiftUI
 
 struct LadderView: View {
     var topInset: CGFloat = 0
+    var showsNavigationBar = false
 
     @ObservedObject private var lessonProgress = LessonProgressStore.shared
     @ObservedObject private var playerProgress = PlayerProgressStore.shared
@@ -61,7 +62,7 @@ struct LadderView: View {
                 .padding(.top, topInset + 18)
             }
             .background(Color.clear)
-            .toolbar(.hidden, for: .navigationBar)
+            .toolbar(showsNavigationBar ? .visible : .hidden, for: .navigationBar)
             .sheet(isPresented: $showingUnitNavigator) {
                 ScriptureUnitNavigator(units: units) { unitID in
                     showingUnitNavigator = false
@@ -92,7 +93,7 @@ struct LadderView: View {
                 Rectangle().fill(Paper.hairline).frame(width: 1, height: 28)
                 courseStat(icon: "checkmark.seal.fill", value: "\(completedCount)", label: "μαθήματα", color: Gild.gold)
                 Rectangle().fill(Paper.hairline).frame(width: 1, height: 28)
-                courseStat(icon: "sparkles", value: "\(playerProgress.totalXP)", label: "XP", color: Color(red: 0.24, green: 0.55, blue: 0.70))
+                courseStat(icon: "sparkles", value: "\(playerProgress.totalXP)", label: "πόντοι", color: Color(red: 0.24, green: 0.55, blue: 0.70))
             }
             .padding(.vertical, 12)
             .background(Paper.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -703,14 +704,14 @@ private struct ScriptureUnitView: View {
                 Text("ΕΝΟΤΗΤΑ \(unit.number) · \(unit.corpus.uppercased())")
                     .font(.system(size: 10, weight: .bold))
                     .tracking(1.8)
-                    .foregroundStyle(Gild.gold.opacity(0.88))
+                    .foregroundStyle(LogosReadingPalette.journey)
                 Text(unit.title)
                     .font(.system(size: 22, weight: .semibold, design: .serif))
-                    .foregroundStyle(Color.white.opacity(0.96))
+                    .foregroundStyle(Paper.ink)
                 Text(unit.subtitle)
                     .font(.system(size: 12, weight: .medium, design: .serif))
-                    .foregroundStyle(Color.white.opacity(0.65))
-                    .lineLimit(1)
+                    .foregroundStyle(Paper.inkSoft)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             Spacer(minLength: 0)
@@ -718,12 +719,12 @@ private struct ScriptureUnitView: View {
             Button(action: onShowUnits) {
                 Image(systemName: "list.bullet")
                     .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(Color.white.opacity(0.88))
+                    .foregroundStyle(LogosReadingPalette.journey)
                     .frame(width: 44, height: 44)
-                    .background(Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .background(LogosReadingPalette.journey.opacity(0.08), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .overlay {
                         RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .stroke(Color.white.opacity(0.12), lineWidth: 0.75)
+                            .stroke(LogosReadingPalette.journey.opacity(0.10), lineWidth: 0.75)
                     }
             }
             .buttonStyle(.plain)
@@ -731,21 +732,7 @@ private struct ScriptureUnitView: View {
         }
         .padding(.horizontal, 19)
         .padding(.vertical, 17)
-        .background {
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(
-                    LinearGradient(
-                        colors: [unit.deepTint, unit.deepTint.opacity(0.82)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
-        }
-        .overlay {
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .stroke(Gild.gold.opacity(0.18), lineWidth: 0.75)
-        }
-        .shadow(color: unit.deepTint.opacity(0.22), radius: 18, y: 8)
+        .modifier(LogosObjectSurface(kind: .journey))
     }
 
     private func horizontalOffset(for index: Int) -> CGFloat {
@@ -868,7 +855,7 @@ private struct ScriptureLessonNode: View {
             if state == .locked {
                 nodeContent
             } else {
-                NavigationLink(value: lesson.content) { nodeContent }
+                NavigationLink { LessonPlayerView(lesson: lesson.content).toolbar(.hidden, for: .navigationBar) } label: { nodeContent }
                     .buttonStyle(.plain)
             }
         }

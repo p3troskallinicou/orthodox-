@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { proofreadPrayer } from "./liturgical/proofread-greek.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -242,6 +243,9 @@ function normalizeKnownFirstWord(text) {
 
 function normalizeCapitalization(prayer, body) {
   return body.map((line, index) => {
+    // Keep reviewed lines verbatim. The accent lexicon can turn a numeral
+    // such as Α' in a heading into an unrelated word.
+    if (line.startsWith("@") && line === prayer.body[index]) return line;
     let prefix = "";
     let text = line;
 
@@ -319,7 +323,7 @@ for (const category of data.categories) {
       prayer.attribution = null;
       updatedMetadata = true;
     }
-    const normalizedBody = normalizeCapitalization(prayer, normalizeBody(prayer.body));
+    const normalizedBody = proofreadPrayer(prayer.id, normalizeCapitalization(prayer, normalizeBody(prayer.body)));
     if (normalizedBody.some((line, index) => line !== prayer.body[index])) {
       prayer.body = normalizedBody;
       updatedMetadata = true;
@@ -400,7 +404,7 @@ function visibleLines(html) {
 
 function extractedBody(prayer, html) {
   let lines = visibleLines(html);
-  const titleKey = searchKey(prayer.titleGreek);
+  const titleKey = searchKey(prayer.sourceTitle ?? prayer.titleGreek);
   const titleIndexes = lines
     .map((line, index) => searchKey(line) === titleKey ? index : -1)
     .filter((index) => index >= 0);
@@ -443,13 +447,17 @@ function extractedBody(prayer, html) {
     /^Εὐχ[ὴή]/u, /^Ευχ[ήὴ]/u, /^Ἑσπέρας/u, /^Πρωΐ/u,
   ];
   const modePattern = /^(?:Ἦχος|Ήχος|Αὐτ[όό]μελον)/u;
-  const rubricPattern = /^(?:Ἱερε[ὺύ]ς|Ιερε[ύὺ]ς|Διάκονος|Χορός|Στίχ(?:ος)?|Εἶτα|Είτα|Καὶ εὐθὺς|Καί ευθύς)/u;
+  const rubricPattern = /^(?:Ἱερε[ὺύ]ς|Ιερε[ύὺ]ς|Διάκονος|Χορός|Εἶτα|Είτα|Καὶ εὐθὺς|Καί ευθύς)/u;
 
-  return normalizeCapitalization(prayer, normalizeBody(lines.map((rawLine) => {
+  return normalizeCapitalization(prayer, normalizeBody(lines.map((rawLine, index) => {
     const line = rawLine
       .replaceAll("¨„δῃ", "ᾅδῃ")
       .replaceAll("μιμνῃ£σκῃ", "μιμνῄσκῃ")
       .replaceAll("κατῃ£σχυνας", "κατῄσχυνας");
+    const reviewed = prayer.body[index];
+    if (/^@[hmr]:/u.test(reviewed) && reviewed.slice(3).normalize() === line.normalize()) return reviewed;
+    // A verse following Στίχ. is recited. The reader styles its label inline.
+    if (/^Στ[ίίι]χ(?:(?:ος)?[.:··]?$|οι(?:[.··\s]|$))/u.test(line)) return `@r:${line}`;
     if (headingPatterns.some((pattern) => pattern.test(line)) && line.length < 140) return `@h:${line}`;
     if (modePattern.test(line) && line.length < 140) return `@m:${line}`;
     if (rubricPattern.test(line) && line.length < 220) return `@r:${line}`;
@@ -487,7 +495,7 @@ async function worker() {
       const html = await fetchWithRetry(prayer.sourceUrl);
       const body = extractedBody(prayer, html);
       if (body.length < 5) throw new Error(`only ${body.length} extracted paragraphs`);
-      prayer.body = body;
+      prayer.body = proofreadPrayer(prayer.id, body);
       prayer.status = "complete";
       prayer.rubric = prayer.id.includes("psaltirion-")
         ? "Κείμενον τῶν Ἑβδομήκοντα (Ο΄)"

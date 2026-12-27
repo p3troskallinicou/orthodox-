@@ -33,14 +33,9 @@ struct SaintTeachingsView: View {
                                     .font(.system(size: 18, weight: .regular, design: .serif))
                                     .foregroundStyle(Paper.gold)
                                     .frame(width: 30)
-                                VStack(alignment: .leading, spacing: 3) {
-                                    Text(teaching.title)
-                                        .font(.system(size: 19, weight: .regular, design: .serif))
-                                        .foregroundStyle(Paper.ink)
-                                    Text(teaching.source)
-                                        .font(.system(size: 12))
-                                        .foregroundStyle(Paper.inkMute)
-                                }
+                                Text(teaching.title)
+                                    .font(.system(size: 19, weight: .regular, design: .serif))
+                                    .foregroundStyle(Paper.ink)
                                 Spacer()
                                 Image(systemName: "chevron.right")
                                     .font(.system(size: 13, weight: .semibold))

@@ -1,0 +1,84 @@
+{
+  "generator": "Built-in ImageGen",
+  "styleReference": "Klimax/Assets.xcassets/ioannis-theologos.imageset/ioannis-theologos.png",
+  "visualReview": "Compared each individual portrait with its named reference, including the pose, clothing, objects and waist-up framing. Each face was inspected in a separate facial close-up for forehead rings, raised brow arcs and discontinuous skin tones.",
+  "entries": [
+    {
+      "id": "georgios",
+      "art": "saint-georgios",
+      "referenceNote": "Saint George, based on the inscribed 17th-century panel BEI 217 at the Museum of Byzantine Culture, published on PDF pages 104–105 of its 2019 calendar. Young, beardless with dark curls and a fine pearl hairband, red mantle over armour. Follow the diagonal lance, sword and shield.",
+      "source": "https://www.mbp.gr/wp-content/uploads/2019/01/Calendar_MBP_2019-cond.pdf#page=104",
+      "prompt": "Produce one finished 3:4 portrait for an Orthodox icon collection. First image defines this particular saint's identity, clothing, gaze, precise posture and objects. Second image is ONLY a reference for the collection's painting technique, softness and gold ground. Individual waist-up figure, single fine halo fully visible, clothing filling and continuing beyond bottom edge. Gently modeled Byzantine tempera, warm textured gold. Calm human expression, smooth continuous facial colour from hairline down to brows; ordinary single eyebrows, subtle natural age detail. Keep the forehead simple and anatomically soft. No circular highlights, concentric brow lines, sharp forehead ridges, disconnected skin patches, extra eyebrows, copied damage, inscriptions, frames or blank strip below the body. Saint George, based on the inscribed 17th-century panel BEI 217 at the Museum of Byzantine Culture, published on PDF pages 104–105 of its 2019 calendar. Young, beardless with dark curls and a fine pearl hairband, red mantle over armour. Follow the diagonal lance, sword and shield.",
+      "imagePath": "Klimax/Assets.xcassets/saint-georgios.imageset/saint-georgios.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part1-georgios.jpg",
+      "referenceSHA256": "cc4ddc555f0cd25fe247509f7b3a5f03d2a3d6c7f717df2ceefa195d087b1c17",
+      "identityImageURL": "https://www.mbp.gr/wp-content/uploads/2019/01/Calendar_MBP_2019-cond.pdf#page=104"
+    },
+    {
+      "id": "dimitrios",
+      "art": "saint-dimitrios",
+      "referenceNote": "Saint Demetrios, after the Vatopedi icon from around 1300. Youthful and beardless with short, smooth parted dark hair, gently inclined head, red and gold military dress. Follow the original spear and sword positions.",
+      "source": "https://www.saint.gr/2649/saint.aspx",
+      "prompt": "Produce one finished 3:4 portrait for an Orthodox icon collection. First image defines this particular saint's identity, clothing, gaze, precise posture and objects. Second image is ONLY a reference for the collection's painting technique, softness and gold ground. Individual waist-up figure, single fine halo fully visible, clothing filling and continuing beyond bottom edge. Gently modeled Byzantine tempera, warm textured gold. Calm human expression, smooth continuous facial colour from hairline down to brows; ordinary single eyebrows, subtle natural age detail. Keep the forehead simple and anatomically soft. No circular highlights, concentric brow lines, sharp forehead ridges, disconnected skin patches, extra eyebrows, copied damage, inscriptions, frames or blank strip below the body. Saint Demetrios, after the Vatopedi icon from around 1300. Youthful and beardless with short, smooth parted dark hair, gently inclined head, red and gold military dress. Follow the original spear and sword positions.",
+      "imagePath": "Klimax/Assets.xcassets/saint-dimitrios.imageset/saint-dimitrios.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part1-dimitrios.jpg",
+      "referenceSHA256": "8d5896400f7b25435a0ed55855425aa4326e10b3e42e39b9775e46a1b55069de",
+      "identityImageURL": "https://www.eikastikon.gr/afieromata/agios_dimitrios/11.jpg"
+    },
+    {
+      "id": "panteleimon",
+      "art": "saint-panteleimon",
+      "referenceNote": "Saint Panteleimon, after the named Pigi Zois icon. Youthful, beardless, dark ringlets, green mantle. His hands present the open hinged medicine case, with the right hand at the open case.",
+      "source": "https://www.saint.gr/2075/saint.aspx",
+      "prompt": "Produce one finished 3:4 portrait for an Orthodox icon collection. First image defines this particular saint's identity, clothing, gaze, precise posture and objects. Second image is ONLY a reference for the collection's painting technique, softness and gold ground. Individual waist-up figure, single fine halo fully visible, clothing filling and continuing beyond bottom edge. Gently modeled Byzantine tempera, warm textured gold. Calm human expression, smooth continuous facial colour from hairline down to brows; ordinary single eyebrows, subtle natural age detail. Keep the forehead simple and anatomically soft. No circular highlights, concentric brow lines, sharp forehead ridges, disconnected skin patches, extra eyebrows, copied damage, inscriptions, frames or blank strip below the body. Saint Panteleimon, after the named Pigi Zois icon. Youthful, beardless, dark ringlets, green mantle. His hands present the open hinged medicine case, with the right hand at the open case.",
+      "imagePath": "Klimax/Assets.xcassets/saint-panteleimon.imageset/saint-panteleimon.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part1-panteleimon.jpg",
+      "referenceSHA256": "843c42d72189567c7333e2cc5d34cf241dd87b42321a394b80304e73f77d5a8c",
+      "identityImageURL": "https://www.pigizois.gr/sinaxaristis/07/27.jpg"
+    },
+    {
+      "id": "aikaterini",
+      "art": "saint-aikaterini",
+      "referenceNote": "Saint Catherine, after the late 15th to early 16th century Simonopetra icon. Green and gold crown, intricately patterned crimson court robes, slender martyr’s cross in the right hand and left hand open at her chest.",
+      "source": "https://www.saint.gr/1060/saint.aspx",
+      "prompt": "Produce one finished 3:4 portrait for an Orthodox icon collection. First image defines this particular saint's identity, clothing, gaze, precise posture and objects. Second image is ONLY a reference for the collection's painting technique, softness and gold ground. Individual waist-up figure, single fine halo fully visible, clothing filling and continuing beyond bottom edge. Gently modeled Byzantine tempera, warm textured gold. Calm human expression, smooth continuous facial colour from hairline down to brows; ordinary single eyebrows, subtle natural age detail. Keep the forehead simple and anatomically soft. No circular highlights, concentric brow lines, sharp forehead ridges, disconnected skin patches, extra eyebrows, copied damage, inscriptions, frames or blank strip below the body. Saint Catherine, after the late 15th to early 16th century Simonopetra icon. Green and gold crown, intricately patterned crimson court robes, slender martyr’s cross in the right hand and left hand open at her chest.",
+      "imagePath": "Klimax/Assets.xcassets/saint-aikaterini.imageset/saint-aikaterini.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part1-aikaterini.jpg",
+      "referenceSHA256": "c3ce51cf97198ee4a24fd15a93ef9a2fe2f321754511f635cd1ea3b082cf3191",
+      "identityImageURL": "https://files.saint.gr/filesnew/03/1060/photos/AgiaAikaterini15.jpg"
+    },
+    {
+      "id": "varvara",
+      "art": "saint-varvara",
+      "referenceNote": "Saint Barbara, after the Vasileiada, Kastoria icon dated circa 1888. Head turned gently to viewer’s left. Pale grey-green head covering, rose mantle, gold floral dress. Right hand holds a thin dark cross, left hand presents the small cylindrical tower.",
+      "source": "https://www.saint.gr/3149/saint.aspx",
+      "prompt": "Produce one finished 3:4 portrait for an Orthodox icon collection. First image defines this particular saint's identity, clothing, gaze, precise posture and objects. Second image is ONLY a reference for the collection's painting technique, softness and gold ground. Individual waist-up figure, single fine halo fully visible, clothing filling and continuing beyond bottom edge. Gently modeled Byzantine tempera, warm textured gold. Calm human expression, smooth continuous facial colour from hairline down to brows; ordinary single eyebrows, subtle natural age detail. Keep the forehead simple and anatomically soft. No circular highlights, concentric brow lines, sharp forehead ridges, disconnected skin patches, extra eyebrows, copied damage, inscriptions, frames or blank strip below the body. Saint Barbara, after the Vasileiada, Kastoria icon dated circa 1888. Head turned gently to viewer’s left. Pale grey-green head covering, rose mantle, gold floral dress. Right hand holds a thin dark cross, left hand presents the small cylindrical tower.",
+      "imagePath": "Klimax/Assets.xcassets/saint-varvara.imageset/saint-varvara.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part1-varvara.jpg",
+      "referenceSHA256": "f4fab29a8de2ef85a7d110b5d67cb2ce6c20d9f131599a39c2b464eb22f8936e",
+      "identityImageURL": "https://1.bp.blogspot.com/-0osceu97Ydg/TtpV2xf5EgI/AAAAAAAACOM/-LFbZoXuInk/s1600/3.JPG"
+    },
+    {
+      "id": "paraskevi",
+      "art": "saint-paraskevi",
+      "referenceNote": "Saint Paraskevi, after the named Naousa, Paros icon. Black monastic hood and charcoal mantle over a muted rose patterned garment. Match the cross in her right hand and shallow dish with two small, stylized votive eyes in her left.",
+      "source": "https://www.saint.gr/2161/saint.aspx",
+      "prompt": "Produce one finished 3:4 portrait for an Orthodox icon collection. First image defines this particular saint's identity, clothing, gaze, precise posture and objects. Second image is ONLY a reference for the collection's painting technique, softness and gold ground. Individual waist-up figure, single fine halo fully visible, clothing filling and continuing beyond bottom edge. Gently modeled Byzantine tempera, warm textured gold. Calm human expression, smooth continuous facial colour from hairline down to brows; ordinary single eyebrows, subtle natural age detail. Keep the forehead simple and anatomically soft. No circular highlights, concentric brow lines, sharp forehead ridges, disconnected skin patches, extra eyebrows, copied damage, inscriptions, frames or blank strip below the body. Saint Paraskevi, after the named Naousa, Paros icon. Black monastic hood and charcoal mantle over a muted rose patterned garment. Match the cross in her right hand and shallow dish with two small, stylized votive eyes in her left.",
+      "imagePath": "Klimax/Assets.xcassets/saint-paraskevi.imageset/saint-paraskevi.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part1-paraskevi.jpg",
+      "referenceSHA256": "cab87c2c28ccf8267dadc9eb97f37dc69026dee887868b7a49cd81abdfa0093f",
+      "identityImageURL": "https://files.saint.gr/filesnew/05/2161/photos/AgiaParaskeui20.jpg"
+    },
+    {
+      "id": "marina",
+      "art": "saint-marina",
+      "referenceNote": "Saint Marina, after the individually inscribed icon in the Saint.gr gallery. Frontal, grey-green veil and russet-red mantle. A slender cross is held at an angle in her right hand and her left palm is raised outward.",
+      "source": "https://www.saint.gr/722/saint.aspx",
+      "prompt": "Produce one finished 3:4 portrait for an Orthodox icon collection. First image defines this particular saint's identity, clothing, gaze, precise posture and objects. Second image is ONLY a reference for the collection's painting technique, softness and gold ground. Individual waist-up figure, single fine halo fully visible, clothing filling and continuing beyond bottom edge. Gently modeled Byzantine tempera, warm textured gold. Calm human expression, smooth continuous facial colour from hairline down to brows; ordinary single eyebrows, subtle natural age detail. Keep the forehead simple and anatomically soft. No circular highlights, concentric brow lines, sharp forehead ridges, disconnected skin patches, extra eyebrows, copied damage, inscriptions, frames or blank strip below the body. Saint Marina, after the individually inscribed icon in the Saint.gr gallery. Frontal, grey-green veil and russet-red mantle. A slender cross is held at an angle in her right hand and her left palm is raised outward.",
+      "imagePath": "Klimax/Assets.xcassets/saint-marina.imageset/saint-marina.png",
+      "identityReference": "data/saint-portraits/identity-sources/martyrs-2026-12-03-part1-marina.jpg",
+      "referenceSHA256": "b7badf98c9181cc121c59e1db98b292d6e33e14e73caa540835b9f8104dff7a9",
+      "identityImageURL": "https://files.saint.gr/filesnew/02/0722/photos/AgiaMarina05.jpg"
+    }
+  ]
+}
